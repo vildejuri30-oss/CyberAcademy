@@ -476,7 +476,11 @@ intro:"CYB-FOUND-01",computer:"COMP-HW-01",os:"OS-FOUND-01",
 };
 const questionBank=Object.fromEntries(Object.entries(quizzes).map(([id,q])=>[id,[{...q,id:id+"-base",type:"knowledge",difficulty:1,competency:lessonCompetencies[id],tags:[id,"foundation"]},...(extraQuestionBank[id]||[]).map((item,i)=>({...item,id:id+"-extra-"+(i+1),type:"knowledge",difficulty:1,competency:lessonCompetencies[id],tags:[id,"foundation"]}))]]));
 
-const state={tab:"home",course:null,lesson:null,completed:JSON.parse(localStorage.getItem("ca_completed")||"[]"),notes:localStorage.getItem("ca_notes")||"",quizChoice:null,quizChecked:false,quizRun:[],quizIndex:0,quizScore:0,quizWrong:0,quizUnknown:0,assessmentResults:JSON.parse(localStorage.getItem("ca_assessments")||"{}"),glossaryQuery:"",networkStep:0,revealedExercises:[],simStage:0,simChoice:null,simFeedback:null,simScore:0,simUnknown:0,simWrong:0};
+function readStoredJSON(key,fallback,validator){
+ try{const raw=localStorage.getItem(key);if(raw===null)return fallback;const value=JSON.parse(raw);return validator(value)?value:fallback;}
+ catch(error){console.warn("Cyber Academy: повреждённые локальные данные",key,error);return fallback;}
+}
+const state={tab:"home",course:null,lesson:null,completed:readStoredJSON("ca_completed",[],Array.isArray),notes:(()=>{try{return localStorage.getItem("ca_notes")||"";}catch(error){return "";}})(),quizChoice:null,quizChecked:false,quizRun:[],quizIndex:0,quizScore:0,quizWrong:0,quizUnknown:0,assessmentResults:readStoredJSON("ca_assessments",{},v=>v&&typeof v==="object"&&!Array.isArray(v)),glossaryQuery:"",networkStep:0,revealedExercises:[],simStage:0,simChoice:null,simFeedback:null,simScore:0,simUnknown:0,simWrong:0};
 const view=document.getElementById("view");
 let swRegistration=null;
 async function checkForUpdates(){
