@@ -16,7 +16,7 @@
       <div class="brand-copy"><strong>Cyber Academy</strong><span>Изучай. Понимай. Защищай.</span></div>
       <button class="icon-button update-button" id="checkUpdates" aria-label="Проверить обновления">↻ Обновить</button><button class="icon-button" id="settingsShortcut" aria-label="Настройки">⚙</button>
     </header>
-    <main id="view" tabindex="-1"></main>
+    <main id="view" tabindex="-1"><section id="boot-fallback" style="margin:16px;padding:18px;background:#fff;border:1px solid #dce6f2;border-radius:14px;color:#142c4c"><strong>Cyber Academy запускается…</strong><p>Если это сообщение не исчезнет, приложение не завершило запуск.</p></section></main>
     <nav class="tabbar" aria-label="Основная навигация">
       <button data-tab="home" class="tab active"><span>⌂</span><small>Главная</small></button>
       <button data-tab="learn" class="tab"><span>▤</span><small>Обучение</small></button>
@@ -25,6 +25,16 @@
       <button data-tab="profile" class="tab"><span>○</span><small>Профиль</small></button>
     </nav>
   </div>
-  <script src="app.js"></script>
+  <script>
+    window.addEventListener("error",function(e){
+      var v=document.getElementById("view");
+      if(v){v.innerHTML='<section style="margin:16px;padding:18px;background:#fff;border:2px solid #d95757;border-radius:14px;color:#8f2525"><strong>Ошибка запуска JavaScript</strong><p>'+String(e.message||"Неизвестная ошибка")+'</p><p>Файл: '+String(e.filename||"неизвестен")+'</p><p>Строка: '+String(e.lineno||"?")+'</p></section>';}
+    },true);
+    window.addEventListener("unhandledrejection",function(e){
+      var v=document.getElementById("view");
+      if(v){v.textContent='Ошибка запуска асинхронной операции: '+String(e.reason&&e.reason.message||e.reason||"неизвестная ошибка");}
+    });
+  </script>
+  <script src="app.js?v=21" onerror="document.getElementById('view').textContent='Не удалось загрузить app.js'"></script>
 </body>
 </html>
