@@ -464,7 +464,17 @@ Object.assign(extraQuestionBank,{
 ]
 });
 
-const questionBank=Object.fromEntries(Object.entries(quizzes).map(([id,q])=>[id,[{...q,id:id+"-base",type:"knowledge",difficulty:1},...(extraQuestionBank[id]||[]).map((item,i)=>({...item,id:id+"-extra-"+(i+1),type:"knowledge",difficulty:1}))]]));
+
+const lessonCompetencies={
+intro:"CYB-FOUND-01",computer:"COMP-HW-01",os:"OS-FOUND-01",
+"network-basics":"NET-FOUND-01",osi:"NET-MODEL-01",dns:"NET-DNS-01","network-hardware":"NET-DEV-01","ethernet-mac":"NET-L2-01",arp:"NET-ARP-01",ipv4:"NET-IP-01","subnet-cidr":"NET-SUBNET-01",dhcp:"NET-DHCP-01","nat-routing":"NET-ROUTE-01","tcp-udp-ports":"NET-TRANSPORT-01","http-tls":"NET-WEB-01",wifi:"NET-WIFI-01","network-security":"NET-SEG-01","network-diagnostics":"NET-DIAG-01",
+"linux-terminal":"LINUX-CLI-01","linux-filesystem":"LINUX-FS-01","linux-navigation":"LINUX-CLI-02","linux-permissions":"LINUX-IAM-01","linux-processes":"LINUX-PROC-01",
+"arch-hardware":"COMP-HW-01","arch-binary":"COMP-DATA-01","arch-network-devices":"NET-DEV-01","arch-ethernet-mac":"NET-L2-01","arch-ip-subnet":"NET-IP-01","arch-dhcp-dns-nat":"NET-SVC-01","arch-tcp-udp-ports":"NET-TRANSPORT-01","arch-http-tls":"NET-WEB-01","arch-routing-wifi":"NET-ROUTE-01",
+"lnet-interface":"NET-DIAG-02","lnet-route":"NET-DIAG-03","lnet-dns":"NET-DIAG-04","lnet-connectivity":"NET-DIAG-05","lnet-sockets":"NET-DIAG-06","lnet-path":"NET-DIAG-07","lnet-http":"NET-DIAG-08","lnet-troubleshoot":"NET-DIAG-09",
+"nsec-basics":"DEF-NET-01","nsec-firewall":"DEF-FW-01","nsec-segmentation":"DEF-SEG-01","nsec-wireshark":"DEF-TELEMETRY-01","nsec-tcp":"DEF-NET-02","nsec-dns":"DEF-DNS-01","nsec-vpn":"DEF-REMOTE-01","nsec-threats":"DEF-THREAT-01",
+"lsec-mindset":"LINUX-SEC-01","lsec-users":"LINUX-IAM-02","lsec-permissions":"LINUX-ACL-01","lsec-sudo":"LINUX-PRIV-01","lsec-updates":"VULN-MGMT-01","lsec-services":"LINUX-SVC-01","lsec-logs":"LOG-FOUND-01","lsec-ssh":"SEC-REMOTE-01"
+};
+const questionBank=Object.fromEntries(Object.entries(quizzes).map(([id,q])=>[id,[{...q,id:id+"-base",type:"knowledge",difficulty:1,competency:lessonCompetencies[id],tags:[id,"foundation"]},...(extraQuestionBank[id]||[]).map((item,i)=>({...item,id:id+"-extra-"+(i+1),type:"knowledge",difficulty:1,competency:lessonCompetencies[id],tags:[id,"foundation"]}))]]));
 
 const state={tab:"home",course:null,lesson:null,completed:JSON.parse(localStorage.getItem("ca_completed")||"[]"),notes:localStorage.getItem("ca_notes")||"",quizChoice:null,quizChecked:false,quizRun:[],quizIndex:0,quizScore:0,quizWrong:0,quizUnknown:0,assessmentResults:JSON.parse(localStorage.getItem("ca_assessments")||"{}"),glossaryQuery:"",networkStep:0,revealedExercises:[],simStage:0,simChoice:null,simFeedback:null,simScore:0,simUnknown:0,simWrong:0};
 const view=document.getElementById("view");
