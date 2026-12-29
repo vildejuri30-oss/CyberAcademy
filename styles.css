@@ -94,3 +94,19 @@ p{line-height:1.55;color:#425873;margin:8px 0}.muted{color:var(--muted)}.small{f
 .deep-stack{display:flex;flex-direction:column;gap:6px;align-items:stretch}.deep-layer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#fff;border:1px solid #cbd9ea;border-left:4px solid var(--primary);border-radius:8px}.deep-layer b{font-size:12px}.deep-layer span{font-size:11px;color:var(--muted);text-align:right}
 .deep-handshake{display:flex;flex-direction:column;gap:10px;align-items:stretch}.deep-handshake-steps{display:grid;gap:8px}.deep-packet{padding:11px;border:1px solid #cbd9ea;border-radius:10px;background:#fff}.deep-packet b{display:block;color:var(--primary);font-size:13px}.deep-packet span,.deep-packet small{display:block;font-size:11px;color:var(--muted);margin-top:3px}.deep-packet p{font-size:12px;margin-bottom:0}
 @media(min-width:600px){.deep-handshake{display:grid;grid-template-columns:125px 1fr 125px;align-items:center}.deep-handshake-steps{grid-column:2;grid-row:1}.deep-handshake>.deep-endpoint:first-child{grid-column:1;grid-row:1}.deep-handshake>.deep-endpoint:last-child{grid-column:3;grid-row:1}}
+
+/* Responsive desktop workspace */
+.lab-platform-label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 0}
+.lab-platform-block{margin-top:12px}
+.lab-platform-block h4{font-size:13px;margin:12px 0 4px;color:var(--primary)}
+@media(min-width:900px){
+ .app-shell{max-width:1180px;padding-bottom:0;box-shadow:0 0 36px rgba(27,65,112,.05)}
+ #view{max-width:1120px;margin:0 auto;padding:32px 42px 48px}
+ .topbar{padding-left:34px;padding-right:34px}
+ .tabbar{position:sticky;top:72px;bottom:auto;left:auto;transform:none;width:100%;height:58px;padding:6px 34px;justify-content:flex-start;gap:26px;border-top:0;border-bottom:1px solid var(--border);box-shadow:0 3px 12px rgba(27,65,112,.04)}
+ .tab{flex-direction:row;gap:7px;min-width:0;padding:0 10px}
+ .tab span{font-size:19px}.tab small{font-size:12px}
+ .hero{padding:30px}.deep-theory,.lab-panel{max-width:980px}
+ .terminal{font-size:13px;padding:15px}.card{padding:20px}
+}
+@media(min-width:900px) and (max-width:1100px){#view{padding-left:28px;padding-right:28px}}
