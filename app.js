@@ -56,6 +56,25 @@ dns:{q:"Для чего предназначена DNS?",a:["Получать з
 };
 const state={tab:"home",course:null,lesson:null,completed:JSON.parse(localStorage.getItem("ca_completed")||"[]"),notes:localStorage.getItem("ca_notes")||"",quizChoice:null,quizChecked:false,glossaryQuery:""};
 const view=document.getElementById("view");
+let swRegistration=null;
+async function checkForUpdates(){
+ const button=document.getElementById("checkUpdates");
+ if(button){button.disabled=true;button.textContent="Проверка…";}
+ try{
+  if(!("serviceWorker" in navigator)){alert("Обновление недоступно в этом браузере.");return;}
+  swRegistration=swRegistration||await navigator.serviceWorker.getRegistration("./");
+  if(!swRegistration){swRegistration=await navigator.serviceWorker.register("./sw.js");}
+  await swRegistration.update();
+  if(swRegistration.waiting){
+   if(confirm("Новая версия загружена. Перезапустить Cyber Academy и установить обновление?"))swRegistration.waiting.postMessage({type:"SKIP_WAITING"});
+  }else if(swRegistration.installing){
+   alert("Новая версия обнаружена и загружается. После загрузки приложение предложит перезапуск.");
+  }else{
+   alert("У вас установлена последняя версия Cyber Academy.");
+  }
+ }catch(error){alert("Не удалось проверить обновления. Проверьте подключение к интернету и попробуйте ещё раз.");}
+ finally{if(button){button.disabled=false;button.textContent="↻ Обновить";}}
+}
 const allLessons=()=>courses.flatMap(c=>c.lessons.map(l=>({...l,course:c})));
 const total=allLessons().length;
 const pct=()=>Math.round(state.completed.length/total*100);
@@ -86,10 +105,12 @@ function renderGlossary(){
 function renderProgress(){return `${header("Мой прогресс","СТАТИСТИКА ОБУЧЕНИЯ")}<div class="grid-2"><div class="stat"><strong>${pct()}%</strong><span>Общий прогресс</span></div><div class="stat"><strong>${state.completed.length}</strong><span>Завершено уроков</span></div></div><div class="card"><h3>Завершённые уроки</h3>${state.completed.length?allLessons().filter(l=>state.completed.includes(l.id)).map(l=>`<div class="course-row"><span class="course-icon">✓</span><div class="grow"><strong>${l.title}</strong><p>${l.course.title}</p></div></div>`).join(""):`<div class="empty">Здесь появятся завершённые уроки. Начните с первого модуля.</div>`}</div>`}
 function renderProfile(){return `${header("Профиль и материалы","НАСТРОЙКИ")}<div class="card"><h3>Личные заметки</h3><p>Сохраняйте определения, вопросы и важные выводы.</p><textarea id="notes" class="search" rows="7" placeholder="Ваши заметки...">${escapeHtml(state.notes)}</textarea><button class="btn" data-action="save-notes">Сохранить заметки</button></div><div class="card"><h3>О приложении</h3><p>Cyber Academy Mobile v1.0 · локальная учебная версия.</p><p class="small muted">В этой сборке нет аккаунта, аналитики или серверной синхронизации.</p><button class="btn secondary" data-action="reset">Сбросить учебный прогресс</button></div>`}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-view.addEventListener("input",e=>{if(e.target.id==="glossary-search"){state.glossaryQuery=e.target.value;const pos=e.target.selectionStart;renderGlossary();const field=document.getElementById("glossary-search");field.focus();field.setSelectionRange(pos,pos);}});\nview.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.quizAnswer!==undefined){state.quizChoice=Number(b.dataset.quizAnswer);state.quizChecked=false;render();return;}if(b.dataset.tab){state.tab=b.dataset.tab;state.course=null;state.lesson=null;render()}if(b.dataset.course){state.course=b.dataset.course;render()}if(b.dataset.lesson){state.lesson=b.dataset.lesson;state.quizChoice=null;state.quizChecked=false;render()}switch(b.dataset.action){case"continue":{const n=allLessons().find(l=>!state.completed.includes(l.id));if(n){state.course=n.course.id;state.lesson=n.id}render();break}case"back":state.course=null;render();break;case"glossary":state.tab="glossary";render();break;case"back-learn":state.tab="learn";state.glossaryQuery="";render();break;case"back-lesson":state.lesson=null;state.quizChoice=null;state.quizChecked=false;render();break;case"complete":{if(!state.completed.includes(state.lesson))state.completed.push(state.lesson);save();render();break}case"check-quiz":state.quizChecked=true;render();break;case"finish-quiz":{const q=quizzes[state.lesson];if(q&&state.quizChoice===q.correct&&!state.completed.includes(state.lesson))state.completed.push(state.lesson);save();state.quizChoice=null;state.quizChecked=false;render();break}case"save-notes":state.notes=document.getElementById("notes").value;save();b.textContent="Сохранено ✓";break;case"reset":if(confirm("Сбросить весь прогресс?")){state.completed=[];save();render()}break}});
+view.addEventListener("input",e=>{if(e.target.id==="glossary-search"){state.glossaryQuery=e.target.value;const pos=e.target.selectionStart;renderGlossary();const field=document.getElementById("glossary-search");field.focus();field.setSelectionRange(pos,pos);}});
+view.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.quizAnswer!==undefined){state.quizChoice=Number(b.dataset.quizAnswer);state.quizChecked=false;render();return;}if(b.dataset.tab){state.tab=b.dataset.tab;state.course=null;state.lesson=null;render()}if(b.dataset.course){state.course=b.dataset.course;render()}if(b.dataset.lesson){state.lesson=b.dataset.lesson;state.quizChoice=null;state.quizChecked=false;render()}switch(b.dataset.action){case"continue":{const n=allLessons().find(l=>!state.completed.includes(l.id));if(n){state.course=n.course.id;state.lesson=n.id}render();break}case"back":state.course=null;render();break;case"glossary":state.tab="glossary";render();break;case"back-learn":state.tab="learn";state.glossaryQuery="";render();break;case"back-lesson":state.lesson=null;state.quizChoice=null;state.quizChecked=false;render();break;case"complete":{if(!state.completed.includes(state.lesson))state.completed.push(state.lesson);save();render();break}case"check-quiz":state.quizChecked=true;render();break;case"finish-quiz":{const q=quizzes[state.lesson];if(q&&state.quizChoice===q.correct&&!state.completed.includes(state.lesson))state.completed.push(state.lesson);save();state.quizChoice=null;state.quizChecked=false;render();break}case"save-notes":state.notes=document.getElementById("notes").value;save();b.textContent="Сохранено ✓";break;case"reset":if(confirm("Сбросить весь прогресс?")){state.completed=[];save();render()}break}});
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.tab;state.course=null;state.lesson=null;render()}));
 document.getElementById("settingsShortcut").addEventListener("click",()=>{state.tab="profile";state.course=null;state.lesson=null;render()});
 render();
+document.getElementById("checkUpdates").addEventListener("click",checkForUpdates);
 if("serviceWorker" in navigator && location.protocol!=="file:"){
  let refreshing=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
@@ -103,6 +124,7 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
  };
  window.addEventListener("load",()=>{
   navigator.serviceWorker.register("./sw.js").then(registration=>{
+   swRegistration=registration;
    offerUpdate(registration);
    registration.addEventListener("updatefound",()=>{
     const worker=registration.installing;
