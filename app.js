@@ -528,11 +528,42 @@ const questionBank=Object.fromEntries([...new Set([...Object.keys(quizzes),...Ob
 }));
 const questionBankAudit=allQuestionBankAudit();
 function allQuestionBankAudit(){
- const lessonIds=validCourses.flatMap(course=>course.lessons.map(lesson=>lesson.id));
+ const lessons=allLessons();
+ const lessonIds=lessons.map(lesson=>lesson.id);
+ const lessonIdSet=new Set(lessonIds);
+ const bankIds=Object.keys(questionBank);
  const missing=lessonIds.filter(id=>!questionBank[id]||questionBank[id].length===0);
- const malformed=Object.entries(questionBank).flatMap(([lessonId,questions])=>questions.filter(q=>!q||typeof q.q!=="string"||!Array.isArray(q.a)||q.a.length!==4||!Number.isInteger(q.correct)||q.correct<0||q.correct>3||typeof q.why!=="string").map(q=>lessonId+":"+(q&&q.id||"unknown")));
- if(missing.length||malformed.length)console.warn("Cyber Academy question bank audit:",{missing,malformed});
- return {lessonCount:lessonIds.length,covered:lessonIds.length-missing.length,missing,malformed};
+ const orphanBanks=bankIds.filter(id=>!lessonIdSet.has(id));
+ const malformed=[];
+ const duplicateQuestionIds=[];
+ const duplicatePrompts=[];
+ const seenIds=new Set();
+ const seenPrompts=new Set();
+ const thinBanks=[];
+ const missingCompetencies=[];
+ const missingTheory=[];
+ for(const lesson of lessons){
+  const questions=questionBank[lesson.id]||[];
+  if(questions.length>0&&questions.length<3)thinBanks.push({lessonId:lesson.id,count:questions.length});
+  if(!lessonCompetencies[lesson.id])missingCompetencies.push(lesson.id);
+  if(!window.CA_DEEP_THEORY||!window.CA_DEEP_THEORY[lesson.id])missingTheory.push(lesson.id);
+  for(const q of questions){
+   const label=lesson.id+":"+(q&&q.id||"unknown");
+   if(!q||typeof q.q!=="string"||!q.q.trim()||!Array.isArray(q.a)||q.a.length!==4||q.a.some(option=>typeof option!=="string"||!option.trim())||!Number.isInteger(q.correct)||q.correct<0||q.correct>3||typeof q.why!=="string"||!q.why.trim()||typeof q.id!=="string"||!q.id||!Number.isInteger(q.difficulty)||q.difficulty<1||q.difficulty>3||typeof q.type!=="string"||!q.type||!Array.isArray(q.tags)){
+    malformed.push(label);
+    continue;
+   }
+   if(seenIds.has(q.id))duplicateQuestionIds.push(q.id);
+   seenIds.add(q.id);
+   const prompt=q.q.trim().toLowerCase().replace(/\\s+/g," ");
+   if(seenPrompts.has(prompt))duplicatePrompts.push(label);
+   seenPrompts.add(prompt);
+  }
+ }
+ const report={lessonCount:lessonIds.length,bankCount:bankIds.length,covered:lessonIds.length-missing.length,totalQuestions:Object.values(questionBank).reduce((sum,questions)=>sum+questions.length,0),missing,orphanBanks,malformed,duplicateQuestionIds,duplicatePrompts,thinBanks,missingCompetencies,missingTheory};
+ if(missing.length||orphanBanks.length||malformed.length||duplicateQuestionIds.length||duplicatePrompts.length||missingCompetencies.length||missingTheory.length)console.warn("Cyber Academy question bank audit:",report);
+ else console.info("Cyber Academy curriculum audit:",report);
+ return report;
 }
 
 function readStoredJSON(key,fallback,validator){
@@ -540,9 +571,16 @@ function readStoredJSON(key,fallback,validator){
  catch(error){console.warn("Cyber Academy: повреждённые локальные данные",key,error);return fallback;}
 }
 const state={tab:"home",course:null,lesson:null,labPlatform:(()=>{try{const p=localStorage.getItem("ca_lab_platform");return ["windows","wsl","compare"].includes(p)?p:"wsl";}catch(error){return "wsl";}})(),labInstalled:readStoredJSON("ca_lab_installed",[],Array.isArray),completed:readStoredJSON("ca_completed",[],Array.isArray),notes:(()=>{try{return localStorage.getItem("ca_notes")||"";}catch(error){return "";}})(),quizChoice:null,quizChecked:false,quizRun:[],quizIndex:0,quizScore:0,quizWrong:0,quizUnknown:0,assessmentResults:readStoredJSON("ca_assessments",{},v=>v&&typeof v==="object"&&!Array.isArray(v)),assessmentHistory:readStoredJSON("ca_assessment_history",[],Array.isArray),glossaryQuery:"",networkStep:0,revealedExercises:[],simStage:0,simChoice:null,simFeedback:null,simScore:0,simUnknown:0,simWrong:0};
-if(!state.assessmentHistory.length){
- state.assessmentHistory=Object.entries(state.assessmentResults).map(([lessonId,result])=>({...result,lessonId,legacy:true}));
+for(const [lessonId,result] of Object.entries(state.assessmentResults)){
+ if(!result||typeof result!=="object"||Array.isArray(result))continue;
+ const exists=state.assessmentHistory.some(entry=>entry&&entry.lessonId===lessonId&&(
+  (result.attemptId!=null&&entry.attemptId===result.attemptId)||
+  (result.at&&entry.at===result.at)||
+  (!result.attemptId&&!result.at&&entry.score===result.score&&entry.total===result.total&&entry.passed===result.passed)
+ ));
+ if(!exists)state.assessmentHistory.push({...result,lessonId,legacy:true});
 }
+if(state.assessmentHistory.length>500)state.assessmentHistory=state.assessmentHistory.slice(-500);
 const view=document.getElementById("view");
 let swRegistration=null;
 async function checkForUpdates(){
