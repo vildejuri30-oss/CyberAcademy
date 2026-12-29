@@ -555,7 +555,7 @@ function allQuestionBankAudit(){
    }
    if(seenIds.has(q.id))duplicateQuestionIds.push(q.id);
    seenIds.add(q.id);
-   const prompt=q.q.trim().toLowerCase().replace(/\\s+/g," ");
+   const prompt=q.q.trim().toLowerCase().replace(/\s+/g," ");
    if(seenPrompts.has(prompt))duplicatePrompts.push(label);
    seenPrompts.add(prompt);
   }
