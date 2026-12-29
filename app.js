@@ -427,7 +427,7 @@ function allQuestionBankAudit(){
   }
  }
  const report={lessonCount:lessonIds.length,bankCount:bankIds.length,covered:lessonIds.length-missing.length,totalQuestions:Object.values(questionBank).reduce((sum,questions)=>sum+questions.length,0),typeCounts,difficultyCounts,basicMetadataCount,missing,orphanBanks,malformed,duplicateQuestionIds,duplicatePrompts,thinBanks,missingCompetencies,missingTheory};
- if(missing.length||orphanBanks.length||malformed.length||duplicateQuestionIds.length||duplicatePrompts.length||thinBanks.length||missingCompetencies.length||missingTheory.length)console.warn("Cyber Academy question bank audit:",report);
+ if(missing.length||orphanBanks.length||malformed.length||duplicateQuestionIds.length||duplicatePrompts.length||thinBanks.length||missingCompetencies.length||missingTheory.length||basicMetadataCount>0)console.warn("Cyber Academy question bank audit:",report);
  else console.info("Cyber Academy curriculum audit:",report);
  return report;
 }
