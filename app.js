@@ -107,7 +107,10 @@ const courses = [
  ]}
 ];
 
-const networkLessons=courses.find(c=>c.id==="network").lessons;
+const invalidCourseEntries=courses.filter(c=>!c||!Array.isArray(c.lessons));
+if(invalidCourseEntries.length)console.error("Cyber Academy: пропущены некорректные записи курсов",invalidCourseEntries);
+const validCourses=courses.filter(c=>c&&Array.isArray(c.lessons));
+const networkLessons=validCourses.find(c=>c.id==="network")?.lessons||[];
 const networkLabData={
 "network-basics":{intro:"Определи сетевые интерфейсы своего устройства. Команды только читают сведения; ничего не меняют.",commands:[["Ubuntu / WSL: интерфейсы","ip link show","Показывает сетевые интерфейсы. Имена могут отличаться: eth0, wlan0, lo и другие."],["Windows: конфигурация","ipconfig","Показывает сетевые адаптеры и их параметры. Сравни физические и виртуальные интерфейсы."]]},
 "osi":{intro:"Сопоставь наблюдаемые сетевые действия с уровнями модели OSI. Здесь не требуется менять настройки.",commands:[["Посмотреть маршрут (уровень 3)","ip route","Маршрут относится к сетевому уровню: он определяет следующий узел для IP-пакета."],["Посмотреть сокеты (уровень 4)","ss -tuln","TCP/UDP и порты относятся к транспортному уровню. Команда только показывает состояние сокетов."],["Проверить веб-ответ (уровень 7)","curl -I https://example.com","HTTP — прикладной протокол. Команда отправляет HEAD-запрос тестовому домену."]]},
@@ -513,7 +516,7 @@ async function checkForUpdates(){
   if(button){button.disabled=false;button.textContent="↻ Обновить";}
  }
 }
-const allLessons=()=>courses.flatMap(c=>c.lessons.map(l=>({...l,course:c})));
+const allLessons=()=>validCourses.flatMap(c=>c.lessons.map(l=>({...l,course:c})));
 const total=allLessons().length;
 const pct=()=>Math.round(state.completed.length/total*100);
 function save(){localStorage.setItem("ca_completed",JSON.stringify(state.completed));localStorage.setItem("ca_notes",state.notes);localStorage.setItem("ca_assessments",JSON.stringify(state.assessmentResults))}
@@ -526,9 +529,9 @@ function render(){
  const pages={home:renderHome,learn:renderLearn,diagrams:renderDiagrams,simulator:renderSimulator,progress:renderProgress,profile:renderProfile,glossary:renderGlossary};
  view.innerHTML=pages[state.tab]();
 }
-function renderHome(){const next=allLessons().find(l=>!state.completed.includes(l.id));return `${header("Добро пожаловать","ВАША УЧЕБНАЯ СРЕДА")}<section class="hero"><div class="hero-art">◈</div><h2>Понимай, как устроена цифровая безопасность</h2><p>Последовательно изучай технологии, сетевые протоколы и принципы защиты.</p><button class="btn" data-action="continue">Продолжить обучение →</button></section><div class="card"><div class="row between"><div><p class="eyebrow">Общий прогресс</p><h2 style="margin:0">${pct()}%</h2></div><div class="stat"><strong>${state.completed.length}/${total}</strong><span>уроков завершено</span></div></div><div class="progress-track"><div class="progress-fill" style="width:${pct()}%"></div></div></div><h2>Учебные направления</h2>${courses.map(cardCourse).join("")}<div class="callout small">Материалы первой версии хранятся на устройстве. Прогресс сохраняется локально в этом браузере.</div>${next?`<p class="small muted">Следующий урок: ${next.title}</p>`:""}`}
+function renderHome(){const next=allLessons().find(l=>!state.completed.includes(l.id));return `${header("Добро пожаловать","ВАША УЧЕБНАЯ СРЕДА")}<section class="hero"><div class="hero-art">◈</div><h2>Понимай, как устроена цифровая безопасность</h2><p>Последовательно изучай технологии, сетевые протоколы и принципы защиты.</p><button class="btn" data-action="continue">Продолжить обучение →</button></section><div class="card"><div class="row between"><div><p class="eyebrow">Общий прогресс</p><h2 style="margin:0">${pct()}%</h2></div><div class="stat"><strong>${state.completed.length}/${total}</strong><span>уроков завершено</span></div></div><div class="progress-track"><div class="progress-fill" style="width:${pct()}%"></div></div></div><h2>Учебные направления</h2>${validCourses.map(cardCourse).join("")}<div class="callout small">Материалы первой версии хранятся на устройстве. Прогресс сохраняется локально в этом браузере.</div>${next?`<p class="small muted">Следующий урок: ${next.title}</p>`:""}`}
 function renderLearn(){return `${header("Учебные курсы","КАТАЛОГ")}<p>Программа построена от фундаментальных понятий к сетевым технологиям.</p><button class="btn secondary full" data-action="glossary">Открыть глоссарий терминов →</button>${courses.map(cardCourse).join("")}<div class="card"><h3>Как устроен курс</h3><p>Каждый урок включает теорию, технические определения, примеры и краткое закрепление.</p></div>`}
-function renderCourse(){const c=courses.find(x=>x.id===state.course);if(!c)return;view.innerHTML=`<button class="btn secondary" data-action="back">← Назад к курсам</button>${header(c.title,"УЧЕБНОЕ НАПРАВЛЕНИЕ")}<p>${c.subtitle}</p><div class="card">${c.lessons.map((l,i)=>`<div class="course-row"><div class="course-icon">${state.completed.includes(l.id)?"✓":i+1}</div><button class="list-button grow" data-lesson="${l.id}"><h3>${l.title}</h3><p>${l.duration} · ${l.level}</p></button><span class="chevron">›</span></div>`).join("")}</div>`}
+function renderCourse(){const c=validCourses.find(x=>x.id===state.course);if(!c)return;view.innerHTML=`<button class="btn secondary" data-action="back">← Назад к курсам</button>${header(c.title,"УЧЕБНОЕ НАПРАВЛЕНИЕ")}<p>${c.subtitle}</p><div class="card">${c.lessons.map((l,i)=>`<div class="course-row"><div class="course-icon">${state.completed.includes(l.id)?"✓":i+1}</div><button class="list-button grow" data-lesson="${l.id}"><h3>${l.title}</h3><p>${l.duration} · ${l.level}</p></button><span class="chevron">›</span></div>`).join("")}</div>`}
 function renderLesson(){
  const l=allLessons().find(x=>x.id===state.lesson);if(!l)return;
  const pool=questionBank[l.id]||[];
