@@ -1,0 +1,11 @@
+{
+  "name": "Cyber Academy",
+  "short_name": "Cyber Academy",
+  "description": "Мобильная академия кибербезопасности",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f7fc",
+  "theme_color": "#f3f7fc",
+  "lang": "ru",
+  "icons": []
+}

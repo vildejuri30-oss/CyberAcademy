@@ -1,0 +1,76 @@
+const courses = [
+ {id:"fundamentals",title:"Основы кибербезопасности",subtitle:"Базовые понятия и принципы защиты",icon:"◈",lessons:[
+  {id:"intro",title:"Что такое кибербезопасность",duration:"8 мин",level:"Начальный",sections:[
+   ["Определение","Кибербезопасность — совокупность практик, технологий и процессов, направленных на защиту систем, сетей, приложений и данных от несанкционированного доступа, изменения, нарушения работы и уничтожения."],
+   ["Триада CIA","В основе информационной безопасности часто рассматривают три свойства: конфиденциальность (Confidentiality), целостность (Integrity) и доступность (Availability). Вместе их называют триадой CIA."],
+   ["Почему это важно","Цифровые сервисы зависят от данных и инфраструктуры. Нарушение одного из свойств может привести к утечке информации, искажению данных или остановке сервиса."]
+  ],key:"CIA"},
+  {id:"computer",title:"Компьютер и его устройство",duration:"12 мин",level:"Начальный",sections:[
+   ["Аппаратная часть","Компьютер состоит из взаимосвязанных аппаратных компонентов: процессора, оперативной памяти, накопителя, материнской платы и устройств ввода-вывода."],
+   ["Процессор и память","CPU выполняет инструкции программ. RAM временно хранит данные и инструкции, необходимые работающим процессам. Содержимое RAM обычно теряется при выключении питания."],
+   ["Операционная система","Операционная система управляет аппаратными ресурсами, процессами, памятью, файлами и взаимодействием пользователя с компьютером."]
+  ],key:"hardware"},
+  {id:"os",title:"Операционные системы",duration:"15 мин",level:"Начальный",sections:[
+   ["Назначение ОС","Операционная система (Operating System) — программный слой между аппаратным обеспечением, приложениями и пользователем."],
+   ["Процессы и учётные записи","Процесс — выполняющийся экземпляр программы. Учётные записи и права доступа определяют, какие действия разрешены конкретному пользователю или процессу."],
+   ["Принцип наименьших привилегий","Пользователь и программа должны получать только те права, которые необходимы для выполнения конкретной задачи."]
+  ],key:"os"}
+ ]},
+ {id:"network",title:"Компьютерные сети",subtitle:"TCP/IP, DNS, HTTP и маршрутизация",icon:"⌘",lessons:[
+  {id:"network-basics",title:"Основы компьютерных сетей",duration:"14 мин",level:"Начальный",sections:[
+   ["Что такое сеть","Компьютерная сеть — это совокупность устройств, соединённых каналами связи и использующих согласованные правила обмена данными."],
+   ["IP-адрес","IP-адрес идентифицирует сетевой интерфейс в пределах IP-сети и используется для доставки пакетов между сетями."],
+   ["Маршрутизатор","Router (маршрутизатор) пересылает IP-пакеты между сетями, выбирая следующий участок пути по таблице маршрутизации."]
+  ],key:"network"},
+  {id:"osi",title:"Модель OSI",duration:"16 мин",level:"Начальный",sections:[
+   ["Зачем нужна модель","Модель OSI (Open Systems Interconnection) — концептуальная семиуровневая модель, которая помогает описывать функции сетевого взаимодействия."],
+   ["Семь уровней","Физический, канальный, сетевой, транспортный, сеансовый, представительский и прикладной уровни. Модель разделяет задачи коммуникации на логические уровни."],
+   ["Как использовать модель","При анализе сетевой проблемы модель помогает определить, на каком уровне искать причину: физическое соединение, адресация, транспорт или приложение."]
+  ],key:"osi"},
+  {id:"dns",title:"DNS: система доменных имён",duration:"12 мин",level:"Начальный",sections:[
+   ["Назначение DNS","DNS (Domain Name System) сопоставляет доменные имена с различными типами записей, в том числе IP-адресами. Это позволяет использовать понятные имена вместо запоминания адресов."],
+   ["Типичный процесс","Устройство проверяет локальный кэш и при необходимости обращается к DNS-резолверу. Резолвер получает ответ от DNS-инфраструктуры и возвращает его клиенту."],
+   ["Безопасность DNS","Ошибочные или подменённые ответы могут направить пользователя не туда, куда он намеревался. Защита включает корректную конфигурацию, контроль DNS-трафика и подходящие механизмы проверки."]
+  ],key:"dns"}
+ ]}
+];
+const terms=[
+ ["Availability","Доступность: возможность получить доступ к системе или данным в нужный момент."],
+ ["CIA triad","Триада конфиденциальности, целостности и доступности."],
+ ["Confidentiality","Конфиденциальность: доступ к информации имеют только уполномоченные субъекты."],
+ ["DNS","Система доменных имён, сопоставляющая имена с DNS-записями."],
+ ["Firewall","Межсетевой экран: контролирует сетевой трафик по заданным правилам."],
+ ["Integrity","Целостность: защита данных от несанкционированного изменения."],
+ ["IP address","Сетевой адрес, используемый для идентификации интерфейса и доставки IP-пакетов."],
+ ["Least privilege","Принцип наименьших привилегий: предоставление только необходимых прав."],
+ ["Router","Маршрутизатор: устройство, пересылающее пакеты между сетями."],
+ ["TCP","Транспортный протокол с установлением соединения и контролем доставки."]
+];
+const state={tab:"home",course:null,lesson:null,completed:JSON.parse(localStorage.getItem("ca_completed")||"[]"),notes:localStorage.getItem("ca_notes")||""};
+const view=document.getElementById("view");
+const allLessons=()=>courses.flatMap(c=>c.lessons.map(l=>({...l,course:c})));
+const total=allLessons().length;
+const pct=Math.round(state.completed.length/total*100);
+function save(){localStorage.setItem("ca_completed",JSON.stringify(state.completed));localStorage.setItem("ca_notes",state.notes)}
+function header(title,sub=""){return `<p class="eyebrow">${sub}</p><h1>${title}</h1>`}
+function cardCourse(c){const done=c.lessons.filter(l=>state.completed.includes(l.id)).length;return `<div class="card"><button class="list-button" data-course="${c.id}"><div class="row"><div class="course-icon">${c.icon}</div><div class="grow"><h3>${c.title}</h3><p>${c.subtitle}</p><div class="progress-track"><div class="progress-fill" style="width:${done/c.lessons.length*100}%"></div></div><span class="small muted">${done} из ${c.lessons.length} уроков</span></div><span class="chevron">›</span></div></button></div>`}
+function render(){
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.tab));
+ if(state.lesson){renderLesson();return}
+ if(state.course){renderCourse();return}
+ const pages={home:renderHome,learn:renderLearn,diagrams:renderDiagrams,progress:renderProgress,profile:renderProfile};
+ view.innerHTML=pages[state.tab]();
+}
+function renderHome(){const next=allLessons().find(l=>!state.completed.includes(l.id));return `${header("Добро пожаловать","ВАША УЧЕБНАЯ СРЕДА")}<section class="hero"><div class="hero-art">◈</div><h2>Понимай, как устроена цифровая безопасность</h2><p>Последовательно изучай технологии, сетевые протоколы и принципы защиты.</p><button class="btn" data-action="continue">Продолжить обучение →</button></section><div class="card"><div class="row between"><div><p class="eyebrow">Общий прогресс</p><h2 style="margin:0">${pct}%</h2></div><div class="stat"><strong>${state.completed.length}/${total}</strong><span>уроков завершено</span></div></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div><h2>Учебные направления</h2>${courses.map(cardCourse).join("")}<div class="callout small">Материалы первой версии хранятся на устройстве. Прогресс сохраняется локально в этом браузере.</div>${next?`<p class="small muted">Следующий урок: ${next.title}</p>`:""}`}
+function renderLearn(){return `${header("Учебные курсы","КАТАЛОГ")}<p>Программа построена от фундаментальных понятий к сетевым технологиям.</p>${courses.map(cardCourse).join("")}<div class="card"><h3>Как устроен курс</h3><p>Каждый урок включает теорию, технические определения, примеры и краткое закрепление.</p></div>`}
+function renderCourse(){const c=courses.find(x=>x.id===state.course);if(!c)return;view.innerHTML=`<button class="btn secondary" data-action="back">← Назад к курсам</button>${header(c.title,"УЧЕБНОЕ НАПРАВЛЕНИЕ")}<p>${c.subtitle}</p><div class="card">${c.lessons.map((l,i)=>`<div class="course-row"><div class="course-icon">${state.completed.includes(l.id)?"✓":i+1}</div><button class="list-button grow" data-lesson="${l.id}"><h3>${l.title}</h3><p>${l.duration} · ${l.level}</p></button><span class="chevron">›</span></div>`).join("")}</div>`}
+function renderLesson(){const l=allLessons().find(x=>x.id===state.lesson);if(!l)return;view.innerHTML=`<button class="btn secondary" data-action="back-lesson">← К содержанию</button>${header(l.title,l.course.title.toUpperCase())}<div class="lesson-meta"><span class="pill">${l.duration}</span><span class="pill">${l.level}</span><span class="pill">${state.completed.includes(l.id)?"Завершён":"В процессе"}</span></div><div class="card">${l.sections.map((s,i)=>`<section class="lesson-block"><p class="eyebrow">РАЗДЕЛ ${i+1}</p><h3>${s[0]}</h3><p>${s[1]}</p></section>`).join("")}<div class="callout"><strong>Ключевое понятие</strong><p>${l.key}</p></div><button class="btn full" data-action="complete">${state.completed.includes(l.id)?"Урок уже завершён":"Отметить урок завершённым ✓"}</button></div>`}
+function renderDiagrams(){return `${header("Интерактивные схемы","ВИЗУАЛЬНОЕ ИЗУЧЕНИЕ")}<p>Наглядные модели помогают связать определения с работой реальных технологий.</p><div class="card"><h3>Как работает DNS</h3><p>Упрощённая схема разрешения доменного имени.</p><div class="diagram"><div class="node">Ваше устройство</div><div class="arrow">↓ DNS-запрос</div><div class="node">DNS-резолвер</div><div class="arrow">↓ поиск записи</div><div class="node">DNS-серверы</div><div class="arrow">↓ ответ с записью</div><div class="node">IP-адрес</div></div><div class="callout small">DNS может возвращать разные типы записей. Схема показывает общий принцип, а не все этапы рекурсивного разрешения.</div></div><div class="card"><h3>Модель OSI</h3><p>Семь уровней сетевого взаимодействия.</p>${["7 · Прикладной — Application","6 · Представления — Presentation","5 · Сеансовый — Session","4 · Транспортный — Transport","3 · Сетевой — Network","2 · Канальный — Data Link","1 · Физический — Physical"].map((x,i)=>`<div class="course-row"><span class="pill">${7-i}</span><strong class="small">${x.split("—")[1]} — ${x.split("—")[0].split("·")[1]}</strong></div>`).join("")}</div>`}
+function renderProgress(){return `${header("Мой прогресс","СТАТИСТИКА ОБУЧЕНИЯ")}<div class="grid-2"><div class="stat"><strong>${pct}%</strong><span>Общий прогресс</span></div><div class="stat"><strong>${state.completed.length}</strong><span>Завершено уроков</span></div></div><div class="card"><h3>Завершённые уроки</h3>${state.completed.length?allLessons().filter(l=>state.completed.includes(l.id)).map(l=>`<div class="course-row"><span class="course-icon">✓</span><div class="grow"><strong>${l.title}</strong><p>${l.course.title}</p></div></div>`).join(""):`<div class="empty">Здесь появятся завершённые уроки. Начните с первого модуля.</div>`}</div>`}
+function renderProfile(){return `${header("Профиль и материалы","НАСТРОЙКИ")}<div class="card"><h3>Личные заметки</h3><p>Сохраняйте определения, вопросы и важные выводы.</p><textarea id="notes" class="search" rows="7" placeholder="Ваши заметки...">${escapeHtml(state.notes)}</textarea><button class="btn" data-action="save-notes">Сохранить заметки</button></div><div class="card"><h3>О приложении</h3><p>Cyber Academy Mobile v1.0 · локальная учебная версия.</p><p class="small muted">В этой сборке нет аккаунта, аналитики или серверной синхронизации.</p><button class="btn secondary" data-action="reset">Сбросить учебный прогресс</button></div>`}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+view.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.tab){state.tab=b.dataset.tab;state.course=null;state.lesson=null;render()}if(b.dataset.course){state.course=b.dataset.course;render()}if(b.dataset.lesson){state.lesson=b.dataset.lesson;render()}switch(b.dataset.action){case"continue":{const n=allLessons().find(l=>!state.completed.includes(l.id));if(n){state.course=n.course.id;state.lesson=n.id}render();break}case"back":state.course=null;render();break;case"back-lesson":state.lesson=null;render();break;case"complete":{if(!state.completed.includes(state.lesson))state.completed.push(state.lesson);save();render();break}case"save-notes":state.notes=document.getElementById("notes").value;save();b.textContent="Сохранено ✓";break;case"reset":if(confirm("Сбросить весь прогресс?")){state.completed=[];save();render()}break}});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.tab;state.course=null;state.lesson=null;render()}));
+document.getElementById("settingsShortcut").addEventListener("click",()=>{state.tab="profile";state.course=null;state.lesson=null;render()});
+render();
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
