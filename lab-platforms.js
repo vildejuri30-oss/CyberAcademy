@@ -1,0 +1,482 @@
+/* Windows PowerShell equivalents for Cyber Academy labs. */
+window.CA_LAB_WINDOWS = {
+  "network-diagnostics": [
+    [
+      "Интерфейсы и IP",
+      "Get-NetIPConfiguration",
+      "Адреса, шлюз и DNS."
+    ],
+    [
+      "Маршруты",
+      "Get-NetRoute -AddressFamily IPv4 | Sort-Object RouteMetric | Format-Table DestinationPrefix,NextHop,InterfaceAlias,RouteMetric",
+      "Найди маршрут 0.0.0.0/0."
+    ],
+    [
+      "DNS",
+      "Resolve-DnsName example.com",
+      "Проверяет разрешение имени."
+    ],
+    [
+      "Соседи IPv4",
+      "Get-NetNeighbor -AddressFamily IPv4 | Format-Table InterfaceAlias,IPAddress,LinkLayerAddress,State",
+      "Аналог ARP/neighbor cache."
+    ],
+    [
+      "HTTP HEAD",
+      "(Invoke-WebRequest -Method Head -Uri https://example.com -TimeoutSec 10).StatusCode",
+      "Безопасный HEAD-запрос к тестовому домену."
+    ]
+  ],
+  "lnet-interface": [
+    [
+      "Адаптеры",
+      "Get-NetAdapter | Format-Table Name,InterfaceDescription,Status,LinkSpeed",
+      "Физические и виртуальные интерфейсы."
+    ],
+    [
+      "IP-конфигурация",
+      "Get-NetIPConfiguration",
+      "Адреса, шлюз и DNS."
+    ],
+    [
+      "IP-адреса",
+      "Get-NetIPAddress | Format-Table InterfaceAlias,AddressFamily,IPAddress,PrefixLength",
+      "IPv4/IPv6 и длина префикса."
+    ]
+  ],
+  "lnet-route": [
+    [
+      "Маршруты IPv4",
+      "Get-NetRoute -AddressFamily IPv4 | Sort-Object RouteMetric | Format-Table DestinationPrefix,NextHop,InterfaceAlias,RouteMetric",
+      "Найди default route 0.0.0.0/0."
+    ],
+    [
+      "Маршрут к IP",
+      "Find-NetRoute -RemoteIPAddress 1.1.1.1",
+      "Выбранный локальный маршрут."
+    ],
+    [
+      "Маршруты IPv6",
+      "Get-NetRoute -AddressFamily IPv6 | Format-Table DestinationPrefix,NextHop,InterfaceAlias",
+      "Маршруты IPv6."
+    ]
+  ],
+  "lnet-dns": [
+    [
+      "DNS-серверы",
+      "Get-DnsClientServerAddress | Format-Table InterfaceAlias,AddressFamily,ServerAddresses",
+      "DNS-серверы интерфейсов."
+    ],
+    [
+      "DNS lookup",
+      "Resolve-DnsName example.com",
+      "Получает DNS-записи."
+    ],
+    [
+      "Файл hosts",
+      "Get-Content \"$env:WINDIR\\System32\\drivers\\etc\\hosts\"",
+      "Локальные статические сопоставления, не DNS-кэш."
+    ]
+  ],
+  "lnet-connectivity": [
+    [
+      "Loopback",
+      "Test-Connection -ComputerName 127.0.0.1 -Count 4",
+      "Проверяет локальный IP-стек."
+    ],
+    [
+      "Публичный IP",
+      "Test-Connection -ComputerName 1.1.1.1 -Count 4",
+      "ICMP может фильтроваться."
+    ],
+    [
+      "DNS и ICMP",
+      "Resolve-DnsName example.com; Test-Connection -ComputerName example.com -Count 4",
+      "Оцени DNS и ping отдельно."
+    ]
+  ],
+  "lnet-sockets": [
+    [
+      "TCP listeners",
+      "Get-NetTCPConnection -State Listen | Format-Table LocalAddress,LocalPort,OwningProcess",
+      "Слушающие TCP-порты и PID."
+    ],
+    [
+      "Established TCP",
+      "Get-NetTCPConnection -State Established | Format-Table LocalAddress,LocalPort,RemoteAddress,RemotePort,OwningProcess",
+      "Активные TCP-соединения."
+    ],
+    [
+      "UDP endpoints",
+      "Get-NetUDPEndpoint | Format-Table LocalAddress,LocalPort,OwningProcess",
+      "Локальные UDP endpoints."
+    ]
+  ],
+  "lnet-path": [
+    [
+      "Трассировка",
+      "tracert -d -h 8 example.com",
+      "До восьми переходов, без обратного DNS."
+    ],
+    [
+      "PowerShell trace route",
+      "Test-NetConnection -ComputerName example.com -TraceRoute",
+      "Если поддерживается версией Windows."
+    ],
+    [
+      "Выбранный маршрут",
+      "Find-NetRoute -RemoteIPAddress 93.184.216.34",
+      "Маршрут до указанного IP."
+    ]
+  ],
+  "lnet-http": [
+    [
+      "HTTP-заголовки",
+      "(Invoke-WebRequest -Method Head -Uri https://example.com -TimeoutSec 10).Headers",
+      "Выполняет HEAD-запрос."
+    ],
+    [
+      "HTTP status code",
+      "(Invoke-WebRequest -Method Head -Uri https://example.com -TimeoutSec 10).StatusCode",
+      "Код ответа; ошибки HTTP могут вызвать исключение."
+    ],
+    [
+      "TCP 443",
+      "Test-NetConnection -ComputerName example.com -Port 443",
+      "Проверяет TCP, но не сертификат TLS."
+    ]
+  ],
+  "lnet-troubleshoot": [
+    [
+      "Интерфейсы",
+      "Get-NetIPConfiguration",
+      "Запиши адрес, шлюз и DNS."
+    ],
+    [
+      "Default route",
+      "Get-NetRoute -DestinationPrefix 0.0.0.0/0 -AddressFamily IPv4",
+      "Маршрут IPv4 по умолчанию."
+    ],
+    [
+      "DNS",
+      "Resolve-DnsName example.com",
+      "Зафиксируй ответ или ошибку."
+    ],
+    [
+      "HTTPS port",
+      "Test-NetConnection -ComputerName example.com -Port 443",
+      "Проверяет TCP-доступность порта."
+    ]
+  ],
+  "nsec-basics": [
+    [
+      "Версия Windows",
+      "Get-ComputerInfo | Select-Object WindowsProductName,WindowsVersion,OsBuildNumber",
+      "Инвентаризация ОС."
+    ],
+    [
+      "Адаптеры",
+      "Get-NetAdapter | Format-Table Name,Status,LinkSpeed",
+      "Состояние интерфейсов."
+    ],
+    [
+      "TCP listeners",
+      "Get-NetTCPConnection -State Listen | Format-Table LocalAddress,LocalPort,OwningProcess",
+      "Порт сам по себе не доказывает уязвимость."
+    ]
+  ],
+  "nsec-firewall": [
+    [
+      "Профили Firewall",
+      "Get-NetFirewallProfile | Format-Table Name,Enabled,DefaultInboundAction,DefaultOutboundAction",
+      "Только чтение настроек."
+    ],
+    [
+      "Включённые правила",
+      "Get-NetFirewallRule -PolicyStore ActiveStore -Enabled True | Select-Object -First 20 DisplayName,Direction,Action,Profile",
+      "Первые 20 активных правил."
+    ],
+    [
+      "Сводка профилей",
+      "Get-NetFirewallProfile | Format-List *",
+      "Не публикуй внутренние сведения без проверки."
+    ]
+  ],
+  "nsec-segmentation": [
+    [
+      "IP-конфигурация",
+      "Get-NetIPConfiguration",
+      "VLAN не всегда виден отдельным интерфейсом."
+    ],
+    [
+      "Маршруты",
+      "Get-NetRoute -AddressFamily IPv4 | Format-Table DestinationPrefix,NextHop,InterfaceAlias",
+      "Известные сети и next hop."
+    ],
+    [
+      "Пример политики",
+      "# Guest -> Internal: DENY`n# Guest -> Internet: ALLOW",
+      "Это проектное правило, не команда настройки."
+    ]
+  ],
+  "nsec-wireshark": [
+    [
+      "Интерфейсы захвата",
+      "tshark -D",
+      "PowerShell-команда, если установлен TShark."
+    ],
+    [
+      "Display Filter: DNS",
+      "dns",
+      "Фильтр Wireshark, не команда PowerShell."
+    ],
+    [
+      "Display Filter: SYN",
+      "tcp.flags.syn == 1 && tcp.flags.ack == 0",
+      "Фильтр начального TCP SYN."
+    ],
+    [
+      "Display Filter: TLS",
+      "tls",
+      "Показывает TLS; HTTPS payload обычно зашифрован."
+    ]
+  ],
+  "nsec-tcp": [
+    [
+      "Установленные TCP",
+      "Get-NetTCPConnection -State Established | Format-Table LocalAddress,LocalPort,RemoteAddress,RemotePort,State,OwningProcess",
+      "Локальные и удалённые endpoints."
+    ],
+    [
+      "TCP statistics",
+      "Get-NetTCPStatistics | Format-List",
+      "Агрегированная статистика TCP."
+    ],
+    [
+      "Слушающие TCP",
+      "Get-NetTCPConnection -State Listen | Format-Table LocalAddress,LocalPort,OwningProcess",
+      "Состояние LISTEN."
+    ]
+  ],
+  "nsec-dns": [
+    [
+      "DNS-серверы",
+      "Get-DnsClientServerAddress | Format-Table InterfaceAlias,AddressFamily,ServerAddresses",
+      "DNS-серверы интерфейсов."
+    ],
+    [
+      "DNS lookup",
+      "Resolve-DnsName example.com",
+      "Запрашивает DNS-записи."
+    ],
+    [
+      "DNS cache",
+      "Get-DnsClientCache | Select-Object -First 20 Entry,RecordName,Type,Data",
+      "Локальный кэш DNS."
+    ]
+  ],
+  "nsec-vpn": [
+    [
+      "VPN-адаптеры",
+      "Get-NetAdapter | Where-Object {$_.InterfaceDescription -match 'VPN|WireGuard|TAP|TUN'} | Format-Table Name,InterfaceDescription,Status",
+      "Типичные VPN-адаптеры; отсутствие совпадений ничего не доказывает."
+    ],
+    [
+      "Маршруты",
+      "Get-NetRoute -AddressFamily IPv4 | Sort-Object RouteMetric | Format-Table DestinationPrefix,NextHop,InterfaceAlias",
+      "Сравни до и после подключения к своему VPN."
+    ],
+    [
+      "IP-конфигурация",
+      "Get-NetIPConfiguration",
+      "Не раскрывает приватные ключи."
+    ]
+  ],
+  "nsec-threats": [
+    [
+      "Слушающие порты",
+      "Get-NetTCPConnection -State Listen | Format-Table LocalAddress,LocalPort,OwningProcess",
+      "Назначение локальных служб."
+    ],
+    [
+      "Системные события",
+      "Get-WinEvent -LogName System -MaxEvents 20 | Select-Object TimeCreated,Id,LevelDisplayName,ProviderName",
+      "Журналы могут содержать внутренние данные."
+    ],
+    [
+      "Microsoft Defender",
+      "Get-MpComputerStatus | Select-Object AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureLastUpdated",
+      "Зависит от наличия Defender и прав."
+    ]
+  ],
+  "lsec-mindset": [
+    [
+      "Пользователь",
+      "whoami",
+      "Текущая Windows identity."
+    ],
+    [
+      "Группы",
+      "whoami /groups",
+      "Группы текущего токена."
+    ],
+    [
+      "Версия Windows",
+      "Get-ComputerInfo | Select-Object WindowsProductName,WindowsVersion,OsBuildNumber",
+      "Windows hardening отдельно от Linux hardening."
+    ]
+  ],
+  "lsec-users": [
+    [
+      "Текущий пользователь",
+      "whoami",
+      "Учётная запись Windows."
+    ],
+    [
+      "Группы",
+      "whoami /groups",
+      "Группы и атрибуты токена."
+    ],
+    [
+      "Локальные пользователи",
+      "Get-LocalUser | Format-Table Name,Enabled,LastLogon",
+      "Локальные учётные записи."
+    ]
+  ],
+  "lsec-permissions": [
+    [
+      "Создать учебную папку",
+      "New-Item -ItemType Directory -Force \"$HOME\\cyber-academy-lab\"",
+      "Создаёт папку в профиле пользователя."
+    ],
+    [
+      "Посмотреть ACL",
+      "Get-Acl \"$HOME\\cyber-academy-lab\" | Format-List Owner,AccessToString",
+      "Только чтение ACL."
+    ],
+    [
+      "Метаданные папки",
+      "Get-Item \"$HOME\\cyber-academy-lab\" | Format-List FullName,Attributes,Mode",
+      "Метаданные объекта."
+    ]
+  ],
+  "lsec-sudo": [
+    [
+      "Пользователь",
+      "whoami",
+      "Текущая учётная запись."
+    ],
+    [
+      "Группы и привилегии",
+      "whoami /groups",
+      "Членство в группах."
+    ],
+    [
+      "Административный контекст",
+      "([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)",
+      "True означает запуск PowerShell с административным токеном."
+    ]
+  ],
+  "lsec-updates": [
+    [
+      "Версия Windows",
+      "Get-ComputerInfo | Select-Object WindowsProductName,WindowsVersion,OsBuildNumber",
+      "Редакция и сборка ОС."
+    ],
+    [
+      "Установленные hotfix",
+      "Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10 HotFixID,InstalledOn",
+      "Не охватывает все виды обновлений."
+    ],
+    [
+      "Обновления приложений",
+      "winget list --upgrade-available",
+      "Только показывает, не устанавливает."
+    ]
+  ],
+  "lsec-services": [
+    [
+      "Работающие службы",
+      "Get-Service | Where-Object Status -eq 'Running' | Select-Object -First 25 Name,DisplayName,Status",
+      "Службы Windows."
+    ],
+    [
+      "TCP listeners",
+      "Get-NetTCPConnection -State Listen | Format-Table LocalAddress,LocalPort,OwningProcess",
+      "Слушающие TCP-порты."
+    ],
+    [
+      "Процессы",
+      "Get-Process | Select-Object -First 25 Id,ProcessName",
+      "Для PID: Get-Process -Id <PID>."
+    ]
+  ],
+  "lsec-logs": [
+    [
+      "Системные события",
+      "Get-WinEvent -LogName System -MaxEvents 20 | Select-Object TimeCreated,Id,LevelDisplayName,ProviderName",
+      "Последние события System."
+    ],
+    [
+      "Ошибки и предупреждения",
+      "Get-WinEvent -FilterHashtable @{LogName='System'; Level=2,3} -MaxEvents 15 | Select-Object TimeCreated,Id,LevelDisplayName,Message",
+      "Level 2 — Error, 3 — Warning; сообщения могут содержать личные данные."
+    ],
+    [
+      "Служба журналирования",
+      "Get-Service EventLog | Format-List Name,Status,StartType",
+      "Состояние Windows Event Log."
+    ]
+  ],
+  "lsec-ssh": [
+    [
+      "SSH-клиент",
+      "ssh -V",
+      "Версия OpenSSH Client."
+    ],
+    [
+      "Метаданные .ssh",
+      "Get-ChildItem \"$HOME\\.ssh\" -Force | Select-Object Name,Length,LastWriteTime",
+      "Не выводит содержимое ключей."
+    ],
+    [
+      "OpenSSH Server",
+      "Get-WindowsCapability -Online | Where-Object Name -Like 'OpenSSH.Server*' | Select-Object Name,State",
+      "Для некоторых конфигураций нужны права администратора."
+    ]
+  ],
+  "sec-iam": [
+    [
+      "Текущий пользователь",
+      "whoami",
+      "Windows identity."
+    ],
+    [
+      "SID пользователя",
+      "whoami /user",
+      "SID текущей учётной записи."
+    ],
+    [
+      "Группы",
+      "whoami /groups",
+      "Группы для локальной авторизации."
+    ]
+  ],
+  "sec-vuln": [
+    [
+      "Версия Windows",
+      "Get-ComputerInfo | Select-Object WindowsProductName,WindowsVersion,OsBuildNumber",
+      "Контекст применимости обновлений."
+    ],
+    [
+      "Установленные hotfix",
+      "Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 15 HotFixID,InstalledOn",
+      "Не полный перечень всех обновлений."
+    ],
+    [
+      "Обновления приложений",
+      "winget list --upgrade-available",
+      "Показывает доступные обновления при настроенном winget."
+    ]
+  ]
+};
