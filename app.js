@@ -483,19 +483,31 @@ async function checkForUpdates(){
  const button=document.getElementById("checkUpdates");
  if(button){button.disabled=true;button.textContent="Проверка…";}
  try{
-  if(!("serviceWorker" in navigator)){alert("Обновление недоступно в этом браузере.");return;}
+  if(!("serviceWorker" in navigator))throw new Error("Service Worker недоступен. Откройте приложение через GitHub Pages по HTTPS.");
   swRegistration=swRegistration||await navigator.serviceWorker.getRegistration("./");
-  if(!swRegistration){swRegistration=await navigator.serviceWorker.register("./sw.js");}
+  if(!swRegistration)swRegistration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
   await swRegistration.update();
+  let worker=swRegistration.installing;
+  if(worker){
+   await new Promise(resolve=>{
+    const finish=()=>{if(["installed","activated","redundant"].includes(worker.state)){worker.removeEventListener("statechange",finish);resolve();}};
+    worker.addEventListener("statechange",finish);finish();
+    setTimeout(resolve,12000);
+   });
+  }
   if(swRegistration.waiting){
    if(confirm("Новая версия загружена. Перезапустить Cyber Academy и установить обновление?"))swRegistration.waiting.postMessage({type:"SKIP_WAITING"});
   }else if(swRegistration.installing){
-   alert("Новая версия обнаружена и загружается. После загрузки приложение предложит перезапуск.");
+   alert("Обновление ещё загружается. Подождите несколько секунд и нажмите «Обновить» ещё раз.");
   }else{
-   alert("У вас установлена последняя версия Cyber Academy.");
+   alert("Проверка завершена. Новая версия не обнаружена. Если приложение работает некорректно, закройте его полностью и откройте снова.");
   }
- }catch(error){alert("Не удалось проверить обновления. Проверьте подключение к интернету и попробуйте ещё раз.");}
- finally{if(button){button.disabled=false;button.textContent="↻ Обновить";}}
+ }catch(error){
+  console.error("Cyber Academy update error:",error);
+  alert("Не удалось обновить приложение: "+(error&&error.message?error.message:"неизвестная ошибка"));
+ }finally{
+  if(button){button.disabled=false;button.textContent="↻ Обновить";}
+ }
 }
 const allLessons=()=>courses.flatMap(c=>c.lessons.map(l=>({...l,course:c})));
 const total=allLessons().length;
