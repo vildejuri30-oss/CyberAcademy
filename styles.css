@@ -75,3 +75,12 @@ p{line-height:1.55;color:#425873;margin:8px 0}.muted{color:var(--muted)}.small{f
 .practice-task>p{font-size:13px;margin:8px 0}
 .practice-task .callout{margin:10px 0}
 .practice-task .callout p{font-size:13px}
+
+/* Network scenario simulator */
+.sim-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:16px 0}
+.sim-node{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 3px;border:1px solid var(--border);border-radius:11px;background:#f8fbff;color:var(--muted);text-align:center;min-width:0}
+.sim-node strong{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e8eef6;font-size:12px}
+.sim-node span{font-size:10px;font-weight:700;overflow-wrap:anywhere}
+.sim-node.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.sim-node.done{border-color:#b9e5d5;background:#effaf5;color:#187c59}
+@media(max-width:390px){.sim-node span{font-size:9px}.sim-flow{gap:3px}}
