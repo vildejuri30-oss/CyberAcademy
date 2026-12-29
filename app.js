@@ -528,7 +528,7 @@ const questionBank=Object.fromEntries([...new Set([...Object.keys(quizzes),...Ob
 }));
 const questionBankAudit=allQuestionBankAudit();
 function allQuestionBankAudit(){
- const lessons=allLessons();
+ const lessons=validCourses.flatMap(course=>course.lessons.map(lesson=>({...lesson,course})));
  const lessonIds=lessons.map(lesson=>lesson.id);
  const lessonIdSet=new Set(lessonIds);
  const bankIds=Object.keys(questionBank);
