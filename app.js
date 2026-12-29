@@ -73,4 +73,28 @@ view.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.tab;state.course=null;state.lesson=null;render()}));
 document.getElementById("settingsShortcut").addEventListener("click",()=>{state.tab="profile";state.course=null;state.lesson=null;render()});
 render();
-if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+ let refreshing=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(!refreshing){refreshing=true;location.reload()}
+ });
+ const offerUpdate=registration=>{
+  if(!registration.waiting)return;
+  if(confirm("Доступна новая версия Cyber Academy. Обновить приложение сейчас?")){
+   registration.waiting.postMessage({type:"SKIP_WAITING"});
+  }
+ };
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").then(registration=>{
+   offerUpdate(registration);
+   registration.addEventListener("updatefound",()=>{
+    const worker=registration.installing;
+    if(!worker)return;
+    worker.addEventListener("statechange",()=>{
+     if(worker.state==="installed" && navigator.serviceWorker.controller)offerUpdate(registration);
+    });
+   });
+   registration.update().catch(()=>{});
+  }).catch(()=>{});
+ });
+}
