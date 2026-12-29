@@ -66,3 +66,12 @@ p{line-height:1.55;color:#425873;margin:8px 0}.muted{color:var(--muted)}.small{f
 .lab-command strong{font-size:13px}
 .terminal{white-space:pre-wrap;overflow-wrap:anywhere;background:#10243d;color:#e8f1ff;padding:13px;border-radius:11px;margin:9px 0;font-size:12px;line-height:1.55}
 .lab-command p{font-size:12px;margin:6px 0}
+
+/* Scenario-based interactive practice */
+.practice-panel{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.practice-task{padding:14px 0;border-bottom:1px solid var(--border)}
+.practice-task:last-child{border-bottom:0}
+.practice-task>strong{display:block;font-size:14px}
+.practice-task>p{font-size:13px;margin:8px 0}
+.practice-task .callout{margin:10px 0}
+.practice-task .callout p{font-size:13px}
