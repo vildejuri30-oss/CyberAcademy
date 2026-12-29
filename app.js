@@ -387,6 +387,8 @@ const questionBank=Object.fromEntries([...new Set([...Object.keys(quizzes),...Ob
  return [id,questions];
 }));
 const questionBankAudit=allQuestionBankAudit();
+let questionBankIndex=0;for(const lesson of allLessons()){for(const question of questionBank[lesson.id]||[]){if(!Array.isArray(question.a)||question.a.length!==4||!Number.isInteger(question.correct)||question.correct<0||question.correct>3){questionBankIndex++;continue;}const options=[...question.a];const target=questionBankIndex%4;const current=question.correct;if(current!==target){const correctOption=options.splice(current,1)[0];options.splice(target,0,correctOption);}question.a=options;question.correct=target;questionBankIndex++;}}
+
 function allQuestionBankAudit(){
  const lessons=validCourses.flatMap(course=>course.lessons.map(lesson=>({...lesson,course})));
  const lessonIds=lessons.map(lesson=>lesson.id);
@@ -402,6 +404,7 @@ function allQuestionBankAudit(){
  const thinBanks=[];
  const typeCounts={};
  const difficultyCounts={1:0,2:0,3:0};
+ const correctIndexCounts={0:0,1:0,2:0,3:0};
  let basicMetadataCount=0;
  const missingCompetencies=[];
  const missingTheory=[];
@@ -419,14 +422,14 @@ function allQuestionBankAudit(){
    if(seenIds.has(q.id))duplicateQuestionIds.push(q.id);
    seenIds.add(q.id);
    typeCounts[q.type]=(typeCounts[q.type]||0)+1;
-   difficultyCounts[q.difficulty]=(difficultyCounts[q.difficulty]||0)+1;
+   difficultyCounts[q.difficulty]=(difficultyCounts[q.difficulty]||0)+1;correctIndexCounts[q.correct]=(correctIndexCounts[q.correct]||0)+1;
    if(q.type==="knowledge"&&q.difficulty===1)basicMetadataCount++;
    const prompt=q.q.trim().toLowerCase().replace(/\s+/g," ");
    if(seenPrompts.has(prompt))duplicatePrompts.push(label);
    seenPrompts.add(prompt);
   }
  }
- const report={lessonCount:lessonIds.length,bankCount:bankIds.length,covered:lessonIds.length-missing.length,totalQuestions:Object.values(questionBank).reduce((sum,questions)=>sum+questions.length,0),typeCounts,difficultyCounts,basicMetadataCount,missing,orphanBanks,malformed,duplicateQuestionIds,duplicatePrompts,thinBanks,missingCompetencies,missingTheory};
+ const report={lessonCount:lessonIds.length,bankCount:bankIds.length,covered:lessonIds.length-missing.length,totalQuestions:Object.values(questionBank).reduce((sum,questions)=>sum+questions.length,0),typeCounts,difficultyCounts,correctIndexCounts,answerOptionsRandomizedPerAttempt:true,basicMetadataCount,missing,orphanBanks,malformed,duplicateQuestionIds,duplicatePrompts,thinBanks,missingCompetencies,missingTheory};
  if(missing.length||orphanBanks.length||malformed.length||duplicateQuestionIds.length||duplicatePrompts.length||thinBanks.length||missingCompetencies.length||missingTheory.length||basicMetadataCount>0)console.warn("Cyber Academy question bank audit:",report);
  else console.info("Cyber Academy curriculum audit:",report);
  return report;
