@@ -58,3 +58,11 @@ p{line-height:1.55;color:#425873;margin:8px 0}.muted{color:var(--muted)}.small{f
 .device-explainer{padding:12px 0;border-bottom:1px solid var(--border)}
 .device-explainer:last-child{border-bottom:0}
 .device-explainer p{margin-bottom:0;font-size:13px}
+
+/* Linux networking labs */
+.lab-panel{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.lab-command{padding:13px 0;border-bottom:1px solid var(--border)}
+.lab-command:last-of-type{border-bottom:0}
+.lab-command strong{font-size:13px}
+.terminal{white-space:pre-wrap;overflow-wrap:anywhere;background:#10243d;color:#e8f1ff;padding:13px;border-radius:11px;margin:9px 0;font-size:12px;line-height:1.55}
+.lab-command p{font-size:12px;margin:6px 0}
