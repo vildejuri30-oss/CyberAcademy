@@ -10360,1540 +10360,1548 @@ window.CA_QUESTION_EXPANSION = {
     }
   ],
   "web-http-architecture": [
-  {
-    "id": "web-http-architecture-q1",
-    "q": "Что входит в стартовую строку HTTP/1.1 request?",
-    "a": [
-      "Статус, reason phrase и server version",
-      "Метод, request-target и версия HTTP",
-      "Host, Content-Type и тело",
-      "TLS version, cipher suite и сертификат"
-    ],
-    "correct": 1,
-    "why": "Стартовая строка запроса содержит метод, request-target и версию HTTP. Заголовки и тело идут отдельно.",
-    "type": "knowledge",
-    "difficulty": 1,
-    "tags": [
-      "web-http-architecture",
-      "http-message",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-http-architecture-q2",
-    "q": "Клиент получил 403 Forbidden. Какой вывод наиболее точен?",
-    "a": [
-      "Сервер не смог установить защищённое соединение",
-      "Запрос обязательно содержит синтаксическую ошибку",
-      "Сервер понял запрос, но отказывает в доступе",
-      "DNS не смог разрешить имя"
-    ],
-    "correct": 2,
-    "why": "403 указывает на отказ в доступе; он не доказывает конкретную причину и не равен ошибке аутентификации.",
-    "type": "diagnosis",
-    "difficulty": 2,
-    "tags": [
-      "web-http-architecture",
-      "status-code",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-http-architecture-q3",
-    "q": "Почему CORS не заменяет авторизацию API?",
-    "a": [
-      "CORS запрещает любые запросы без cookie",
-      "CORS — браузерная политика cross-origin доступа, а не проверка полномочий сервером",
-      "CORS шифрует тело запроса",
-      "CORS автоматически проверяет владельца объекта"
-    ],
-    "correct": 1,
-    "why": "CORS регулирует доступ браузерного JavaScript к cross-origin ответам. Прямые запросы и серверная авторизация требуют отдельных контролей.",
-    "type": "reasoning",
-    "difficulty": 2,
-    "tags": [
-      "web-http-architecture",
-      "cors",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-http-architecture-q4",
-    "q": "Когда приложению допустимо доверять X-Forwarded-For?",
-    "a": [
-      "Всегда, если заголовок присутствует",
-      "Только если значение начинается с частного IP",
-      "Только от настроенного доверенного proxy, который перезаписывает клиентское значение",
-      "Если браузер использует HTTPS"
-    ],
-    "correct": 2,
-    "why": "Клиент может прислать поддельный заголовок. Доверенная граница должна очищать/перезаписывать его, а приложение — принимать только от известных proxy.",
-    "type": "application",
-    "difficulty": 3,
-    "tags": [
-      "web-http-architecture",
-      "reverse-proxy",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-http-architecture-q5",
-    "q": "Как запретить shared cache хранить персонализированный HTTP-ответ?",
-    "a": [
-      "Cache-Control: public",
-      "Cache-Control: private",
-      "Cache-Control: no-transform",
-      "Vary: User-Agent"
-    ],
-    "correct": 1,
-    "why": "private запрещает хранение ответа shared caches. no-store запрещает кэширование вообще; выбор зависит от требований к данным.",
-    "type": "application",
-    "difficulty": 2,
-    "tags": [
-      "web-http-architecture",
-      "http-cache",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-http-architecture-q6",
-    "q": "Что может создать request smuggling condition между proxy и backend?",
-    "a": [
-      "Одинаковая версия TLS на обоих узлах",
-      "Различная интерпретация границ HTTP body, например Content-Length и Transfer-Encoding",
-      "Использование JSON вместо HTML",
-      "Отсутствие заголовка Accept"
-    ],
-    "correct": 1,
-    "why": "Несогласованный разбор длины/границ сообщения на frontend и backend может привести к рассинхронизации запросов. Нужны согласованные реализации и нормализация.",
-    "type": "reasoning",
-    "difficulty": 3,
-    "tags": [
-      "web-http-architecture",
-      "request-smuggling",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-http-architecture-q7",
-    "q": "Какое утверждение об идемпотентности HTTP корректно?",
-    "a": [
-      "POST всегда идемпотентен, а PUT никогда",
-      "GET и PUT определены как идемпотентные; это не гарантирует отсутствие ошибок реализации",
-      "DELETE не может повторяться",
-      "Идемпотентность означает, что ответ всегда одинаков"
-    ],
-    "correct": 1,
-    "why": "Идемпотентность относится к предполагаемому эффекту повторения одинакового запроса, а не к идентичности ответов.",
-    "type": "knowledge",
-    "difficulty": 2,
-    "tags": [
-      "web-http-architecture",
-      "idempotency",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-http-architecture-q8",
-    "q": "TLS handshake завершился, но сервер вернул HTTP 503. Что проверять дальше?",
-    "a": [
-      "DNS как единственную возможную причину",
-      "Только настройки браузерного кэша",
-      "Источник 503, состояние upstream и request ID в логах proxy/backend",
-      "Смену сертификата без анализа"
-    ],
-    "correct": 2,
-    "why": "Успешный TLS подтверждает защищённый транспорт, но не здоровье приложения. 503 требует анализа HTTP edge и upstream.",
-    "type": "diagnosis",
-    "difficulty": 3,
-    "tags": [
-      "web-http-architecture",
-      "layered-diagnostics",
-      "stage2-web"
-    ]
-  }
-],
-  "web-sessions-auth": [
-  {
-    "id": "web-sessions-auth-q1",
-    "q": "Что предотвращает session fixation после успешного входа?",
-    "a": [
-      "Сохранение анонимного session ID",
-      "Ротация session ID после аутентификации и повышения привилегий",
-      "Увеличение срока жизни cookie",
-      "Перенос session ID в URL"
-    ],
-    "correct": 1,
-    "why": "После входа сервер должен выдать новый непредсказуемый идентификатор и перестать принимать прежний.",
-    "type": "knowledge",
-    "difficulty": 2,
-    "tags": [
-      "web-sessions-auth",
-      "session-fixation",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-sessions-auth-q2",
-    "q": "Какое утверждение о cookie-атрибутах верно?",
-    "a": [
-      "HttpOnly запрещает отправку cookie по HTTP",
-      "Secure ограничивает отправку HTTPS; HttpOnly блокирует чтение через document.cookie",
-      "SameSite шифрует cookie",
-      "Path гарантирует серверную авторизацию"
-    ],
-    "correct": 1,
-    "why": "Secure ограничивает транспорт, HttpOnly защищает от прямого чтения JavaScript, а SameSite управляет отправкой в cross-site контексте.",
-    "type": "knowledge",
-    "difficulty": 2,
-    "tags": [
-      "web-sessions-auth",
-      "cookie-attributes",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-sessions-auth-q3",
-    "q": "Почему SameSite не всегда заменяет anti-CSRF token?",
-    "a": [
-      "SameSite не влияет на cookie",
-      "Существуют пользовательские потоки и браузерные/конфигурационные нюансы; чувствительные операции требуют явной CSRF-защиты",
-      "CSRF возможен только при JWT",
-      "SameSite проверяет права пользователя на объект"
-    ],
-    "correct": 1,
-    "why": "SameSite — важный дополнительный контроль, но для state-changing операций нужно проектировать CSRF-защиту с учётом архитектуры приложения.",
-    "type": "reasoning",
-    "difficulty": 3,
-    "tags": [
-      "web-sessions-auth",
-      "csrf",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-sessions-auth-q4",
-    "q": "Что необходимо проверить при валидации JWT?",
-    "a": [
-      "Только Base64url-декодирование payload",
-      "Только наличие трёх сегментов",
-      "Подпись, разрешённый алгоритм, issuer, audience и срок действия",
-      "Только имя пользователя в payload"
-    ],
-    "correct": 2,
-    "why": "Декодирование не подтверждает подлинность. Верификатор должен применять ожидаемый алгоритм и проверять подпись и claims.",
-    "type": "application",
-    "difficulty": 3,
-    "tags": [
-      "web-sessions-auth",
-      "jwt-validation",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-sessions-auth-q5",
-    "q": "Пользователь нажал Logout, cookie исчезла, но старый ID продолжает работать. В чём дефект?",
-    "a": [
-      "Cookie имела слишком короткий Path",
-      "Серверная сессия не была аннулирована",
-      "Браузер не очистил DNS cache",
-      "Отсутствует заголовок Accept"
-    ],
-    "correct": 1,
-    "why": "Удаление cookie на клиенте не отзывает серверное состояние. Сервер должен инвалидировать session ID и перестать его принимать.",
-    "type": "diagnosis",
-    "difficulty": 2,
-    "tags": [
-      "web-sessions-auth",
-      "logout-revocation",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-sessions-auth-q6",
-    "q": "Как правильно хранить пароли пользователей?",
-    "a": [
-      "В открытом виде в базе с ограниченным доступом",
-      "С помощью быстрого SHA-256 без соли",
-      "Через специализированную password-hashing функцию с солью и параметрами стоимости, например Argon2id",
-      "Зашифровать одним общим ключом для всех пользователей"
-    ],
-    "correct": 2,
-    "why": "Пароли хешируют специализированными медленными password-hashing алгоритмами с уникальной солью и настроенной стоимостью.",
-    "type": "knowledge",
-    "difficulty": 2,
-    "tags": [
-      "web-sessions-auth",
-      "password-storage",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-sessions-auth-q7",
-    "q": "Для чего применяется refresh-token rotation?",
-    "a": [
-      "Чтобы сделать access token бессрочным",
-      "Чтобы при каждом обновлении выдавать новый refresh token и обнаруживать повторное использование старого",
-      "Чтобы передавать токен в URL",
-      "Чтобы отключить проверку audience"
-    ],
-    "correct": 1,
-    "why": "Ротация позволяет обнаруживать повторное использование украденного refresh token и отзывать соответствующее семейство токенов.",
-    "type": "application",
-    "difficulty": 3,
-    "tags": [
-      "web-sessions-auth",
-      "refresh-rotation",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-sessions-auth-q8",
-    "q": "Какой MFA-подход лучше против phishing?",
-    "a": [
-      "Повторный ввод того же пароля",
-      "Одноразовый код в письме",
-      "FIDO2/WebAuthn с привязкой к домену",
-      "Секретный вопрос, общий для всех сервисов"
-    ],
-    "correct": 2,
-    "why": "WebAuthn использует криптографическую привязку к relying party origin, что существенно затрудняет фишинг.",
-    "type": "reasoning",
-    "difficulty": 2,
-    "tags": [
-      "web-sessions-auth",
-      "webauthn",
-      "stage2-web"
-    ]
-  }
-],
-  "web-owasp-injection": [
-  {
-    "id": "web-owasp-injection-q1",
-    "q": "Как параметризованный SQL-запрос снижает риск SQL injection?",
-    "a": [
-      "Удаляет все кавычки из пользовательского ввода",
-      "Передаёт SQL-структуру и значения отдельно, не позволяя значению менять синтаксис запроса",
-      "Запрещает пользователю вводить цифры",
-      "Скрывает SQL-ошибки от браузера"
-    ],
-    "correct": 1,
-    "why": "Параметры передаются драйверу как данные отдельно от SQL-шаблона. Это основной контроль для значений.",
-    "type": "knowledge",
-    "difficulty": 1,
-    "tags": [
-      "web-owasp-injection",
-      "sqli",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-owasp-injection-q2",
-    "q": "Почему output encoding должен зависеть от контекста?",
-    "a": [
-      "Потому что HTML всегда безопаснее JavaScript",
-      "Потому что HTML-текст, атрибут, JavaScript, CSS и URL имеют разные правила интерпретации",
-      "Потому что достаточно удалить символ <",
-      "Потому что encoding нужен только при SQL-запросах"
-    ],
-    "correct": 1,
-    "why": "Кодирование должно соответствовать sink-контексту. Универсальное экранирование не является надёжным для всех контекстов.",
-    "type": "reasoning",
-    "difficulty": 2,
-    "tags": [
-      "web-owasp-injection",
-      "xss-encoding",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-owasp-injection-q3",
-    "q": "Как безопасно вывести недоверенную строку как обычный текст в DOM?",
-    "a": [
-      "Присвоить её свойству innerHTML",
-      "Выполнить eval() после очистки",
-      "Использовать textContent",
-      "Добавить строку в inline script"
-    ],
-    "correct": 2,
-    "why": "textContent создаёт текстовый узел, а не интерпретирует строку как HTML-разметку.",
-    "type": "application",
-    "difficulty": 1,
-    "tags": [
-      "web-owasp-injection",
-      "dom-xss",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-owasp-injection-q4",
-    "q": "Какой контроль непосредственно снижает риск CSRF для cookie-based сессии?",
-    "a": [
-      "Разрешить state-changing GET",
-      "Проверять anti-CSRF token для изменяющих состояние запросов",
-      "Отключить Content-Type",
-      "Скрыть форму от пользователя"
-    ],
-    "correct": 1,
-    "why": "CSRF token связывает запрос с ожидаемым контекстом сессии; SameSite и Origin checks могут дополнять защиту.",
-    "type": "knowledge",
-    "difficulty": 2,
-    "tags": [
-      "web-owasp-injection",
-      "csrf",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-owasp-injection-q5",
-    "q": "Что необходимо учитывать при защите от SSRF?",
-    "a": [
-      "Достаточно проверить, что URL начинается с https://",
-      "Проверить разрешённое назначение после DNS resolution, redirect и IPv4/IPv6; ограничить исходящий трафик",
-      "Разрешить все private IP, если запрос идёт от сервера",
-      "Проверить только длину URL"
-    ],
-    "correct": 1,
-    "why": "SSRF защита должна контролировать фактический сетевой адрес и перенаправления, а также ограничивать egress.",
-    "type": "application",
-    "difficulty": 3,
-    "tags": [
-      "web-owasp-injection",
-      "ssrf",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-owasp-injection-q6",
-    "q": "Как снизить риск command injection в приложении?",
-    "a": [
-      "Собирать shell-команду конкатенацией строк",
-      "Запускать процесс от root для стабильности",
-      "Использовать API без shell-интерпретатора, передавать аргументы отдельно и ограничивать права процесса",
-      "Удалять пробелы из входной строки"
-    ],
-    "correct": 2,
-    "why": "Раздельная передача аргументов исключает интерпретацию пользовательского значения как shell-синтаксиса; минимальные права ограничивают последствия.",
-    "type": "reasoning",
-    "difficulty": 3,
-    "tags": [
-      "web-owasp-injection",
-      "command-injection",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-owasp-injection-q7",
-    "q": "Как корректно защищать файловый endpoint от path traversal?",
-    "a": [
-      "Удалить только подстроку ../",
-      "Нормализовать итоговый путь и проверить, что он остаётся внутри разрешённой базовой директории",
-      "Проверить расширение файла и не проверять путь",
-      "Доверять абсолютным путям, присланным клиентом"
-    ],
-    "correct": 1,
-    "why": "Нужно проверять канонический итоговый путь относительно разрешённой директории, учитывая платформенные разделители и альтернативные представления.",
-    "type": "application",
-    "difficulty": 3,
-    "tags": [
-      "web-owasp-injection",
-      "path-traversal",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-owasp-injection-q8",
-    "q": "Почему валидация входа не заменяет параметризацию SQL и output encoding?",
-    "a": [
-      "Валидация работает только для чисел",
-      "Один валидный формат может быть безопасен в одном контексте и опасен в другом; контроль нужен на границе интерпретации",
-      "Параметризация нужна только для GET",
-      "Output encoding заменяет авторизацию"
-    ],
-    "correct": 1,
-    "why": "Валидация проверяет бизнес-формат, параметризация отделяет SQL-данные от кода, а output encoding защищает конкретный контекст вывода.",
-    "type": "reasoning",
-    "difficulty": 3,
-    "tags": [
-      "web-owasp-injection",
-      "input-validation",
-      "stage2-web"
-    ]
-  }
-],
-  "web-api-security": [
-  {
-    "id": "web-api-security-q1",
-    "q": "Пользователь меняет orderId в URL и получает чужой заказ. Как называется дефект?",
-    "a": [
-      "Broken Function Level Authorization",
-      "Broken Object Level Authorization (BOLA)",
-      "Rate limit bypass",
-      "Weak TLS configuration"
-    ],
-    "correct": 1,
-    "why": "Сервер не проверил право субъекта на конкретный объект. Сложный ID не заменяет object-level authorization.",
-    "type": "diagnosis",
-    "difficulty": 2,
-    "tags": [
-      "web-api-security",
-      "bola",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-api-security-q2",
-    "q": "Обычная роль может вызвать административный export endpoint. Какой дефект наиболее точен?",
-    "a": [
-      "Broken Function Level Authorization (BFLA)",
-      "SQL injection",
-      "CORS misconfiguration",
-      "Excessive pagination"
-    ],
-    "correct": 0,
-    "why": "BFLA означает, что сервер не ограничил доступ к функции/endpoint в соответствии с ролью и полномочиями субъекта.",
-    "type": "diagnosis",
-    "difficulty": 2,
-    "tags": [
-      "web-api-security",
-      "bfla",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-api-security-q3",
-    "q": "Как снизить риск mass assignment?",
-    "a": [
-      "Автоматически связывать все JSON-поля с моделью БД",
-      "Использовать allowlist изменяемых полей и отдельные DTO для операций",
-      "Скрыть поле role только в UI",
-      "Сделать идентификаторы объектов длиннее"
-    ],
-    "correct": 1,
-    "why": "Сервер должен явно разрешать поля для каждой операции; UI-ограничение не является защитой API.",
-    "type": "application",
-    "difficulty": 2,
-    "tags": [
-      "web-api-security",
-      "mass-assignment",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-api-security-q4",
-    "q": "Почему OAuth scope не заменяет проверку права на конкретный объект?",
-    "a": [
-      "Scope относится только к TLS",
-      "Scope ограничивает делегированный тип доступа, но не доказывает владение конкретным объектом или tenant",
-      "Scope автоматически шифрует данные",
-      "Scope используется только для cookie"
-    ],
-    "correct": 1,
-    "why": "Даже валидный токен со scope orders:read не означает, что субъект вправе читать любой order ID.",
-    "type": "reasoning",
-    "difficulty": 3,
-    "tags": [
-      "web-api-security",
-      "oauth-scopes",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-api-security-q5",
-    "q": "Как соотносятся OAuth 2.0 и OpenID Connect?",
-    "a": [
-      "OAuth 2.0 — делегированная авторизация; OIDC добавляет слой аутентификации",
-      "OIDC заменяет HTTP",
-      "OAuth 2.0 всегда удостоверяет личность пользователя",
-      "OIDC нужен только для rate limiting"
-    ],
-    "correct": 0,
-    "why": "OAuth 2.0 делегирует доступ к ресурсам; OpenID Connect стандартизирует аутентификацию поверх OAuth 2.0.",
-    "type": "knowledge",
-    "difficulty": 2,
-    "tags": [
-      "web-api-security",
-      "oauth-oidc",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-api-security-q6",
-    "q": "Как лучше строить rate limiting для API?",
-    "a": [
-      "Только по IP, без учёта пользователя и маршрута",
-      "Учитывать субъект/токен, endpoint, стоимость операции и сетевой контекст",
-      "Отключить лимит для аутентифицированных пользователей",
-      "Возвращать 200 при превышении лимита"
-    ],
-    "correct": 1,
-    "why": "Ограничение по одному IP плохо работает за NAT и при распределённых клиентах; политика должна учитывать субъекта и стоимость операции.",
-    "type": "application",
-    "difficulty": 3,
-    "tags": [
-      "web-api-security",
-      "rate-limiting",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-api-security-q7",
-    "q": "Какой контроль важен для multi-tenant API?",
-    "a": [
-      "Считать tenantId из тела запроса доверенным",
-      "Проверять на сервере принадлежность субъекта к tenant и доступ к объекту на каждом запросе",
-      "Использовать случайные object ID вместо авторизации",
-      "Фильтровать tenant только в интерфейсе"
-    ],
-    "correct": 1,
-    "why": "Tenant boundary должна обеспечиваться серверной политикой и применяться к прямому доступу к объектам, спискам и фоновым операциям.",
-    "type": "reasoning",
-    "difficulty": 3,
-    "tags": [
-      "web-api-security",
-      "tenant-isolation",
-      "stage2-web"
-    ]
-  },
-  {
-    "id": "web-api-security-q8",
-    "q": "Что доказывает наличие OpenAPI/JSON Schema?",
-    "a": [
-      "Что runtime автоматически проверяет все запросы",
-      "Что API задокументирован; runtime validation и authorization всё равно должны выполняться",
-      "Что endpoint защищён от BOLA",
-      "Что токены не могут истечь"
-    ],
-    "correct": 1,
-    "why": "Контракт описывает ожидаемую структуру, но приложение должно реально проверять входные данные и права при исполнении.",
-    "type": "knowledge",
-    "difficulty": 2,
-    "tags": [
-      "web-api-security",
-      "api-contract",
-      "stage2-web"
-    ]
-  }
-],
-  "vuln-lifecycle": [
-  {
-    "id": "vuln-lifecycle-q1",
-    "q": "Что именно идентифицирует CVE?",
-    "a": [
-      "Конкретную публично известную уязвимость или запись о ней",
-      "Класс ошибок проектирования",
-      "Уровень риска для конкретной организации",
-      "Список установленных пакетов"
-    ],
-    "correct": 0,
-    "why": "CVE служит идентификатором конкретной уязвимости; CWE классифицирует тип слабости, а CVSS оценивает техническую severity.",
-    "type": "knowledge",
-    "difficulty": 1,
-    "tags": [
-      "vuln-lifecycle",
-      "cve",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-lifecycle-q2",
-    "q": "Как правильно использовать CWE при анализе finding?",
-    "a": [
-      "Считать CWE уникальным идентификатором каждой CVE",
-      "Связать наблюдаемую слабость с категорией первопричины, например CWE-79 для XSS",
-      "Использовать CWE вместо доказательства применимости CVE",
-      "Назначить по CWE срок исправления без контекста"
-    ],
-    "correct": 1,
-    "why": "CWE описывает тип слабости и помогает анализировать первопричину; сама категория не доказывает наличие уязвимости в конкретном активе.",
-    "type": "knowledge",
-    "difficulty": 2,
-    "tags": [
-      "vuln-lifecycle",
-      "cwe",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-lifecycle-q3",
-    "q": "Какие группы метрик включает CVSS v4.0?",
-    "a": [
-      "Base, Threat, Environmental и Supplemental",
-      "Base, Business, Patch и Exposure",
-      "Network, Host, User и Application",
-      "Impact, Cost, SLA и Ownership"
-    ],
-    "correct": 0,
-    "why": "CVSS v4.0 определяет четыре группы метрик: Base, Threat, Environmental и Supplemental.",
-    "type": "knowledge",
-    "difficulty": 2,
-    "tags": [
-      "vuln-lifecycle",
-      "cvss-v4",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-lifecycle-q4",
-    "q": "Два finding имеют CVSS 9.8 и 7.5. Второй находится в CISA KEV на внешнем сервисе с чувствительными данными. Что делать?",
-    "a": [
-      "Всегда исправлять 9.8 первым без проверки контекста",
-      "Игнорировать KEV, поскольку CVSS уже учитывает все условия",
-      "Подтвердить применимость обоих и приоритизировать с учётом KEV, exposure и критичности активов",
-      "Закрыть второй finding, потому что CVSS ниже 9"
-    ],
-    "correct": 2,
-    "why": "CVSS severity не равна бизнес-приоритету. KEV, реальная экспозиция и критичность актива могут существенно изменить приоритет.",
-    "type": "application",
-    "difficulty": 3,
-    "tags": [
-      "vuln-lifecycle",
-      "risk-prioritization",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-lifecycle-q5",
-    "q": "Что можно заключить из записи компонента в SBOM?",
-    "a": [
-      "Компонент присутствует в описанном составе ПО, но его runtime reachability нужно проверять отдельно",
-      "Уязвимый код точно выполняется в production",
-      "Компонент уже эксплуатируется",
-      "Все зависимости автоматически исправлены"
-    ],
-    "correct": 0,
-    "why": "SBOM помогает установить состав продукта, но не доказывает, что уязвимый компонент активен или достижим в конкретной конфигурации.",
-    "type": "reasoning",
-    "difficulty": 2,
-    "tags": [
-      "vuln-lifecycle",
-      "sbom",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-lifecycle-q6",
-    "q": "Почему upstream version недостаточно для решения о наличии CVE в Linux-дистрибутиве?",
-    "a": [
-      "Потому что версии не связаны с уязвимостями",
-      "Поставщик мог backport-ить исправление в пакет без изменения upstream version",
-      "Потому что все пакеты скрывают номер сборки",
-      "Потому что CVSS применим только к Windows"
-    ],
-    "correct": 1,
-    "why": "Дистрибутив может перенести исправление в свой revision/build. Нужно сверить точный пакет с vendor advisory.",
-    "type": "diagnosis",
-    "difficulty": 3,
-    "tags": [
-      "vuln-lifecycle",
-      "backport",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-lifecycle-q7",
-    "q": "Какое содержание должно быть у временного risk exception?",
-    "a": [
-      "Только отметка accepted в тикете",
-      "Владелец риска, обоснование, компенсирующие меры, срок действия и дата пересмотра",
-      "Только CVSS Base Score",
-      "Бессрочное согласование без владельца"
-    ],
-    "correct": 1,
-    "why": "Исключение должно быть ограничено по времени, утверждено владельцем риска и содержать меры и условия повторной оценки.",
-    "type": "application",
-    "difficulty": 2,
-    "tags": [
-      "vuln-lifecycle",
-      "risk-exception",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-lifecycle-q8",
-    "q": "Когда finding обоснованно переводится в Fixed?",
-    "a": [
-      "После смены статуса тикета на Done",
-      "После одного сканирования без результата, даже если coverage неизвестно",
-      "После проверки исходного условия на известной версии и сохранения доказательства исправления",
-      "После устного сообщения администратора"
-    ],
-    "correct": 2,
-    "why": "Закрытие требует повторной проверки исходного условия и доказательства, а не только изменения статуса или отсутствия результата при неполном сканировании.",
-    "type": "diagnosis",
-    "difficulty": 2,
-    "tags": [
-      "vuln-lifecycle",
-      "closure",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-lifecycle-q9",
-    "q": "Какой показатель лучше отражает результативность vulnerability management?",
-    "a": [
-      "Число закрытых тикетов независимо от проверки",
-      "Время до подтверждённого устранения и возраст открытых findings по приоритетам",
-      "Количество установленных сканеров",
-      "Число отправленных уведомлений"
-    ],
-    "correct": 1,
-    "why": "Метрики должны учитывать подтверждённое устранение и возраст открытых рисков, иначе формальное закрытие улучшит KPI без снижения риска.",
-    "type": "reasoning",
-    "difficulty": 2,
-    "tags": [
-      "vuln-lifecycle",
-      "metrics",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-lifecycle-q10",
-    "q": "Вендор исправил уязвимость, но актив не обновлён. Какой статус точнее?",
-    "a": [
-      "Fixed, потому что patch опубликован",
-      "Remediated, потому что владелец назначен",
-      "Open/awaiting remediation до установки и проверки исправления на активе",
-      "False positive"
-    ],
-    "correct": 2,
-    "why": "Наличие исправления у поставщика не означает, что оно применено к конкретному активу. Нужны deployment и retest.",
-    "type": "diagnosis",
-    "difficulty": 2,
-    "tags": [
-      "vuln-lifecycle",
-      "remediation-state",
-      "stage2-vulnerability"
-    ]
-  }
-],
-  "vuln-recon": [
-  {
-    "id": "vuln-recon-q1",
-    "q": "Что должно быть согласовано до активной разведки?",
-    "a": [
-      "Только IP сканирующей машины",
-      "Письменный scope, разрешённые активы и методы, окно, лимиты и stop conditions",
-      "Только список желаемых портов",
-      "Только версия сканера"
-    ],
-    "correct": 1,
-    "why": "Scope и Rules of Engagement фиксируют полномочия, исключения, время, допустимую интенсивность и процедуру остановки.",
-    "type": "knowledge",
-    "difficulty": 1,
-    "tags": [
-      "vuln-recon",
-      "scope",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-recon-q2",
-    "q": "Какой пример относится к пассивной разведке?",
-    "a": [
-      "Запуск port scan по целевой подсети",
-      "Изучение утверждённой CMDB и уже опубликованных DNS-записей без прямого обращения к целевому сервису",
-      "Проверка устойчивости нагрузкой",
-      "Попытка аутентификации на найденном endpoint"
-    ],
-    "correct": 1,
-    "why": "Пассивная разведка использует существующие источники; активная отправляет запросы целевой системе.",
-    "type": "knowledge",
-    "difficulty": 1,
-    "tags": [
-      "vuln-recon",
-      "passive-recon",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-recon-q3",
-    "q": "DNS CNAME указывает на shared CDN. Какой вывод допустим?",
-    "a": [
-      "Весь диапазон IP CDN принадлежит владельцу домена",
-      "Любой соседний домен CDN автоматически входит в scope",
-      "Домен использует инфраструктуру CDN; ownership и разрешение на тестирование адресов требуют отдельного подтверждения",
-      "CDN обязательно содержит уязвимость"
-    ],
-    "correct": 2,
-    "why": "CNAME не доказывает владение общим адресным диапазоном или разрешение на его активное тестирование.",
-    "type": "reasoning",
-    "difficulty": 2,
-    "tags": [
-      "vuln-recon",
-      "cdn-scope",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-recon-q4",
-    "q": "Что доказывает состояние open для TCP-порта?",
-    "a": [
-      "На момент проверки TCP endpoint ответил как доступный",
-      "На узле точно работает уязвимая версия",
-      "Порт доступен всем из интернета",
-      "Сервис успешно прошёл аутентификацию"
-    ],
-    "correct": 0,
-    "why": "Open означает доступный TCP endpoint из точки наблюдения в момент проверки; это не доказывает уязвимость или глобальную доступность.",
-    "type": "knowledge",
-    "difficulty": 1,
-    "tags": [
-      "vuln-recon",
-      "open-port",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-recon-q5",
-    "q": "Как интерпретировать состояние filtered?",
-    "a": [
-      "Порт гарантированно закрыт",
-      "Фильтрация не позволяет однозначно определить состояние endpoint",
-      "Сервис доказанно уязвим",
-      "На узле отсутствует сетевой стек"
-    ],
-    "correct": 1,
-    "why": "Filtered указывает на неоднозначность из-за фильтрации или отсутствия ответа, а не на доказанное состояние closed.",
-    "type": "diagnosis",
-    "difficulty": 2,
-    "tags": [
-      "vuln-recon",
-      "filtered",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-recon-q6",
-    "q": "Почему отсутствие ответа UDP не доказывает, что порт закрыт?",
-    "a": [
-      "UDP всегда обязан отвечать handshake",
-      "Сервис может молчать, пакет мог быть потерян или отфильтрован",
-      "Это доказывает, что UDP выключен",
-      "Это доказывает, что порт открыт"
-    ],
-    "correct": 1,
-    "why": "UDP не использует TCP handshake. Отсутствие ответа неоднозначно и требует осторожной интерпретации.",
-    "type": "reasoning",
-    "difficulty": 2,
-    "tags": [
-      "vuln-recon",
-      "udp",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-recon-q7",
-    "q": "Какие поля делают asset inventory пригодным для последующей проверки?",
-    "a": [
-      "Только hostname и порт",
-      "FQDN/IP, владелец, назначение, среда, источник, время наблюдения и confidence",
-      "Только CVSS",
-      "Только скриншот"
-    ],
-    "correct": 1,
-    "why": "Происхождение, время наблюдения, владелец и назначение помогают оценить актуальность и достоверность инвентаризации.",
-    "type": "application",
-    "difficulty": 2,
-    "tags": [
-      "vuln-recon",
-      "asset-inventory",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-recon-q8",
-    "q": "Что делать, если обнаруженный адрес может принадлежать исключённому third-party SaaS?",
-    "a": [
-      "Добавить его в scan автоматически",
-      "Сканировать только ночью",
-      "Не включать в активную проверку до подтверждения полномочий и уточнения scope",
-      "Проверить все соседние IP"
-    ],
-    "correct": 2,
-    "why": "Нельзя расширять scope на основании DNS discovery. Нужно подтвердить право тестировать третью сторону.",
-    "type": "diagnosis",
-    "difficulty": 3,
-    "tags": [
-      "vuln-recon",
-      "third-party-scope",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-recon-q9",
-    "q": "Зачем фиксировать время наблюдения для DNS и cloud inventory?",
-    "a": [
-      "Чтобы доказать, что запись никогда не меняется",
-      "Потому что адреса и ресурсы динамичны, а источник отражает состояние только на момент сбора",
-      "Чтобы автоматически подтвердить владельца IP",
-      "Чтобы заменить проверку scope"
-    ],
-    "correct": 1,
-    "why": "Timestamp и источник позволяют понять, когда и откуда получено наблюдение; это не подтверждает ownership или authorization.",
-    "type": "reasoning",
-    "difficulty": 2,
-    "tags": [
-      "vuln-recon",
-      "asset-freshness",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-recon-q10",
-    "q": "В scope указан FQDN, который разрешается в несколько A и AAAA адресов. Что корректно перед активной проверкой?",
-    "a": [
-      "Считать все адреса принадлежащими заказчику без уточнений",
-      "Проверить соответствие адресов разрешённому scope и исключениям, зафиксировать DNS-ответ и согласовать неоднозначные активы",
-      "Сканировать весь ASN",
-      "Добавить соседние IP для полноты"
-    ],
-    "correct": 1,
-    "why": "DNS resolution не расширяет полномочия. Каждый активный адрес должен соответствовать согласованным границам теста.",
-    "type": "application",
-    "difficulty": 3,
-    "tags": [
-      "vuln-recon",
-      "dns-scope",
-      "stage2-vulnerability"
-    ]
-  }
-],
-  "vuln-validation": [
-  {
-    "id": "vuln-validation-q1",
-    "q": "Что обычно может установить unauthenticated scan?",
-    "a": [
-      "Полную локальную конфигурацию всех пакетов",
-      "Внешне наблюдаемые сервисы и признаки, доступные без учётных данных",
-      "Все исходные коды приложения",
-      "Все скрытые настройки ОС"
-    ],
-    "correct": 1,
-    "why": "Без credentials сканер ограничен внешней поверхностью и не видит полную локальную конфигурацию.",
-    "type": "knowledge",
-    "difficulty": 1,
-    "tags": [
-      "vuln-validation",
-      "unauthenticated",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-validation-q2",
-    "q": "Как безопаснее организовать credentialed scan?",
-    "a": [
-      "Использовать общую доменную учётную запись администратора",
-      "Выделить отдельную учётную запись с минимальными правами и безопасным хранением credentials",
-      "Передавать пароль в командной строке и сохранять историю",
-      "Отключить аудит входа"
-    ],
-    "correct": 1,
-    "why": "Отдельная сервисная идентичность с минимальными правами снижает последствия компрометации и делает проверку контролируемой.",
-    "type": "application",
-    "difficulty": 2,
-    "tags": [
-      "vuln-validation",
-      "credentialed",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-validation-q3",
-    "q": "Upstream package 2.4.1 имеет vendor backport fix в build 2.4.1-7. На активе build 2.4.1-9. Что нужно проверить?",
-    "a": [
-      "Только upstream номер 2.4.1",
-      "Точный package build, источник пакета и первичный vendor advisory",
-      "Только banner сервиса",
-      "Только CVSS score"
-    ],
-    "correct": 1,
-    "why": "Нужно сопоставить точный build с advisory и подтвердить происхождение пакета; upstream version сама по себе недостаточна.",
-    "type": "diagnosis",
-    "difficulty": 3,
-    "tags": [
-      "vuln-validation",
-      "backport-validation",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-validation-q4",
-    "q": "Какой способ подтверждения production finding предпочтительнее?",
-    "a": [
-      "Запустить публичный exploit и извлечь реальные данные",
-      "Использовать минимальную неразрушающую проверку или безопасное version/configuration evidence, при необходимости на тестовой копии",
-      "Создать постоянную учётную запись",
-      "Выполнить нагрузочный тест без согласования"
-    ],
-    "correct": 1,
-    "why": "Предпочтительно минимальное доказательство без извлечения данных и изменения состояния; рискованные PoC требуют отдельного согласования.",
-    "type": "reasoning",
-    "difficulty": 3,
-    "tags": [
-      "vuln-validation",
-      "safe-poc",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-validation-q5",
-    "q": "Когда finding можно классифицировать как false positive?",
-    "a": [
-      "Когда исправление дорогое",
-      "Когда доказано, что finding неприменим или ошибочен для данного asset/configuration",
-      "Когда CVSS ниже 7",
-      "Когда отсутствует скриншот"
-    ],
-    "correct": 1,
-    "why": "False positive требует фактического подтверждения неприменимости или ошибки, а не удобства или низкого приоритета.",
-    "type": "knowledge",
-    "difficulty": 2,
-    "tags": [
-      "vuln-validation",
-      "false-positive",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-validation-q6",
-    "q": "Credentialed scan не смог прочитать package metadata. Как трактовать отсутствие результатов?",
-    "a": [
-      "Все пакеты исправлены",
-      "Coverage неполный; отсутствие finding не подтверждает отсутствие уязвимости",
-      "Сканер доказал отсутствие CVE",
-      "Можно закрыть все findings"
-    ],
-    "correct": 1,
-    "why": "Если credential check не выполнен, локальная проверка не состоялась; результат должен быть отмечен как неполный.",
-    "type": "diagnosis",
-    "difficulty": 2,
-    "tags": [
-      "vuln-validation",
-      "scan-coverage",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-validation-q7",
-    "q": "Какой источник использовать для подтверждения affected/fixed package range?",
-    "a": [
-      "Неофициальный форум без первичной ссылки",
-      "Первичный vendor security advisory и пакетная документация поставщика",
-      "Случайный service banner",
-      "Дата поста в социальной сети"
-    ],
-    "correct": 1,
-    "why": "Vendor advisory отражает пакетную политику поставщика и backport; его нужно сопоставить с точным установленным build.",
-    "type": "application",
-    "difficulty": 2,
-    "tags": [
-      "vuln-validation",
-      "vendor-advisory",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-validation-q8",
-    "q": "Что должно входить в evidence finding?",
-    "a": [
-      "Пароль тестовой учётной записи",
-      "Asset, finding ID, timestamp, источник, метод, версия инструмента, наблюдение и ограничения с redaction секретов",
-      "Полный дамп персональных данных",
-      "Только severity"
-    ],
-    "correct": 1,
-    "why": "Доказательство должно быть воспроизводимым и минимальным, без раскрытия токенов, паролей и лишних персональных данных.",
-    "type": "application",
-    "difficulty": 2,
-    "tags": [
-      "vuln-validation",
-      "evidence",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-validation-q9",
-    "q": "Что означает статус needs validation?",
-    "a": [
-      "Уязвимость подтверждена и готова к эксплуатации",
-      "Данных пока недостаточно, чтобы подтвердить или опровергнуть применимость finding",
-      "Уязвимость точно устранена",
-      "Сканер не имеет значения"
-    ],
-    "correct": 1,
-    "why": "Needs validation отделяет недостаток доказательств от confirmed, false positive и fixed.",
-    "type": "knowledge",
-    "difficulty": 2,
-    "tags": [
-      "vuln-validation",
-      "finding-status",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-validation-q10",
-    "q": "Почему важно сохранить версию scanner plugin и время проверки?",
-    "a": [
-      "Чтобы гарантировать отсутствие ложных срабатываний",
-      "Чтобы обеспечить воспроизводимость и понять, какие сигнатуры и данные использовались на момент анализа",
-      "Чтобы заменить vendor advisory",
-      "Чтобы не хранить evidence"
-    ],
-    "correct": 1,
-    "why": "Версия плагина и timestamp нужны для воспроизводимости, анализа изменений сигнатур и корректного сравнения повторных проверок.",
-    "type": "reasoning",
-    "difficulty": 2,
-    "tags": [
-      "vuln-validation",
-      "reproducibility",
-      "stage2-vulnerability"
-    ]
-  }
-],
-  "vuln-pentest-report": [
-  {
-    "id": "vuln-pentest-report-q1",
-    "q": "Что обязательно определить в Rules of Engagement?",
-    "a": [
-      "Только имя тестировщика",
-      "Scope, разрешённые методы, время, ограничения, контакты и stop conditions",
-      "Только название сканера",
-      "Только формат итогового отчёта"
-    ],
-    "correct": 1,
-    "why": "Rules of Engagement фиксируют полномочия, допустимые действия и безопасные границы теста.",
-    "type": "knowledge",
-    "difficulty": 1,
-    "tags": [
-      "vuln-pentest-report",
-      "roe",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-pentest-report-q2",
-    "q": "Что делает finding доказательным и пригодным к воспроизведению?",
-    "a": [
-      "Максимально громкое описание риска",
-      "Связь актива, предпосылок, метода, наблюдения, evidence и ограничений",
-      "Только CVSS число",
-      "Общие рекомендации без фактов"
-    ],
-    "correct": 1,
-    "why": "Finding должен отделять наблюдение от гипотезы и показывать, что именно проверено и в каких условиях.",
-    "type": "application",
-    "difficulty": 2,
-    "tags": [
-      "vuln-pentest-report",
-      "finding-quality",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-pentest-report-q3",
-    "q": "Как сформулировать рекомендацию против BOLA?",
-    "a": [
-      "Скрыть идентификатор объекта в UI",
-      "Проверять на сервере право субъекта на конкретный объект и действие на всех маршрутах доступа",
-      "Сделать ID длиннее",
-      "Отключить журналирование"
-    ],
-    "correct": 1,
-    "why": "Первопричина BOLA — отсутствие object-level authorization на сервере; UI не ограничивает прямой API запрос.",
-    "type": "reasoning",
-    "difficulty": 2,
-    "tags": [
-      "vuln-pentest-report",
-      "bola-remediation",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-pentest-report-q4",
-    "q": "После UI-only исправления прямой API запрос всё ещё возвращает чужой объект. Какой статус выбрать?",
-    "a": [
-      "Fixed",
-      "Partially fixed без дополнительных пояснений",
-      "Not fixed",
-      "Accepted автоматически"
-    ],
-    "correct": 2,
-    "why": "Исходный серверный путь остаётся доступным, поэтому первопричина не устранена.",
-    "type": "diagnosis",
-    "difficulty": 2,
-    "tags": [
-      "vuln-pentest-report",
-      "retest",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-pentest-report-q5",
-    "q": "Когда уместен статус unable to verify?",
-    "a": [
-      "Когда тестировщик не согласен с разработчиком",
-      "Когда исходное условие нельзя надёжно проверить из-за недоступности среды, изменения scope или отсутствия доказательств",
-      "Когда finding точно исправлен",
-      "Когда severity низкая"
-    ],
-    "correct": 1,
-    "why": "Unable to verify описывает невозможность получить достаточное доказательство и не приравнивает её к исправлению.",
-    "type": "knowledge",
-    "difficulty": 2,
-    "tags": [
-      "vuln-pentest-report",
-      "unable-to-verify",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-pentest-report-q6",
-    "q": "Как обосновывать severity в отчёте?",
-    "a": [
-      "Всегда копировать CVSS Base без контекста",
-      "Указать предпосылки, требуемые привилегии, достижимое влияние, масштаб и бизнес-контекст",
-      "Повышать severity ради внимания",
-      "Считать любой authenticated finding критическим"
-    ],
-    "correct": 1,
-    "why": "Severity должна отражать подтверждённое влияние и контекст; CVSS — ориентир, но не вся бизнес-оценка.",
-    "type": "reasoning",
-    "difficulty": 3,
-    "tags": [
-      "vuln-pentest-report",
-      "severity",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-pentest-report-q7",
-    "q": "Во время теста неожиданно открыт доступ к чувствительным данным вне согласованного доказательства. Что делать?",
-    "a": [
-      "Продолжить чтение для оценки полного масштаба",
-      "Остановить дальнейшее чтение, сохранить минимальное доказательство и уведомить контактное лицо",
-      "Скачать данные для отчёта",
-      "Расширить тест на соседние объекты"
-    ],
-    "correct": 1,
-    "why": "Правильная профессиональная реакция — минимизировать доступ, остановиться и уведомить владельца.",
-    "type": "diagnosis",
-    "difficulty": 2,
-    "tags": [
-      "vuln-pentest-report",
-      "stop-condition",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-pentest-report-q8",
-    "q": "Почему third-party SaaS требует отдельной проверки scope?",
-    "a": [
-      "Потому что SaaS не может содержать уязвимостей",
-      "Разрешение владельца tenant не обязательно даёт право тестировать инфраструктуру провайдера",
-      "Потому что все SaaS находятся вне сети",
-      "Потому что TLS исключает риск"
-    ],
-    "correct": 1,
-    "why": "Полномочия на тестирование инфраструктуры провайдера зависят от договора и разрешений; владение tenant не означает право сканировать платформу.",
-    "type": "application",
-    "difficulty": 3,
-    "tags": [
-      "vuln-pentest-report",
-      "third-party",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-pentest-report-q9",
-    "q": "Что должно быть указано в разделе Limitations отчёта?",
-    "a": [
-      "Только имя тестировщика",
-      "Непроверенные активы, ограничения доступа, исключённые методы и влияние этих ограничений на выводы",
-      "Секреты тестовых учётных записей",
-      "Только список найденных CVE"
-    ],
-    "correct": 1,
-    "why": "Ограничения показывают, какие выводы нельзя делать из-за неполного охвата или ограниченных методов.",
-    "type": "reasoning",
-    "difficulty": 2,
-    "tags": [
-      "vuln-pentest-report",
-      "limitations",
-      "stage2-vulnerability"
-    ]
-  },
-  {
-    "id": "vuln-pentest-report-q10",
-    "q": "Почему retest должен повторять исходное условие проверки?",
-    "a": [
-      "Чтобы получить тот же скриншот",
-      "Чтобы установить, устранена ли первопричина, а не только изменился интерфейс или симптом",
-      "Чтобы автоматически снизить CVSS",
-      "Чтобы не проверять соседние роли"
-    ],
-    "correct": 1,
-    "why": "Сопоставимый retest проверяет исходный путь и первопричину на известной версии; иначе нельзя обоснованно заявить о закрытии finding.",
-    "type": "application",
-    "difficulty": 2,
-    "tags": [
-      "vuln-pentest-report",
-      "retest-method",
-      "stage2-vulnerability"
-    ]
-  }
-],
-  "dfir-filesystems": [
     {
-      "id": "dfir-filesystems-q1",
-      "q": "Какой принцип наиболее точно описывает ключевую задачу темы «Файловые системы, метаданные и временные шкалы»?",
+      "id": "web-http-architecture-q1",
+      "q": "Что входит в стартовую строку HTTP/1.1 request?",
       "a": [
-        "Временные метки интерпретируются с учётом типа поля, timezone, синхронизации часов и источника.",
-        "считать ctime временем создания в Linux",
-        "считать имя файла идентификатором содержимого",
-        "сортировать локальное время без timezone"
+        "Статус, reason phrase и server version",
+        "Метод, request-target и версия HTTP",
+        "Host, Content-Type и тело",
+        "TLS version, cipher suite и сертификат"
       ],
-      "correct": 0,
-      "why": "Временные метки интерпретируются с учётом типа поля, timezone, синхронизации часов и источника.",
+      "correct": 1,
+      "why": "Стартовая строка запроса содержит метод, request-target и версию HTTP. Заголовки и тело идут отдельно.",
       "type": "knowledge",
       "difficulty": 1,
       "tags": [
+        "web-http-architecture",
+        "http-message",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-http-architecture-q2",
+      "q": "Клиент получил 403 Forbidden. Какой вывод наиболее точен?",
+      "a": [
+        "Сервер не смог установить защищённое соединение",
+        "Запрос обязательно содержит синтаксическую ошибку",
+        "Сервер понял запрос, но отказывает в доступе",
+        "DNS не смог разрешить имя"
+      ],
+      "correct": 2,
+      "why": "403 указывает на отказ в доступе; он не доказывает конкретную причину и не равен ошибке аутентификации.",
+      "type": "diagnosis",
+      "difficulty": 2,
+      "tags": [
+        "web-http-architecture",
+        "status-code",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-http-architecture-q3",
+      "q": "Почему CORS не заменяет авторизацию API?",
+      "a": [
+        "CORS запрещает любые запросы без cookie",
+        "CORS — браузерная политика cross-origin доступа, а не проверка полномочий сервером",
+        "CORS шифрует тело запроса",
+        "CORS автоматически проверяет владельца объекта"
+      ],
+      "correct": 1,
+      "why": "CORS регулирует доступ браузерного JavaScript к cross-origin ответам. Прямые запросы и серверная авторизация требуют отдельных контролей.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "web-http-architecture",
+        "cors",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-http-architecture-q4",
+      "q": "Когда приложению допустимо доверять X-Forwarded-For?",
+      "a": [
+        "Всегда, если заголовок присутствует",
+        "Только если значение начинается с частного IP",
+        "Только от настроенного доверенного proxy, который перезаписывает клиентское значение",
+        "Если браузер использует HTTPS"
+      ],
+      "correct": 2,
+      "why": "Клиент может прислать поддельный заголовок. Доверенная граница должна очищать/перезаписывать его, а приложение — принимать только от известных proxy.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "web-http-architecture",
+        "reverse-proxy",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-http-architecture-q5",
+      "q": "Как запретить shared cache хранить персонализированный HTTP-ответ?",
+      "a": [
+        "Cache-Control: public",
+        "Cache-Control: private",
+        "Cache-Control: no-transform",
+        "Vary: User-Agent"
+      ],
+      "correct": 1,
+      "why": "private запрещает хранение ответа shared caches. no-store запрещает кэширование вообще; выбор зависит от требований к данным.",
+      "type": "application",
+      "difficulty": 2,
+      "tags": [
+        "web-http-architecture",
+        "http-cache",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-http-architecture-q6",
+      "q": "Что может создать request smuggling condition между proxy и backend?",
+      "a": [
+        "Одинаковая версия TLS на обоих узлах",
+        "Различная интерпретация границ HTTP body, например Content-Length и Transfer-Encoding",
+        "Использование JSON вместо HTML",
+        "Отсутствие заголовка Accept"
+      ],
+      "correct": 1,
+      "why": "Несогласованный разбор длины/границ сообщения на frontend и backend может привести к рассинхронизации запросов. Нужны согласованные реализации и нормализация.",
+      "type": "reasoning",
+      "difficulty": 3,
+      "tags": [
+        "web-http-architecture",
+        "request-smuggling",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-http-architecture-q7",
+      "q": "Какое утверждение об идемпотентности HTTP корректно?",
+      "a": [
+        "POST всегда идемпотентен, а PUT никогда",
+        "GET и PUT определены как идемпотентные; это не гарантирует отсутствие ошибок реализации",
+        "DELETE не может повторяться",
+        "Идемпотентность означает, что ответ всегда одинаков"
+      ],
+      "correct": 1,
+      "why": "Идемпотентность относится к предполагаемому эффекту повторения одинакового запроса, а не к идентичности ответов.",
+      "type": "knowledge",
+      "difficulty": 2,
+      "tags": [
+        "web-http-architecture",
+        "idempotency",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-http-architecture-q8",
+      "q": "TLS handshake завершился, но сервер вернул HTTP 503. Что проверять дальше?",
+      "a": [
+        "DNS как единственную возможную причину",
+        "Только настройки браузерного кэша",
+        "Источник 503, состояние upstream и request ID в логах proxy/backend",
+        "Смену сертификата без анализа"
+      ],
+      "correct": 2,
+      "why": "Успешный TLS подтверждает защищённый транспорт, но не здоровье приложения. 503 требует анализа HTTP edge и upstream.",
+      "type": "diagnosis",
+      "difficulty": 3,
+      "tags": [
+        "web-http-architecture",
+        "layered-diagnostics",
+        "stage2-web"
+      ]
+    }
+  ],
+  "web-sessions-auth": [
+    {
+      "id": "web-sessions-auth-q1",
+      "q": "Что предотвращает session fixation после успешного входа?",
+      "a": [
+        "Сохранение анонимного session ID",
+        "Ротация session ID после аутентификации и повышения привилегий",
+        "Увеличение срока жизни cookie",
+        "Перенос session ID в URL"
+      ],
+      "correct": 1,
+      "why": "После входа сервер должен выдать новый непредсказуемый идентификатор и перестать принимать прежний.",
+      "type": "knowledge",
+      "difficulty": 2,
+      "tags": [
+        "web-sessions-auth",
+        "session-fixation",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-sessions-auth-q2",
+      "q": "Какое утверждение о cookie-атрибутах верно?",
+      "a": [
+        "HttpOnly запрещает отправку cookie по HTTP",
+        "Secure ограничивает отправку HTTPS; HttpOnly блокирует чтение через document.cookie",
+        "SameSite шифрует cookie",
+        "Path гарантирует серверную авторизацию"
+      ],
+      "correct": 1,
+      "why": "Secure ограничивает транспорт, HttpOnly защищает от прямого чтения JavaScript, а SameSite управляет отправкой в cross-site контексте.",
+      "type": "knowledge",
+      "difficulty": 2,
+      "tags": [
+        "web-sessions-auth",
+        "cookie-attributes",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-sessions-auth-q3",
+      "q": "Почему SameSite не всегда заменяет anti-CSRF token?",
+      "a": [
+        "SameSite не влияет на cookie",
+        "Существуют пользовательские потоки и браузерные/конфигурационные нюансы; чувствительные операции требуют явной CSRF-защиты",
+        "CSRF возможен только при JWT",
+        "SameSite проверяет права пользователя на объект"
+      ],
+      "correct": 1,
+      "why": "SameSite — важный дополнительный контроль, но для state-changing операций нужно проектировать CSRF-защиту с учётом архитектуры приложения.",
+      "type": "reasoning",
+      "difficulty": 3,
+      "tags": [
+        "web-sessions-auth",
+        "csrf",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-sessions-auth-q4",
+      "q": "Что необходимо проверить при валидации JWT?",
+      "a": [
+        "Только Base64url-декодирование payload",
+        "Только наличие трёх сегментов",
+        "Подпись, разрешённый алгоритм, issuer, audience и срок действия",
+        "Только имя пользователя в payload"
+      ],
+      "correct": 2,
+      "why": "Декодирование не подтверждает подлинность. Верификатор должен применять ожидаемый алгоритм и проверять подпись и claims.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "web-sessions-auth",
+        "jwt-validation",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-sessions-auth-q5",
+      "q": "Пользователь нажал Logout, cookie исчезла, но старый ID продолжает работать. В чём дефект?",
+      "a": [
+        "Cookie имела слишком короткий Path",
+        "Серверная сессия не была аннулирована",
+        "Браузер не очистил DNS cache",
+        "Отсутствует заголовок Accept"
+      ],
+      "correct": 1,
+      "why": "Удаление cookie на клиенте не отзывает серверное состояние. Сервер должен инвалидировать session ID и перестать его принимать.",
+      "type": "diagnosis",
+      "difficulty": 2,
+      "tags": [
+        "web-sessions-auth",
+        "logout-revocation",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-sessions-auth-q6",
+      "q": "Как правильно хранить пароли пользователей?",
+      "a": [
+        "В открытом виде в базе с ограниченным доступом",
+        "С помощью быстрого SHA-256 без соли",
+        "Через специализированную password-hashing функцию с солью и параметрами стоимости, например Argon2id",
+        "Зашифровать одним общим ключом для всех пользователей"
+      ],
+      "correct": 2,
+      "why": "Пароли хешируют специализированными медленными password-hashing алгоритмами с уникальной солью и настроенной стоимостью.",
+      "type": "knowledge",
+      "difficulty": 2,
+      "tags": [
+        "web-sessions-auth",
+        "password-storage",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-sessions-auth-q7",
+      "q": "Для чего применяется refresh-token rotation?",
+      "a": [
+        "Чтобы сделать access token бессрочным",
+        "Чтобы при каждом обновлении выдавать новый refresh token и обнаруживать повторное использование старого",
+        "Чтобы передавать токен в URL",
+        "Чтобы отключить проверку audience"
+      ],
+      "correct": 1,
+      "why": "Ротация позволяет обнаруживать повторное использование украденного refresh token и отзывать соответствующее семейство токенов.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "web-sessions-auth",
+        "refresh-rotation",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-sessions-auth-q8",
+      "q": "Какой MFA-подход лучше против phishing?",
+      "a": [
+        "Повторный ввод того же пароля",
+        "Одноразовый код в письме",
+        "FIDO2/WebAuthn с привязкой к домену",
+        "Секретный вопрос, общий для всех сервисов"
+      ],
+      "correct": 2,
+      "why": "WebAuthn использует криптографическую привязку к relying party origin, что существенно затрудняет фишинг.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "web-sessions-auth",
+        "webauthn",
+        "stage2-web"
+      ]
+    }
+  ],
+  "web-owasp-injection": [
+    {
+      "id": "web-owasp-injection-q1",
+      "q": "Как параметризованный SQL-запрос снижает риск SQL injection?",
+      "a": [
+        "Удаляет все кавычки из пользовательского ввода",
+        "Передаёт SQL-структуру и значения отдельно, не позволяя значению менять синтаксис запроса",
+        "Запрещает пользователю вводить цифры",
+        "Скрывает SQL-ошибки от браузера"
+      ],
+      "correct": 1,
+      "why": "Параметры передаются драйверу как данные отдельно от SQL-шаблона. Это основной контроль для значений.",
+      "type": "knowledge",
+      "difficulty": 1,
+      "tags": [
+        "web-owasp-injection",
+        "sqli",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-owasp-injection-q2",
+      "q": "Почему output encoding должен зависеть от контекста?",
+      "a": [
+        "Потому что HTML всегда безопаснее JavaScript",
+        "Потому что HTML-текст, атрибут, JavaScript, CSS и URL имеют разные правила интерпретации",
+        "Потому что достаточно удалить символ <",
+        "Потому что encoding нужен только при SQL-запросах"
+      ],
+      "correct": 1,
+      "why": "Кодирование должно соответствовать sink-контексту. Универсальное экранирование не является надёжным для всех контекстов.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "web-owasp-injection",
+        "xss-encoding",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-owasp-injection-q3",
+      "q": "Как безопасно вывести недоверенную строку как обычный текст в DOM?",
+      "a": [
+        "Присвоить её свойству innerHTML",
+        "Выполнить eval() после очистки",
+        "Использовать textContent",
+        "Добавить строку в inline script"
+      ],
+      "correct": 2,
+      "why": "textContent создаёт текстовый узел, а не интерпретирует строку как HTML-разметку.",
+      "type": "application",
+      "difficulty": 1,
+      "tags": [
+        "web-owasp-injection",
+        "dom-xss",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-owasp-injection-q4",
+      "q": "Какой контроль непосредственно снижает риск CSRF для cookie-based сессии?",
+      "a": [
+        "Разрешить state-changing GET",
+        "Проверять anti-CSRF token для изменяющих состояние запросов",
+        "Отключить Content-Type",
+        "Скрыть форму от пользователя"
+      ],
+      "correct": 1,
+      "why": "CSRF token связывает запрос с ожидаемым контекстом сессии; SameSite и Origin checks могут дополнять защиту.",
+      "type": "knowledge",
+      "difficulty": 2,
+      "tags": [
+        "web-owasp-injection",
+        "csrf",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-owasp-injection-q5",
+      "q": "Что необходимо учитывать при защите от SSRF?",
+      "a": [
+        "Достаточно проверить, что URL начинается с https://",
+        "Проверить разрешённое назначение после DNS resolution, redirect и IPv4/IPv6; ограничить исходящий трафик",
+        "Разрешить все private IP, если запрос идёт от сервера",
+        "Проверить только длину URL"
+      ],
+      "correct": 1,
+      "why": "SSRF защита должна контролировать фактический сетевой адрес и перенаправления, а также ограничивать egress.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "web-owasp-injection",
+        "ssrf",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-owasp-injection-q6",
+      "q": "Как снизить риск command injection в приложении?",
+      "a": [
+        "Собирать shell-команду конкатенацией строк",
+        "Запускать процесс от root для стабильности",
+        "Использовать API без shell-интерпретатора, передавать аргументы отдельно и ограничивать права процесса",
+        "Удалять пробелы из входной строки"
+      ],
+      "correct": 2,
+      "why": "Раздельная передача аргументов исключает интерпретацию пользовательского значения как shell-синтаксиса; минимальные права ограничивают последствия.",
+      "type": "reasoning",
+      "difficulty": 3,
+      "tags": [
+        "web-owasp-injection",
+        "command-injection",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-owasp-injection-q7",
+      "q": "Как корректно защищать файловый endpoint от path traversal?",
+      "a": [
+        "Удалить только подстроку ../",
+        "Нормализовать итоговый путь и проверить, что он остаётся внутри разрешённой базовой директории",
+        "Проверить расширение файла и не проверять путь",
+        "Доверять абсолютным путям, присланным клиентом"
+      ],
+      "correct": 1,
+      "why": "Нужно проверять канонический итоговый путь относительно разрешённой директории, учитывая платформенные разделители и альтернативные представления.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "web-owasp-injection",
+        "path-traversal",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-owasp-injection-q8",
+      "q": "Почему валидация входа не заменяет параметризацию SQL и output encoding?",
+      "a": [
+        "Валидация работает только для чисел",
+        "Один валидный формат может быть безопасен в одном контексте и опасен в другом; контроль нужен на границе интерпретации",
+        "Параметризация нужна только для GET",
+        "Output encoding заменяет авторизацию"
+      ],
+      "correct": 1,
+      "why": "Валидация проверяет бизнес-формат, параметризация отделяет SQL-данные от кода, а output encoding защищает конкретный контекст вывода.",
+      "type": "reasoning",
+      "difficulty": 3,
+      "tags": [
+        "web-owasp-injection",
+        "input-validation",
+        "stage2-web"
+      ]
+    }
+  ],
+  "web-api-security": [
+    {
+      "id": "web-api-security-q1",
+      "q": "Пользователь меняет orderId в URL и получает чужой заказ. Как называется дефект?",
+      "a": [
+        "Broken Function Level Authorization",
+        "Broken Object Level Authorization (BOLA)",
+        "Rate limit bypass",
+        "Weak TLS configuration"
+      ],
+      "correct": 1,
+      "why": "Сервер не проверил право субъекта на конкретный объект. Сложный ID не заменяет object-level authorization.",
+      "type": "diagnosis",
+      "difficulty": 2,
+      "tags": [
+        "web-api-security",
+        "bola",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-api-security-q2",
+      "q": "Обычная роль может вызвать административный export endpoint. Какой дефект наиболее точен?",
+      "a": [
+        "Broken Function Level Authorization (BFLA)",
+        "SQL injection",
+        "CORS misconfiguration",
+        "Excessive pagination"
+      ],
+      "correct": 0,
+      "why": "BFLA означает, что сервер не ограничил доступ к функции/endpoint в соответствии с ролью и полномочиями субъекта.",
+      "type": "diagnosis",
+      "difficulty": 2,
+      "tags": [
+        "web-api-security",
+        "bfla",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-api-security-q3",
+      "q": "Как снизить риск mass assignment?",
+      "a": [
+        "Автоматически связывать все JSON-поля с моделью БД",
+        "Использовать allowlist изменяемых полей и отдельные DTO для операций",
+        "Скрыть поле role только в UI",
+        "Сделать идентификаторы объектов длиннее"
+      ],
+      "correct": 1,
+      "why": "Сервер должен явно разрешать поля для каждой операции; UI-ограничение не является защитой API.",
+      "type": "application",
+      "difficulty": 2,
+      "tags": [
+        "web-api-security",
+        "mass-assignment",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-api-security-q4",
+      "q": "Почему OAuth scope не заменяет проверку права на конкретный объект?",
+      "a": [
+        "Scope относится только к TLS",
+        "Scope ограничивает делегированный тип доступа, но не доказывает владение конкретным объектом или tenant",
+        "Scope автоматически шифрует данные",
+        "Scope используется только для cookie"
+      ],
+      "correct": 1,
+      "why": "Даже валидный токен со scope orders:read не означает, что субъект вправе читать любой order ID.",
+      "type": "reasoning",
+      "difficulty": 3,
+      "tags": [
+        "web-api-security",
+        "oauth-scopes",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-api-security-q5",
+      "q": "Как соотносятся OAuth 2.0 и OpenID Connect?",
+      "a": [
+        "OAuth 2.0 — делегированная авторизация; OIDC добавляет слой аутентификации",
+        "OIDC заменяет HTTP",
+        "OAuth 2.0 всегда удостоверяет личность пользователя",
+        "OIDC нужен только для rate limiting"
+      ],
+      "correct": 0,
+      "why": "OAuth 2.0 делегирует доступ к ресурсам; OpenID Connect стандартизирует аутентификацию поверх OAuth 2.0.",
+      "type": "knowledge",
+      "difficulty": 2,
+      "tags": [
+        "web-api-security",
+        "oauth-oidc",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-api-security-q6",
+      "q": "Как лучше строить rate limiting для API?",
+      "a": [
+        "Только по IP, без учёта пользователя и маршрута",
+        "Учитывать субъект/токен, endpoint, стоимость операции и сетевой контекст",
+        "Отключить лимит для аутентифицированных пользователей",
+        "Возвращать 200 при превышении лимита"
+      ],
+      "correct": 1,
+      "why": "Ограничение по одному IP плохо работает за NAT и при распределённых клиентах; политика должна учитывать субъекта и стоимость операции.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "web-api-security",
+        "rate-limiting",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-api-security-q7",
+      "q": "Какой контроль важен для multi-tenant API?",
+      "a": [
+        "Считать tenantId из тела запроса доверенным",
+        "Проверять на сервере принадлежность субъекта к tenant и доступ к объекту на каждом запросе",
+        "Использовать случайные object ID вместо авторизации",
+        "Фильтровать tenant только в интерфейсе"
+      ],
+      "correct": 1,
+      "why": "Tenant boundary должна обеспечиваться серверной политикой и применяться к прямому доступу к объектам, спискам и фоновым операциям.",
+      "type": "reasoning",
+      "difficulty": 3,
+      "tags": [
+        "web-api-security",
+        "tenant-isolation",
+        "stage2-web"
+      ]
+    },
+    {
+      "id": "web-api-security-q8",
+      "q": "Что доказывает наличие OpenAPI/JSON Schema?",
+      "a": [
+        "Что runtime автоматически проверяет все запросы",
+        "Что API задокументирован; runtime validation и authorization всё равно должны выполняться",
+        "Что endpoint защищён от BOLA",
+        "Что токены не могут истечь"
+      ],
+      "correct": 1,
+      "why": "Контракт описывает ожидаемую структуру, но приложение должно реально проверять входные данные и права при исполнении.",
+      "type": "knowledge",
+      "difficulty": 2,
+      "tags": [
+        "web-api-security",
+        "api-contract",
+        "stage2-web"
+      ]
+    }
+  ],
+  "vuln-lifecycle": [
+    {
+      "id": "vuln-lifecycle-q1",
+      "q": "Что именно идентифицирует CVE?",
+      "a": [
+        "Конкретную публично известную уязвимость или запись о ней",
+        "Класс ошибок проектирования",
+        "Уровень риска для конкретной организации",
+        "Список установленных пакетов"
+      ],
+      "correct": 0,
+      "why": "CVE служит идентификатором конкретной уязвимости; CWE классифицирует тип слабости, а CVSS оценивает техническую severity.",
+      "type": "knowledge",
+      "difficulty": 1,
+      "tags": [
+        "vuln-lifecycle",
+        "cve",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-lifecycle-q2",
+      "q": "Как правильно использовать CWE при анализе finding?",
+      "a": [
+        "Считать CWE уникальным идентификатором каждой CVE",
+        "Связать наблюдаемую слабость с категорией первопричины, например CWE-79 для XSS",
+        "Использовать CWE вместо доказательства применимости CVE",
+        "Назначить по CWE срок исправления без контекста"
+      ],
+      "correct": 1,
+      "why": "CWE описывает тип слабости и помогает анализировать первопричину; сама категория не доказывает наличие уязвимости в конкретном активе.",
+      "type": "knowledge",
+      "difficulty": 2,
+      "tags": [
+        "vuln-lifecycle",
+        "cwe",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-lifecycle-q3",
+      "q": "Какие группы метрик включает CVSS v4.0?",
+      "a": [
+        "Base, Threat, Environmental и Supplemental",
+        "Base, Business, Patch и Exposure",
+        "Network, Host, User и Application",
+        "Impact, Cost, SLA и Ownership"
+      ],
+      "correct": 0,
+      "why": "CVSS v4.0 определяет четыре группы метрик: Base, Threat, Environmental и Supplemental.",
+      "type": "knowledge",
+      "difficulty": 2,
+      "tags": [
+        "vuln-lifecycle",
+        "cvss-v4",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-lifecycle-q4",
+      "q": "Два finding имеют CVSS 9.8 и 7.5. Второй находится в CISA KEV на внешнем сервисе с чувствительными данными. Что делать?",
+      "a": [
+        "Всегда исправлять 9.8 первым без проверки контекста",
+        "Игнорировать KEV, поскольку CVSS уже учитывает все условия",
+        "Подтвердить применимость обоих и приоритизировать с учётом KEV, exposure и критичности активов",
+        "Закрыть второй finding, потому что CVSS ниже 9"
+      ],
+      "correct": 2,
+      "why": "CVSS severity не равна бизнес-приоритету. KEV, реальная экспозиция и критичность актива могут существенно изменить приоритет.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "vuln-lifecycle",
+        "risk-prioritization",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-lifecycle-q5",
+      "q": "Что можно заключить из записи компонента в SBOM?",
+      "a": [
+        "Компонент присутствует в описанном составе ПО, но его runtime reachability нужно проверять отдельно",
+        "Уязвимый код точно выполняется в production",
+        "Компонент уже эксплуатируется",
+        "Все зависимости автоматически исправлены"
+      ],
+      "correct": 0,
+      "why": "SBOM помогает установить состав продукта, но не доказывает, что уязвимый компонент активен или достижим в конкретной конфигурации.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "vuln-lifecycle",
+        "sbom",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-lifecycle-q6",
+      "q": "Почему upstream version недостаточно для решения о наличии CVE в Linux-дистрибутиве?",
+      "a": [
+        "Потому что версии не связаны с уязвимостями",
+        "Поставщик мог backport-ить исправление в пакет без изменения upstream version",
+        "Потому что все пакеты скрывают номер сборки",
+        "Потому что CVSS применим только к Windows"
+      ],
+      "correct": 1,
+      "why": "Дистрибутив может перенести исправление в свой revision/build. Нужно сверить точный пакет с vendor advisory.",
+      "type": "diagnosis",
+      "difficulty": 3,
+      "tags": [
+        "vuln-lifecycle",
+        "backport",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-lifecycle-q7",
+      "q": "Какое содержание должно быть у временного risk exception?",
+      "a": [
+        "Только отметка accepted в тикете",
+        "Владелец риска, обоснование, компенсирующие меры, срок действия и дата пересмотра",
+        "Только CVSS Base Score",
+        "Бессрочное согласование без владельца"
+      ],
+      "correct": 1,
+      "why": "Исключение должно быть ограничено по времени, утверждено владельцем риска и содержать меры и условия повторной оценки.",
+      "type": "application",
+      "difficulty": 2,
+      "tags": [
+        "vuln-lifecycle",
+        "risk-exception",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-lifecycle-q8",
+      "q": "Когда finding обоснованно переводится в Fixed?",
+      "a": [
+        "После смены статуса тикета на Done",
+        "После одного сканирования без результата, даже если coverage неизвестно",
+        "После проверки исходного условия на известной версии и сохранения доказательства исправления",
+        "После устного сообщения администратора"
+      ],
+      "correct": 2,
+      "why": "Закрытие требует повторной проверки исходного условия и доказательства, а не только изменения статуса или отсутствия результата при неполном сканировании.",
+      "type": "diagnosis",
+      "difficulty": 2,
+      "tags": [
+        "vuln-lifecycle",
+        "closure",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-lifecycle-q9",
+      "q": "Какой показатель лучше отражает результативность vulnerability management?",
+      "a": [
+        "Число закрытых тикетов независимо от проверки",
+        "Время до подтверждённого устранения и возраст открытых findings по приоритетам",
+        "Количество установленных сканеров",
+        "Число отправленных уведомлений"
+      ],
+      "correct": 1,
+      "why": "Метрики должны учитывать подтверждённое устранение и возраст открытых рисков, иначе формальное закрытие улучшит KPI без снижения риска.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "vuln-lifecycle",
+        "metrics",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-lifecycle-q10",
+      "q": "Вендор исправил уязвимость, но актив не обновлён. Какой статус точнее?",
+      "a": [
+        "Fixed, потому что patch опубликован",
+        "Remediated, потому что владелец назначен",
+        "Open/awaiting remediation до установки и проверки исправления на активе",
+        "False positive"
+      ],
+      "correct": 2,
+      "why": "Наличие исправления у поставщика не означает, что оно применено к конкретному активу. Нужны deployment и retest.",
+      "type": "diagnosis",
+      "difficulty": 2,
+      "tags": [
+        "vuln-lifecycle",
+        "remediation-state",
+        "stage2-vulnerability"
+      ]
+    }
+  ],
+  "vuln-recon": [
+    {
+      "id": "vuln-recon-q1",
+      "q": "Что должно быть согласовано до активной разведки?",
+      "a": [
+        "Только IP сканирующей машины",
+        "Письменный scope, разрешённые активы и методы, окно, лимиты и stop conditions",
+        "Только список желаемых портов",
+        "Только версия сканера"
+      ],
+      "correct": 1,
+      "why": "Scope и Rules of Engagement фиксируют полномочия, исключения, время, допустимую интенсивность и процедуру остановки.",
+      "type": "knowledge",
+      "difficulty": 1,
+      "tags": [
+        "vuln-recon",
+        "scope",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-recon-q2",
+      "q": "Какой пример относится к пассивной разведке?",
+      "a": [
+        "Запуск port scan по целевой подсети",
+        "Изучение утверждённой CMDB и уже опубликованных DNS-записей без прямого обращения к целевому сервису",
+        "Проверка устойчивости нагрузкой",
+        "Попытка аутентификации на найденном endpoint"
+      ],
+      "correct": 1,
+      "why": "Пассивная разведка использует существующие источники; активная отправляет запросы целевой системе.",
+      "type": "knowledge",
+      "difficulty": 1,
+      "tags": [
+        "vuln-recon",
+        "passive-recon",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-recon-q3",
+      "q": "DNS CNAME указывает на shared CDN. Какой вывод допустим?",
+      "a": [
+        "Весь диапазон IP CDN принадлежит владельцу домена",
+        "Любой соседний домен CDN автоматически входит в scope",
+        "Домен использует инфраструктуру CDN; ownership и разрешение на тестирование адресов требуют отдельного подтверждения",
+        "CDN обязательно содержит уязвимость"
+      ],
+      "correct": 2,
+      "why": "CNAME не доказывает владение общим адресным диапазоном или разрешение на его активное тестирование.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "vuln-recon",
+        "cdn-scope",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-recon-q4",
+      "q": "Что доказывает состояние open для TCP-порта?",
+      "a": [
+        "На момент проверки TCP endpoint ответил как доступный",
+        "На узле точно работает уязвимая версия",
+        "Порт доступен всем из интернета",
+        "Сервис успешно прошёл аутентификацию"
+      ],
+      "correct": 0,
+      "why": "Open означает доступный TCP endpoint из точки наблюдения в момент проверки; это не доказывает уязвимость или глобальную доступность.",
+      "type": "knowledge",
+      "difficulty": 1,
+      "tags": [
+        "vuln-recon",
+        "open-port",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-recon-q5",
+      "q": "Как интерпретировать состояние filtered?",
+      "a": [
+        "Порт гарантированно закрыт",
+        "Фильтрация не позволяет однозначно определить состояние endpoint",
+        "Сервис доказанно уязвим",
+        "На узле отсутствует сетевой стек"
+      ],
+      "correct": 1,
+      "why": "Filtered указывает на неоднозначность из-за фильтрации или отсутствия ответа, а не на доказанное состояние closed.",
+      "type": "diagnosis",
+      "difficulty": 2,
+      "tags": [
+        "vuln-recon",
+        "filtered",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-recon-q6",
+      "q": "Почему отсутствие ответа UDP не доказывает, что порт закрыт?",
+      "a": [
+        "UDP всегда обязан отвечать handshake",
+        "Сервис может молчать, пакет мог быть потерян или отфильтрован",
+        "Это доказывает, что UDP выключен",
+        "Это доказывает, что порт открыт"
+      ],
+      "correct": 1,
+      "why": "UDP не использует TCP handshake. Отсутствие ответа неоднозначно и требует осторожной интерпретации.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "vuln-recon",
+        "udp",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-recon-q7",
+      "q": "Какие поля делают asset inventory пригодным для последующей проверки?",
+      "a": [
+        "Только hostname и порт",
+        "FQDN/IP, владелец, назначение, среда, источник, время наблюдения и confidence",
+        "Только CVSS",
+        "Только скриншот"
+      ],
+      "correct": 1,
+      "why": "Происхождение, время наблюдения, владелец и назначение помогают оценить актуальность и достоверность инвентаризации.",
+      "type": "application",
+      "difficulty": 2,
+      "tags": [
+        "vuln-recon",
+        "asset-inventory",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-recon-q8",
+      "q": "Что делать, если обнаруженный адрес может принадлежать исключённому third-party SaaS?",
+      "a": [
+        "Добавить его в scan автоматически",
+        "Сканировать только ночью",
+        "Не включать в активную проверку до подтверждения полномочий и уточнения scope",
+        "Проверить все соседние IP"
+      ],
+      "correct": 2,
+      "why": "Нельзя расширять scope на основании DNS discovery. Нужно подтвердить право тестировать третью сторону.",
+      "type": "diagnosis",
+      "difficulty": 3,
+      "tags": [
+        "vuln-recon",
+        "third-party-scope",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-recon-q9",
+      "q": "Зачем фиксировать время наблюдения для DNS и cloud inventory?",
+      "a": [
+        "Чтобы доказать, что запись никогда не меняется",
+        "Потому что адреса и ресурсы динамичны, а источник отражает состояние только на момент сбора",
+        "Чтобы автоматически подтвердить владельца IP",
+        "Чтобы заменить проверку scope"
+      ],
+      "correct": 1,
+      "why": "Timestamp и источник позволяют понять, когда и откуда получено наблюдение; это не подтверждает ownership или authorization.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "vuln-recon",
+        "asset-freshness",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-recon-q10",
+      "q": "В scope указан FQDN, который разрешается в несколько A и AAAA адресов. Что корректно перед активной проверкой?",
+      "a": [
+        "Считать все адреса принадлежащими заказчику без уточнений",
+        "Проверить соответствие адресов разрешённому scope и исключениям, зафиксировать DNS-ответ и согласовать неоднозначные активы",
+        "Сканировать весь ASN",
+        "Добавить соседние IP для полноты"
+      ],
+      "correct": 1,
+      "why": "DNS resolution не расширяет полномочия. Каждый активный адрес должен соответствовать согласованным границам теста.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "vuln-recon",
+        "dns-scope",
+        "stage2-vulnerability"
+      ]
+    }
+  ],
+  "vuln-validation": [
+    {
+      "id": "vuln-validation-q1",
+      "q": "Что обычно может установить unauthenticated scan?",
+      "a": [
+        "Полную локальную конфигурацию всех пакетов",
+        "Внешне наблюдаемые сервисы и признаки, доступные без учётных данных",
+        "Все исходные коды приложения",
+        "Все скрытые настройки ОС"
+      ],
+      "correct": 1,
+      "why": "Без credentials сканер ограничен внешней поверхностью и не видит полную локальную конфигурацию.",
+      "type": "knowledge",
+      "difficulty": 1,
+      "tags": [
+        "vuln-validation",
+        "unauthenticated",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-validation-q2",
+      "q": "Как безопаснее организовать credentialed scan?",
+      "a": [
+        "Использовать общую доменную учётную запись администратора",
+        "Выделить отдельную учётную запись с минимальными правами и безопасным хранением credentials",
+        "Передавать пароль в командной строке и сохранять историю",
+        "Отключить аудит входа"
+      ],
+      "correct": 1,
+      "why": "Отдельная сервисная идентичность с минимальными правами снижает последствия компрометации и делает проверку контролируемой.",
+      "type": "application",
+      "difficulty": 2,
+      "tags": [
+        "vuln-validation",
+        "credentialed",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-validation-q3",
+      "q": "Upstream package 2.4.1 имеет vendor backport fix в build 2.4.1-7. На активе build 2.4.1-9. Что нужно проверить?",
+      "a": [
+        "Только upstream номер 2.4.1",
+        "Точный package build, источник пакета и первичный vendor advisory",
+        "Только banner сервиса",
+        "Только CVSS score"
+      ],
+      "correct": 1,
+      "why": "Нужно сопоставить точный build с advisory и подтвердить происхождение пакета; upstream version сама по себе недостаточна.",
+      "type": "diagnosis",
+      "difficulty": 3,
+      "tags": [
+        "vuln-validation",
+        "backport-validation",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-validation-q4",
+      "q": "Какой способ подтверждения production finding предпочтительнее?",
+      "a": [
+        "Запустить публичный exploit и извлечь реальные данные",
+        "Использовать минимальную неразрушающую проверку или безопасное version/configuration evidence, при необходимости на тестовой копии",
+        "Создать постоянную учётную запись",
+        "Выполнить нагрузочный тест без согласования"
+      ],
+      "correct": 1,
+      "why": "Предпочтительно минимальное доказательство без извлечения данных и изменения состояния; рискованные PoC требуют отдельного согласования.",
+      "type": "reasoning",
+      "difficulty": 3,
+      "tags": [
+        "vuln-validation",
+        "safe-poc",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-validation-q5",
+      "q": "Когда finding можно классифицировать как false positive?",
+      "a": [
+        "Когда исправление дорогое",
+        "Когда доказано, что finding неприменим или ошибочен для данного asset/configuration",
+        "Когда CVSS ниже 7",
+        "Когда отсутствует скриншот"
+      ],
+      "correct": 1,
+      "why": "False positive требует фактического подтверждения неприменимости или ошибки, а не удобства или низкого приоритета.",
+      "type": "knowledge",
+      "difficulty": 2,
+      "tags": [
+        "vuln-validation",
+        "false-positive",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-validation-q6",
+      "q": "Credentialed scan не смог прочитать package metadata. Как трактовать отсутствие результатов?",
+      "a": [
+        "Все пакеты исправлены",
+        "Coverage неполный; отсутствие finding не подтверждает отсутствие уязвимости",
+        "Сканер доказал отсутствие CVE",
+        "Можно закрыть все findings"
+      ],
+      "correct": 1,
+      "why": "Если credential check не выполнен, локальная проверка не состоялась; результат должен быть отмечен как неполный.",
+      "type": "diagnosis",
+      "difficulty": 2,
+      "tags": [
+        "vuln-validation",
+        "scan-coverage",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-validation-q7",
+      "q": "Какой источник использовать для подтверждения affected/fixed package range?",
+      "a": [
+        "Неофициальный форум без первичной ссылки",
+        "Первичный vendor security advisory и пакетная документация поставщика",
+        "Случайный service banner",
+        "Дата поста в социальной сети"
+      ],
+      "correct": 1,
+      "why": "Vendor advisory отражает пакетную политику поставщика и backport; его нужно сопоставить с точным установленным build.",
+      "type": "application",
+      "difficulty": 2,
+      "tags": [
+        "vuln-validation",
+        "vendor-advisory",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-validation-q8",
+      "q": "Что должно входить в evidence finding?",
+      "a": [
+        "Пароль тестовой учётной записи",
+        "Asset, finding ID, timestamp, источник, метод, версия инструмента, наблюдение и ограничения с redaction секретов",
+        "Полный дамп персональных данных",
+        "Только severity"
+      ],
+      "correct": 1,
+      "why": "Доказательство должно быть воспроизводимым и минимальным, без раскрытия токенов, паролей и лишних персональных данных.",
+      "type": "application",
+      "difficulty": 2,
+      "tags": [
+        "vuln-validation",
+        "evidence",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-validation-q9",
+      "q": "Что означает статус needs validation?",
+      "a": [
+        "Уязвимость подтверждена и готова к эксплуатации",
+        "Данных пока недостаточно, чтобы подтвердить или опровергнуть применимость finding",
+        "Уязвимость точно устранена",
+        "Сканер не имеет значения"
+      ],
+      "correct": 1,
+      "why": "Needs validation отделяет недостаток доказательств от confirmed, false positive и fixed.",
+      "type": "knowledge",
+      "difficulty": 2,
+      "tags": [
+        "vuln-validation",
+        "finding-status",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-validation-q10",
+      "q": "Почему важно сохранить версию scanner plugin и время проверки?",
+      "a": [
+        "Чтобы гарантировать отсутствие ложных срабатываний",
+        "Чтобы обеспечить воспроизводимость и понять, какие сигнатуры и данные использовались на момент анализа",
+        "Чтобы заменить vendor advisory",
+        "Чтобы не хранить evidence"
+      ],
+      "correct": 1,
+      "why": "Версия плагина и timestamp нужны для воспроизводимости, анализа изменений сигнатур и корректного сравнения повторных проверок.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "vuln-validation",
+        "reproducibility",
+        "stage2-vulnerability"
+      ]
+    }
+  ],
+  "vuln-pentest-report": [
+    {
+      "id": "vuln-pentest-report-q1",
+      "q": "Что обязательно определить в Rules of Engagement?",
+      "a": [
+        "Только имя тестировщика",
+        "Scope, разрешённые методы, время, ограничения, контакты и stop conditions",
+        "Только название сканера",
+        "Только формат итогового отчёта"
+      ],
+      "correct": 1,
+      "why": "Rules of Engagement фиксируют полномочия, допустимые действия и безопасные границы теста.",
+      "type": "knowledge",
+      "difficulty": 1,
+      "tags": [
+        "vuln-pentest-report",
+        "roe",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-pentest-report-q2",
+      "q": "Что делает finding доказательным и пригодным к воспроизведению?",
+      "a": [
+        "Максимально громкое описание риска",
+        "Связь актива, предпосылок, метода, наблюдения, evidence и ограничений",
+        "Только CVSS число",
+        "Общие рекомендации без фактов"
+      ],
+      "correct": 1,
+      "why": "Finding должен отделять наблюдение от гипотезы и показывать, что именно проверено и в каких условиях.",
+      "type": "application",
+      "difficulty": 2,
+      "tags": [
+        "vuln-pentest-report",
+        "finding-quality",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-pentest-report-q3",
+      "q": "Как сформулировать рекомендацию против BOLA?",
+      "a": [
+        "Скрыть идентификатор объекта в UI",
+        "Проверять на сервере право субъекта на конкретный объект и действие на всех маршрутах доступа",
+        "Сделать ID длиннее",
+        "Отключить журналирование"
+      ],
+      "correct": 1,
+      "why": "Первопричина BOLA — отсутствие object-level authorization на сервере; UI не ограничивает прямой API запрос.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "vuln-pentest-report",
+        "bola-remediation",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-pentest-report-q4",
+      "q": "После UI-only исправления прямой API запрос всё ещё возвращает чужой объект. Какой статус выбрать?",
+      "a": [
+        "Fixed",
+        "Partially fixed без дополнительных пояснений",
+        "Not fixed",
+        "Accepted автоматически"
+      ],
+      "correct": 2,
+      "why": "Исходный серверный путь остаётся доступным, поэтому первопричина не устранена.",
+      "type": "diagnosis",
+      "difficulty": 2,
+      "tags": [
+        "vuln-pentest-report",
+        "retest",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-pentest-report-q5",
+      "q": "Когда уместен статус unable to verify?",
+      "a": [
+        "Когда тестировщик не согласен с разработчиком",
+        "Когда исходное условие нельзя надёжно проверить из-за недоступности среды, изменения scope или отсутствия доказательств",
+        "Когда finding точно исправлен",
+        "Когда severity низкая"
+      ],
+      "correct": 1,
+      "why": "Unable to verify описывает невозможность получить достаточное доказательство и не приравнивает её к исправлению.",
+      "type": "knowledge",
+      "difficulty": 2,
+      "tags": [
+        "vuln-pentest-report",
+        "unable-to-verify",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-pentest-report-q6",
+      "q": "Как обосновывать severity в отчёте?",
+      "a": [
+        "Всегда копировать CVSS Base без контекста",
+        "Указать предпосылки, требуемые привилегии, достижимое влияние, масштаб и бизнес-контекст",
+        "Повышать severity ради внимания",
+        "Считать любой authenticated finding критическим"
+      ],
+      "correct": 1,
+      "why": "Severity должна отражать подтверждённое влияние и контекст; CVSS — ориентир, но не вся бизнес-оценка.",
+      "type": "reasoning",
+      "difficulty": 3,
+      "tags": [
+        "vuln-pentest-report",
+        "severity",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-pentest-report-q7",
+      "q": "Во время теста неожиданно открыт доступ к чувствительным данным вне согласованного доказательства. Что делать?",
+      "a": [
+        "Продолжить чтение для оценки полного масштаба",
+        "Остановить дальнейшее чтение, сохранить минимальное доказательство и уведомить контактное лицо",
+        "Скачать данные для отчёта",
+        "Расширить тест на соседние объекты"
+      ],
+      "correct": 1,
+      "why": "Правильная профессиональная реакция — минимизировать доступ, остановиться и уведомить владельца.",
+      "type": "diagnosis",
+      "difficulty": 2,
+      "tags": [
+        "vuln-pentest-report",
+        "stop-condition",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-pentest-report-q8",
+      "q": "Почему third-party SaaS требует отдельной проверки scope?",
+      "a": [
+        "Потому что SaaS не может содержать уязвимостей",
+        "Разрешение владельца tenant не обязательно даёт право тестировать инфраструктуру провайдера",
+        "Потому что все SaaS находятся вне сети",
+        "Потому что TLS исключает риск"
+      ],
+      "correct": 1,
+      "why": "Полномочия на тестирование инфраструктуры провайдера зависят от договора и разрешений; владение tenant не означает право сканировать платформу.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "vuln-pentest-report",
+        "third-party",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-pentest-report-q9",
+      "q": "Что должно быть указано в разделе Limitations отчёта?",
+      "a": [
+        "Только имя тестировщика",
+        "Непроверенные активы, ограничения доступа, исключённые методы и влияние этих ограничений на выводы",
+        "Секреты тестовых учётных записей",
+        "Только список найденных CVE"
+      ],
+      "correct": 1,
+      "why": "Ограничения показывают, какие выводы нельзя делать из-за неполного охвата или ограниченных методов.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "vuln-pentest-report",
+        "limitations",
+        "stage2-vulnerability"
+      ]
+    },
+    {
+      "id": "vuln-pentest-report-q10",
+      "q": "Почему retest должен повторять исходное условие проверки?",
+      "a": [
+        "Чтобы получить тот же скриншот",
+        "Чтобы установить, устранена ли первопричина, а не только изменился интерфейс или симптом",
+        "Чтобы автоматически снизить CVSS",
+        "Чтобы не проверять соседние роли"
+      ],
+      "correct": 1,
+      "why": "Сопоставимый retest проверяет исходный путь и первопричину на известной версии; иначе нельзя обоснованно заявить о закрытии finding.",
+      "type": "application",
+      "difficulty": 2,
+      "tags": [
+        "vuln-pentest-report",
+        "retest-method",
+        "stage2-vulnerability"
+      ]
+    }
+  ],
+  "dfir-filesystems": [
+    {
+      "id": "dfir-filesystems-q1",
+      "q": "В NTFS у файла изменился путь после переименования. Какой артефакт помогает связать старую и новую запись?",
+      "a": [
+        "Сопоставление MFT reference и sequence number, дополненное USN-событиями rename",
+        "Совпадение имени файла в двух каталогах",
+        "Последнее время доступа без проверки других полей",
+        "Размер файла, который сам по себе идентифицирует запись"
+      ],
+      "correct": 0,
+      "why": "MFT reference вместе с sequence number помогает различать повторное использование записей; USN Journal может подтвердить операции rename, но его полнота зависит от сохранности журнала.",
+      "type": "diagnosis",
+      "difficulty": 3,
+      "tags": [
         "dfir-filesystems",
-        "dfir-fs-01",
-        "fundamentals"
+        "mft",
+        "usn",
+        "rename"
       ]
     },
     {
       "id": "dfir-filesystems-q2",
-      "q": "В учебном сценарии обнаружен признак, связанный с темой «Файловые системы, метаданные и временные шкалы». Какое действие аналитика наиболее обосновано?",
+      "q": "В NTFS обнаружен timestamp, который не согласуется с соседними событиями. Что проверять прежде всего?",
       "a": [
-        "Временные метки интерпретируются с учётом типа поля, timezone, синхронизации часов и источника.",
-        "считать имя файла идентификатором содержимого",
-        "сортировать локальное время без timezone",
-        "делать вывод по одной метке времени"
+        "Тип временного поля, источник, timezone, системные часы и возможные операции копирования/восстановления",
+        "Заменить его временем создания каталога",
+        "Принять время из имени файла как эталон",
+        "Считать timestamp ошибочным и удалить его из timeline"
       ],
       "correct": 0,
-      "why": "Сначала уточни контекст, полномочия и источник наблюдения; затем выбери минимально рискованную проверку и задокументируй результат.",
+      "why": "Временная метка интерпретируется только вместе с семантикой поля и происхождением артефакта; операции копирования и восстановления могут менять отдельные timestamps.",
       "type": "application",
       "difficulty": 3,
       "tags": [
         "dfir-filesystems",
-        "dfir-fs-01",
-        "application"
+        "timestamps",
+        "timeline",
+        "ntfs"
       ]
     },
     {
       "id": "dfir-filesystems-q3",
-      "q": "Почему предложенный защитный подход важен для темы «Файловые системы, метаданные и временные шкалы»?",
+      "q": "Почему Linux ctime нельзя автоматически трактовать как время создания файла?",
       "a": [
-        "Временные метки интерпретируются с учётом типа поля, timezone, синхронизации часов и источника.",
-        "сортировать локальное время без timezone",
-        "делать вывод по одной метке времени",
-        "считать ctime временем создания в Linux"
+        "Потому что ctime отражает изменение метаданных inode, а не универсальное время создания",
+        "Потому что ctime существует только в NTFS",
+        "Потому что ctime всегда хранится в UTC",
+        "Потому что ctime означает время последнего чтения"
       ],
       "correct": 0,
-      "why": "Контроль должен работать на соответствующей границе доверия и проверяться на серверной или системной стороне, а не только визуально.",
-      "type": "reasoning",
-      "difficulty": 2,
-      "tags": [
-        "dfir-filesystems",
-        "dfir-fs-01",
-        "risk"
-      ]
-    },
-    {
-      "id": "dfir-filesystems-q4",
-      "q": "Какой вывод является методологически корректным при анализе ситуации по теме «Файловые системы, метаданные и временные шкалы»?",
-      "a": [
-        "Временные метки интерпретируются с учётом типа поля, timezone, синхронизации часов и источника.",
-        "делать вывод по одной метке времени",
-        "считать ctime временем создания в Linux",
-        "считать имя файла идентификатором содержимого"
-      ],
-      "correct": 0,
-      "why": "Корректный вывод учитывает альтернативы, качество данных, временные метки и пределы наблюдаемости.",
-      "type": "diagnosis",
-      "difficulty": 3,
-      "tags": [
-        "dfir-filesystems",
-        "dfir-fs-01",
-        "validation"
-      ]
-    },
-    {
-      "id": "dfir-filesystems-q5",
-      "q": "Какой контроль следует считать основным для снижения риска в теме «Файловые системы, метаданные и временные шкалы»?",
-      "a": [
-        "Временные метки интерпретируются с учётом типа поля, timezone, синхронизации часов и источника.",
-        "считать ctime временем создания в Linux",
-        "считать имя файла идентификатором содержимого",
-        "сортировать локальное время без timezone"
-      ],
-      "correct": 0,
-      "why": "Мера должна устранять первопричину и сопровождаться проверкой эффективности, а не только изменением статуса задачи.",
-      "type": "application",
-      "difficulty": 2,
-      "tags": [
-        "dfir-filesystems",
-        "dfir-fs-01",
-        "fundamentals"
-      ]
-    },
-    {
-      "id": "dfir-filesystems-q6",
-      "q": "Что необходимо проверить до того, как считать проблему устранённой в теме «Файловые системы, метаданные и временные шкалы»?",
-      "a": [
-        "Временные метки интерпретируются с учётом типа поля, timezone, синхронизации часов и источника.",
-        "считать имя файла идентификатором содержимого",
-        "сортировать локальное время без timezone",
-        "делать вывод по одной метке времени"
-      ],
-      "correct": 0,
-      "why": "После изменения нужна независимая проверка по исходному критерию; отсутствие повторного сигнала не всегда означает исправление.",
-      "type": "reasoning",
-      "difficulty": 3,
-      "tags": [
-        "dfir-filesystems",
-        "dfir-fs-01",
-        "application"
-      ]
-    },
-    {
-      "id": "dfir-filesystems-q7",
-      "q": "Какое утверждение о теме «Файловые системы, метаданные и временные шкалы» наиболее точное?",
-      "a": [
-        "Временные метки интерпретируются с учётом типа поля, timezone, синхронизации часов и источника.",
-        "сортировать локальное время без timezone",
-        "делать вывод по одной метке времени",
-        "считать ctime временем создания в Linux"
-      ],
-      "correct": 0,
-      "why": "Термин и механизм нужно трактовать в рамках стандарта и контекста, а не переносить свойства одного компонента на всю систему.",
+      "why": "В Linux ctime — время последнего изменения состояния метаданных inode. Это не birth time и не время создания в общем смысле.",
       "type": "knowledge",
       "difficulty": 1,
       "tags": [
         "dfir-filesystems",
-        "dfir-fs-01",
-        "risk"
+        "linux",
+        "ctime",
+        "metadata"
       ]
     },
     {
-      "id": "dfir-filesystems-q8",
-      "q": "В отчёте по теме «Файловые системы, метаданные и временные шкалы» чего нельзя утверждать без дополнительных доказательств?",
+      "id": "dfir-filesystems-q4",
+      "q": "В timeline события с двух хостов расходятся на 90 секунд. Как сохранить корректность анализа?",
       "a": [
-        "Временные метки интерпретируются с учётом типа поля, timezone, синхронизации часов и источника.",
-        "делать вывод по одной метке времени",
-        "считать ctime временем создания в Linux",
-        "считать имя файла идентификатором содержимого"
+        "Сохранить исходные значения, оценить NTP/clock drift и документировать поправку с неопределённостью",
+        "Сдвинуть исходные timestamps до совпадения",
+        "Исключить хост с большим расхождением",
+        "Считать время EDR абсолютным без проверки"
       ],
       "correct": 0,
-      "why": "Отчёт отделяет факт от гипотезы и не расширяет заключение за пределы полученных доказательств.",
+      "why": "Корректировка времени должна быть прозрачной и воспроизводимой. Исходные timestamps сохраняют, а поправки и их неопределённость описывают отдельно.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "dfir-filesystems",
+        "clock-drift",
+        "ntp",
+        "timeline"
+      ]
+    },
+    {
+      "id": "dfir-filesystems-q5",
+      "q": "В MFT запись помечена как удалённая, но часть её данных сохранилась. Какой вывод допустим?",
+      "a": [
+        "Запись подтверждает существование файловой записи, но содержимое и обстоятельства удаления требуют отдельной проверки",
+        "Файл точно был открыт пользователем непосредственно перед удалением",
+        "Все данные файла гарантированно восстановимы",
+        "Удаление доказывает злонамеренное действие"
+      ],
+      "correct": 0,
+      "why": "Удалённая запись может сохранять метаданные, но не доказывает открытие, автора или возможность полного восстановления содержимого.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "dfir-filesystems",
+        "mft",
+        "deleted-file",
+        "evidence"
+      ]
+    },
+    {
+      "id": "dfir-filesystems-q6",
+      "q": "USN Journal не содержит ожидаемого события. Что это означает?",
+      "a": [
+        "Нужно проверить диапазон журнала, его обрезку/сброс, фильтрацию и альтернативные артефакты",
+        "Событие обязательно было скрыто злоумышленником",
+        "USN фиксирует абсолютно все операции чтения и записи",
+        "Файл точно не менялся"
+      ],
+      "correct": 0,
+      "why": "Отсутствие записи в ограниченном журнале не является доказательством отсутствия события; сначала оценивают coverage и retention.",
       "type": "diagnosis",
       "difficulty": 3,
       "tags": [
         "dfir-filesystems",
-        "dfir-fs-01",
-        "validation"
+        "usn",
+        "coverage",
+        "retention"
+      ]
+    },
+    {
+      "id": "dfir-filesystems-q7",
+      "q": "Как корректно сопоставить локальное время события и UTC timestamp из облачного журнала?",
+      "a": [
+        "Нормализовать обе временные шкалы, сохранив исходное представление и offset каждого источника",
+        "Отбросить секунды для упрощения",
+        "Сравнить строки как текст",
+        "Привести только локальное время к текущему часовому поясу"
+      ],
+      "correct": 0,
+      "why": "Нормализация к UTC облегчает корреляцию, но исходное значение, offset и источник должны оставаться доступными для проверки.",
+      "type": "application",
+      "difficulty": 2,
+      "tags": [
+        "dfir-filesystems",
+        "utc",
+        "timezone",
+        "correlation"
+      ]
+    },
+    {
+      "id": "dfir-filesystems-q8",
+      "q": "В отчёте указано, что файл был создан в 10:03, но доступен только $STANDARD_INFORMATION timestamp. Как исправить формулировку?",
+      "a": [
+        "Описать наблюдаемое поле и его значение, не приравнивая его к доказанному действию пользователя",
+        "Оставить утверждение: все NTFS timestamps эквивалентны",
+        "Заменить время на timestamp из имени каталога",
+        "Указать точного автора создания по SID владельца"
+      ],
+      "correct": 0,
+      "why": "Метаданные фиксируют состояние файловой системы, но не всегда позволяют установить конкретное действие, субъект или точное время события.",
+      "type": "reasoning",
+      "difficulty": 3,
+      "tags": [
+        "dfir-filesystems",
+        "standard-information",
+        "attribution",
+        "report"
       ]
     },
     {
@@ -11920,12 +11928,12 @@ window.CA_QUESTION_EXPANSION = {
       "id": "dfir-filesystems-q10",
       "q": "Два артефакта показывают время события 09:14 и 07:14. На одном хосте локальный часовой пояс UTC+2, второй источник хранит UTC. Какое действие необходимо выполнить до объединения событий в timeline?",
       "a": [
+        "Игнорировать timezone, если разница ровно два часа.",
         "Нормализовать время к единой шкале, зафиксировать исходное значение и timezone каждого источника, проверить синхронизацию часов и возможный drift.",
         "Считать более раннее локальное время более достоверным.",
-        "Изменить timestamps в исходных артефактах для совпадения.",
-        "Игнорировать timezone, если разница ровно два часа."
+        "Изменить timestamps в исходных артефактах для совпадения."
       ],
-      "correct": 0,
+      "correct": 1,
       "why": "Нормализация времени должна быть обратимой и документированной: сохраняют исходные значения, timezone, сведения о синхронизации и неопределённости часов.",
       "type": "application",
       "difficulty": 2,
@@ -11940,154 +11948,159 @@ window.CA_QUESTION_EXPANSION = {
   "dfir-disk-images": [
     {
       "id": "dfir-disk-images-q1",
-      "q": "Какой принцип наиболее точно описывает ключевую задачу темы «Образы дисков, хеширование и базовый анализ»?",
+      "q": "После acquisition SHA-256 исходного носителя и образа совпал. Что именно подтверждает это совпадение?",
       "a": [
-        "SHA-256 помогает проверить неизменность байтов, но не доказывает полноту или корректность получения образа.",
-        "работать с оригиналом вместо копии",
-        "не документировать инструмент и ошибки",
-        "приравнивать копирование файла к полному образу"
+        "Что байты сравниваемых потоков совпадают, но не обязательно что acquisition охватил все требуемые области носителя",
+        "Что образ содержит все физические сектора без исключений",
+        "Что инструмент acquisition не имел ошибок",
+        "Что на носителе не было скрытых или повреждённых областей"
       ],
       "correct": 0,
-      "why": "SHA-256 помогает проверить неизменность байтов, но не доказывает полноту или корректность получения образа.",
+      "why": "Совпадение хешей подтверждает целостность сравниваемых данных, но не полноту выбранного метода acquisition и не отсутствие пропусков.",
       "type": "knowledge",
-      "difficulty": 1,
+      "difficulty": 2,
       "tags": [
         "dfir-disk-images",
-        "dfir-image-01",
-        "fundamentals"
+        "sha256",
+        "integrity",
+        "acquisition"
       ]
     },
     {
       "id": "dfir-disk-images-q2",
-      "q": "В учебном сценарии обнаружен признак, связанный с темой «Образы дисков, хеширование и базовый анализ». Какое действие аналитика наиболее обосновано?",
+      "q": "Инструмент сообщает о нечитаемых секторах. Как оформить результат?",
       "a": [
-        "SHA-256 помогает проверить неизменность байтов, но не доказывает полноту или корректность получения образа.",
-        "не документировать инструмент и ошибки",
-        "приравнивать копирование файла к полному образу",
-        "считать хеш доказательством полноты acquisition"
+        "Зафиксировать диапазоны/количество ошибок, параметры инструмента и карту acquisition; оценить влияние на анализ",
+        "Удалить сообщение об ошибке из журнала",
+        "Заполнить пропуски нулями и назвать образ полным",
+        "Повторять чтение бесконечно, пока ошибок не останется"
       ],
       "correct": 0,
-      "why": "Сначала уточни контекст, полномочия и источник наблюдения; затем выбери минимально рискованную проверку и задокументируй результат.",
+      "why": "Ошибки чтения — часть доказательной истории. Их документируют вместе с инструментом, настройками и ограничениями полученного образа.",
       "type": "application",
       "difficulty": 3,
       "tags": [
         "dfir-disk-images",
-        "dfir-image-01",
-        "application"
+        "bad-sectors",
+        "acquisition-log",
+        "provenance"
       ]
     },
     {
       "id": "dfir-disk-images-q3",
-      "q": "Почему предложенный защитный подход важен для темы «Образы дисков, хеширование и базовый анализ»?",
+      "q": "Почему анализ обычно проводят на проверенной рабочей копии, а не на единственном мастер-образе?",
       "a": [
-        "SHA-256 помогает проверить неизменность байтов, но не доказывает полноту или корректность получения образа.",
-        "приравнивать копирование файла к полному образу",
-        "считать хеш доказательством полноты acquisition",
-        "работать с оригиналом вместо копии"
+        "Чтобы сохранить мастер-образ неизменным и иметь возможность повторить анализ с контролем хешей",
+        "Чтобы не фиксировать цепочку хранения",
+        "Потому что хеширование не работает на мастер-образах",
+        "Потому что копия всегда точнее оригинала"
       ],
       "correct": 0,
-      "why": "Контроль должен работать на соответствующей границе доверия и проверяться на серверной или системной стороне, а не только визуально.",
+      "why": "Мастер-образ сохраняют как неизменяемый источник; рабочие копии позволяют анализировать данные, сохраняя проверяемость происхождения.",
       "type": "reasoning",
       "difficulty": 2,
       "tags": [
         "dfir-disk-images",
-        "dfir-image-01",
-        "risk"
+        "working-copy",
+        "chain-of-custody",
+        "hash"
       ]
     },
     {
       "id": "dfir-disk-images-q4",
-      "q": "Какой вывод является методологически корректным при анализе ситуации по теме «Образы дисков, хеширование и базовый анализ»?",
+      "q": "Образ получен в формате, который поддерживает sparse regions. Как избежать неверного вывода о размере?",
       "a": [
-        "SHA-256 помогает проверить неизменность байтов, но не доказывает полноту или корректность получения образа.",
-        "считать хеш доказательством полноты acquisition",
-        "работать с оригиналом вместо копии",
-        "не документировать инструмент и ошибки"
+        "Проверить логический размер, карту диапазонов и особенности контейнера, а не только занимаемое место",
+        "Сравнить только размер файла-контейнера",
+        "Считать выделенный на диске размер равным логическому размеру носителя",
+        "Игнорировать metadata формата образа"
       ],
       "correct": 0,
-      "why": "Корректный вывод учитывает альтернативы, качество данных, временные метки и пределы наблюдаемости.",
-      "type": "diagnosis",
-      "difficulty": 3,
-      "tags": [
-        "dfir-disk-images",
-        "dfir-image-01",
-        "validation"
-      ]
-    },
-    {
-      "id": "dfir-disk-images-q5",
-      "q": "Какой контроль следует считать основным для снижения риска в теме «Образы дисков, хеширование и базовый анализ»?",
-      "a": [
-        "SHA-256 помогает проверить неизменность байтов, но не доказывает полноту или корректность получения образа.",
-        "работать с оригиналом вместо копии",
-        "не документировать инструмент и ошибки",
-        "приравнивать копирование файла к полному образу"
-      ],
-      "correct": 0,
-      "why": "Мера должна устранять первопричину и сопровождаться проверкой эффективности, а не только изменением статуса задачи.",
+      "why": "Sparse image может занимать меньше места, чем логический объём представляемого носителя; для анализа важны metadata формата и карта диапазонов.",
       "type": "application",
       "difficulty": 2,
       "tags": [
         "dfir-disk-images",
-        "dfir-image-01",
-        "fundamentals"
+        "sparse-image",
+        "logical-size",
+        "format"
       ]
     },
     {
-      "id": "dfir-disk-images-q6",
-      "q": "Что необходимо проверить до того, как считать проблему устранённой в теме «Образы дисков, хеширование и базовый анализ»?",
+      "id": "dfir-disk-images-q5",
+      "q": "В цепочке хранения отсутствует запись о передаче образа между двумя аналитиками. Какой риск возникает?",
       "a": [
-        "SHA-256 помогает проверить неизменность байтов, но не доказывает полноту или корректность получения образа.",
-        "не документировать инструмент и ошибки",
-        "приравнивать копирование файла к полному образу",
-        "считать хеш доказательством полноты acquisition"
+        "Невозможно подтвердить непрерывность custody и контроль доступа в этот период",
+        "Хеш образа автоматически становится недействительным",
+        "Содержимое образа обязательно изменилось",
+        "Все последующие выводы автоматически ложны"
       ],
       "correct": 0,
-      "why": "После изменения нужна независимая проверка по исходному критерию; отсутствие повторного сигнала не всегда означает исправление.",
-      "type": "reasoning",
-      "difficulty": 3,
-      "tags": [
-        "dfir-disk-images",
-        "dfir-image-01",
-        "application"
-      ]
-    },
-    {
-      "id": "dfir-disk-images-q7",
-      "q": "Какое утверждение о теме «Образы дисков, хеширование и базовый анализ» наиболее точное?",
-      "a": [
-        "SHA-256 помогает проверить неизменность байтов, но не доказывает полноту или корректность получения образа.",
-        "приравнивать копирование файла к полному образу",
-        "считать хеш доказательством полноты acquisition",
-        "работать с оригиналом вместо копии"
-      ],
-      "correct": 0,
-      "why": "Термин и механизм нужно трактовать в рамках стандарта и контекста, а не переносить свойства одного компонента на всю систему.",
-      "type": "knowledge",
-      "difficulty": 1,
-      "tags": [
-        "dfir-disk-images",
-        "dfir-image-01",
-        "risk"
-      ]
-    },
-    {
-      "id": "dfir-disk-images-q8",
-      "q": "В отчёте по теме «Образы дисков, хеширование и базовый анализ» чего нельзя утверждать без дополнительных доказательств?",
-      "a": [
-        "SHA-256 помогает проверить неизменность байтов, но не доказывает полноту или корректность получения образа.",
-        "считать хеш доказательством полноты acquisition",
-        "работать с оригиналом вместо копии",
-        "не документировать инструмент и ошибки"
-      ],
-      "correct": 0,
-      "why": "Отчёт отделяет факт от гипотезы и не расширяет заключение за пределы полученных доказательств.",
+      "why": "Хеш помогает выявлять изменения содержимого, но не заменяет документирование владения, доступа и передачи доказательства.",
       "type": "diagnosis",
       "difficulty": 3,
       "tags": [
         "dfir-disk-images",
-        "dfir-image-01",
-        "validation"
+        "chain-of-custody",
+        "evidence-handling"
+      ]
+    },
+    {
+      "id": "dfir-disk-images-q6",
+      "q": "При повторном хешировании рабочего образа значение изменилось. Какой следующий шаг наиболее обоснован?",
+      "a": [
+        "Сохранить оба значения, прекратить работу с копией и выяснить причину изменения по журналам и процедуре",
+        "Перезаписать исходный хеш новым",
+        "Удалить копию без документирования",
+        "Продолжить анализ и не упоминать изменение"
+      ],
+      "correct": 0,
+      "why": "Изменение хеша требует расследования: проверяют операции, носитель, инструмент и журналы. Исходные значения нельзя подменять.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "dfir-disk-images",
+        "hash-mismatch",
+        "integrity"
+      ]
+    },
+    {
+      "id": "dfir-disk-images-q7",
+      "q": "Почему acquisition log важен даже при успешном завершении imaging tool?",
+      "a": [
+        "Он показывает параметры, предупреждения, ошибки и ход получения, необходимые для оценки полноты и воспроизводимости",
+        "Он заменяет сам образ",
+        "Он нужен только для расчёта стоимости хранения",
+        "Он доказывает личность автора каждого файла"
+      ],
+      "correct": 0,
+      "why": "Статус success не раскрывает всех ограничений. Журнал позволяет оценить параметры получения и потенциальные пропуски.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "dfir-disk-images",
+        "acquisition-log",
+        "reproducibility"
+      ]
+    },
+    {
+      "id": "dfir-disk-images-q8",
+      "q": "Эксперт получил только логический экспорт папки, но в отчёте назвал его forensic disk image. Что неверно?",
+      "a": [
+        "Экспорт выбранных файлов не эквивалентен посекторному образу и не охватывает автоматически unallocated space",
+        "Логический экспорт всегда включает незанятое пространство",
+        "Любой ZIP-файл является образом диска",
+        "Хеш ZIP подтверждает полный физический acquisition"
+      ],
+      "correct": 0,
+      "why": "Тип acquisition нужно называть точно: file-level/логический экспорт и физический образ имеют разный охват и доказательные ограничения.",
+      "type": "knowledge",
+      "difficulty": 2,
+      "tags": [
+        "dfir-disk-images",
+        "logical-acquisition",
+        "disk-image",
+        "unallocated-space"
       ]
     },
     {
@@ -12114,12 +12127,12 @@ window.CA_QUESTION_EXPANSION = {
       "id": "dfir-disk-images-q10",
       "q": "При создании образа носителя инструмент сообщил о нескольких нечитаемых секторах, но завершил работу и вычислил хеш файла образа. Как следует оформить результат?",
       "a": [
+        "Считать образ бесполезным и удалить его без сохранения журнала.",
         "Сохранить журнал ошибок и карту пропусков, описать метод и ограничения acquisition, не заявлять о полном образе без оговорок.",
         "Удалить сообщения об ошибках, поскольку хеш образа успешно вычислен.",
-        "Повторно заполнить нечитаемые области нулями и представить результат как точную копию оригинала.",
-        "Считать образ бесполезным и удалить его без сохранения журнала."
+        "Повторно заполнить нечитаемые области нулями и представить результат как точную копию оригинала."
       ],
-      "correct": 0,
+      "correct": 1,
       "why": "Хеш подтверждает неизменность полученного файла, но не устраняет пропуски чтения. Отчёт должен раскрывать ошибки, охват, инструмент, параметры и ограничения.",
       "type": "application",
       "difficulty": 3,
@@ -12134,154 +12147,161 @@ window.CA_QUESTION_EXPANSION = {
   "dfir-memory-network": [
     {
       "id": "dfir-memory-network-q1",
-      "q": "Какой принцип наиболее точно описывает ключевую задачу темы «Артефакты памяти и сетевые следы»?",
+      "q": "В памяти обнаружен процесс с подозрительным именем и открытым TCP-соединением. Что требуется для обоснованной гипотезы?",
       "a": [
-        "Артефакты процессов и сети нужно сопоставлять с контекстом, временем и независимыми источниками.",
-        "самостоятельно выключить хост без полномочий",
-        "игнорировать влияние сбора на систему",
-        "считать имя процесса доказательством вредоносности"
+        "Связать PID с process metadata, временем запуска, socket/endpoint и независимой телеметрией",
+        "Считать имя процесса достаточным доказательством malware",
+        "Сразу завершить процесс и удалить его файл",
+        "Приписать соединение последнему вошедшему пользователю"
       ],
       "correct": 0,
-      "why": "Артефакты процессов и сети нужно сопоставлять с контекстом, временем и независимыми источниками.",
-      "type": "knowledge",
-      "difficulty": 1,
+      "why": "Имя процесса само по себе слабый индикатор. Корреляция PID, времени, сетевого endpoint и независимых источников укрепляет гипотезу.",
+      "type": "diagnosis",
+      "difficulty": 3,
       "tags": [
         "dfir-memory-network",
-        "dfir-artifact-01",
-        "fundamentals"
+        "memory",
+        "process",
+        "socket-correlation"
       ]
     },
     {
       "id": "dfir-memory-network-q2",
-      "q": "В учебном сценарии обнаружен признак, связанный с темой «Артефакты памяти и сетевые следы». Какое действие аналитика наиболее обосновано?",
+      "q": "Почему сбор volatile memory требует приоритета по времени?",
       "a": [
-        "Артефакты процессов и сети нужно сопоставлять с контекстом, временем и независимыми источниками.",
-        "игнорировать влияние сбора на систему",
-        "считать имя процесса доказательством вредоносности",
-        "считать соединение доказательством эксфильтрации"
+        "Потому что выключение или перезагрузка уничтожает значительную часть volatile state",
+        "Потому что дамп памяти автоматически включает все дисковые файлы",
+        "Потому что сетевые соединения не меняются во времени",
+        "Потому что RAM хранится после выключения без изменений"
       ],
       "correct": 0,
-      "why": "Сначала уточни контекст, полномочия и источник наблюдения; затем выбери минимально рискованную проверку и задокументируй результат.",
-      "type": "application",
-      "difficulty": 3,
-      "tags": [
-        "dfir-memory-network",
-        "dfir-artifact-01",
-        "application"
-      ]
-    },
-    {
-      "id": "dfir-memory-network-q3",
-      "q": "Почему предложенный защитный подход важен для темы «Артефакты памяти и сетевые следы»?",
-      "a": [
-        "Артефакты процессов и сети нужно сопоставлять с контекстом, временем и независимыми источниками.",
-        "считать имя процесса доказательством вредоносности",
-        "считать соединение доказательством эксфильтрации",
-        "самостоятельно выключить хост без полномочий"
-      ],
-      "correct": 0,
-      "why": "Контроль должен работать на соответствующей границе доверия и проверяться на серверной или системной стороне, а не только визуально.",
-      "type": "reasoning",
-      "difficulty": 2,
-      "tags": [
-        "dfir-memory-network",
-        "dfir-artifact-01",
-        "risk"
-      ]
-    },
-    {
-      "id": "dfir-memory-network-q4",
-      "q": "Какой вывод является методологически корректным при анализе ситуации по теме «Артефакты памяти и сетевые следы»?",
-      "a": [
-        "Артефакты процессов и сети нужно сопоставлять с контекстом, временем и независимыми источниками.",
-        "считать соединение доказательством эксфильтрации",
-        "самостоятельно выключить хост без полномочий",
-        "игнорировать влияние сбора на систему"
-      ],
-      "correct": 0,
-      "why": "Корректный вывод учитывает альтернативы, качество данных, временные метки и пределы наблюдаемости.",
-      "type": "diagnosis",
-      "difficulty": 3,
-      "tags": [
-        "dfir-memory-network",
-        "dfir-artifact-01",
-        "validation"
-      ]
-    },
-    {
-      "id": "dfir-memory-network-q5",
-      "q": "Какой контроль следует считать основным для снижения риска в теме «Артефакты памяти и сетевые следы»?",
-      "a": [
-        "Артефакты процессов и сети нужно сопоставлять с контекстом, временем и независимыми источниками.",
-        "самостоятельно выключить хост без полномочий",
-        "игнорировать влияние сбора на систему",
-        "считать имя процесса доказательством вредоносности"
-      ],
-      "correct": 0,
-      "why": "Мера должна устранять первопричину и сопровождаться проверкой эффективности, а не только изменением статуса задачи.",
-      "type": "application",
-      "difficulty": 2,
-      "tags": [
-        "dfir-memory-network",
-        "dfir-artifact-01",
-        "fundamentals"
-      ]
-    },
-    {
-      "id": "dfir-memory-network-q6",
-      "q": "Что необходимо проверить до того, как считать проблему устранённой в теме «Артефакты памяти и сетевые следы»?",
-      "a": [
-        "Артефакты процессов и сети нужно сопоставлять с контекстом, временем и независимыми источниками.",
-        "игнорировать влияние сбора на систему",
-        "считать имя процесса доказательством вредоносности",
-        "считать соединение доказательством эксфильтрации"
-      ],
-      "correct": 0,
-      "why": "После изменения нужна независимая проверка по исходному критерию; отсутствие повторного сигнала не всегда означает исправление.",
-      "type": "reasoning",
-      "difficulty": 3,
-      "tags": [
-        "dfir-memory-network",
-        "dfir-artifact-01",
-        "application"
-      ]
-    },
-    {
-      "id": "dfir-memory-network-q7",
-      "q": "Какое утверждение о теме «Артефакты памяти и сетевые следы» наиболее точное?",
-      "a": [
-        "Артефакты процессов и сети нужно сопоставлять с контекстом, временем и независимыми источниками.",
-        "считать имя процесса доказательством вредоносности",
-        "считать соединение доказательством эксфильтрации",
-        "самостоятельно выключить хост без полномочий"
-      ],
-      "correct": 0,
-      "why": "Термин и механизм нужно трактовать в рамках стандарта и контекста, а не переносить свойства одного компонента на всю систему.",
+      "why": "Оперативная память и активное состояние процессов/соединений изменчивы; их сбор планируют с учётом риска потери и воздействия процедуры.",
       "type": "knowledge",
       "difficulty": 1,
       "tags": [
         "dfir-memory-network",
-        "dfir-artifact-01",
-        "risk"
+        "volatile-memory",
+        "acquisition"
+      ]
+    },
+    {
+      "id": "dfir-memory-network-q3",
+      "q": "В memory image найден IP-адрес, но неизвестно, принадлежит ли он активному соединению. Как проверить контекст?",
+      "a": [
+        "Считать адрес доказательством успешной передачи данных",
+        "Удалить адрес как случайный шум",
+        "Считать любой IP из памяти удалённым C2",
+        "Сопоставить строки с socket structures, PID, сетевыми таблицами и временными данными"
+      ],
+      "correct": 0,
+      "why": "Строка IP может быть остатком или конфигурацией. Для вывода о соединении нужны структурированные артефакты и корреляция.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "dfir-memory-network",
+        "memory",
+        "network",
+        "ip-address"
+      ]
+    },
+    {
+      "id": "dfir-memory-network-q4",
+      "q": "Два процесса использовали один и тот же удалённый IP в разные периоды. Как избежать ошибочной атрибуции?",
+      "a": [
+        "Сопоставить PID, локальный порт, временной интервал, socket state и источник телеметрии",
+        "Объединить события в одно соединение",
+        "Приписать оба соединения процессу с более высоким PID",
+        "Считать IP уникальным идентификатором процесса"
+      ],
+      "correct": 0,
+      "why": "IP-адрес не уникален для процесса или сессии. Корреляция требует набора атрибутов и временного контекста.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "dfir-memory-network",
+        "pid",
+        "socket",
+        "timeline"
+      ]
+    },
+    {
+      "id": "dfir-memory-network-q5",
+      "q": "При live response сборе памяти агент создаёт новые процессы и сетевые обращения. Как учесть это?",
+      "a": [
+        "Документировать инструмент и время запуска, оценить footprint и отделить артефакты сбора от исходного состояния",
+        "Игнорировать все новые процессы",
+        "Считать все новые события частью атаки",
+        "Отключить аудит до сбора"
+      ],
+      "correct": 0,
+      "why": "Live acquisition изменяет исследуемую систему. Метод, время и ожидаемые побочные эффекты фиксируют для корректной интерпретации.",
+      "type": "reasoning",
+      "difficulty": 3,
+      "tags": [
+        "dfir-memory-network",
+        "live-response",
+        "contamination",
+        "provenance"
+      ]
+    },
+    {
+      "id": "dfir-memory-network-q6",
+      "q": "Снимок памяти получен спустя час после сетевого алерта. Как сформулировать ограничение?",
+      "a": [
+        "Он отражает состояние на момент сбора; краткоживущие процессы и соединения могли исчезнуть или измениться",
+        "Время сбора не влияет на volatile evidence",
+        "Он позволяет восстановить все завершённые соединения",
+        "Он гарантированно отражает состояние на момент алерта"
+      ],
+      "correct": 0,
+      "why": "Memory image — временной снимок. Нельзя автоматически переносить его состояние на более ранний момент без дополнительных источников.",
+      "type": "diagnosis",
+      "difficulty": 2,
+      "tags": [
+        "dfir-memory-network",
+        "memory",
+        "time-gap",
+        "limitations"
+      ]
+    },
+    {
+      "id": "dfir-memory-network-q7",
+      "q": "В сетевой телеметрии виден outbound connection, а в памяти — процесс с тем же PID, но timestamps различаются. Что сделать?",
+      "a": [
+        "Проверить PID reuse, boot/session context, clock offset и временные границы источников",
+        "Изменить timestamps в исходных данных",
+        "Считать совпадение PID достаточным",
+        "Игнорировать timezone и boot session"
+      ],
+      "correct": 0,
+      "why": "PID может повторно использоваться, а часы источников расходиться. Требуется сверить boot context и временные характеристики.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "dfir-memory-network",
+        "pid-reuse",
+        "clock-offset",
+        "correlation"
       ]
     },
     {
       "id": "dfir-memory-network-q8",
-      "q": "В отчёте по теме «Артефакты памяти и сетевые следы» чего нельзя утверждать без дополнительных доказательств?",
+      "q": "Какой вывод допустим, если в памяти найдены credentials-like strings, но нет подтверждения их использования?",
       "a": [
-        "Артефакты процессов и сети нужно сопоставлять с контекстом, временем и независимыми источниками.",
-        "считать соединение доказательством эксфильтрации",
-        "самостоятельно выключить хост без полномочий",
-        "игнорировать влияние сбора на систему"
+        "В памяти присутствуют строки, похожие на секреты; их происхождение и фактическое использование не установлены",
+        "Учётные данные точно были украдены",
+        "Злоумышленник успешно аутентифицировался",
+        "Пользователь передал пароль атакующему"
       ],
       "correct": 0,
-      "why": "Отчёт отделяет факт от гипотезы и не расширяет заключение за пределы полученных доказательств.",
-      "type": "diagnosis",
+      "why": "Наличие строки не доказывает действительность секрета, его эксфильтрацию или использование. Отчёт должен отделять наблюдение от гипотезы.",
+      "type": "reasoning",
       "difficulty": 3,
       "tags": [
         "dfir-memory-network",
-        "dfir-artifact-01",
-        "validation"
+        "credentials",
+        "memory",
+        "attribution"
       ]
     },
     {
@@ -12308,12 +12328,12 @@ window.CA_QUESTION_EXPANSION = {
       "id": "dfir-memory-network-q10",
       "q": "Нужно получить volatile memory с потенциально скомпрометированного хоста. Какой принцип сбора следует применить?",
       "a": [
+        "Отключить питание до сбора, чтобы сохранить оперативную память.",
         "Действовать по утверждённому плану и полномочиям, зафиксировать время и инструмент, минимизировать изменения системы и документировать порядок и влияние сбора.",
         "Сначала перезагрузить хост, чтобы очистить нестабильные процессы.",
-        "Запустить произвольный инструмент без записи его версии и параметров.",
-        "Отключить питание до сбора, чтобы сохранить оперативную память."
+        "Запустить произвольный инструмент без записи его версии и параметров."
       ],
-      "correct": 0,
+      "correct": 1,
       "why": "Сбор volatile data требует подготовки, полномочий, минимизации воздействия и документирования. Отключение питания или перезагрузка уничтожают содержимое RAM.",
       "type": "application",
       "difficulty": 3,
@@ -12328,154 +12348,162 @@ window.CA_QUESTION_EXPANSION = {
   "dfir-analysis-report": [
     {
       "id": "dfir-analysis-report-q1",
-      "q": "Какой принцип наиболее точно описывает ключевую задачу темы «Анализ артефактов и форензический вывод»?",
+      "q": "В отчёте нужно описать запуск процесса, подтверждённый Sysmon и EDR. Как лучше оформить evidence?",
       "a": [
-        "Вывод должен разделять подтверждённые факты, обоснованные интерпретации, гипотезы и неизвестное.",
-        "не указывать источник и ограничения",
-        "выдавать гипотезу за факт",
-        "игнорировать альтернативные объяснения"
+        "Указать источники, идентификаторы событий, временные значения, хост и ограничения корреляции",
+        "Написать только «процесс запущен» без ссылок на артефакты",
+        "Скрыть расхождения timestamp ради краткости",
+        "Считать два источника независимыми без проверки их происхождения"
       ],
       "correct": 0,
-      "why": "Вывод должен разделять подтверждённые факты, обоснованные интерпретации, гипотезы и неизвестное.",
-      "type": "knowledge",
-      "difficulty": 1,
+      "why": "Проверяемое утверждение должно быть связано с конкретными артефактами и условиями получения; независимость источников нельзя предполагать автоматически.",
+      "type": "application",
+      "difficulty": 2,
       "tags": [
         "dfir-analysis-report",
-        "dfir-analysis-01",
-        "fundamentals"
+        "evidence",
+        "provenance",
+        "report"
       ]
     },
     {
       "id": "dfir-analysis-report-q2",
-      "q": "В учебном сценарии обнаружен признак, связанный с темой «Анализ артефактов и форензический вывод». Какое действие аналитика наиболее обосновано?",
+      "q": "Как корректно описать гипотезу, если один артефакт допускает два объяснения?",
       "a": [
-        "Вывод должен разделять подтверждённые факты, обоснованные интерпретации, гипотезы и неизвестное.",
-        "выдавать гипотезу за факт",
-        "игнорировать альтернативные объяснения",
-        "считать отсутствие лога доказательством отсутствия события"
+        "Указать обе альтернативы, оценить подтверждающие/опровергающие данные и уровень уверенности",
+        "Удалить неоднозначный артефакт",
+        "Представить наиболее вероятную версию как установленный факт",
+        "Выбрать наиболее драматичное объяснение"
       ],
       "correct": 0,
-      "why": "Сначала уточни контекст, полномочия и источник наблюдения; затем выбери минимально рискованную проверку и задокументируй результат.",
-      "type": "application",
+      "why": "Сильный отчёт явно показывает альтернативные гипотезы и основания, по которым одна из них получает больший или меньший вес.",
+      "type": "reasoning",
       "difficulty": 3,
       "tags": [
         "dfir-analysis-report",
-        "dfir-analysis-01",
-        "application"
+        "hypothesis",
+        "alternatives",
+        "confidence"
       ]
     },
     {
       "id": "dfir-analysis-report-q3",
-      "q": "Почему предложенный защитный подход важен для темы «Анализ артефактов и форензический вывод»?",
+      "q": "В отчёте есть вывод «пользователь X выполнил команду», но журнал показывает только использование его учётной записи. Что не хватает?",
       "a": [
-        "Вывод должен разделять подтверждённые факты, обоснованные интерпретации, гипотезы и неизвестное.",
-        "игнорировать альтернативные объяснения",
-        "считать отсутствие лога доказательством отсутствия события",
-        "не указывать источник и ограничения"
+        "Доказательств, связывающих сессию с конкретным субъектом: logon context, session, MFA/endpoint context и альтернативы",
+        "Подтверждения того, что команда существует",
+        "Ничего: имя учётной записи равно физическому лицу",
+        "Только IP-адрес компьютера"
       ],
       "correct": 0,
-      "why": "Контроль должен работать на соответствующей границе доверия и проверяться на серверной или системной стороне, а не только визуально.",
-      "type": "reasoning",
-      "difficulty": 2,
+      "why": "Учётная запись не тождественна человеку. Для персональной атрибуции нужен контекст сессии и рассмотрение альтернатив, например shared credentials или unattended session.",
+      "type": "diagnosis",
+      "difficulty": 3,
       "tags": [
         "dfir-analysis-report",
-        "dfir-analysis-01",
-        "risk"
+        "attribution",
+        "identity",
+        "session"
       ]
     },
     {
       "id": "dfir-analysis-report-q4",
-      "q": "Какой вывод является методологически корректным при анализе ситуации по теме «Анализ артефактов и форензический вывод»?",
+      "q": "EDR и Windows Security log показывают разные времена одного события. Как это отразить?",
       "a": [
-        "Вывод должен разделять подтверждённые факты, обоснованные интерпретации, гипотезы и неизвестное.",
-        "считать отсутствие лога доказательством отсутствия события",
-        "не указывать источник и ограничения",
-        "выдавать гипотезу за факт"
+        "Сохранить оба значения и объяснить timezone, clock offset, ingest delay и точность источников",
+        "Исправить один журнал вручную",
+        "Оставить только более удобный timestamp",
+        "Считать более точным источник с красивым интерфейсом"
       ],
       "correct": 0,
-      "why": "Корректный вывод учитывает альтернативы, качество данных, временные метки и пределы наблюдаемости.",
-      "type": "diagnosis",
+      "why": "Различия времени могут возникать из-за timezone, задержки доставки и рассинхронизации. Исходные значения и метод корреляции нужно сохранять.",
+      "type": "application",
       "difficulty": 3,
       "tags": [
         "dfir-analysis-report",
-        "dfir-analysis-01",
-        "validation"
+        "timeline",
+        "edr",
+        "windows-events"
       ]
     },
     {
       "id": "dfir-analysis-report-q5",
-      "q": "Какой контроль следует считать основным для снижения риска в теме «Анализ артефактов и форензический вывод»?",
+      "q": "Как отделить факт от интерпретации в разделе Findings?",
       "a": [
-        "Вывод должен разделять подтверждённые факты, обоснованные интерпретации, гипотезы и неизвестное.",
-        "не указывать источник и ограничения",
-        "выдавать гипотезу за факт",
-        "игнорировать альтернативные объяснения"
+        "Факт описывает непосредственно наблюдаемый артефакт; интерпретация объясняет его значение и должна ссылаться на основания",
+        "Факт — это самая вероятная версия аналитика",
+        "Интерпретация не требует ссылок на данные",
+        "Любой алерт является подтверждённым фактом атаки"
       ],
       "correct": 0,
-      "why": "Мера должна устранять первопричину и сопровождаться проверкой эффективности, а не только изменением статуса задачи.",
-      "type": "application",
-      "difficulty": 2,
-      "tags": [
-        "dfir-analysis-report",
-        "dfir-analysis-01",
-        "fundamentals"
-      ]
-    },
-    {
-      "id": "dfir-analysis-report-q6",
-      "q": "Что необходимо проверить до того, как считать проблему устранённой в теме «Анализ артефактов и форензический вывод»?",
-      "a": [
-        "Вывод должен разделять подтверждённые факты, обоснованные интерпретации, гипотезы и неизвестное.",
-        "выдавать гипотезу за факт",
-        "игнорировать альтернативные объяснения",
-        "считать отсутствие лога доказательством отсутствия события"
-      ],
-      "correct": 0,
-      "why": "После изменения нужна независимая проверка по исходному критерию; отсутствие повторного сигнала не всегда означает исправление.",
-      "type": "reasoning",
-      "difficulty": 3,
-      "tags": [
-        "dfir-analysis-report",
-        "dfir-analysis-01",
-        "application"
-      ]
-    },
-    {
-      "id": "dfir-analysis-report-q7",
-      "q": "Какое утверждение о теме «Анализ артефактов и форензический вывод» наиболее точное?",
-      "a": [
-        "Вывод должен разделять подтверждённые факты, обоснованные интерпретации, гипотезы и неизвестное.",
-        "игнорировать альтернативные объяснения",
-        "считать отсутствие лога доказательством отсутствия события",
-        "не указывать источник и ограничения"
-      ],
-      "correct": 0,
-      "why": "Термин и механизм нужно трактовать в рамках стандарта и контекста, а не переносить свойства одного компонента на всю систему.",
+      "why": "Разделение наблюдений и объяснений делает вывод проверяемым и позволяет пересмотреть интерпретацию при появлении новых данных.",
       "type": "knowledge",
       "difficulty": 1,
       "tags": [
         "dfir-analysis-report",
-        "dfir-analysis-01",
-        "risk"
+        "findings",
+        "fact",
+        "interpretation"
+      ]
+    },
+    {
+      "id": "dfir-analysis-report-q6",
+      "q": "В доказательной цепочке отсутствует хеш одного экспортированного файла. Как правильно поступить?",
+      "a": [
+        "Отметить пробел, установить доступные provenance сведения и не утверждать ретроспективную целостность",
+        "Удалить файл из отчёта без объяснения",
+        "Скопировать хеш соседнего файла",
+        "Рассчитать хеш сейчас и указать, что он был получен при сборе"
+      ],
+      "correct": 0,
+      "why": "Поздний хеш может подтвердить целостность с момента его расчёта, но не доказывает неизменность до этого момента.",
+      "type": "reasoning",
+      "difficulty": 3,
+      "tags": [
+        "dfir-analysis-report",
+        "chain-of-custody",
+        "hash",
+        "provenance"
+      ]
+    },
+    {
+      "id": "dfir-analysis-report-q7",
+      "q": "Когда можно повысить confidence в гипотезе о компрометации?",
+      "a": [
+        "Когда независимые и релевантные артефакты подтверждают ключевые предсказания, а альтернативы проверены",
+        "Когда в отчёте использовано больше технических терминов",
+        "Когда один алерт имеет критический severity",
+        "Когда аналитик согласен с гипотезой"
+      ],
+      "correct": 0,
+      "why": "Уверенность повышают качество и независимость свидетельств, согласованность временной линии и проверка альтернативных объяснений.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "dfir-analysis-report",
+        "confidence",
+        "corroboration",
+        "hypothesis"
       ]
     },
     {
       "id": "dfir-analysis-report-q8",
-      "q": "В отчёте по теме «Анализ артефактов и форензический вывод» чего нельзя утверждать без дополнительных доказательств?",
+      "q": "Что должно быть в разделе Limitations?",
       "a": [
-        "Вывод должен разделять подтверждённые факты, обоснованные интерпретации, гипотезы и неизвестное.",
-        "считать отсутствие лога доказательством отсутствия события",
-        "не указывать источник и ограничения",
-        "выдавать гипотезу за факт"
+        "Конкретные пробелы телеметрии, временные ограничения, неполные источники и последствия для выводов",
+        "Только общая фраза «данные могут быть неполными»",
+        "Список инструментов без описания их влияния",
+        "Только сведения, которые подтверждают гипотезу"
       ],
       "correct": 0,
-      "why": "Отчёт отделяет факт от гипотезы и не расширяет заключение за пределы полученных доказательств.",
-      "type": "diagnosis",
-      "difficulty": 3,
+      "why": "Ограничения должны быть конкретными и объяснять, какие утверждения они ослабляют или делают невозможными.",
+      "type": "application",
+      "difficulty": 2,
       "tags": [
         "dfir-analysis-report",
-        "dfir-analysis-01",
-        "validation"
+        "limitations",
+        "telemetry",
+        "report"
       ]
     },
     {
@@ -12502,12 +12530,12 @@ window.CA_QUESTION_EXPANSION = {
       "id": "dfir-analysis-report-q10",
       "q": "Два независимых источника подтверждают запуск процесса, но не позволяют установить, кто именно инициировал запуск. Как корректно представить результат?",
       "a": [
+        "Исключить факт запуска из отчёта, поскольку инициатор неизвестен.",
         "Отдельно указать подтверждённый факт запуска, перечислить источники и временной диапазон, а атрибуцию пользователя обозначить как неустановленную.",
         "Приписать запуск владельцу учётной записи, активной на хосте в этот день.",
-        "Выбрать наиболее вероятного пользователя и записать это как подтверждённый факт.",
-        "Исключить факт запуска из отчёта, поскольку инициатор неизвестен."
+        "Выбрать наиболее вероятного пользователя и записать это как подтверждённый факт."
       ],
-      "correct": 0,
+      "correct": 1,
       "why": "Форензический вывод должен отделять наблюдаемый факт от атрибуции. Неустановленный субъект не отменяет подтверждённое событие, но ограничивает заключение.",
       "type": "reasoning",
       "difficulty": 2,
