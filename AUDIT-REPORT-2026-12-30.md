@@ -897,3 +897,31 @@ Commits: bcefe61746299b532ee5648b8f4c4790ab3391e8, c3ac92b3e5f930e8649aa08956f60
 ### Ограничения
 
 Проверены общие CI/CD и software supply-chain controls. Реальная защита зависит от конкретных workflow triggers, runner isolation, permissions, signing keys, registry и deployment platform. Production pipeline и его настройки вручную не проверялись.
+
+
+## Пакет 36 — Kubernetes workload security
+
+### Предметная проверка
+
+1. **ServiceAccount и projected tokens.** Разведены ServiceAccount identity и права RBAC. Описаны TokenRequest, audience-bound короткоживущие projected tokens, automount и принцип отключения token mount для workload без необходимости Kubernetes API.
+2. **RBAC.** Различены Role/ClusterRole и RoleBinding/ClusterRoleBinding; отмечены wildcard permissions, secrets access, role binding mutation и impersonation. Эффективные права оцениваются по всем bindings, а не по одному manifest.
+3. **Pod Security и admission.** Добавлены Privileged/Baseline/Restricted, Pod Security Admission enforce/audit/warn, admission webhook validation/mutation, policy exceptions и failure policy. Уточнено, что внешние policy engines не являются обязательным встроенным компонентом каждого кластера.
+4. **NetworkPolicy.** Зафиксирована зависимость от CNI/network plugin, независимость ingress/egress isolation и отсутствие автоматического deny-all при отсутствии policy. Проверка должна включать реальные разрешённые и запрещённые потоки.
+5. **Secrets.** Разведены base64 encoding и encryption; добавлены etcd encryption at rest, RBAC minimization, external secret stores, identity, refresh и rotation.
+6. **Runtime/node boundary.** Добавлены privileged containers, hostPID/hostNetwork/hostIPC, hostPath и runtime socket risks, а также seccomp, capabilities, user namespaces, read-only filesystem и node/runtime patching.
+7. **Audit and detection.** Описаны Metadata/Request/RequestResponse/None audit levels, риск чувствительных request/response bodies, защищённость log sink и detection cases для secrets, RBAC, exec/attach, port-forward и privileged Pods.
+8. **Layered verification.** Добавлен порядок проверки identity, RBAC, admission, CNI enforcement, secrets, runtime и audit telemetry.
+
+### Регрессионные проверки и результат
+
+Добавлены восемь theory accuracy contracts и четыре map contracts. Карта cloud-devsecops обновлена до четырёх последовательных этапов Kubernetes workload protection. При проверке обнаружены и исправлены два вида регрессионных несовпадений: порядок применения map override до рендера и сохранение прежних CI/CD map contract terms. Финальный прогон прошёл.
+
+Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+
+Commits: 6c1c2fd5bde5b76326067b04d9d59edd925670e9, fc87bf296a520d0b51790040886d3942fc67665f, e72e55418e215c69a25d74b584a08dfe0c45b7fa, f8362f26ccde63cb713d3f6f2227c1c4ce04ea17, 6fddc61c67913fdd1bfca40f25547ed1d680dec7, 7d2507367777c3f2f984f07a434c716d5fb8a882.
+
+**Question Bank Quality Gate 52834751088 — PASS.** JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно. Coverage: 100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios. Question bank: 816 questions; 166 manual semantic regression checks; 0 manual semantic regression failures.
+
+### Ограничения
+
+Это предметная проверка общих Kubernetes security patterns, а не аудит конкретного production cluster. Реальное применение NetworkPolicy зависит от CNI; поведение admission, projected tokens, runtime и cloud integrations зависит от версии и конфигурации платформы. Реальные кластеры и workloads не тестировались.
