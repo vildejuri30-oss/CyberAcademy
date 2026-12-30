@@ -344,3 +344,5 @@
 - Углублены интерактивные карты DHCP, ARP, DNS, NAT/PAT, TCP/UDP и HTTP/TLS. Добавлены packet/port fields, DHCP options, ARP EtherType и broadcast MAC, DNS NXDOMAIN/NODATA/TTL/DNSSEC, conntrack и reverse translation, TCP handshake/teardown, TLS ClientHello и certificate SAN validation. Автоматический audit gate проверяет наличие ключевых протокольных деталей.
 
 - Обнаружен и устранён дефект интеграции визуальных карт: прежний renderer искал placeholder, отсутствовавший в фактическом HTML теории. Теперь он заменяет placeholder при наличии или вставляет карту перед закрывающим тегом секции. Аудит использует реальные CA_DEEP_THEORY блоки, а не dummy placeholders; source-level runtime simulation подтверждает 100/100 rendered maps и 400/400 шагов. Проверка реальной браузерной вёрстки/iPhone остаётся отдельной задачей.
+
+- Последний подтверждённый quality gate: PASS — 816 вопросов, 118 semantic checks, 11 assessment-engine checks, 0 failures, 0 near-duplicate prompts. GitHub Pages build/deploy также PASS на commit d9c3d2ae; source-level audit подтвердил 100 rendered maps и 400 шагов. Реальный iPhone runtime по-прежнему не заявляется.
