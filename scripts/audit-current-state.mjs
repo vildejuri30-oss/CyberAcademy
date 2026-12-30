@@ -177,6 +177,31 @@ const renderedVisualMaps = Object.entries(visualSandbox.window.CA_DEEP_THEORY ||
 const visualStepData = renderedVisualMaps.map(([id, html]) => ({ id, steps: [...String(html).matchAll(/data-step-label="([^"]*)" data-step-detail="([^"]*)"/g)].map(match => ({ label: match[1], detail: match[2] })) }));
 const visualStepCounts = visualStepData.map(item => item.steps.length);
 if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
+
+const renderLessonSource = extractFunction(app, "function renderLesson(){");
+const lessonRenderContext = {
+  state: { lesson: "dhcp", quizRun: [], quizIndex: 0, completed: [] },
+  allLessons: () => [{ id: "dhcp", title: "DHCP и выдача адресов", duration: "12 мин", level: "Средний", course: { title: "Computer Networks" }, sections: [["DHCP", "Основы DHCP"]], key: "DORA" }],
+  window: { CA_DEEP_THEORY: visualSandbox.window.CA_DEEP_THEORY },
+  questionBank: { dhcp: questionPools.dhcp },
+  countReviewQuestions: () => 0,
+  countDueQuestions: () => 0,
+  renderMiniTerminal: () => '<section class="mini-terminal-panel">COMMAND WORKBENCH</section>',
+  escapeHtml: value => String(value),
+  view: { innerHTML: "" }
+};
+const renderLessonRuntime = vm.runInNewContext("(" + renderLessonSource + ")", lessonRenderContext, { timeout: 1000 });
+renderLessonRuntime();
+const renderedLessonHtml = lessonRenderContext.view.innerHTML;
+const lessonIntegrationChecks = [
+  ["lesson renders actual curated visual map", renderedLessonHtml.includes("learning-map-curated")],
+  ["lesson renders Mini Terminal", renderedLessonHtml.includes("mini-terminal-panel")],
+  ["lesson renders assessment entry point", renderedLessonHtml.includes("data-action=\"start-quiz\"")],
+  ["lesson renders completion control", renderedLessonHtml.includes("data-action=\"complete\"")]
+];
+const failedLessonIntegrationChecks = lessonIntegrationChecks.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedLessonIntegrationChecks.length) fail("Lesson runtime integration failed: " + failedLessonIntegrationChecks.join(", "));
+
 const visualStepDetails = visualStepData.flatMap(item => item.steps.map(step => ({ lessonId: item.id, label: step.label, detail: step.detail })));
 const visualLabelCounts = new Map();
 const visualDetailCounts = new Map();
@@ -364,6 +389,7 @@ const report = {
   lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, exactDuplicateSectionBodyGroups: duplicateSectionBodies.length, duplicateSectionBodies, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
   assessments: { total: totalQuestions, perLesson: { default: 8, expandedStage2Lessons: 10 }, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons, nearDuplicateQuestionPairs: nearDuplicateQuestionPairs.length, nearDuplicateQuestionPairDetails: nearDuplicateQuestionPairs },
   expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, withoutSummary: theoryWithoutSummary, withoutCodeExample: theoryWithoutCode },
+  lessonRuntimeIntegration: { checks: lessonIntegrationChecks.length, failures: failedLessonIntegrationChecks },
   visualLearning: {
     curatedMaps: visualUnique.size,
     renderedCuratedMaps: renderedVisualMaps.length,
