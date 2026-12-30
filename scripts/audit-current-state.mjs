@@ -400,6 +400,7 @@ const visualMapQualityChecks = [
   ["all 17 branching maps are present and render four decision states", missingDecisionDiagramIds.length === 0 && malformedDecisionDiagramIds.length === 0],
   ["system and security diagrams cover their domain-specific mechanisms: " + JSON.stringify(missingDiagramTerms), systemDiagramContentCoverage],
   ["flow and decision diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /\.learning-decision-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles) && /@media\(max-width:480px\)/.test(styles)],
+  ["learning map controls have visible keyboard focus and forced-colors support", /\.learning-map-curated \.learning-stage:focus-visible/.test(styles) && /\.learning-map-nav button:focus-visible/.test(styles) && /@media\(forced-colors:active\)/.test(styles)],
   ["legacy duplicate visual source is no longer loaded or precached", !indexHtml.includes("visual-learning.js") && !serviceWorker.includes("visual-learning.js")],
   ["every curated map has a subject-specific diagram", visualDiagramData.length === 100 && visualMapsWithoutDiagram.length === 0]
 ];
