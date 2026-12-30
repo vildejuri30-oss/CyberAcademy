@@ -377,6 +377,15 @@ const requiredSocIrWebPracticeIds = ["soc-workflow", "soc-telemetry-logs", "soc-
 const socIrWebPracticeCoverage = requiredSocIrWebPracticeIds.every(id => structuredPractice.has(id));
 const requiredVulnDfirCloudPracticeIds = ["vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-filesystems", "dfir-disk-images", "dfir-memory-network", "dfir-analysis-report", "cloud-shared-responsibility", "cloud-iam-secrets"];
 const vulnDfirCloudPracticeCoverage = requiredVulnDfirCloudPracticeIds.every(id => structuredPractice.has(id));
+const requiredLinuxFundamentalsPracticeIds = ["linux-terminal", "linux-filesystem", "linux-navigation", "linux-permissions", "linux-processes"];
+const requiredArchitecturePracticeIds = ["arch-hardware", "arch-binary", "arch-network-devices", "arch-ethernet-mac", "arch-ip-subnet", "arch-dhcp-dns-nat", "arch-tcp-udp-ports", "arch-http-tls", "arch-routing-wifi"];
+const requiredLinuxSecurityPracticeIds = ["lsec-mindset", "lsec-users", "lsec-permissions", "lsec-sudo", "lsec-updates", "lsec-services", "lsec-logs", "lsec-ssh"];
+const hasTwoPracticeCases = id => (structuredPractice.get(id) || []).length >= 2;
+const linuxFundamentalsPracticeCoverage = requiredLinuxFundamentalsPracticeIds.every(hasTwoPracticeCases);
+const architecturePracticeCoverage = requiredArchitecturePracticeIds.every(hasTwoPracticeCases);
+const linuxSecurityPracticeCoverage = requiredLinuxSecurityPracticeIds.every(hasTwoPracticeCases);
+const linuxSecurityContent = requiredLinuxSecurityPracticeIds.map(id => (structuredPractice.get(id) || []).flat().join(" ")).join(" ");
+const linuxArchitectureContent = [...requiredLinuxFundamentalsPracticeIds, ...requiredArchitecturePracticeIds].map(id => (structuredPractice.get(id) || []).flat().join(" ")).join(" ");
 
 const renderLessonRuntime = vm.runInNewContext("(" + renderLessonSource + ")", lessonRenderContext, { timeout: 1000 });
 renderLessonRuntime();
@@ -400,11 +409,17 @@ const lessonIntegrationChecks = [
   ["practice answer and hint stay hidden before reveal", practiceAnswerInitiallyHidden && practiceRevealControlPresent],
   ["practice answer and hint appear after reveal", practiceAnswerRevealed],
   ["practice reveal control supports hide/show toggle", /if\(b\.dataset\.exercise\)\{if\(state\.revealedExercises\.includes/.test(app)],
-  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 76],
+  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 120],
   ["all stored practice answers stay hidden before reveal", structuredPracticeAnswersHidden],
   ["Windows and scripting P0 lessons have structured practice cases", windowsScriptingPracticeCoverage],
   ["SOC, Incident Response and Web lessons have structured practice cases", socIrWebPracticeCoverage],
-  ["Vulnerability, DFIR and Cloud lessons have structured practice cases", vulnDfirCloudPracticeCoverage]
+  ["Vulnerability, DFIR and Cloud lessons have structured practice cases", vulnDfirCloudPracticeCoverage],
+  ["all Linux Fundamentals lessons have two structured practice cases", linuxFundamentalsPracticeCoverage],
+  ["all Architecture lessons have two structured practice cases", architecturePracticeCoverage],
+  ["all Linux Security lessons have two structured practice cases", linuxSecurityPracticeCoverage],
+  ["Linux process practice distinguishes PID reuse and avoids SIGKILL as first response", linuxArchitectureContent.includes("PID повторно используются") && linuxArchitectureContent.includes("SIGKILL — крайний вариант")],
+  ["Linux security practice verifies SSH host keys and revokes exposed credentials", linuxSecurityContent.includes("доверенный независимый канал") && linuxSecurityContent.includes("считать ключ скомпрометированным")],
+  ["Architecture practice distinguishes TLB miss, page fault, VM and container boundaries", linuxArchitectureContent.includes("TLB miss означает только отсутствие записи в кэше трансляций") && linuxArchitectureContent.includes("Контейнеры обычно разделяют ядро хоста") ]
 ];
 const failedLessonIntegrationChecks = lessonIntegrationChecks.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedLessonIntegrationChecks.length) fail("Lesson runtime integration failed: " + failedLessonIntegrationChecks.join(", "));
