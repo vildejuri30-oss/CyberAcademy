@@ -586,6 +586,28 @@ const cloudDevsecopsMapContracts = [
 const failedCloudDevsecopsMapContracts = cloudDevsecopsMapContracts.filter(([, term]) => !cloudDevsecopsMapHtml.includes(term)).map(([name]) => name);
 if (failedCloudDevsecopsMapContracts.length) fail("Cloud DevSecOps map accuracy contracts failed: " + failedCloudDevsecopsMapContracts.join("; "));
 
+const kubernetesWorkloadTheoryContracts = [
+  ["Projected ServiceAccount tokens are short-lived and audience-bound", ["projected ServiceAccount token", "audience-bound", "TokenRequest"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["ServiceAccount identity is separated from RBAC authorization", ["ServiceAccount устанавливает identity", "RoleBinding", "ClusterRoleBinding"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Pod Security profiles and admission enforcement modes are covered", ["Privileged, Baseline и Restricted", "enforce, audit и warn", "allowPrivilegeEscalation=false"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["NetworkPolicy depends on CNI support and independent ingress/egress isolation", ["CNI/network plugin реализует NetworkPolicy", "Изоляция ingress и egress независима", "deny-all"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Kubernetes Secret base64 encoding is not treated as encryption", ["Base64 — кодирование, не шифрование", "encryption at rest", "External Secrets Operator"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Runtime hardening covers privileged and host namespace access", ["privileged containers", "hostPID/hostNetwork/hostIPC", "container runtime socket"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Audit policy levels and sensitive log content are addressed", ["Metadata, Request, RequestResponse или None", "может содержать чувствительные данные", "защищай sink"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Layered Kubernetes validation covers all control planes", ["projected token", "RBAC bindings", "CNI NetworkPolicy enforcement", "audit policy"].every(term => cloudDevsecopsTheory.includes(term))]
+];
+const failedKubernetesWorkloadTheoryContracts = kubernetesWorkloadTheoryContracts.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedKubernetesWorkloadTheoryContracts.length) fail("Kubernetes workload theory contracts failed: " + failedKubernetesWorkloadTheoryContracts.join("; "));
+const kubernetesWorkloadMapContracts = [
+  ["workload identity and RBAC", "Workload identity and RBAC"],
+  ["Pod admission and hardening", "Pod admission and hardening"],
+  ["network and secret boundaries", "Network and secret boundaries"],
+  ["runtime and audit detection", "Runtime and audit detection"]
+];
+const failedKubernetesWorkloadMapContracts = kubernetesWorkloadMapContracts.filter(([, label]) => !cloudDevsecopsMapHtml.includes(label)).map(([name]) => name);
+if (failedKubernetesWorkloadMapContracts.length) fail("Kubernetes workload map contracts failed: " + failedKubernetesWorkloadMapContracts.join("; "));
+
+
 
 
 const visualSequenceContracts = [
