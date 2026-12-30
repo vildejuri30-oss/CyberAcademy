@@ -581,7 +581,7 @@ const failedAdditionalVisualSequenceContracts = additionalVisualSequenceContract
   }
   return false;
 }).map(function(contract) { return contract[0]; });
-if (failedAdditionalVisualSequenceContracts.length) fail("Additional visual step sequence contracts failed: " + failedAdditionalVisualSequenceContracts.join(", "));
+if (failedAdditionalVisualSequenceContracts.length) fail("Additional visual step sequence contracts failed: " + failedAdditionalVisualSequenceContracts.map(id => id + " actual=" + JSON.stringify(visualStepData.find(item => item.id === id)?.steps.map(step => step.label) || [])).join("; "));
 
 const protocolSequenceContracts = [
   ["dhcp", ["Discover · UDP 68→67", "Offer · yiaddr + options", "Request · option 50/54", "ACK · lease active"]],
