@@ -463,6 +463,7 @@ const corePracticeCoverage = requiredCorePracticeIds.every(hasTwoPracticeCases);
 const corePracticeContent = requiredCorePracticeIds.map(id => (structuredPractice.get(id) || []).flat().join(" ")).join(" ");
 const allLessonPracticeCoverage = structuredPractice.size === 100 && lessonsWithoutStructuredPractice.length === 0 && lessons.every(lesson => (structuredPractice.get(lesson.id) || []).length >= 1);
 
+lessonRenderContext.state.revealedExercises = [];
 const renderLessonRuntime = vm.runInNewContext("(" + renderLessonSource + ")", lessonRenderContext, { timeout: 1000 });
 renderLessonRuntime();
 const renderedLessonHtml = lessonRenderContext.view.innerHTML;
