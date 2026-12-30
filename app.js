@@ -1368,7 +1368,7 @@ function miniTerminalExplain(item){
  return {summary:rule?.summary||item.description,pieces,pitfalls};
 }
 function miniTerminalChallenge(l){
- const entries=miniTerminalCommands(l);
+ const entries=[...new Map(miniTerminalCommands(l).filter(item=>item.command).map(item=>[item.command,item])).values()];
  if(entries.length<3)return null;
  const seed=[...l.id].reduce((sum,ch)=>sum+ch.charCodeAt(0),0);
  const targetIndex=seed%entries.length;
