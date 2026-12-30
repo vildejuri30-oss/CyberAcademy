@@ -89,6 +89,13 @@ if (totalQuestions !== 800 || questionIssues.length) fail("Question/lesson struc
 const deepIds = [...deep.matchAll(/"([a-z0-9-]+)"\s*:\s*"/g)].map(match => match[1]);
 const architectureIds = [...architecture.matchAll(/"([a-z0-9-]+)"\s*:\s*\x60/g)].map(match => match[1]);
 const theoryIds = new Set([...deepIds, ...architectureIds]);
+const theorySandbox = { window: {} };
+vm.runInNewContext(deep, theorySandbox, { timeout: 1000 });
+vm.runInNewContext(architecture, theorySandbox, { timeout: 1000 });
+const theoryBlocks = Object.entries(theorySandbox.window.CA_DEEP_THEORY || {}).map(([id, body]) => ({ id, body: String(body) }));
+const theoryMarkers = { headings: theoryBlocks.reduce((sum, item) => sum + (item.body.match(/<h3\\b/g) || []).length, 0), codeBlocks: theoryBlocks.reduce((sum, item) => sum + (item.body.match(/<pre\\b|<code\\b/g) || []).length, 0), tables: theoryBlocks.reduce((sum, item) => sum + (item.body.match(/<table\\b/g) || []).length, 0), diagrams: theoryBlocks.reduce((sum, item) => sum + (item.body.match(/deep-diagram/g) || []).length, 0), summaries: theoryBlocks.reduce((sum, item) => sum + (item.body.includes("deep-summary") ? 1 : 0), 0) };
+const theoryWithoutSummary = theoryBlocks.filter(item => !item.body.includes("deep-summary")).map(item => item.id);
+const theoryWithoutCode = theoryBlocks.filter(item => !/<pre\\b|<code\\b/.test(item.body)).map(item => item.id);
 const visualIds = [...visualCore.matchAll(/"([^"]+)":\s*\[\s*\[/g)].map(match => match[1]);
 const visualUnique = new Set(visualIds);
 const legacyVisualIds = [...visualLegacy.matchAll(/window\.CA_DEEP_THEORY\["([^"]+)"\]/g)].map(match => match[1]);
@@ -183,7 +190,7 @@ if (missingOutputFamilies) fail("Missing Mini Terminal output families: " + miss
 const report = {
   lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
   assessments: { total: totalQuestions, perLesson: 8, competencyMappings: Object.keys(competencies).length },
-  expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size },
+  expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, withoutSummary: theoryWithoutSummary, withoutCodeExample: theoryWithoutCode },
   visualLearning: { curatedMaps: visualUnique.size, format: "four-stage process maps; semantic depth requires manual review", legacyMapUniqueKeys: legacyUnique.size, duplicateLegacyMapSource: legacyUnique.size === visualUnique.size },
   commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
   miniTerminal: { requiredCommandSpecificOutputFamilies: outputFamilies.length, missingFamilies: missingOutputFamilies, linuxCommandsWithoutSpecificHandler: unmatchedLinuxCommands.length, unmatchedLinuxCommandSamples: unmatchedLinuxCommands.slice(0, 20), commandsAreSynthetic: /SAFE MODE/.test(outputSource) && /команда не запускалась/.test(outputSource) },
