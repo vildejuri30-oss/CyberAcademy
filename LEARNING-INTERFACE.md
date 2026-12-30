@@ -57,3 +57,18 @@ Mini Terminal — не shell и не эмулятор полноценной О�
 - Vulnerability Management / Pentest: жизненный цикл finding; authorization и scope разведки; безопасная валидация; отчёт и retest.
 
 Каждый сценарий состоит из пяти последовательных диагностических решений. Ученик выбирает инструмент/действие, получает интерпретацию свидетельства и переходит к следующему этапу. Все команды в сценарии демонстрационные и не исполняются; активное сканирование, эксплуатация и изменение доказательств не выполняются. Прогресс хранится локально по уроку.
+
+
+## Windows, SOC и Incident Response — guided labs
+
+Добавлены 12 сценариев в Lab Manager:
+- Windows Event Log: 4624/4625, поля события, временная корреляция и triage note.
+- Active Directory: доменный контекст, DNS SRV, DC locator и secure channel.
+- Kerberos: tickets, time synchronization, DNS и SPN query.
+- SOC workflow: alert intake, asset context, correlation, severity и disposition.
+- Telemetry: EventLog/Sysmon, audit policy, ingestion lag и coverage gaps.
+- SIEM: узкий поиск, user pivot, grouping, timeline и сохранение запроса.
+- Detection engineering: поведение, data sources, rule logic, positive/negative validation и tuning.
+- Incident Response: qualification, roles, scope, severity, containment, preservation, recovery, evidence custody и post-incident reporting.
+
+Все команды — учебные примеры. Сценарии не очищают журналы, не меняют Active Directory, не отключают системы и не выполняют действия в реальной SIEM.
