@@ -62,7 +62,20 @@ const requiredFamilies = [
   ["file integrity", /get-filehash/],
   ["Active Directory", /get-addomain/],
   ["Kerberos", /klist/],
-  ["Group Policy", /gpresult/]
+  ["Group Policy", /gpresult/],
+  ["ICMP connectivity", /test-connection/],
+  ["route trace", /tracert/],
+  ["DNS cache", /get-dnsclientcache/],
+  ["TCP statistics", /get-nettcpstatistics/],
+  ["NAT inventory", /get-netnat/],
+  ["TLS cipher inventory", /get-tlsciphersuite/],
+  ["Windows device inventory", /get-pnpdevice/],
+  ["TPM and Secure Boot", /get-tpm/],
+  ["PowerShell environment", /psversiontable/],
+  ["storage inventory", /get-volume/],
+  ["firewall network profile", /get-netconnectionprofile/],
+  ["adapter counters", /get-netadapterstatistics/],
+  ["JSON policy examples", /convertto-json/]
 ];
 const missingFamilies = requiredFamilies.filter(([, pattern]) => !pattern.test(output)).map(([name]) => name);
 if (missingFamilies.length) throw new Error("Missing command-specific synthetic output families: " + missingFamilies.join(", "));
