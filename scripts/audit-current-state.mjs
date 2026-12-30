@@ -660,7 +660,7 @@ const visualMapQualityChecks = [
   ["visual steps contain no generic placeholder language", !/Практика с безопасными|Cloud control checklist|JSON policy inspection|Печатает синтетический checklist|Показывает локальный пример policy JSON/i.test(visualStepDetails.map(step => step.detail).join(" "))],
   ["cloud shared-responsibility map covers service/control/data planes", ["IaaS", "Control plane", "Data plane", "владельца"].every(term => cloudMapText("cloud-shared-responsibility").includes(term))],
   ["cloud IAM map covers workload identity and token/policy validation", ["Workload identity", "issuer", "audience", "STS", "Authorization policy", "Secret retrieval"].every(term => cloudMapText("cloud-iam-secrets").includes(term))],
-  ["cloud network map covers segmentation and telemetry", ["VPC/VNet", "Route and connectivity", "Security group", "network ACL", "Flow"].every(term => cloudMapText("cloud-network-logging").includes(term))],
+  ["cloud network map covers segmentation and telemetry", ["VPC/VNet", "Route and connectivity", "security-group", "network-ACL", "flow"].every(term => cloudMapText("cloud-network-logging").includes(term))],
   ["cloud DevSecOps map covers checks and artifact provenance", ["SAST", "SBOM", "provenance", "runtime"].every(term => cloudMapText("cloud-devsecops").includes(term))],
   ["visual map steps expose current state accessibly", /aria-current=/.test(visualCore) && /aria-pressed=/.test(visualCore)],
   ["visual map progress exposes accessible values", /role="progressbar"/.test(visualCore) && /aria-valuenow=/.test(visualCore) && /setAttribute\("aria-valuenow"/.test(app)],
