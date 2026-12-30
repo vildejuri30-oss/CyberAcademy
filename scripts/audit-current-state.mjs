@@ -466,7 +466,7 @@ if (outputStart < 0 || outputEnd < 0) fail("Mini Terminal output function not fo
 const outputSource = app.slice(outputStart, outputEnd);
 const linuxCommandStrings = lessons.flatMap(lesson => (lesson.lab?.commands || []).map(entry => entry[1]));
 const outputPatterns = [...outputSource.matchAll(/re:\/((?:\\.|[^/])*)\/([gimsuy]*)/g)].map(match => new RegExp(match[1], match[2]));
-const unmatchedLinuxCommands = linuxCommandStrings.filter(command => !outputPatterns.some(pattern => { pattern.lastIndex = 0; return pattern.test(command); }));
+const unmatchedLinuxCommands = linuxCommandStrings.filter(command => !outputPatterns.some(pattern => { pattern.lastIndex = 0; return pattern.test(String(command).toLowerCase()); }));
 const hasSpecificOutput = command => outputPatterns.some(pattern => { pattern.lastIndex = 0; return pattern.test(String(command).toLowerCase()); });
 const unmatchedLinuxCommandsByLesson = lessons.flatMap(lesson => (lesson.lab?.commands || [])
   .filter(entry => !hasSpecificOutput(entry[1]))
