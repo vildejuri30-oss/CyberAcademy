@@ -83,7 +83,12 @@ const requiredFamilies = [
   ["registry autorun review", /get-itemproperty/],
   ["numeric base conversion", /toint32/],
   ["Python training snippets", /python3 -c/],
-  ["incident record templates", /incident:/]
+  ["incident record templates", /incident:/],
+  ["PowerShell object policy examples", /pscustomobject/],
+  ["pipeline iteration", /foreach-object/],
+  ["shell text templates", /printf/],
+  ["grep result", /grep/],
+  ["HTTP curl output", /curl/]
 ];
 const missingFamilies = requiredFamilies.filter(([, pattern]) => !pattern.test(output)).map(([name]) => name);
 if (missingFamilies.length) throw new Error("Missing command-specific synthetic output families: " + missingFamilies.join(", "));
