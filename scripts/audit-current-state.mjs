@@ -146,6 +146,17 @@ const theoryWithoutCode = theoryBlocks.filter(item => !/<(?:pre|code)(?:\s|>)/.t
 const requiredCodeExampleLessonIds = ["win-architecture", "win-identity-acl", "win-process-services", "win-active-directory", "win-kerberos", "win-ldap-identity", "win-group-policy", "script-powershell", "script-python-security", "script-git-api", "soc-workflow", "soc-telemetry-logs", "soc-siem-search", "soc-attack-detection", "ir-lifecycle", "ir-containment-recovery", "ir-evidence", "ir-reporting", "web-api-security", "vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-analysis-report", "cloud-shared-responsibility", "cloud-iam-secrets", "cloud-network-logging", "cloud-devsecops", "arch-network-devices", "arch-ethernet-mac", "arch-ip-subnet", "arch-dhcp-dns-nat", "arch-tcp-udp-ports", "arch-http-tls", "arch-routing-wifi"];
 const missingRequiredCodeExamples = requiredCodeExampleLessonIds.filter(id => theoryWithoutCode.includes(id));
 if (missingRequiredCodeExamples.length) fail("Required Windows/SOC/IR theory examples missing: " + missingRequiredCodeExamples.join(", "));
+const visualInteractionChecks = [
+  ["step button handler", /b\.dataset\.learningStep!==undefined/.test(app)],
+  ["next/previous navigation handler", /b\.dataset\.learningNav!==undefined/.test(app)],
+  ["active step and aria state update", /classList\.toggle\("active"/.test(app) && /setAttribute\("aria-pressed"/.test(app)],
+  ["step detail update", /learning-step-detail/.test(app)],
+  ["counter and progress update", /learning-map-counter/.test(app) && /learning-map-progress span/.test(app)],
+  ["navigation boundary controls", /prev\.disabled=index===0/.test(app) && /next\.disabled=index===3/.test(app)]
+];
+const failedVisualInteractionChecks = visualInteractionChecks.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedVisualInteractionChecks.length) fail("Interactive visual map controls missing: " + failedVisualInteractionChecks.join(", "));
+
 const requiredVisualMapDetails = [
   ["dhcp", /DHCPDISCOVER/, /option 50\/54/, /DHCPACK/],
   ["arp", /EtherType 0x0806/, /ff:ff:ff:ff:ff:ff/, /Neighbor cache/],
