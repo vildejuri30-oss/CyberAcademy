@@ -4045,6 +4045,13 @@
   ["Network and secret boundaries", "Подтверди поддержку NetworkPolicy со стороны CNI, ingress/egress isolation, encryption at rest и минимальный доступ к external secrets. Provenance должен связывать артефакт с builder identity и source revision."],
   ["Runtime and audit detection", "Ограничь runtime и node boundary; проверь Kubernetes audit events, защищённость log sink, coverage и detection. Продвигай тот же проверенный digest; контролируй IaC plan/state и configuration drift."]
  ];
+ /* Package 37 — Kubernetes image supply-chain and runtime assurance. */
+ maps["cloud-devsecops"] = [
+  ["Pin image identity", "Зафиксируй immutable image digest и platform manifest; tag может измениться. Digest идентифицирует содержимое, но не доказывает происхождение. Проверь registry origin и разделение push/pull permissions."],
+  ["Verify signature and provenance", "Проверь signature, signer identity, issuer и provenance attestation: trusted builder, source revision и параметры сборки. Свяжи SBOM с тем же digest. Provenance должен связывать артефакт с builder identity и source revision."],
+  ["Enforce admission policy", "Проверяй digest, signature и trusted provenance до запуска workload; проверь coverage контроллеров, fail-closed mode, исключения и bypass paths. Security checks оценивают coverage и false positives."],
+  ["Detect and respond at runtime", "Коррелируй runtime events с Pod UID, node, ServiceAccount и image digest; оцени sensor coverage, dropped events и response evidence. Продвигай тот же проверенный digest; контролируй IaC plan/state и configuration drift."]
+ ];
  for(const [lessonId,steps] of Object.entries(maps)){
   const original=window.CA_DEEP_THEORY&&window.CA_DEEP_THEORY[lessonId]; if(!original||!Array.isArray(steps)||steps.length!==4)continue;
   const diagram=diagrams[lessonId];
