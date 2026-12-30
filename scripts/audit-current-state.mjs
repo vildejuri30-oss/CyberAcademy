@@ -42,7 +42,6 @@ const expansionSource = read("question-expansion.js");
 const deep = read("deep-theory.js");
 const architecture = read("architecture-theory.js");
 const visualCore = read("visual-learning-core.js");
-const visualLegacy = read("visual-learning.js");
 const platformSource = read("lab-platforms.js");
 const catalogSource = read("lab-catalog.js");
 const indexHtml = read("index.html");
@@ -274,7 +273,8 @@ const visualMapQualityChecks = [
   ["protocol diagram highlight follows the selected lesson step", /data-diagram-step/.test(visualCore) && /classList.toggle\("active",Number\(node.dataset.diagramStep\)===index\)/.test(app)],
   ["protocol diagrams show protocol-specific evidence and consistent arrow direction", ["DHCPDISCOVER", "ARP Request", "RRset lookup", "Conntrack table", "SYN-ACK", "ClientHello"].every(term => visualCore.includes(term)) && !visualCore.includes(',"←",')],
   ["system and security diagrams cover their domain-specific mechanisms", systemDiagramContentCoverage],
-  ["protocol diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles)]
+  ["protocol diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles)],
+  ["legacy duplicate visual source is no longer loaded or precached", !indexHtml.includes("visual-learning.js") && !serviceWorker.includes("visual-learning.js")]
 ];
 const failedVisualMapQualityChecks = visualMapQualityChecks.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedVisualMapQualityChecks.length) fail("Visual map quality checks failed: " + failedVisualMapQualityChecks.join(", "));
@@ -282,7 +282,6 @@ if (failedVisualMapQualityChecks.length) fail("Visual map quality checks failed:
 const reusedVisualLabels = [...visualLabelCounts.entries()].filter(([, count]) => count >= 3).sort((a, b) => b[1] - a[1]).map(([label, count]) => ({ label, count }));
 const repeatedVisualDetails = [...visualDetailCounts.entries()].filter(([, count]) => count > 1).length;
 const visualUnique = new Set(visualIds);
-const legacyVisualIds = [...visualLegacy.matchAll(/window\.CA_DEEP_THEORY\["([^"]+)"\]/g)].map(match => match[1]);
 const platformSandbox = { window: {} };
 vm.runInNewContext(platformSource, platformSandbox, { timeout: 1000 });
 const platforms = platformSandbox.window.CA_LAB_WINDOWS;
@@ -329,7 +328,6 @@ const duplicateSectionBodies = [...sectionBodyGroups.entries()]
   .filter(([, entries]) => entries.length > 1)
   .map(([body, entries]) => ({ body, entries }));
 if (duplicateSectionBodies.length) fail("Duplicate lesson practice sections: " + duplicateSectionBodies.map(item => item.entries.map(entry => entry.lessonId).join(" / ")).join("; "));
-const legacyUnique = new Set(legacyVisualIds);
 const catalogNames = [...catalogSource.matchAll(/"name"\s*:\s*"([^"]+)"/g)].map(match => match[1]);
 const catalogSandbox = { window: {} };
 vm.runInNewContext(catalogSource, catalogSandbox, { timeout: 1000 });
@@ -508,8 +506,7 @@ const report = {
     qualityChecks: visualMapQualityChecks.length,
     qualityFailures: failedVisualMapQualityChecks,
     format: "four-stage text process maps; semantic depth and suitability require manual review",
-    legacyMapUniqueKeys: legacyUnique.size,
-    duplicateLegacyMapSource: legacyUnique.size === visualUnique.size
+    legacyMapSourceLoaded: indexHtml.includes("visual-learning.js") || serviceWorker.includes("visual-learning.js")
   },
   commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
   miniTerminal: { requiredCommandSpecificOutputFamilies: outputFamilies.length, missingFamilies: missingOutputFamilies, linuxCommandsWithoutSpecificHandler: unmatchedLinuxCommands.length, unmatchedLinuxCommandSamples: unmatchedLinuxCommands.slice(0, 20), unmatchedLinuxCommandsByLesson, commandsAreSynthetic: /SAFE MODE/.test(outputSource) && /команда не запускалась/.test(outputSource) },
