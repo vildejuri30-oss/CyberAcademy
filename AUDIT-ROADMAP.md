@@ -298,3 +298,14 @@ CI #52737766746: PASS; 40/40 semantic regression checks, 0 failures, 800 воп�
 - Проверена логика адаптивной оценки и cumulative exam: 11 regression checks покрывают интервалы повторения, выбор wrong/unknown/due, ограничения размера выборки и отсутствие подсказки правильного ответа до завершения экзамена. После переработки четырёх коротких повторяющихся формулировок quality gate показывает 0 near-duplicate prompts при пороге 0.78.
 
 - Добавлены ещё 17 предметных примеров в Web/API, Vulnerability Management, DFIR reporting, Cloud Security и Architecture. Текущее покрытие: 89/100 расширенных теоретических блоков имеют code/pre-примеры, 100/100 — summary. Audit gate теперь требует практический пример в 35 конкретных Windows/SOC/IR, scripting, Web/Vulnerability/DFIR, Cloud и Architecture уроках.
+
+## Interactive network maps — protocol-level detail (30 декабря 2026)
+
+- Углублены шесть карт: DHCP/DORA, ARP, DNS, NAT/PAT, TCP/UDP и HTTP/TLS.
+- DHCP теперь показывает UDP 68→67, transaction ID, yiaddr/options, DHCP option 50/54 и ACK/lease state.
+- ARP раскрывает EtherType 0x0806, broadcast MAC, mapping и neighbor cache.
+- DNS разделяет stub cache, recursive resolution, authoritative RRset, NXDOMAIN/NODATA, TTL и DNSSEC validation.
+- NAT показывает route lookup, conntrack, SNAT/PAT mapping и reverse translation.
+- TCP/UDP разделяет SYN, SYN-ACK/ACK, UDP datagrams, socket delivery и FIN/ACK/RST.
+- HTTP/TLS показывает TCP до TLS, ClientHello/SNI, проверку certificate chain/SAN/hostname и HTTP status внутри защищённого канала.
+- В audit gate добавлены регрессионные проверки наличия этих деталей. Все карты сохраняют четыре управляемых шага; команды и сетевые обращения не выполняются.
