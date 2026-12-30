@@ -591,35 +591,9 @@ const courses = [
    "duration": "50 мин",
    "level": "Средний",
    "key": "IaaS · PaaS · SaaS · shared responsibility · tenant · control plane · data residency",
-   "sections": [
-    [
-     "Архитектурная модель",
-     "Облачная безопасность и shared responsibility"
-    ],
-    [
-     "Защитные контроли",
-     "Практика с безопасными, read-only и синтетическими сценариями."
-    ]
-   ],
-   "lab": {
-    "intro": "Практика выполняется на локальных синтетических примерах или в собственной учебной среде. Не изменяй production cloud, IAM или CI/CD без отдельного согласованного задания.",
-    "commands": [
-     [
-      "Cloud control checklist",
-      "printf '%s\\n' 'MFA: review' 'IAM: least privilege' 'Logging: enabled' 'Storage: private' 'Backup: tested'",
-      "Печатает синтетический checklist, не обращаясь к облаку."
-     ],
-     [
-      "JSON policy inspection",
-      "python3 -c 'import json; p={\"Effect\":\"Allow\",\"Action\":[\"read\"],\"Resource\":\"training\"}; print(json.dumps(p,indent=2))'",
-      "Показывает локальный пример policy JSON."
-     ],
-     [
-      "IaC review marker",
-      "printf '%s\\n' 'Review: public exposure' 'Review: wildcard IAM' 'Review: encryption' 'Review: logging'",
-      "Формирует список проверок конфигурации."
-     ]
-    ]
+   "sections": [["Модель ответственности","Раздели обязанности провайдера и клиента по модели IaaS, PaaS и SaaS. Провайдер защищает платформу в пределах сервиса; клиент отвечает за данные, идентичности и конфигурацию."],["Control plane и tenant","Разбери, кто меняет роли, сетевые правила и настройки ресурсов, и как ошибка в tenant policy влияет на доступ к данным."],["Практическое применение","Составь матрицу ответственности для вымышленного сервиса и укажи доказательство каждого контроля."]], "lab": {
+    "intro":"Локальная учебная лаборатория по распределению ответственности. Не подключается к облаку и не требует учётной записи; использует синтетическую матрицу.",
+    "commands": [["Матрица IaaS/PaaS/SaaS","printf '%s\\n' 'IaaS: provider=physical+virtualization; customer=OS+app+data' 'PaaS: provider=platform+runtime; customer=code+identity+data' 'SaaS: provider=application; customer=users+roles+sharing+data'","Сравни, как меняется граница управления в трёх моделях."],["Пример владельцев контролей","printf '%s\\n' 'MFA: customer' 'Datacenter: provider' 'Tenant roles: customer' 'Hypervisor: provider'","Выводит синтетическое распределение владельцев контролей."],["Фиксация оценки","printf '%s\\n' 'Service: training SaaS' 'Control: privileged MFA' 'Owner: customer' 'Evidence: tenant policy + sign-in audit'","Формирует пример записи о контроле и доказательстве."]]
    }
   },
   {
@@ -628,35 +602,9 @@ const courses = [
    "duration": "50 мин",
    "level": "Продвинутый",
    "key": "IAM · RBAC · ABAC · least privilege · workload identity · federation · secrets · rotation",
-   "sections": [
-    [
-     "Архитектурная модель",
-     "Cloud IAM: идентичности, роли и секреты"
-    ],
-    [
-     "Защитные контроли",
-     "Практика с безопасными, read-only и синтетическими сценариями."
-    ]
-   ],
-   "lab": {
-    "intro": "Практика выполняется на локальных синтетических примерах или в собственной учебной среде. Не изменяй production cloud, IAM или CI/CD без отдельного согласованного задания.",
-    "commands": [
-     [
-      "Cloud control checklist",
-      "printf '%s\\n' 'MFA: review' 'IAM: least privilege' 'Logging: enabled' 'Storage: private' 'Backup: tested'",
-      "Печатает синтетический checklist, не обращаясь к облаку."
-     ],
-     [
-      "JSON policy inspection",
-      "python3 -c 'import json; p={\"Effect\":\"Allow\",\"Action\":[\"read\"],\"Resource\":\"training\"}; print(json.dumps(p,indent=2))'",
-      "Показывает локальный пример policy JSON."
-     ],
-     [
-      "IaC review marker",
-      "printf '%s\\n' 'Review: public exposure' 'Review: wildcard IAM' 'Review: encryption' 'Review: logging'",
-      "Формирует список проверок конфигурации."
-     ]
-    ]
+   "sections": [["Principal и policy","Различай human identity, workload identity, principal, authentication и authorization. Эффективный доступ зависит от совокупности identity, resource и trust policies."],["RBAC, ABAC и credentials","Сравни ролевые и атрибутные правила; изучи временные credentials, federation и риск долгоживущих access keys."],["Практическое применение","Разбери синтетическую IAM policy, минимизируй Action и Resource, затем опиши ротацию и отзыв секрета."]], "lab": {
+    "intro":"Синтетическая лаборатория IAM. Политики и credentials создаются только как локальные учебные данные; реальные облачные ключи не используются.",
+    "commands": [["Пример ограниченной роли","printf '%s\\n' 'Principal: training-workload' 'Action: storage:GetObject' 'Resource: training-bucket/reports/*' 'Credential: short-lived'","Показывает ограниченную роль чтения для одного учебного пути."],["Сравнение политик","printf '%s\\n' 'reader: GetObject on training/*' 'admin: * on *' 'Question: which policy violates least privilege?'","Сравни две синтетические политики и найди wildcard-доступ."],["Жизненный цикл секрета","printf '%s\\n' 'Create: generate and assign owner' 'Store: secret manager + access policy' 'Use: short-lived access, no logs' 'Rotate: update consumers and verify' 'Revoke: disable old credential and audit'","Фиксирует безопасную последовательность работы с секретом без создания реальных ключей."]]
    }
   },
   {
@@ -665,35 +613,9 @@ const courses = [
    "duration": "50 мин",
    "level": "Продвинутый",
    "key": "VPC/VNet · subnet · security group · route table · private endpoint · flow logs · cloud audit",
-   "sections": [
-    [
-     "Архитектурная модель",
-     "Облачные сети, сегментация и логирование"
-    ],
-    [
-     "Защитные контроли",
-     "Практика с безопасными, read-only и синтетическими сценариями."
-    ]
-   ],
-   "lab": {
-    "intro": "Практика выполняется на локальных синтетических примерах или в собственной учебной среде. Не изменяй production cloud, IAM или CI/CD без отдельного согласованного задания.",
-    "commands": [
-     [
-      "Cloud control checklist",
-      "printf '%s\\n' 'MFA: review' 'IAM: least privilege' 'Logging: enabled' 'Storage: private' 'Backup: tested'",
-      "Печатает синтетический checklist, не обращаясь к облаку."
-     ],
-     [
-      "JSON policy inspection",
-      "python3 -c 'import json; p={\"Effect\":\"Allow\",\"Action\":[\"read\"],\"Resource\":\"training\"}; print(json.dumps(p,indent=2))'",
-      "Показывает локальный пример policy JSON."
-     ],
-     [
-      "IaC review marker",
-      "printf '%s\\n' 'Review: public exposure' 'Review: wildcard IAM' 'Review: encryption' 'Review: logging'",
-      "Формирует список проверок конфигурации."
-     ]
-    ]
+   "sections": [["VPC/VNet и подсети","Разбери адресное пространство, CIDR, зоны, peering и последствия пересекающихся диапазонов."],["Маршруты и фильтрация","Сопоставь route table, gateway, security group, network ACL и private endpoint; учитывай различия stateful/stateless у конкретного провайдера."],["Практическое применение","Интерпретируй синтетические flow logs и определи, какие данные нельзя восстановить без packet capture или host telemetry."]], "lab": {
+    "intro":"Локальная лаборатория по облачной сетевой диагностике. Все потоки синтетические; сетевые запросы и облачные API не выполняются.",
+    "commands": [["Пример таблицы маршрутов","printf '%s\\n' '10.20.0.0/16 -> local' '10.30.0.0/16 -> peering-01' '0.0.0.0/0 -> nat-gateway-01'","Разбери назначение local, peering и default route на учебной схеме."],["Синтетические flow logs","printf '%s\\n' '10.20.1.4 10.20.2.8 443 ACCEPT' '10.20.1.4 203.0.113.9 443 REJECT' '10.20.2.8 10.20.1.4 50000 ACCEPT'","Интерпретируй источник, назначение, порт и действие; содержимое пакетов в flow logs отсутствует."],["Источники видимости","printf '%s\\n' 'Flow logs: traffic metadata' 'DNS logs: name resolution' 'Firewall logs: policy decision' 'Host logs: process context'","Сравни источники и укажи, какой контекст даёт каждый журнал."]]
    }
   },
   {
