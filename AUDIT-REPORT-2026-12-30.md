@@ -575,3 +575,21 @@ Question Bank Quality Gate run **52774243041** — PASS. Итоговый наб
 В quality gate добавлены 40 предметных semantic regression checks к уже существующим проверкам. Итог: **166 semantic regression checks**, **11 assessment-engine checks**, **0 level-three knowledge questions**, **0 implausible distractors**, **0 exact duplicate prompts**. Question Bank Quality Gate run **52779700168** — PASS. GitHub Pages build/deploy run **52779698794** — PASS.
 
 Текущие версии: `question-expansion.js?v=39`, Service Worker cache `cyber-academy-v210`. Проверка является статической и CI-based; ручной прогон интерфейса в Safari/iPhone и браузере ПК по-прежнему не заявляется как выполненный.
+
+
+## Содержательный аудит архитектурных визуальных схем — пакет 18 (30 декабря 2026)
+
+При ручной проверке соответствия визуальных схем названиям и содержанию уроков обнаружены систематические ошибки привязки в архитектурном курсе: схемы сетевого стека и NAT были показаны в уроках о DMA, UEFI/Secure Boot и процессах; схема TLS — в уроке о виртуализации; схема Wi-Fi — в уроке о виртуальных сетях. Это не просто неточности подписей: визуальная модель противоречила изучаемой теме.
+
+Исправлены 7 архитектурных схем:
+- Материнская плата/чипсет/шины — компоненты платы, PCIe, SATA/USB.
+- Контроллеры ввода-вывода — DMA, IOMMU, MSI-X и deferred processing.
+- Виртуальная память — MMU, page tables, TLB и page fault.
+- UEFI/Secure Boot — firmware, boot manager, проверка EFI-компонентов, OS loader.
+- Процессы и системные вызовы — процесс/потоки, syscall privilege transition, scheduler и возврат результата.
+- Виртуализация — hypervisor/guest VM и контейнеры с namespaces/cgroups на общем ядре.
+- Виртуальные сети — vNIC, virtual switch, NAT/bridged/host-only/internal и границы изоляции.
+
+Для всех семи тем добавлены отдельные semantic regression checks. Визуальный runtime gate подтвердил 100/100 карт, 100/100 схем с четырьмя шагами и 400 описаний шагов. Current State Audit run **52783897665** — PASS. GitHub Pages build/deploy run **52783894267** — PASS. PWA: `visual-learning-core.js?v=24`, Service Worker cache `cyber-academy-v212`.
+
+Этап визуального аудита продолжается: этот пакет закрыл выявленную группу ошибок архитектурных схем, но не является заявлением о завершении всей ручной проверки 100 карт в браузерах и screen readers.
