@@ -226,3 +226,15 @@
 - Изменён только scripts/audit-current-state.mjs. Commit: f456ef5b8ca814e3367c157244f25dfefa7e42f3.
 - Question Bank Quality Gate 52827769999 — PASS; JavaScript syntax и полный validation workflow успешны.
 - Проверки подтверждают заданный порядок labels в картах; они не являются полной экспертной проверкой каждой детали схем.
+
+
+### Пакет 29 — техническая точность протокольных визуальных моделей (30 декабря 2026)
+
+- При предметной сверке HTTP/TLS обнаружено неполное представление транспорта: схема показывала TCP как обязательный транспорт HTTPS и не отражала HTTP/3.
+- Исправлена карта http-tls: HTTP/1.1 и HTTP/2 обычно используют TCP; HTTP/3 использует QUIC поверх UDP, с интегрированным TLS 1.3.
+- Последовательность карты обновлена: Transport setup → TLS handshake → Certificate validation → HTTP exchange.
+- Добавлены предметные accuracy contracts для HTTP/3/QUIC, DHCP Offer/ACK, stateful NAT reverse translation, DNSSEC resolver validation, Windows SID/token/DACL, DMA/IOMMU, Ethernet MAC learning и соответствия HTTP/3 в теории.
+- Изменённые файлы: visual-learning-core.js и scripts/audit-current-state.mjs.
+- Commits: e9aef30fdd5b1313f7ee58b55555a98fa6e11be2 (карта); 01c63299bf44d832cdfd6f1f4ac4af5a13595e69 и 3dc9c8c88de13ad97259979193c0ceae7d03fbc2 (аудит и согласование старого assertion).
+- Question Bank Quality Gate 52828508049 — PASS; JavaScript syntax, Learning coverage, Lab simulation validation, Current State Audit и Question Bank Quality Gate успешны.
+- Ограничение: проверены восемь критических семантических свойств, а не все технические утверждения во всех 100 картах.
