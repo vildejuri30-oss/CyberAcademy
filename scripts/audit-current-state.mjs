@@ -46,6 +46,7 @@ const visualLegacy = read("visual-learning.js");
 const platformSource = read("lab-platforms.js");
 const catalogSource = read("lab-catalog.js");
 const indexHtml = read("index.html");
+const styles = read("styles.css");
 const serviceWorker = read("sw.js");
 
 const courses = extractObject(app, "courses");
@@ -146,6 +147,19 @@ const theoryWithoutCode = theoryBlocks.filter(item => !/<(?:pre|code)(?:\s|>)/.t
 const requiredCodeExampleLessonIds = ["win-architecture", "win-identity-acl", "win-process-services", "win-active-directory", "win-kerberos", "win-ldap-identity", "win-group-policy", "script-powershell", "script-python-security", "script-git-api", "soc-workflow", "soc-telemetry-logs", "soc-siem-search", "soc-attack-detection", "ir-lifecycle", "ir-containment-recovery", "ir-evidence", "ir-reporting", "web-api-security", "vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-analysis-report", "cloud-shared-responsibility", "cloud-iam-secrets", "cloud-network-logging", "cloud-devsecops", "arch-network-devices", "arch-ethernet-mac", "arch-ip-subnet", "arch-dhcp-dns-nat", "arch-tcp-udp-ports", "arch-http-tls", "arch-routing-wifi"];
 const missingRequiredCodeExamples = requiredCodeExampleLessonIds.filter(id => theoryWithoutCode.includes(id));
 if (missingRequiredCodeExamples.length) fail("Required Windows/SOC/IR theory examples missing: " + missingRequiredCodeExamples.join(", "));
+const mobileTouchTargetChecks = [
+  ["command search is at least 44px", /\.terminal-search\{[^}]*min-height:44px/.test(styles)],
+  ["platform/category filters are at least 44px", /\.terminal-filter,\.terminal-category\{[^}]*min-height:44px/.test(styles)],
+  ["command execution button is at least 44px", /\.mini-terminal-input-row \.btn\{[^}]*min-height:44px/.test(styles)],
+  ["command cards have a usable touch area", /\.mini-command-chip\{[^}]*min-height:56px/.test(styles)],
+  ["command history rows are at least 44px", /\.terminal-history-item\{[^}]*min-height:44px/.test(styles)],
+  ["map navigation buttons are at least 44px", /\.learning-map-nav button\{[^}]*min-height:44px/.test(styles)],
+  ["map step buttons retain larger touch area", /\.learning-stage\{[^}]*min-height:75px/.test(styles)],
+  ["diagnostic choices retain 48px touch area", /\.diagnostic-choice\{[^}]*min-height:48px/.test(styles)]
+];
+const failedMobileTouchTargets = mobileTouchTargetChecks.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedMobileTouchTargets.length) fail("Mobile touch target checks failed: " + failedMobileTouchTargets.join(", "));
+
 const visualInteractionChecks = [
   ["step button handler", /b\.dataset\.learningStep!==undefined/.test(app)],
   ["next/previous navigation handler", /b\.dataset\.learningNav!==undefined/.test(app)],
@@ -433,6 +447,7 @@ const report = {
   assessments: { total: totalQuestions, perLesson: { default: 8, expandedStage2Lessons: 10 }, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons, nearDuplicateQuestionPairs: nearDuplicateQuestionPairs.length, nearDuplicateQuestionPairDetails: nearDuplicateQuestionPairs },
   expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, withoutSummary: theoryWithoutSummary, withoutCodeExample: theoryWithoutCode },
   lessonRuntimeIntegration: { checks: lessonIntegrationChecks.length, failures: failedLessonIntegrationChecks },
+  mobileTouchTargets: { checks: mobileTouchTargetChecks.length, failures: failedMobileTouchTargets },
   visualLearning: {
     curatedMaps: visualUnique.size,
     renderedCuratedMaps: renderedVisualMaps.length,
