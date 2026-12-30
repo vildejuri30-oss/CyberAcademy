@@ -141,6 +141,7 @@ vm.runInNewContext(architecture, theorySandbox, { timeout: 1000 });
 const theoryBlocks = Object.entries(theorySandbox.window.CA_DEEP_THEORY || {}).map(([id, body]) => ({ id, body: String(body) }));
 const theoryMarkers = { headings: theoryBlocks.reduce((sum, item) => sum + (item.body.match(/<h3(?:\s|>)/g) || []).length, 0), codeBlocks: theoryBlocks.reduce((sum, item) => sum + (item.body.match(/<(?:pre|code)(?:\s|>)/g) || []).length, 0), tables: theoryBlocks.reduce((sum, item) => sum + (item.body.match(/<table(?:\s|>)/g) || []).length, 0), diagrams: theoryBlocks.reduce((sum, item) => sum + (item.body.match(/deep-diagram/g) || []).length, 0), summaries: theoryBlocks.reduce((sum, item) => sum + (item.body.includes("deep-summary") ? 1 : 0), 0) };
 const theoryWithoutSummary = theoryBlocks.filter(item => !item.body.includes("deep-summary")).map(item => item.id);
+if (theoryWithoutSummary.length) fail("Theory blocks without learning summary: " + theoryWithoutSummary.join(", "));
 const theoryWithoutCode = theoryBlocks.filter(item => !/<(?:pre|code)(?:\s|>)/.test(item.body)).map(item => item.id);
 const visualIds = [...visualCore.matchAll(/"([^"]+)":\s*\[\s*\[/g)].map(match => match[1]);
 const visualSandbox = { window: { CA_DEEP_THEORY: Object.fromEntries([...uniqueLessonIds].map(id => [id, '<section class="learning-map"></section>'])) } };
