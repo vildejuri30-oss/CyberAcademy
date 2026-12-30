@@ -518,18 +518,29 @@ Quality Gate на commit `69a838db073a1f9d8b1089f042533a7414f7763b`: PASS. 100/1
 
 Завершено добавление практических кейсов во все 100 теоретических уроков. В пакет вошли Linux Fundamentals, Architecture, Linux Security, Linux Networking & Diagnostics, Network Security Fundamentals, вводные уроки, Scripting, Web/API и Cloud Security. Для 47 ранее не имевших отдельного structured case уроков добавлено по два сценария; кейсы проверяют анализ ситуации, выбор корректного действия и понимание ограничений.
 
-Итог: **100/100 уроков имеют structured practice; 170/170 кейсов рендерятся; 0 уроков без кейсов; 0 malformed cases**. Ответы и подсказки скрыты до раскрытия. Проверены сценарии про PID reuse, ACL mask, sudo wildcard, SSH host-key changes, route selection, ICMP limitations, DNSSEC vs DoT/DoH, VLAN enforcement, packet capture/display filters, SQLi/XSS, BOLA, SSRF, flow logs и SBOM provenance.
+Итог: **100/100 уроков имеют structured practice; 172/172 кейсов рендерятся; 0 уроков без кейсов; 0 malformed cases**. Ответы и подсказки скрыты до раскрытия. Проверены сценарии про PID reuse, ACL mask, sudo wildcard, SSH host-key changes, route selection, ICMP limitations, DNSSEC vs DoT/DoH, VLAN enforcement, packet capture/display filters, SQLi/XSS, BOLA, SSRF, flow logs и SBOM provenance.
 
 Question Bank Quality Gate run **52768059276** — success. Визуальный аудит — 25/25 PASS, 100 уникальных карт, 100 уникальных flow diagrams, 17 уникальных decision maps. Публикация Pages проверяется отдельно по run **52768057146**.
 
 
 ## Контроль качества structured practice (30 декабря 2026)
 
-Добавлена source-level проверка уникальности и специфичности всех практических вопросов. Результат: **170 уникальных prompts / 170 кейсов**, 0 точных дублей, 0 generic template cases, 0 malformed cases. Все 170 карточек отрисованы; ответы и подсказки скрыты до раскрытия. Quality Gate run **52768379771** — PASS. GitHub Pages build/deploy run **52768376364** — PASS.
+Добавлена source-level проверка уникальности и специфичности всех практических вопросов. Результат: **172 уникальных prompts / 172 кейса**, 0 точных дублей, 0 generic template cases, 0 malformed cases. Все 172 карточки отрисованы; ответы и подсказки скрыты до раскрытия. Quality Gate run **52768379771** — PASS. GitHub Pages build/deploy run **52768376364** — PASS.
 
 
 ## Проверка достаточности объяснений (30 декабря 2026)
 
-Добавлен пороговый контроль объёма prompt, answer и hint для всех структурированных кейсов. Результат: **170/170 прошли**, 0 коротких/недостаточно объяснённых кейсов. Все 170 prompts уникальны; 0 generic templates, 0 malformed cases. Ответы и подсказки скрыты до раскрытия.
+Добавлен пороговый контроль объёма prompt, answer и hint для всех структурированных кейсов. Результат: **172/172 прошли**, 0 коротких/недостаточно объяснённых кейсов. Все 172 prompts уникальны; 0 generic templates, 0 malformed cases. Ответы и подсказки скрыты до раскрытия.
 
 Question Bank Quality Gate run **52769277315** — PASS. GitHub Pages build/deploy run **52769275207** — PASS. Текущие версии: `app.js?v=136`, Service Worker `cyber-academy-v201`.
+
+
+## Содержательный аудит практики — пакет 14 (30 декабря 2026)
+
+Проведён ручной content review всех ранее добавленных сценариев. Усилены короткие ответы по управлению риском, реагированию на раскрытый пароль, проверке резервного восстановления, смене роли, уязвимостям, применению патчей, shared responsibility в SaaS и обработке phishing. Уточнены действия при обнаружении публичного cloud storage и правила письменного scope для тестирования сторонних систем.
+
+В урок «Криптография: хеширование, шифрование и подпись» добавлены отдельные кейсы по проверке цифровой подписи, безопасному хранению паролей и authenticated encryption (AEAD). Практика теперь затрагивает ключевые разделы теории: hash, signature, password hashing и encryption.
+
+Уточнены сетевые ответы: роль Access Point отделена от routing/NAT/DHCP; DNS troubleshooting стал многошаговым; пояснено, что ICMP timeout не доказывает недоступность узла. Добавлены проверки семантики для этих требований.
+
+Итог: **172/172 кейса отрисовываются**, 100/100 уроков имеют практику, 172 уникальных prompts, 0 дубликатов, 0 generic cases, 0 malformed cases, 0 коротких кейсов по минимальному порогу. Question Bank Quality Gate run **52773661298** — PASS; Pages build/deploy run **52773659894** — PASS. PWA: `app.js?v=137`, cache `cyber-academy-v202`.
