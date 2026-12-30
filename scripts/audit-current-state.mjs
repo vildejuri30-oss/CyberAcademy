@@ -204,15 +204,23 @@ const renderedVisualMaps = Object.entries(visualSandbox.window.CA_DEEP_THEORY ||
 const visualStepData = renderedVisualMaps.map(([id, html]) => ({ id, steps: [...String(html).matchAll(/data-step-label="([^"]*)" data-step-detail="([^"]*)"/g)].map(match => ({ label: match[1], detail: match[2] })) }));
 const visualStepCounts = visualStepData.map(item => item.steps.length);
 const flowDiagramData = renderedVisualMaps.filter(([, html]) => String(html).includes("learning-flow-diagram")).map(([id, html]) => {
-  const rowMarkup = [...String(html).matchAll(/<div class="learning-flow-row[^"]*" data-diagram-step="(\\d+)">([\\s\\S]*?)<\\/div>/g)].map(match => ({ index: Number(match[1]), html: match[2] }));
-  const actors = rowMarkup.map(row => [...row.html.matchAll(/<span class="learning-flow-actor">([^<]*)<\\/span>/g)].map(match => match[1]));
-  const messages = rowMarkup.map(row => /<strong class="learning-flow-message">[^<]+<\\/strong>/.test(row.html));
-  return { id, rows: rowMarkup.length, actors, messages, signature: rowMarkup.map(row => row.html.replace(/\\s+/g, " ").trim()).join("|") };
+  const source = String(html);
+  const start = source.indexOf('class="learning-flow-diagram"');
+  const end = source.indexOf('class="learning-stage-list"', start);
+  const markup = start >= 0 && end > start ? source.slice(start, end) : "";
+  return {
+    id,
+    rows: (markup.match(/data-diagram-step=/g) || []).length,
+    actorCount: (markup.match(/class="learning-flow-actor"/g) || []).length,
+    messageCount: (markup.match(/class="learning-flow-message"/g) || []).length,
+    signature: markup.replace(/\s+/g, " ").trim()
+  };
 });
 const decisionDiagramData = renderedVisualMaps.filter(([, html]) => String(html).includes("learning-decision-diagram")).map(([id, html]) => {
-  const start = String(html).indexOf('<div class="learning-decision-diagram"');
-  const end = String(html).indexOf('<div class="learning-stage-list"', start);
-  const markup = start >= 0 && end > start ? String(html).slice(start, end) : "";
+  const source = String(html);
+  const start = source.indexOf('class="learning-decision-diagram"');
+  const end = source.indexOf('class="learning-stage-list"', start);
+  const markup = start >= 0 && end > start ? source.slice(start, end) : "";
   return {
     id,
     rows: (markup.match(/data-diagram-step=/g) || []).length,
@@ -220,22 +228,13 @@ const decisionDiagramData = renderedVisualMaps.filter(([, html]) => String(html)
     hasNo: /learning-decision-branch no/.test(markup) && /НЕТ/.test(markup),
     hasQuestion: /ВОПРОС \/ УСЛОВИЕ/.test(markup),
     hasOutcome: /РЕЗУЛЬТАТ/.test(markup),
-    signature: markup.replace(/\\s+/g, " ").trim()
+    signature: markup.replace(/\s+/g, " ").trim()
   };
 });
-const visualDiagramData = renderedVisualMaps.filter(([, html]) => String(html).includes("learning-flow-diagram")).map(([id, html]) => {
-  const rowMarkup = String(html).split('<div class="learning-flow-row ').slice(1).map((part, index) => {
-    const markerEnd = part.indexOf('">');
-    const body = markerEnd >= 0 ? part.slice(markerEnd + 2).split("</div>")[0] : "";
-    return { index, html: body };
-  });
-  const actors = rowMarkup.map(row => row.html.split('<span class="learning-flow-actor">').slice(1).map(part => part.split("</span>")[0]));
-  const messages = rowMarkup.map(row => row.html.includes('<strong class="learning-flow-message">') && row.html.includes("</strong>"));
-  return { id, rows: rowMarkup.length, rowMarkup, actors, messages, signature: rowMarkup.map(row => row.html.replaceAll("\n", " ").trim()).join("|") };
-});
+const visualDiagramData = [...flowDiagramData, ...decisionDiagramData];
 const diagramSignatures = visualDiagramData.map(item => item.signature);
 const duplicateDiagramSignatures = diagramSignatures.filter((signature, index) => diagramSignatures.indexOf(signature) !== index);
-const malformedFlowDiagramIds = flowDiagramData.filter(item => item.rows !== 4 || item.actors.some(pair => pair.length !== 2 || !pair[0] || !pair[1] || pair[0] === pair[1]) || item.messages.some(present => !present)).map(item => item.id);
+const malformedFlowDiagramIds = flowDiagramData.filter(item => item.rows !== 4 || item.actorCount !== 8 || item.messageCount !== 4).map(item => item.id);
 const malformedDecisionDiagramIds = decisionDiagramData.filter(item => item.rows !== 4 || !item.hasYes || !item.hasNo || !item.hasQuestion || !item.hasOutcome).map(item => item.id);
 const malformedDiagramIds = [...malformedFlowDiagramIds, ...malformedDecisionDiagramIds];
 const visualDiagramIdSet = new Set(visualDiagramData.map(item => item.id));
