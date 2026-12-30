@@ -184,3 +184,8 @@
 | Cloud IAM: идентичности, роли и секреты | CLOUD-IAM-01 | Анализировать RBAC/ABAC, least privilege, federation и secrets lifecycle |
 | Облачные сети, сегментация и логирование | CLOUD-NET-01 | Разбирать VPC/VNet, маршруты, private endpoints и cloud telemetry |
 | DevSecOps: безопасность CI/CD, контейнеров и IaC | CLOUD-DEVSECOPS-01 | Различать security checks, SBOM, container controls и IaC policy gates |
+
+
+## Текущее покрытие
+
+Карта первоначально описывала исходный снимок программы. После расширений каталог содержит 16 курсов, 100 уроков и 800 вопросов. Добавленные компетенции Windows/Enterprise, Scripting, SOC, Incident Response, Web/API, Vulnerability Management, DFIR и Cloud Security перечислены в последующих разделах. Наличие урока или правильного ответа не является самостоятельным доказательством практической компетентности.
