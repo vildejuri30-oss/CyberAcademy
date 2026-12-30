@@ -206,6 +206,7 @@ for (const lesson of lessons) {
 const duplicateSectionBodies = [...sectionBodyGroups.entries()]
   .filter(([, entries]) => entries.length > 1)
   .map(([body, entries]) => ({ body, entries }));
+if (duplicateSectionBodies.length) fail("Duplicate lesson practice sections: " + duplicateSectionBodies.map(item => item.entries.map(entry => entry.lessonId).join(" / ")).join("; "));
 const legacyUnique = new Set(legacyVisualIds);
 const catalogNames = [...catalogSource.matchAll(/"name"\s*:\s*"([^"]+)"/g)].map(match => match[1]);
 const catalogSandbox = { window: {} };
