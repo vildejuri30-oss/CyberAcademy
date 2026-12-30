@@ -397,6 +397,13 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 
 /* Structured practice cases inside theory lessons */
 .lesson-practice-cases{margin:18px 0;padding:16px;border:1px solid #dce5ef;border-radius:14px;background:#f7f9fc}
+.lesson-learning-outcomes{margin:18px 0;padding:16px;border:1px solid #cdddea;border-radius:14px;background:#f2f7fb}
+.lesson-learning-outcomes-head .eyebrow{margin:0 0 4px;color:#607b95;font-size:10px;font-weight:700;letter-spacing:.08em}
+.lesson-learning-outcomes h2{margin:0 0 10px;color:#213b55;font-size:18px}
+.lesson-learning-outcomes ul{margin:0;padding-left:20px;color:#344f68;font-size:13px;line-height:1.6}
+.lesson-learning-outcomes li+li{margin-top:6px}
+.lesson-mastery-evidence{margin-top:12px;padding:10px;border-left:3px solid #6b9bca;border-radius:6px;background:#fff;color:#36516b;font-size:12px;line-height:1.5}
+.lesson-mastery-evidence p{margin:4px 0 0}
 .lesson-practice-head h2{margin:0 0 5px;color:#213b55;font-size:18px}
 .lesson-practice-head p{margin:0 0 12px;color:#60758a;font-size:12px;line-height:1.5}
 .lesson-practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
