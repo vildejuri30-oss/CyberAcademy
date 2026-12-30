@@ -281,3 +281,17 @@
 - Основные commits: 9b943fa51c09e374aec8267b3a3ddcdf0faf0c48, 357088c3f3fd3b453f248839e6d3204ee2596a87, 072321a2a232048b88c1caa17fe3647f33c01bd8, 89f6407d4ca478f27e7b47ef8f5a549df1e280ff, 0bf1b475213c11ae218dc19bb7a1e36e888bf04f, a760a3131f33cbf61a95e4aa1dfeda2e6c70ec39, 14bcff294b7fa58cc2bfc7ac88106457f2d65db7, 9cbf660d3b97f919c400a8169a7d4565502474cf, f0b01bda966d4ca2e0b272fd483b91bc236f0f12, e7c41f7e79154914665801206f48e1ec2c15fdd6, 1287eeef388fca526edcf9c1581ec85b332bac23.
 - Question Bank Quality Gate run 52831024793 — PASS. Подтверждены JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate.
 - Ограничение: проверены выбранные свойства архитектуры и правила, не все варианты маршрутизации, реализации NAT, сетевые фильтры и особенности каждого облачного провайдера.
+
+
+### Пакет 33 — виртуализация, контейнерная изоляция и виртуальные сети (30 декабря 2026)
+
+- Расширена теория урока arch-http-tls: граница VM и контейнера, роль гостевого и общего host kernel, ограничения namespaces и cgroups, rootless/user namespaces, capabilities, seccomp и AppArmor/SELinux.
+- Уточнены риски VM isolation: hypervisor/device emulation, passthrough, управляющая плоскость, shared folders, clipboard и guest tools.
+- Расширена теория arch-routing-wifi: NAT, bridged, host-only и internal network рассматриваются как типовые топологии, а не безусловные гарантии изоляции; отдельно описаны port forwarding, обратные маршруты, дополнительные vNIC и Wi-Fi bridge limitations.
+- Добавлен раздел Linux container networking: network namespace, veth pair, bridge, host routing, masquerade/NAT, published ports, bind на 0.0.0.0 и host network mode.
+- Обновлены обе visual maps: arch-http-tls и arch-routing-wifi. Первая различает hypervisor boundary, container boundary, kernel security controls и workload hardening; вторая — virtual NIC/namespace, virtual switch/bridge, network mode/port mapping и проверку изоляции.
+- Добавлены пять accuracy contracts для VM/container boundary, namespaces vs cgroups, layered hardening, virtual network modes и container port exposure; обновлены sequence/diagram assertions под новые map labels.
+- Изменённые файлы: architecture-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+- Основные commits: 2f6a002c6bc4477cf0c64c398a37594c639bb071, a05ae1d7c564b691422c344ee4e12fb66c7be895, 1789f13defd63a51f0aaffc6006210d26b7be1f3, a0117882ed726afce7210c4d398fd5526065b785, 832f44de8aaea580e790d4740e90661557f24bd5, b5f22b94e166c76ddf5ff27407f8061cd751b9dd, edab8b092b310356b49da06b3159aacb218e4632.
+- Question Bank Quality Gate run 52831816501 — PASS. JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно.
+- Ограничение: проверены типовые Linux/Docker и VM networking patterns; конкретные реализации зависят от гипервизора, ОС, container runtime и версии WSL/Docker. Фактическая изоляция должна подтверждаться конфигурацией и проверкой маршрутов/правил, а не только названием режима.
