@@ -4,10 +4,10 @@ Cyber Academy — учебная платформа по техническим 
 
 ## Текущая программа
 
-- 10 учебных курсов.
-- 76 уроков.
+- 11 учебных курсов.
+- 80 уроков.
 - Расширенная теория для всех 68 уроков.
-- 608 вопросов в банке — по 8 на урок.
+- 640 вопросов в банке — по 8 на урок.
 - Темы: компьютерная архитектура, сети, Linux, диагностика, Windows и enterprise fundamentals, сетевая безопасность и основы cybersecurity.
 - Структурный quality gate банка вопросов в GitHub Actions.
 
@@ -24,6 +24,8 @@ Cyber Academy — учебная платформа по техническим 
 Курс **Windows & Enterprise Fundamentals** расширен до 8 уроков: архитектура и загрузка Windows, учётные записи и NTFS ACL, процессы/службы/реестр, журналы событий, Active Directory, Kerberos, LDAP и Group Policy. Для него подготовлены 64 вопроса и read-only PowerShell-лаборатории.
 
 Добавлен курс **Scripting & Security Automation**: Bash, PowerShell, Python, Git, JSON и HTTP API. В нём 4 урока, 32 вопроса и безопасные локальные лабораторные задания.
+
+Добавлен курс **Security Operations & Detection**: SOC workflow, источники телеметрии, SIEM, MITRE ATT&CK, IOC/IOA, Sigma и YARA. В нём 4 урока, 32 вопроса и безопасные лабораторные задания на синтетических данных.
 
 ## Документы программы
 
