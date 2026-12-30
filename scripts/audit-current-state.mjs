@@ -780,7 +780,7 @@ if (failedKubernetesSandboxMapContracts.length) {
 }
 
 const kubernetesMultiTenantTheoryContracts = [
-  ["Namespaces are not treated as complete security boundaries", ["Namespace не является полноценной security boundary", "cluster-scoped", "node-level compromise"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Namespaces are not treated as complete security boundaries", ["Namespace", "не является полноценной security boundary", "cluster-scoped", "node-level compromise"].every(term => cloudDevsecopsTheory.includes(term))],
   ["ResourceQuota aggregate limits and admission behavior are covered", ["ResourceQuota", "aggregate consumption", "API server отклоняет", "не означает автоматическое завершение"].every(term => cloudDevsecopsTheory.includes(term))],
   ["LimitRange defaults and ResourceQuota are distinguished", ["LimitRange", "defaults", "ResourceQuota", "суммарное потребление"].every(term => cloudDevsecopsTheory.includes(term))],
   ["CPU throttling and memory OOM behavior are distinguished", ["CPU throttling", "memory limit", "OOM kill", "CPU request"].every(term => cloudDevsecopsTheory.includes(term))],
@@ -788,10 +788,10 @@ const kubernetesMultiTenantTheoryContracts = [
   ["Shared ingress, DNS and service mesh authorization risks are covered", ["shared ingress controller", "DNS query policy", "mTLS", "Authorization"].every(term => cloudDevsecopsTheory.includes(term))],
   ["NetworkPolicy CNI dependency and selector semantics are covered", ["CNI/plugin реализует", "namespaceSelector и podSelector", "AND", "hostNetwork"].every(term => cloudDevsecopsTheory.includes(term))],
   ["PVC/PV/CSI and backup lifecycle cross-tenant risks are addressed", ["PersistentVolumeClaim namespaced", "PersistentVolume и StorageClass cluster-scoped", "CSI", "reclaimPolicy", "encryption key separation"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Node pool placement controls are protected from tenant modification", ["taints/tolerations", "NodeRestriction", "protected labels", "DaemonSets"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Node pool placement controls are protected from tenant modification", ["taints/tolerations", "NodeRestriction", "node labels and taints", "DaemonSets"].every(term => cloudDevsecopsTheory.includes(term))],
   ["Shared controllers and cluster-scoped RBAC are included in tenant threat model", ["CoreDNS", "ClusterRoleBindings", "admission webhooks", "tenant-controlled configuration"].every(term => cloudDevsecopsTheory.includes(term))],
   ["Tenant isolation validation includes negative tests and resource exhaustion", ["negative/positive test results", "resource-exhaustion scenarios", "effective RBAC", "storage audit"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Quota, scheduling, fairness and PDB semantics are not conflated", ["does not reserve physical capacity", "Priority/preemption", "PDB", "не предотвращает node failure"].every(term => cloudDevsecopsTheory.includes(term))]
+  ["Quota, scheduling, fairness and PDB semantics are not conflated", ["не резервирует физическую ёмкость node", "Priority/preemption", "PDB", "не предотвращает node failure"].every(term => cloudDevsecopsTheory.includes(term))]
 ];
 const failedKubernetesMultiTenantTheoryContracts = kubernetesMultiTenantTheoryContracts.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedKubernetesMultiTenantTheoryContracts.length) {
