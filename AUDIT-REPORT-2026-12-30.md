@@ -795,3 +795,27 @@ Expanded theory дополнена явным различением:
 ### Ограничения
 
 Проверены выбранные критические свойства и последовательности, а не все варианты Kerberos, реализации облачных STS, ATT&CK техники и возможные IR/DFIR сценарии. Автоматический semantic audit не заменяет экспертную проверку каждой реализации и ручное тестирование UI.
+
+
+## Пакет 32 — облачная маршрутизация и сегментация
+
+### Проверенные и уточнённые положения
+
+1. **VPC/VNet и подсети.** Схема теперь начинает с адресной границы, CIDR и subnet. Название private subnet не трактуется как доказательство отсутствия внешней достижимости.
+2. **Route selection и return path.** Теория отдельно рассматривает route table, наиболее специфичный prefix, next hop и обратный маршрут. Наличие маршрута не доказывает прохождение фильтрации или доступность listener на целевом ресурсе.
+3. **Peering и транзит.** Direct peering не считается автоматически транзитивным. Для transit topology могут потребоваться отдельные маршрутизирующие компоненты; конкретная модель зависит от провайдера.
+4. **NAT.** NAT gateway описан как типичный механизм исходящей трансляции для приватных workloads. Он не смешивается с firewall и не рассматривается как универсальная публикация входящего сервиса.
+5. **Stateful/stateless filtering.** Разведены типовые stateful security groups и stateless subnet ACL, включая необходимость проверить оба направления и ephemeral ports. Точная семантика и порядок enforcement провайдер-зависимы.
+6. **Telemetry.** Flow logs, control-plane audit и workload telemetry рассматриваются как разные источники. Отсутствие записи не является самостоятельным доказательством отсутствия сетевого события: необходимо проверить coverage и retention.
+
+Обновлены обе map definitions cloud-network-logging и эффективная расширенная теория. Добавлены четыре accuracy contracts: route/return path, non-transitive peering, NAT semantics и stateful/stateless filtering.
+
+Изменённые файлы: visual-learning-core.js, deep-theory.js, scripts/audit-current-state.mjs.
+
+Основные commits: 9b943fa51c09e374aec8267b3a3ddcdf0faf0c48, 357088c3f3fd3b453f248839e6d3204ee2596a87, 072321a2a232048b88c1caa17fe3647f33c01bd8, 89f6407d4ca478f27e7b47ef8f5a549df1e280ff, 0bf1b475213c11ae218dc19bb7a1e36e888bf04f, a760a3131f33cbf61a95e4aa1dfeda2e6c70ec39, 14bcff294b7fa58cc2bfc7ac88106457f2d65db7, 9cbf660d3b97f919c400a8169a7d4565502474cf, f0b01bda966d4ca2e0b272fd483b91bc236f0f12, e7c41f7e79154914665801206f48e1ec2c15fdd6, 1287eeef388fca526edcf9c1581ec85b332bac23.
+
+**Question Bank Quality Gate 52831024793 — PASS.** JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно.
+
+### Ограничения
+
+Проверены выбранные свойства сетевой архитектуры. Это не полная проверка каждого облачного провайдера, всех вариантов транзитной маршрутизации, NAT и сетевых фильтров. UI не тестировался вручную на всех устройствах.
