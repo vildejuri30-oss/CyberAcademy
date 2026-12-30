@@ -12,7 +12,7 @@ self.addEventListener("message",event=>{
 self.addEventListener("fetch",event=>{
  if(event.request.method!=="GET")return;
  const url=new URL(event.request.url);
-const isAppAsset=/\/(index\.html|app\.js|styles\.css|sw\.js|deep-theory\.js|architecture-theory\.js|visual-learning\.js|question-expansion\.js|lab-platforms\.js|lab-catalog\.js)$/.test(url.pathname) || url.pathname.endsWith("/CyberAcademy/");
+const isAppAsset=/\/(index\.html|app\.js|styles\.css|sw\.js|deep-theory\.js|architecture-theory\.js|visual-learning\.js|visual-learning-core\.js|question-expansion\.js|lab-platforms\.js|lab-catalog\.js)$/.test(url.pathname) || url.pathname.endsWith("/CyberAcademy/");
  if(isAppAsset){
   event.respondWith(fetch(event.request,{cache:"no-store"}).then(response=>{
    if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}
