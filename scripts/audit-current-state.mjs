@@ -535,7 +535,7 @@ const failedSubjectSpecificStepContracts = subjectSpecificStepContracts.filter(f
 }).map(function(contract) { return contract[0]; });
 if (failedSubjectSpecificStepContracts.length) fail("Subject-specific interactive step contracts failed: " + failedSubjectSpecificStepContracts.join(", "));
 
-const cloudIamTheory = theoryBlocks.find(item => item.id === "cloud-iam-secrets")?.body || "";
+const cloudIamTheory = deep;
 const cloudIamAccuracyContracts = [
   ["OIDC ID token and access token are distinguished", cloudIamTheory.includes("ID token") && cloudIamTheory.includes("access token")],
   ["JWT validation requires cryptographic and claim validation", ["проверить подпись", "issuer", "audience", "срок действия"].every(term => cloudIamTheory.includes(term))],
