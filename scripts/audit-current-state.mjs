@@ -517,15 +517,15 @@ const subjectSpecificStepContracts = [
   ["linux-filesystem", ["Path resolution", "Directory entry", "Metadata", "File content"], ["inode", "владелец", "Чтение/запись"]],
   ["linux-permissions", ["Identity", "Mode bits", "Access decision", "Least privilege"], ["UID", "owner, group и others", "credentials"]],
   ["win-active-directory", ["Identity objects", "Domain controller", "Kerberos", "Policy and audit"], ["directory objects", "directory services", "ticket", "GPO"]],
-  ["win-kerberos", ["AS exchange", "TGT", "TGS exchange", "Service access"], ["KDC", "ticket-granting ticket", "service ticket"]],
+  ["win-kerberos", ["AS exchange", "TGT", "TGS exchange", "Service authentication"], ["TGS", "SPN", "authenticator", "authorization"]],
   ["web-api-security", ["Authenticate principal", "Authorize function", "Authorize object", "Limit and audit"], ["token signature", "endpoint/action", "tenant", "redacted decision"]],
   ["cloud-shared-responsibility", ["Service model", "Control plane", "Data plane", "Evidence and ownership"], ["IaaS, PaaS или SaaS", "tenant", "пользовательских данных", "журналами"]],
-  ["cloud-iam-secrets", ["Workload identity", "Token validation", "Policy evaluation", "Secret access"], ["доверенной платформы", "issuer, audience", "действием и ресурсом", "least privilege"]],
+  ["cloud-iam-secrets", ["Workload identity", "Trust and token validation", "Authorization policy", "Secret retrieval"], ["issuer", "audience", "STS", "краткоживущие credentials"]],
   ["soc-workflow", ["Alert intake", "Triage", "Scope", "Escalation"], ["detection source", "приоритет", "identities, assets", "процедуре"]],
-  ["soc-attack-detection", ["Technique hypothesis", "Telemetry requirement", "Detection logic", "Validation"], ["ATT&amp;CK technique", "logs", "behavior pattern", "false positives"]],
-  ["ir-lifecycle", ["Preparation", "Detection and analysis", "Contain and eradicate", "Recover and learn"], ["playbooks", "классифицируется", "локализуется", "восстанавливается"]],
+  ["soc-attack-detection", ["Behavior hypothesis", "Telemetry and context", "Detection logic", "Validation and tuning"], ["ATT&amp;CK", "baseline", "false positives", "false negatives"]],
+  ["ir-lifecycle", ["Preparation", "Detection and analysis", "Containment and eradication", "Recovery and lessons learned"], ["volatile evidence", "пропорциональная локализация", "root cause", "trusted state"]],
   ["ir-evidence", ["Identify source", "Preserve", "Integrity", "Analyze copy"], ["acquisition context", "original evidence", "cryptographic hashes", "verified copies"]],
-  ["dfir-analysis-report", ["Question", "Evidence", "Correlation", "Conclusion"], ["метаданные", "целостности", "timeline", "ограничения"]],
+  ["dfir-analysis-report", ["Question and scope", "Acquire and preserve", "Correlate and test", "Conclusion and limits"], ["chain of custody", "verified copy", "альтернативные объяснения", "уровень уверенности"]],
   ["vuln-recon", ["Written scope", "Passive discovery", "Approved validation", "Evidence"], ["stop conditions", "без активного воздействия", "указанные в scope", "неопределённость"]]
 ];
 const failedSubjectSpecificStepContracts = subjectSpecificStepContracts.filter(function(contract) {
@@ -539,12 +539,12 @@ const visualSequenceContracts = [
   ["osi", ["Данные приложения", "Транспорт", "Сетевой уровень", "Канальный уровень"]],
   ["subnet-cidr", ["CIDR prefix", "Subnet mask", "Network boundary", "Host capacity"]],
   ["lnet-route", ["Destination", "Longest prefix match", "Next hop", "Egress"]],
-  ["win-kerberos", ["AS exchange", "TGT", "TGS exchange", "Service access"]],
+  ["win-kerberos", ["AS exchange", "TGT", "TGS exchange", "Service authentication"]],
   ["web-owasp-injection", ["Untrusted source", "Interpreter sink", "Contextual control", "Regression evidence"]],
   ["web-sessions-auth", ["Authenticate", "Rotate session", "Cookie controls", "Revoke and authorize"]],
-  ["cloud-iam-secrets", ["Workload identity", "Token validation", "Policy evaluation", "Secret access"]],
-  ["soc-attack-detection", ["Technique hypothesis", "Telemetry requirement", "Detection logic", "Validation"]],
-  ["ir-lifecycle", ["Preparation", "Detection and analysis", "Contain and eradicate", "Recover and learn"]],
+  ["cloud-iam-secrets", ["Workload identity", "Trust and token validation", "Authorization policy", "Secret retrieval"]],
+  ["soc-attack-detection", ["Behavior hypothesis", "Telemetry and context", "Detection logic", "Validation and tuning"]],
+  ["ir-lifecycle", ["Preparation", "Detection and analysis", "Containment and eradication", "Recovery and lessons learned"]],
   ["dfir-disk-images", ["Acquisition", "Integrity check", "Read-only analysis", "Findings"]]
 ];
 const failedVisualSequenceContracts = visualSequenceContracts.filter(function(contract) {
