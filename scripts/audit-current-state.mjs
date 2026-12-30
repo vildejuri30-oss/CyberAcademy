@@ -40,6 +40,7 @@ function extractObject(source, declaration) {
 const app = read("app.js");
 const expansionSource = read("question-expansion.js");
 const deep = read("deep-theory.js");
+const learningOutcomesSource = read("learning-outcomes.js");
 const architecture = read("architecture-theory.js");
 const visualCore = read("visual-learning-core.js");
 const platformSource = read("lab-platforms.js");
@@ -66,6 +67,15 @@ const duplicateLessonIds = lessonIds.filter((id, index) => lessonIds.indexOf(id)
 if (lessons.length !== 100 || uniqueLessonIds.size !== 100 || duplicateLessonIds.length) {
   fail("Lesson structure mismatch: total=" + lessons.length + ", unique=" + uniqueLessonIds.size + ", duplicate IDs=" + duplicateLessonIds.join(","));
 }
+
+const learningOutcomesSandbox = { window: {} };
+try { vm.runInNewContext(learningOutcomesSource, learningOutcomesSandbox, { timeout: 1000 }); }
+catch (error) { fail("Learning outcomes data is invalid: " + error.message); }
+const learningOutcomes = learningOutcomesSandbox.window.CA_LEARNING_OUTCOMES || {};
+const learningOutcomeIds = Object.keys(learningOutcomes);
+const invalidLearningOutcomes = learningOutcomeIds.filter(id => !uniqueLessonIds.has(id) || !Array.isArray(learningOutcomes[id].outcomes) || learningOutcomes[id].outcomes.length < 3 || typeof learningOutcomes[id].evidence !== "string" || learningOutcomes[id].evidence.length < 40);
+if (learningOutcomeIds.length !== 12 || invalidLearningOutcomes.length) fail("Learning outcomes coverage/quality mismatch: count=" + learningOutcomeIds.length + ", invalid=" + invalidLearningOutcomes.join(","));
+
 
 const structuredPractice = new Map(lessons.filter(lesson => Array.isArray(lesson.practice)).map(lesson => [lesson.id, lesson.practice]));
 for (const [lessonId, cases] of Object.entries(networkPractice || {})) {
@@ -351,10 +361,11 @@ if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visu
 
 const renderLessonSource = extractFunction(app, "function renderLesson(){");
 const renderStructuredPracticeSource = extractFunction(app, "function renderStructuredPractice(l){");
+const renderLearningOutcomesSource = extractFunction(app, "function renderLearningOutcomes(l){");
 const renderMiniTerminalSource = extractFunction(app, "function renderMiniTerminal(l){");
 const lessonRenderContext = {
   allLessons: () => [{ id: "dhcp", title: "DHCP и выдача адресов", duration: "12 мин", level: "Средний", course: { title: "Computer Networks" }, sections: [["DHCP", "Основы DHCP"]], key: "DORA", practice: [["Audit practice case", "Audit practice prompt", "EXPECTED_PRACTICE_ANSWER", "EXPECTED_PRACTICE_HINT"]], lab: { commands: [] } }],
-  window: { CA_DEEP_THEORY: visualSandbox.window.CA_DEEP_THEORY },
+  window: { CA_DEEP_THEORY: visualSandbox.window.CA_DEEP_THEORY, CA_LEARNING_OUTCOMES: learningOutcomes },
   questionBank: { dhcp: questionPools.dhcp },
   countReviewQuestions: () => 0,
   countDueQuestions: () => 0,
@@ -370,6 +381,12 @@ const lessonRenderContext = {
   view: { innerHTML: "" }
 };
 lessonRenderContext.renderMiniTerminal = vm.runInNewContext("(" + renderMiniTerminalSource + ")", lessonRenderContext, { timeout: 1000 });
+
+lessonRenderContext.renderLearningOutcomes = vm.runInNewContext("(" + renderLearningOutcomesSource + ")", lessonRenderContext, { timeout: 1000 });
+const learningOutcomeHtml = learningOutcomeIds.map(id => lessonRenderContext.renderLearningOutcomes({ id })).join("");
+const learningOutcomesRendered = (learningOutcomeHtml.match(/<section class="lesson-learning-outcomes"/g) || []).length === 12 && (learningOutcomeHtml.match(/<li>/g) || []).length === 36 && learningOutcomeHtml.includes("Как проверить результат");
+if (!learningOutcomesRendered || !renderLessonSource.includes("renderLearningOutcomes(l)")) fail("Measurable learning outcomes are not rendered in lesson pages.");
+
 lessonRenderContext.renderStructuredPractice = vm.runInNewContext("(" + renderStructuredPracticeSource + ")", lessonRenderContext, { timeout: 1000 });
 const networkPracticeFixture = lessonRenderContext.networkPractice;
 lessonRenderContext.networkPractice = {};
@@ -1111,6 +1128,7 @@ const report = {
   },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames, platformRequirements: { wsl: wslCatalog.platform, docker: dockerCatalog.platform, dockerWslMinimum: "2.1.5" } },
   structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, shortCases: shortPracticeCases.length, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, activeRecallRendered: activeRecallPracticeRendered, activeRecallGate: activeRecallPracticeGate, malformedCases: malformedPracticeCases.length },
+  learningOutcomes: { lessons: learningOutcomeIds.length, outcomes: learningOutcomeIds.reduce((sum,id)=>sum+learningOutcomes[id].outcomes.length,0), rendered: learningOutcomesRendered, invalidLessonIds: invalidLearningOutcomes },
   persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets, precacheScripts: loadedAssets.length, persistenceRuntimeChecks: persistenceRuntimeChecks.length, persistenceRuntimeFailures: failedPersistenceChecks, storedReadChecks: storedReadChecks.length, storedReadFailures: failedStoredReadChecks, assessmentHistoryMigrationChecks: migrationChecks.length, migrationFailures: failedMigrationChecks },
   limits: [
     "This audit checks structure, coverage and declared safety controls; it does not prove semantic correctness of every lesson or question.",
