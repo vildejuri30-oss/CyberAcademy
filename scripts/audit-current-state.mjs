@@ -373,6 +373,8 @@ const renderedStructuredPracticeCaseCount = (allStructuredPracticeHtml.match(/<a
 const structuredPracticeAnswersHidden = [...structuredPractice.values()].flat().every(item => !allStructuredPracticeHtml.includes(item[2]) && !allStructuredPracticeHtml.includes(item[3]));
 const requiredWindowsScriptingPracticeIds = ["win-architecture", "win-identity-acl", "win-process-services", "win-event-logs", "win-active-directory", "win-kerberos", "win-ldap-identity", "win-group-policy", "script-shell-basics", "script-powershell"];
 const windowsScriptingPracticeCoverage = requiredWindowsScriptingPracticeIds.every(id => structuredPractice.has(id));
+const requiredSocIrWebPracticeIds = ["soc-workflow", "soc-telemetry-logs", "soc-siem-search", "soc-attack-detection", "ir-lifecycle", "ir-containment-recovery", "ir-evidence", "ir-reporting", "web-http-architecture", "web-sessions-auth"];
+const socIrWebPracticeCoverage = requiredSocIrWebPracticeIds.every(id => structuredPractice.has(id));
 
 const renderLessonRuntime = vm.runInNewContext("(" + renderLessonSource + ")", lessonRenderContext, { timeout: 1000 });
 renderLessonRuntime();
@@ -396,9 +398,10 @@ const lessonIntegrationChecks = [
   ["practice answer and hint stay hidden before reveal", practiceAnswerInitiallyHidden && practiceRevealControlPresent],
   ["practice answer and hint appear after reveal", practiceAnswerRevealed],
   ["practice reveal control supports hide/show toggle", /if\(b\.dataset\.exercise\)\{if\(state\.revealedExercises\.includes/.test(app)],
-  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 56],
+  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 66],
   ["all stored practice answers stay hidden before reveal", structuredPracticeAnswersHidden],
-  ["Windows and scripting P0 lessons have structured practice cases", windowsScriptingPracticeCoverage]
+  ["Windows and scripting P0 lessons have structured practice cases", windowsScriptingPracticeCoverage],
+  ["SOC, Incident Response and Web lessons have structured practice cases", socIrWebPracticeCoverage]
 ];
 const failedLessonIntegrationChecks = lessonIntegrationChecks.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedLessonIntegrationChecks.length) fail("Lesson runtime integration failed: " + failedLessonIntegrationChecks.join(", "));
