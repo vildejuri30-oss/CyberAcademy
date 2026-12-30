@@ -475,5 +475,10 @@ Quality Gate на commit `69a838db073a1f9d8b1089f042533a7414f7763b`: PASS. 100/1
 - Кнопки «Предыдущий/Следующий шаг» в интерактивных картах имеют минимальную высоту 44 px на desktop и mobile; это проверяется отдельным touch-target assertion.
 - Увеличен размер текста в линейных схемах и decision branches: actors/messages — 11 px, decision node — 13 px, branch text — 12 px.
 - Добавлена проверка читаемости типографики в audit gate. Общее число visual quality checks — 21; все проходят.
-- Service Worker cache обновлён до `cyber-academy-v190`; legacy `visual-learning.js` отсутствует в HTML, precache и fetch routing.
+- Service Worker cache обновлён до `cyber-academy-v191`; legacy `visual-learning.js` отсутствует в HTML, precache и fetch routing.
 - Latest Question Bank Quality Gate run **52759923142** — PASS. GitHub Pages build/deploy run **52759921688** — success.
+
+
+## Финальная контрольная точка этого пакета (30 декабря 2026)
+
+После объединения новых структурированных practice cases в рендерер `app.js?v=129` и Service Worker `cyber-academy-v191` повторно пройдены синтаксическая проверка, learning coverage, lab simulation и Current State Audit. Question Bank Quality Gate run **52760146045** — success. Визуальный раздел: 100/100 maps, 83 linear + 17 branching, 400 steps, 21 checks, 0 failures, 0 duplicate signatures, 0 malformed diagrams, 0 missing domain terms. GitHub Pages build/deploy run **52760143870** — success.
