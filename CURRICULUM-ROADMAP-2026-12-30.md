@@ -324,3 +324,14 @@ Commits: learning-outcomes.js dfb481bab7c2deaaa3b215f1b584540dc3dcad20; app.js b
 Question Bank Quality Gate run 52838970077 — PASS. JavaScript syntax и полный merged question bank validation — PASS; Current State Audit подтвердил 12 lessons, 36 outcomes, rendered=true, invalidLessonIds=[]. Active Recall: 100/100 lessons, 172/172 rendered cases, 172 unique prompts, 0 duplicates, 0 generic/short/malformed cases; activeRecallRendered=true, activeRecallGate=true.
 
 GitHub Pages deployment run 52839112220 — SUCCESS, head ec3d79516b38744fbb4a15c7f103f2fc97169ca8. Build, artifact upload и deploy завершены успешно.
+
+
+## Mastery Assessment 1.0 — предметные рубрики
+
+В 12 продвинутых уроках внедрена интерактивная самооценка по четырём предметным критериям (48 критериев суммарно). Шкала 0–3: нет подтверждения → существенные пробелы → в основном верно, но неполно → точно и самостоятельно. UI показывает количество оценённых критериев и сумму баллов по выбранным критериям.
+
+Рубрики конкретизированы для HTTP diagnostics, session security, web vulnerability controls, API authorization, vulnerability lifecycle/scope/validation/reporting и DFIR artifacts/timeline/chain of custody/analysis. Самооценка не является автоматическим mastery decision, не меняет существующую систему тестов и не сохраняется после текущего сеанса.
+
+CI Question Bank Quality Gate run 52839928778 — PASS. Current State Audit: 12 lessons, 48 rubric criteria, four score choices, all 192 controls rendered, interactive=true, storedInLocalStorage=false. Existing Learning Outcomes: 12 lessons / 36 outcomes; Active Recall: 100 lessons / 172 practice cases, all checks PASS.
+
+Commits: learning-outcomes.js d93f7296dda21630c04cf5e63347e3b48902fc69; app.js 757b88e00c8f5d15b32b65e03f59003fd8dc0b18; styles.css 99313df81e62ee871378fc1203962bb6205b4c9a; index.html 3718160ac55272cd9a470fb230b9ac9e3d645133; sw.js 7e9a11ea518965d45a5dcb1ba100348ea1946e58; audit-current-state.mjs 466827e61698afb4bd1b4c02a1e63619d6b9a0ff.
