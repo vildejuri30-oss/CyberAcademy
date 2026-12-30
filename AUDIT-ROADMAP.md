@@ -189,3 +189,22 @@
 - Question Bank Quality Gate **52826692023** — PASS, включая JavaScript syntax и полный current-state audit.
 - Commit: `8cd236cb6d7bd586071f43ac944f2c6da3037b5c`.
 - Ручная проверка в реальном браузере и screen readers по-прежнему отдельная незакрытая задача.
+
+
+### Пакет 25 — предметные контракты интерактивных этапов (30 декабря 2026)
+
+- Добавлены 16 дополнительных предметных контрактов для названий и описаний шагов карт: network, Linux, Windows, Web API, Cloud IAM, SOC, Incident Response, DFIR и vulnerability reconnaissance.
+- Проверяются не только четыре шага как структура, но и наличие обязательных терминов/смысловых опор в их фактических описаниях.
+- В первом варианте CI обнаружил несоответствия в двух контрактах (lnet-route, soc-attack-detection); формулировки assertions выровнены по реальному тексту карт. Исправления подтверждены повторным запуском.
+- Commit: b5edd012504681e8ad3396426a8c50583fe8d355.
+- Question Bank Quality Gate 52827339777 — PASS; Pages build/deploy 52827337234 — PASS.
+- Ограничение: эти контракты охватывают приоритетные темы, а не являются полной экспертной проверкой всех 400 описаний.
+
+### Пакет 26 — контроль последовательности критических визуальных этапов (30 декабря 2026)
+
+- Добавлены 10 ordered sequence contracts для карт OSI, CIDR, route selection, Kerberos, web injection, web sessions, cloud workload IAM, SOC detection, incident response и DFIR disk imaging.
+- Контракт проверяет, что четыре обязательных этапа присутствуют в исходной карте именно в заданном предметном порядке.
+- Изменён только scripts/audit-current-state.mjs; учебный runtime и PWA assets не менялись.
+- Commit: e59a8d115c2fe184afbed6e735682b002f4b30ce.
+- Question Bank Quality Gate 52827493410 — PASS; JavaScript syntax, learning coverage, lab simulation validation, current-state audit и merged question bank завершились успешно.
+- Порядок сверялся с текущими определениями карт и соответствующими разделами теории; это не заменяет полную независимую редактуру всех 100 карт.
