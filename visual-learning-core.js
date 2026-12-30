@@ -81,7 +81,7 @@
   "cloud-iam-secrets":[["Workload","Identity provider","→","Federated workload identity"],["Identity provider","Workload","→","Token · issuer, audience and expiry"],["Policy engine","Resource","→","Subject + action + resource decision"],["Workload","Secret manager","→","Least-privilege secret retrieval and audit"]],
   "cloud-devsecops":[["Source repository","CI pipeline","→","Protected workflow and reviewed changes"],["Security scanners","Pipeline gate","→","SAST · SCA · secrets · IaC checks"],["Build system","Artifact registry","→","SBOM · digest · provenance"],["Deployment gate","Runtime","→","Verify artifact, deploy and monitor"]],
   "dfir-analysis-report":[["Investigator","Case question","→","Define hypothesis and required fact"],["Evidence sources","Evidence register","→","Acquire, hash and preserve context"],["Artifacts","Timeline","→","Normalize time and correlate sources"],["Analyst","Final report","→","Separate fact, inference and limitations"]]
- };;
+ };
  for(const [lessonId,steps] of Object.entries(maps)){
   const original=window.CA_DEEP_THEORY&&window.CA_DEEP_THEORY[lessonId]; if(!original||!Array.isArray(steps)||steps.length!==4)continue;
   const diagram=diagrams[lessonId];
