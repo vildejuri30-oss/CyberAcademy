@@ -13166,6 +13166,120 @@ window.CA_QUESTION_EXPANSION = {
         "cloud-devsecops-01",
         "delivery"
       ]
+    },
+    {
+      "id": "cloud-devsecops-q9",
+      "q": "Tenant A исчерпал ResourceQuota по числу Pods. Что произойдёт при попытке создать ещё один Pod?",
+      "a": [
+        "Kubernetes автоматически завершит все Pods tenant A",
+        "API server отклонит создание объекта, увеличивающего потребление сверх quota",
+        "Scheduler автоматически перенесёт Pod в namespace tenant B",
+        "Quota будет применена только после следующего restart"
+      ],
+      "correct": 1,
+      "why": "ResourceQuota контролирует aggregate consumption namespace на уровне admission. Она не переселяет workload в другой namespace и не завершает автоматически уже работающие Pods.",
+      "type": "application",
+      "difficulty": 2,
+      "tags": [
+        "cloud-devsecops",
+        "kubernetes-multitenancy",
+        "resourcequota"
+      ]
+    },
+    {
+      "id": "cloud-devsecops-q10",
+      "q": "LimitRange задаёт default CPU/memory requests и limits, а ResourceQuota ограничивает суммарные requests/limits namespace. Как правильно распределить их роли?",
+      "a": [
+        "Оба объекта только резервируют физические ядра на node",
+        "LimitRange задаёт defaults и индивидуальные min/max, ResourceQuota ограничивает aggregate consumption namespace",
+        "ResourceQuota автоматически исправляет все неверные значения каждого container",
+        "LimitRange управляет сетевыми соединениями между namespaces"
+      ],
+      "correct": 1,
+      "why": "LimitRange регулирует отдельные containers/Pods/PVC и может добавлять defaults; ResourceQuota учитывает суммарное потребление и object counts namespace.",
+      "type": "reasoning",
+      "difficulty": 2,
+      "tags": [
+        "cloud-devsecops",
+        "kubernetes-multitenancy",
+        "limitrange"
+      ]
+    },
+    {
+      "id": "cloud-devsecops-q11",
+      "q": "У Pod превышен CPU limit, и приложение стало работать медленнее. Какое поведение наиболее вероятно?",
+      "a": [
+        "CPU throttling ограничит доступ к CPU time; превышение memory limit, в отличие от этого, может привести к OOM kill",
+        "Pod всегда будет удалён с node",
+        "CPU limit автоматически увеличит requests другого tenant",
+        "Kubernetes преобразует CPU limit в memory reservation"
+      ],
+      "correct": 0,
+      "why": "CPU limit обычно ограничивает CPU time через throttling. Memory limit при превышении может привести к OOM kill; это разные механизмы.",
+      "type": "diagnosis",
+      "difficulty": 3,
+      "tags": [
+        "cloud-devsecops",
+        "kubernetes-multitenancy",
+        "resource-isolation"
+      ]
+    },
+    {
+      "id": "cloud-devsecops-q12",
+      "q": "В кластере установлена NetworkPolicy с default-deny egress, но Pod tenant A всё ещё может подключаться к запрещённому адресу. Что нужно проверить в первую очередь?",
+      "a": [
+        "Только наличие YAML-файла NetworkPolicy в Git",
+        "Поддерживает ли и фактически применяет ли выбранный CNI NetworkPolicy, а также нет ли обходного пути через hostNetwork или gateway",
+        "Увеличить ResourceQuota tenant A",
+        "Переименовать namespace tenant B"
+      ],
+      "correct": 1,
+      "why": "NetworkPolicy semantics требуют поддержки со стороны CNI. Манифест сам по себе не доказывает enforcement; нужно тестировать реальные потоки и учитывать host/node/gateway paths.",
+      "type": "diagnosis",
+      "difficulty": 3,
+      "tags": [
+        "cloud-devsecops",
+        "kubernetes-multitenancy",
+        "networkpolicy"
+      ]
+    },
+    {
+      "id": "cloud-devsecops-q13",
+      "q": "Tenant A не имеет RoleBinding в namespace tenant B, но оба tenant workloads размещены на одном worker node. Какой вывод наиболее точен?",
+      "a": [
+        "Namespace гарантирует полную изоляцию даже при компрометации node",
+        "RBAC отсутствие доступа исключает все способы межтенантного воздействия",
+        "Namespace/RBAC ограничивают API access, но shared node kernel и node-level components остаются общей границей риска",
+        "Для изоляции достаточно скрыть имена Pods в DNS"
+      ],
+      "correct": 2,
+      "why": "Namespace и RBAC не создают отдельный kernel или node boundary. Для взаимно недоверенных tenants могут потребоваться dedicated node pools или отдельные clusters.",
+      "type": "reasoning",
+      "difficulty": 3,
+      "tags": [
+        "cloud-devsecops",
+        "kubernetes-multitenancy",
+        "namespace-isolation"
+      ]
+    },
+    {
+      "id": "cloud-devsecops-q14",
+      "q": "PVC tenant A удалён, но storage backend использует reclaimPolicy Retain. Что необходимо проверить перед повторным использованием данных или volume?",
+      "a": [
+        "Только то, что Pod tenant A больше не существует",
+        "Что данные и snapshots недоступны tenant B без отдельной авторизации, а очистка/передача volume соответствует retention и sanitization policy",
+        "Что Kubernetes автоматически шифрует все оставшиеся блоки",
+        "Что ReadWriteOnce запрещает любому другому Pod читать volume"
+      ],
+      "correct": 1,
+      "why": "Удаление PVC не гарантирует физическое уничтожение данных при Retain. Проверяй PV/backend lifecycle, snapshots, access control, encryption keys и sanitization.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "cloud-devsecops",
+        "kubernetes-multitenancy",
+        "storage-isolation"
+      ]
     }
   ]
 };
