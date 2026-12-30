@@ -125,3 +125,15 @@ Quality gate подтверждает структурную целостнос�
 Критерий качества сценария: пять последовательных решений от диагностической цели до документированного результата; каждое решение имеет команду/действие, альтернативы и интерпретацию доказательства. Сценарии остаются безопасными учебными симуляциями: они не запускают команды и не выполняют сетевое сканирование.
 
 Следующий аудит: проверить SOC/Windows identity и endpoint response на наличие подходящих lesson IDs и дополнить сценариями только те уроки, где есть полноценная причинно-следственная цепочка, а не формальный набор команд.
+
+
+## Практические сценарии — Windows, SOC и Incident Response
+
+30 декабря 2026: добавлен следующий пакет из 12 сквозных сценариев:
+- Windows: Event Log investigation, Active Directory diagnostics, Kerberos authentication.
+- SOC: alert triage, telemetry coverage, SIEM timeline, detection engineering.
+- Incident Response: incident qualification, containment/recovery, evidence custody, final reporting.
+
+Каждый сценарий содержит пять решений с командой или действием, альтернативами и объяснением свидетельств. Сценарии используют read-only диагностику и синтетические записи; не очищают журналы, не меняют доменную конфигурацию, не выполняют destructive containment и не обращаются к production SIEM.
+
+Всего предметных sequential diagnostic сценариев теперь 22: 2 сетевых, 8 DFIR/Vulnerability/Pentest, 12 Windows/SOC/IR. Это не означает 100/100 coverage: оставшиеся уроки требуют отдельного предметного аудита.
