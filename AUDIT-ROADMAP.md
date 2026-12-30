@@ -295,3 +295,19 @@
 - Основные commits: 2f6a002c6bc4477cf0c64c398a37594c639bb071, a05ae1d7c564b691422c344ee4e12fb66c7be895, 1789f13defd63a51f0aaffc6006210d26b7be1f3, a0117882ed726afce7210c4d398fd5526065b785, 832f44de8aaea580e790d4740e90661557f24bd5, b5f22b94e166c76ddf5ff27407f8061cd751b9dd, edab8b092b310356b49da06b3159aacb218e4632.
 - Question Bank Quality Gate run 52831816501 — PASS. JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно.
 - Ограничение: проверены типовые Linux/Docker и VM networking patterns; конкретные реализации зависят от гипервизора, ОС, container runtime и версии WSL/Docker. Фактическая изоляция должна подтверждаться конфигурацией и проверкой маршрутов/правил, а не только названием режима.
+
+
+### Пакет 34 — IAM, federation и жизненный цикл секретов (30 декабря 2026)
+
+- Углублена теория cloud-iam-secrets: различие OIDC ID token и access token; JWT требует криптографической проверки подписи и проверки issuer, audience, срока действия и необходимых claims.
+- Уточнены federation trust conditions: конкретные issuer/subject claims и риск широких wildcard subject conditions для CI/CD и внешних workloads.
+- Разделены проверка federated assertion и последующая выдача STS временных credentials; добавлены ограничения session duration/scope, session policies, permission boundaries и provider-specific role chaining.
+- Разведены trust policy (кто может принять роль/установить доверенную сессию) и permission policy (что principal может делать после получения роли).
+- Уточнено вычисление effective permissions: identity/resource policies, inheritance, session restrictions, boundaries и explicit Deny; требуется проверять итоговое решение для principal/action/resource/context.
+- Расширен lifecycle secrets: создание новой версии, обновление consumers, проверка, revoke старого значения, rollback window и немедленный revoke при компрометации.
+- Разведены encryption/KMS/envelope encryption и authorization: шифрование не заменяет контроль доступа к секрету или ключу.
+- Обновлены map descriptions и добавлены девять theory accuracy contracts плюс пять map contracts.
+- Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+- Commits: theory f7133d359ffbf705aa9b5c2c1bb4685d14f235ef; map 9a63cd23fd7d5954d33f7a4c31aead2c26d8f567; audit 41fee0133eded36f925ee5717cb19cd9b80b6ddc.
+- Question Bank Quality Gate run 52832899180 — PASS. JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно.
+- Ограничение: детали STS, claim mapping, session limits, permission boundaries и precedence правил зависят от облачного провайдера. Проверены общие принципы; это не сертификация конкретной AWS/Azure/GCP policy и не полный аудит tenant configuration.
