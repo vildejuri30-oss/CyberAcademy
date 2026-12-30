@@ -231,6 +231,7 @@ function extractFunction(source, signature) {
 const scenarioSource = extractFunction(app, "function diagnosticScenarioFor(l){");
 const scenarioFactory = vm.runInNewContext("(" + scenarioSource + ")", {}, { timeout: 1000 });
 const scenarioIds = [...scenarioSource.matchAll(/^\s*"([^"]+)":\{title:/gm)].map(match => match[1]);
+const caseOrDiagnosticLessonIds = new Set([...structuredPractice.keys(), ...scenarioIds]);
 const scenarioSteps = scenarioIds.reduce((sum, id) => sum + (scenarioFactory({ id })?.steps?.length || 0), 0);
 const scenarioCommandLinks = scenarioIds.map(id => {
   const lesson = lessons.find(item => item.id === id);
@@ -295,6 +296,8 @@ const report = {
   miniTerminal: { requiredCommandSpecificOutputFamilies: outputFamilies.length, missingFamilies: missingOutputFamilies, linuxCommandsWithoutSpecificHandler: unmatchedLinuxCommands.length, unmatchedLinuxCommandSamples: unmatchedLinuxCommands.slice(0, 20), unmatchedLinuxCommandsByLesson, commandsAreSynthetic: /SAFE MODE/.test(outputSource) && /команда не запускалась/.test(outputSource) },
   diagnostics: {
     scenarios: scenarioIds.length,
+    lessonsWithCaseOrDiagnosticScenario: caseOrDiagnosticLessonIds.size,
+    lessonsWithoutCaseOrDiagnosticScenario: lessons.length - caseOrDiagnosticLessonIds.size,
     steps: scenarioSteps,
     coverageOfLessons: scenarioIds.length + "/100",
     stepsWithExactLessonLabCommandMatch: scenarioStepsWithExactCommandLinks,
