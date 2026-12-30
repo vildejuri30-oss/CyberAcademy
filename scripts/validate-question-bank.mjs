@@ -106,6 +106,7 @@ for (const lessonId of lessonIds) {
 // Guard against known semantic regressions found during the manual stage-one review.
 const byQuestionId = new Map(questions.map(question => [question.id, question]));
 const semanticChecks = [
+  ["arch-binary-application-04", question => /1111 0000₂/i.test(question.q) && /^F0$/i.test(question.a[question.correct])],
   ["network-basics-diagnosis-03", question => /локальных настройках ПК/i.test(question.a[question.correct]) && question.a.filter(option => /DNS|proxy|браузер/i.test(option)).length === 1],
   ["ipv4-diagnosis-06", question => /DHCP-сервера/i.test(question.a[question.correct]) && question.a.filter(option => /DHCP|VLAN|relay|аренд/i.test(option)).length === 1],
   ["dns-diagnosis-03", question => /кэше.*TTL/i.test(question.a[question.correct]) && question.a.filter(option => /кэш.*TTL/i.test(option)).length === 1],
@@ -208,10 +209,10 @@ questions.forEach((q, index) => {
 const tokens = (value) => new Set(String(value).toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9 ]/gi, " ").split(/\s+/).filter(word => word.length > 2));
 for (let i = 0; i < questions.length; i++) {
   const a = tokens(questions[i].q);
-  if (a.size < 5) continue;
+  if (a.size < 4) continue;
   for (let j = i + 1; j < questions.length; j++) {
     const b = tokens(questions[j].q);
-    if (b.size < 5) continue;
+    if (b.size < 4) continue;
     let intersection = 0;
     for (const word of a) if (b.has(word)) intersection++;
     const similarity = intersection / (a.size + b.size - intersection);
