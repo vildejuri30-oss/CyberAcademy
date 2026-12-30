@@ -127,7 +127,30 @@ const semanticChecks = [
   ["nsec-vpn-vpn-06", question => /10\.20\.0\.15.*files\.corp/i.test(question.q) && /Split-DNS policy VPN.*зоны corp/i.test(question.a[question.correct]) && question.a.filter(option => /DNS/i.test(option)).length === 1],
   ["win-kerb-q5", question => /KRB_AP_ERR_SKEW/i.test(question.q) && /Синхронизацию времени клиента.*контроллера домена.*clock skew/i.test(question.a[question.correct]) && /расхождени.*времени/i.test(question.why)],
   ["win-gpo-q2", question => /Group Policy Template \(GPT\)/i.test(question.q) && /SYSVOL/i.test(question.a[question.correct]) && /GPC.*Active Directory/i.test(question.why)],
-  ["lsec-logs-log6", question => /ошибки доступа к файлу/i.test(question.q) && /SELinux\/AppArmor denials/i.test(question.a[question.correct])]
+  ["lsec-logs-log6", question => /ошибки доступа к файлу/i.test(question.q) && /SELinux\/AppArmor denials/i.test(question.a[question.correct])],
+  ["dns-reasoning-02", question => question.difficulty === 3 && /DS.*DNSKEY/i.test(question.q) && /RRSIG/i.test(question.a[question.correct])],
+  ["ethernet-mac-reasoning-02", question => question.difficulty === 3 && /MAC randomization.*NAC/i.test(question.q) && /802\.1X.*DHCP.*порт коммутатора/i.test(question.a[question.correct])],
+  ["nat-routing-reasoning-05", question => question.difficulty === 3 && /10\.0\.0\.8:51514.*198\.51\.100\.10:62001/i.test(question.q) && /SNAT.*PAT/i.test(question.a[question.correct])],
+  ["tcp-udp-ports-reasoning-05", question => question.difficulty === 3 && /TC=1/i.test(question.q) && /TCP\/53/i.test(question.a[question.correct])],
+  ["arch-hardware-reasoning-05", question => question.difficulty === 3 && /BIOS версии 2\.4.*1\.8/i.test(question.q) && /CPU support list.*BIOS/i.test(question.a[question.correct])],
+  ["lnet-connectivity-reasoning-02", question => question.difficulty === 3 && /до шлюза потерь нет.*конечного сервера/i.test(question.q) && /ICMP.*транспортным тестом/i.test(question.a[question.correct])],
+  ["nsec-firewall-reasoning-02", question => question.difficulty === 3 && /ALLOW.*10\.10\.0\.0\/16.*DENY/i.test(question.q) && /первое совпавшее правило/i.test(question.a[question.correct])],
+  ["nsec-vpn-vpn-05", question => question.difficulty === 3 && /full-tunnel VPN/i.test(question.a[question.correct]) && /пропускную способность.*egress/i.test(question.a[question.correct])],
+  ["lsec-permissions-perm-05", question => question.difficulty === 3 && /umask 0027/i.test(question.q) && /0640.*0750/i.test(question.a[question.correct])],
+  ["sec-risk-risk7", question => question.difficulty === 3 && /CVSS 9\.8.*CVSS 8\.1/i.test(question.q) && /эксплуатацию.*доступность.*критичность/i.test(question.a[question.correct])],
+  ["win-architecture-q5", question => question.difficulty === 3 && /msinfo32.*BitLocker/i.test(question.q) && /recovery key/i.test(question.a[question.correct])],
+  ["win-ldap-q5", question => question.difficulty === 3 && /LDAPS.*имя сервера не совпадает/i.test(question.q) && /SAN\/hostname сертификата.*цепочку доверия/i.test(question.a[question.correct])],
+  ["web-sessions-auth-q4", question => question.difficulty === 3 && /claim.*aud/i.test(question.q) && /audience mismatch/i.test(question.why)],
+  ["web-sessions-auth-q7", question => question.difficulty === 3 && /повторное использование старого refresh token/i.test(question.q) && /семейство refresh tokens/i.test(question.a[question.correct])],
+  ["web-owasp-injection-q5", question => question.difficulty === 3 && /169\.254\.169\.254/i.test(question.q) && /каждого redirect.*IPv4\/IPv6/i.test(question.a[question.correct])],
+  ["web-owasp-injection-q6", question => question.difficulty === 3 && /передаёт её shell-интерпретатору/i.test(question.q) && /без shell.*отдельным аргументом/i.test(question.a[question.correct])],
+  ["web-api-security-q7", question => question.difficulty === 3 && /tenant A.*tenant B/i.test(question.q) && /tenant boundary.*object-level access/i.test(question.why)],
+  ["vuln-validation-q4", question => question.difficulty === 3 && /production-сервисе/i.test(question.q) && /тестовой копии/i.test(question.a[question.correct])],
+  ["cloud-iam-secrets-q7", question => question.difficulty === 3 && question.type === "application" && /CI job.*build log/i.test(question.q) && /ротировать ключ/i.test(question.a[question.correct])],
+  ["cloud-devsecops-q7", question => question.difficulty === 3 && question.type === "application" && /terraform plan/i.test(question.q) && /до apply/i.test(question.a[question.correct])],
+  ["cloud-shared-responsibility-q7", question => question.difficulty === 3 && question.type === "application" && /bucket для экспорта клиентских данных/i.test(question.q) && /public access.*IAM policy.*encryption.*logging.*retention/i.test(question.a[question.correct])],
+  ["cloud-network-logging-q7", question => question.difficulty === 3 && question.type === "application" && /audit stream/i.test(question.q) && /actor.*resource.*action.*timestamp.*source.*result/i.test(question.a[question.correct])],
+  ["arch-http-tls-vm-06", question => question.difficulty === 3 && question.type === "application" && /rootless-режиме/i.test(question.q) && /user namespace mapping.*capabilities.*mounts/i.test(question.a[question.correct])]
 ];
 const webSecurityRegression = [
   ["web-http-architecture-q1", /стартовую строку HTTP\/1\.1/i, /Метод, request-target и версия HTTP/i],
@@ -212,6 +235,9 @@ const implausibleDistractors = questions.flatMap(question => question.a.flatMap(
     ? [{ id: question.id, lessonId: question.lessonId, option }] : []));
 if (implausibleDistractors.length) errors.push("implausible off-topic distractors found: " + JSON.stringify(implausibleDistractors.slice(0, 12)));
 
+const levelThreeKnowledge = questions.filter(question => question.difficulty === 3 && question.type === "knowledge");
+if (levelThreeKnowledge.length) errors.push("level-three questions must not be simple knowledge recall: " + levelThreeKnowledge.map(question => question.id).join(", "));
+
 const semanticFailures = semanticChecks.filter(([id, check]) => !byQuestionId.has(id) || !check(byQuestionId.get(id))).map(([id]) => id);
 if (semanticFailures.length) errors.push("manual semantic regression checks failed: " + semanticFailures.join(", "));
 
@@ -275,6 +301,7 @@ console.log(JSON.stringify({
   assessmentEngineRegressionChecks: assessmentEngineChecks.length,
   assessmentEngineRegressionFailures: failedAssessmentEngineChecks,
   manualSemanticRegressionFailures: semanticFailures,
+  levelThreeKnowledgeQuestions: levelThreeKnowledge.length,
   implausibleDistractors: implausibleDistractors.length,
   exactDuplicatePrompts: 0,
   nearDuplicateThreshold: 0.78
