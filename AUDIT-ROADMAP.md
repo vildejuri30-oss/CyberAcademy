@@ -126,7 +126,15 @@
 - Повышена читаемость текста диаграмм: 11 px для участников/сообщений, 13 px для вопроса decision map, 12 px для ветвей.
 - Visual quality gate расширен до 21 checks; 21/21 PASS.
 - Удалённый legacy visual asset больше не присутствует ни в HTML, ни в Service Worker precache, ни в fetch routing.
-- Service Worker cache: `cyber-academy-v190`.
+- Service Worker cache: `cyber-academy-v191`.
 - Latest Question Bank Quality Gate: PASS; Pages build/deploy: PASS.
 
 Следующий этап — ручной визуальный прогон на iPhone/Safari и desktop, включая keyboard navigation и VoiceOver/NVDA. Пока он не выполнен, не считаем CI подтверждением реальной доступности в браузере.
+
+
+### Финальная проверка пакета (30 декабря 2026)
+
+- Рендерер практических кейсов обновлён до `app.js?v=129`; Service Worker cache — `cyber-academy-v191`.
+- Quality Gate run **52760146045** — PASS.
+- GitHub Pages build/deploy run **52760143870** — PASS.
+- Визуальные проверки: 21/21, 100/100 карт, 83 linear + 17 branching, 400 шагов, 0 дублей и 0 пропусков.
