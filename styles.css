@@ -393,3 +393,18 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .learning-map-curated .learning-stage:focus-visible,
 .learning-map-curated .learning-map-nav button:focus-visible{outline:3px solid #155da8;outline-offset:3px;box-shadow:0 0 0 2px #fff}
 @media(forced-colors:active){.learning-map-curated .learning-stage:focus-visible,.learning-map-curated .learning-map-nav button:focus-visible{outline:3px solid Highlight;outline-offset:3px}}
+
+
+/* Structured practice cases inside theory lessons */
+.lesson-practice-cases{margin:18px 0;padding:16px;border:1px solid #dce5ef;border-radius:14px;background:#f7f9fc}
+.lesson-practice-head h2{margin:0 0 5px;color:#213b55;font-size:18px}
+.lesson-practice-head p{margin:0 0 12px;color:#60758a;font-size:12px;line-height:1.5}
+.lesson-practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lesson-practice-card{min-width:0;padding:13px;border:1px solid #dce5ef;border-radius:11px;background:#fff}
+.lesson-practice-card h3{margin:0 0 7px;color:#274663;font-size:14px}
+.lesson-practice-prompt{margin:0 0 12px;color:#40566c;font-size:13px;line-height:1.55}
+.lesson-practice-card .btn{min-height:44px}
+.lesson-practice-answer{margin-top:11px;padding:10px;border-left:3px solid #6b9bca;border-radius:5px;background:#f0f5fb;color:#36516b;font-size:12px;line-height:1.55}
+.lesson-practice-answer p{margin:0 0 7px}
+.lesson-practice-answer p:last-child{margin-bottom:0}
+@media(max-width:620px){.lesson-practice-grid{grid-template-columns:1fr}.lesson-practice-cases{padding:12px}}
