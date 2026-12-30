@@ -369,3 +369,21 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .learning-flow-row.active .learning-flow-message{color:#245b91}
 @media(min-width:700px){.learning-flow-diagram{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.learning-flow-row{min-height:84px}}
 @media(prefers-reduced-motion:reduce){.learning-flow-row{transition:none}}
+
+
+/* Branching decision diagrams for diagnostic lessons */
+.learning-decision-diagram{display:grid;gap:8px;margin:12px 0;padding:10px;border:1px solid #d8e5f2;border-radius:12px;background:#f3f7fc}
+.learning-decision-node{display:grid;gap:4px;padding:10px 12px;border:1px solid #d7e3ef;border-radius:9px;background:#fff;text-align:center}
+.learning-decision-node>span{color:#607991;font-size:9px;font-weight:850;letter-spacing:.06em}
+.learning-decision-node>strong{color:#274663;font-size:12px;line-height:1.4}
+.learning-decision-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 0;border-top:1px dashed #9db5cc;border-bottom:1px dashed #9db5cc}
+.learning-decision-branch{display:grid;gap:5px;align-content:start;padding:9px;border:1px solid #d9e4ee;border-radius:8px;background:#fff}
+.learning-decision-branch>span{justify-self:center;min-width:36px;padding:3px 8px;border-radius:999px;background:#e8f1fb;color:#245b91;text-align:center;font-size:9px;font-weight:850}
+.learning-decision-branch.no>span{background:#fff1e8;color:#8a4c26}
+.learning-decision-branch>strong{color:#435b72;text-align:center;font-size:11px;line-height:1.4}
+.learning-decision-node.active,.learning-decision-branches.active{border-color:#6b9bca;background:#e8f2fd;box-shadow:0 2px 7px rgba(34,76,120,.08)}
+.learning-decision-branches.active .learning-decision-branch{border-color:#a9c5e1}
+.learning-decision-node.outcome{background:#edf5ee;border-color:#c8dfcc}
+.learning-decision-node.outcome>span{color:#3f704b}
+@media(max-width:480px){.learning-decision-branches{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.learning-decision-node,.learning-decision-branch{transition:none}}
