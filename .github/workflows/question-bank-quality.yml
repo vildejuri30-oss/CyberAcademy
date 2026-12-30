@@ -8,7 +8,6 @@ on:
       - "app.js"
       - "deep-theory.js"
       - "architecture-theory.js"
-      - "visual-learning.js"
       - "visual-learning-core.js"
       - "lab-platforms.js"
       - "lab-catalog.js"
@@ -43,7 +42,7 @@ jobs:
           node-version: 20
       - name: Check JavaScript syntax
         run: |
-          for file in app.js deep-theory.js architecture-theory.js visual-learning.js visual-learning-core.js question-expansion.js lab-platforms.js lab-catalog.js sw.js; do
+          for file in app.js deep-theory.js architecture-theory.js visual-learning-core.js question-expansion.js lab-platforms.js lab-catalog.js sw.js; do
             node --check "$file"
           done
           node --check scripts/validate-question-bank.mjs
