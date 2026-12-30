@@ -952,3 +952,31 @@ Commits: c9e29d7b8609bf4189520cc0dfb20aba2513cd50, a73ae35336f8310de183c35a9285f
 ### Ограничения
 
 Подпись подтверждает signer identity только в пределах заданной trust policy; provenance не гарантирует безопасность исходного кода или зависимостей; runtime sensors имеют платформенные ограничения и blind spots. Реальный Kubernetes cluster, registry и workload runtime не тестировались.
+
+
+## Пакет 38 — Kubernetes Incident Response и восстановление доверия
+
+### Предметная проверка
+
+1. **Triage и scope.** Добавлен порядок фиксации cluster/context, namespace, Pod UID, owner reference, node, container ID, image digest, ServiceAccount, deployment revision, source IP и UTC timestamps. Требуется корреляция runtime, Kubernetes audit, cloud control-plane, CNI/flow и registry telemetry; явно учитываются blind spots, retention, clock skew и ingestion lag.
+2. **Evidence handling.** Добавлено сохранение workload metadata, manifests, events, audit/runtime records, image signature/provenance и cloud logs. Для экспорта фиксируются cryptographic hashes, collector, acquisition time, custodian и transfer history. kubectl describe не представляется полноценным forensic image.
+3. **Containment.** Рассмотрены workload/network/node isolation, egress restrictions, rollout pause, controller scaling и node cordon/isolation. Изменение NetworkPolicy или YAML не считается доказательством реального containment без проверки CNI enforcement и наблюдаемых network flows.
+4. **ServiceAccount token theft.** Проверяются audience, expiry, bound object, фактическое повторное использование, RoleBindings/ClusterRoleBindings и downstream trust. Отдельно проверяются cloud IAM federation, vault roles и registry credentials. Уточнено, что удаление связанного Pod может инвалидировать bound token после обработки control plane, но не гарантирует универсальную немедленную отмену всех credentials.
+5. **RBAC abuse и persistence.** Проверяются изменения Role/ClusterRole/RoleBinding/ClusterRoleBinding, secrets access, create pods/exec, bind/escalate/impersonate, admission/webhook configuration, CRD и workload controllers; подозрительные grants фиксируются до удаления.
+6. **Lateral movement.** Анализируется достижимость между Pod/services/namespaces, node и cloud identity, shared credentials, hostPath, hostNetwork, runtime socket и cloud metadata. NetworkPolicy limitations для node-level и control-plane compromise обозначены явно.
+7. **Eradication и recovery.** Устраняется root cause; восстановление идёт из trusted Git/IaC baseline, а не из подозрительного live state. Повторно проверяются digest/signature/provenance/admission, ротируются downstream credentials, валидируются effective RBAC, network boundaries и telemetry.
+8. **Post-recovery validation.** Добавлены positive/negative tests для API authorization, workload admission, egress, credential revocation и legitimate workload availability; мониторятся повторное создание bindings/ServiceAccounts и подозрительные exec/attach/port-forward events.
+
+### Регрессионные проверки и результат
+
+Добавлены 12 incident-response theory contracts и 4 map contracts. Карта cloud-devsecops дополнена incident-response действиями, при этом сохранены существующие map labels и regression requirements пакетов 36–37. Первый Quality Gate выявил несовпадение регистра слова Projected в assertion; исправлено. Финальный прогон успешен.
+
+Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+
+Commits: c2b8ce309bd4f487a8c990074d6c7b78fd9513db, d7976c8c10ba13df0403c5ca2746f0a0d6e78966, 8dc99a98abf1132c5f3ae3f0a16f901786dd67a5, eac4b88fcd5cf4cf23515358de6535f6c30e2b33.
+
+**Question Bank Quality Gate 52836660205 — PASS.** JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно. Coverage: 100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios. Semantic regression: 166 checks, 0 failures.
+
+### Ограничения
+
+Regression contracts проверяют наличие и согласованность учебного содержания, но не подтверждают фактическое containment в конкретном CNI/cluster. Реальный Kubernetes cluster, node forensic acquisition и внешние credential providers не тестировались.
