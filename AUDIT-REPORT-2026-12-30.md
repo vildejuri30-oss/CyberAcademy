@@ -1049,13 +1049,17 @@ CI не запускает реальные container escape tests и не до�
 
 ### Регрессионные проверки и результат
 
-Добавлены 12 theory accuracy contracts и 4 map contracts. Сохранены проверки предыдущих пакетов по cloud DevSecOps, Kubernetes workload identity/RBAC, supply chain, incident response, control plane и runtime security.
+Добавлены 15 theory accuracy contracts. Дополнительно усилены четыре map contracts: теперь каждый контракт проверяет не только заголовок, но и предметное содержание конкретного этапа — isolation boundary, RuntimeClass/node placement, tenant identity/network/storage и admission/verification/lifecycle. Новые проверки отдельно защищают точность описания gVisor Sentry, недоверенных execution outputs и shared-infrastructure side channels. Сохранены проверки предыдущих пакетов по cloud DevSecOps, Kubernetes workload identity/RBAC, supply chain, incident response, control plane и runtime security.
 
-**Question Bank Quality Gate 52844542032 — PASS.** JavaScript syntax, Learning coverage validation (100/100 theory, maps, question banks и lab scenarios), Lab Simulation Quality Gate и Current State Audit прошли успешно. Существующие 100 lesson IDs и coverage не изменялись.
+Первый запуск после подключения новых runtime assets выявил несоответствие Service Worker precache (deep-theory.js?v=51, visual-learning-core.js?v=35). Precache обновлён, cache version поднята до cyber-academy-v228.
 
-Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+**Question Bank Quality Gate 52844758504 — PASS.** JavaScript syntax, Learning coverage validation (100/100 theory, maps, question banks и lab scenarios), Lab Simulation Quality Gate и Current State Audit прошли успешно. Текущая проверка лабораторий: 100/100 lesson entries, 291/291 Windows command examples matched, 0 malformed entries и 0 prohibited state-changing commands. Существующие 100 lesson IDs и coverage не изменялись.
 
-Commits: 7399063983ec27330695fd67ca43ea703967d8ab, 9d607b089ad3e353307527673b47d82aab46f73d, d0389457765e866644d60365ae7e8bb9fd0f7c5e.
+**GitHub Pages build/deploy 52844756457 — SUCCESS.** PWA загружает deep-theory.js?v=51 и visual-learning-core.js?v=35; Service Worker cache: cyber-academy-v228.
+
+Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs, index.html, sw.js.
+
+Commits: theory 7399063983ec27330695fd67ca43ea703967d8ab; map 9d607b089ad3e353307527673b47d82aab46f73d; initial audit d0389457765e866644d60365ae7e8bb9fd0f7c5e; strengthened audit 20c7baf3f7924c0ca92837d1b1a55c974b14330f; runtime asset loading 4d760e6481830bb9f11a6f0403d7222d5e7c818c; Service Worker refresh 58fa6465a20abdf0a56d8927a8d6065e566c9aa5.
 
 ### Ограничения
 
