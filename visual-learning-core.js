@@ -672,38 +672,38 @@
   ],
   "arch-http-tls": [
     [
-      "Hypervisor",
-      "The hypervisor allocates virtual CPU, memory and device resources to virtual machines."
+      "Hypervisor boundary",
+      "A VM runs a guest kernel on virtualized hardware; hypervisor and device-emulation flaws remain isolation risks."
     ],
     [
-      "Guest VM",
-      "Each virtual machine runs a guest operating system with isolated virtual hardware."
+      "Container boundary",
+      "A container shares the host kernel; namespaces isolate resource views while cgroups account for and limit usage."
     ],
     [
-      "Container runtime",
-      "Containers use namespaces and cgroups to isolate processes while sharing the host kernel."
+      "Kernel security controls",
+      "Capabilities, seccomp and AppArmor/SELinux restrict container privileges beyond namespace separation."
     ],
     [
-      "Workload policy",
-      "Capabilities, mounts, image integrity and resource limits constrain workload behavior."
+      "Workload hardening",
+      "Rootless execution, read-only mounts, minimal devices and trusted images reduce host exposure."
     ]
   ],
   "arch-routing-wifi": [
     [
-      "Virtual NIC",
-      "A VM or container attaches to a virtual network interface."
+      "Virtual NIC and namespace",
+      "VM vNICs attach to virtual networks; containers use network namespaces and veth interfaces."
     ],
     [
-      "Virtual switch",
-      "A bridge or virtual switch connects workload interfaces within a segment."
+      "Virtual switch or bridge",
+      "A virtual switch/bridge connects interfaces at Layer 2 and may attach the segment to a physical NIC."
     ],
     [
-      "Network mode",
-      "NAT, bridged, host-only and internal modes define connectivity and isolation."
+      "Network mode and port mapping",
+      "NAT, bridged, host-only and internal modes plus published ports define potential reachability."
     ],
     [
-      "Routing boundary",
-      "Routes, firewall policy and NAT determine which external networks are reachable."
+      "Verify isolation boundary",
+      "Inspect all interfaces, routes, firewall/forwarding rules and listeners; names alone do not prove isolation."
     ]
   ],
   "lnet-sockets": [
