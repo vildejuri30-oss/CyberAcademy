@@ -1064,3 +1064,37 @@ Commits: theory 7399063983ec27330695fd67ca43ea703967d8ab; map 9d607b089ad3e35330
 ### Ограничения
 
 CI не запускает реальные workloads на gVisor/Kata/других sandbox handlers и не доказывает фактическое fail-closed поведение при отсутствии runtime handler. Не выполнялись live container escape, cross-tenant network/storage isolation и resource exhaustion tests. Совместимость, latency и performance trade-offs требуют проверки на целевой платформе.
+
+## Пакет 42 — Kubernetes Multi-Tenant Security и защита shared cluster
+
+### Предметная проверка
+
+1. **Namespace boundary.** Namespace и namespaced RBAC не считаются полноценной изоляцией от node compromise, cluster-scoped resources, privileged controllers, CNI/CSI и admission configuration.
+2. **ResourceQuota/LimitRange.** Разведены aggregate namespace consumption и per-container/Pod/PVC defaults/min/max. Уточнено, что quota отклоняет новые операции, превышающие hard limits, но не завершает автоматически работающие Pods и не резервирует физическую ёмкость node.
+3. **Noisy neighbor.** Рассмотрены CPU throttling, memory OOM, disk/inode/PID exhaustion, conntrack, API request floods, DNS storms, object counts и shared external services. Обсуждены requests/limits, QoS, Priority/preemption, PDB, autoscaling и capacity headroom с их ограничениями.
+4. **Shared ingress/DNS/mesh.** Добавлены hostname and route ownership, cross-namespace references, certificate scope, DNS discovery, workload identity, mTLS и application-level authorization.
+5. **NetworkPolicy.** Разобраны CNI dependency, ingress/egress isolation, selector AND/OR semantics, hostNetwork/node/gateway paths и необходимость проверки фактических flows.
+6. **Storage.** Разведены PVC/PV/StorageClass scopes, CSI, access modes, reclaimPolicy, snapshots, backup/restore, encryption key separation и residual data cleanup.
+7. **Node pools.** Добавлены taints/tolerations, protected labels, NodeRestriction, DaemonSets, extended resources и риск миграции workload в менее изолированный pool при autoscaler/upgrade/drain.
+8. **Shared control services.** Проверяются CoreDNS, ingress, CNI/CSI, operators, admission webhooks, CRDs, ClusterRoleBindings и tenant-controlled configuration.
+9. **Assessment.** Добавлены шесть новых scenario questions q9–q14: ResourceQuota admission, LimitRange vs ResourceQuota, CPU throttling vs OOM, NetworkPolicy/CNI enforcement, namespace/node boundary и retained PV data.
+
+### Регрессионные проверки и результат
+
+Добавлены 12 theory accuracy contracts, 4 visual-map contracts и 6 question-bank contracts. Сохранены предыдущие Kubernetes contracts по workload identity, control plane, runtime security и sandboxed runtimes.
+
+**Question Bank Quality Gate 52846342111 — PASS.** JavaScript syntax, Learning coverage validation (100 lessons, 100/100 theory, maps, question banks и lab scenarios), Lab Simulation Quality Gate и Current State Audit прошли успешно. Всего 822 question-bank items; cloud-devsecops теперь содержит 14 вопросов. Существующие 100 lesson IDs не изменялись.
+
+Изменённые файлы: deep-theory.js, visual-learning-core.js, question-expansion.js, scripts/audit-current-state.mjs, index.html, sw.js.
+
+Commits:
+- Theory: 1f627a417c16be938b37ddf63cf7dcc9a7715531
+- Visual map: 44f927b84d535b933a3453c54dbe150ccfb59521
+- Questions: 66ad01ee004731333829fedbc7fff941e252eef8
+- Audit: 40751c1dd28517704f5669e539d9a8c4f27e4c0c
+- Index: 54020c9ca32ad6ff70751dce898dcaa5469d5eb1
+- Service Worker: 241ebcbd70d97415b239e048875e19286ff42cbb
+
+### Ограничения
+
+CI не выполняет реальные cross-tenant penetration tests, load/DoS scenarios или fault injection на Kubernetes cluster. Реальный CNI/CSI enforcement, shared ingress/Gateway API, DNS/service mesh authorization и node pool separation требуют тестирования на конкретной платформе и её версиях.
