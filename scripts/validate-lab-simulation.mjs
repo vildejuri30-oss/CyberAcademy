@@ -11,7 +11,7 @@ if (!platforms || typeof platforms !== "object") {
   throw new Error("CA_LAB_WINDOWS registry was not initialized");
 }
 
-const lessonIds = [...new Set([...app.matchAll(/(?:\\bid\\s*:\\s*|"id"\\s*:\\s*)"([^"]+)"\\s*,\\s*(?:title\\s*:\\s*|"title"\\s*:\\s*)"([^"]+)"\\s*,\\s*(?:duration\\s*:\\s*|"duration"\\s*:\\s*)"[^"]+"/g)].map(match => match[1]))];
+const lessonIds = [...new Set([...app.matchAll(/(?:\bid\s*:\s*|"id"\s*:\s*)"([^"]+)"\s*,\s*(?:title\s*:\s*|"title"\s*:\s*)"([^"]+)"\s*,\s*(?:duration\s*:\s*|"duration"\s*:\s*)"[^"]+"/g)].map(match => match[1]))];
 const platformIds = Object.keys(platforms);
 const missing = lessonIds.filter(id => !platformIds.includes(id));
 const extra = platformIds.filter(id => !lessonIds.includes(id));
@@ -37,7 +37,7 @@ for (const [lessonId, entries] of Object.entries(platforms)) {
 if (malformed.length) throw new Error("Malformed lab command entries:\\n" + malformed.join("\\n"));
 
 const outputStart = app.indexOf("function miniTerminalOutput(command,description){");
-const outputEnd = app.indexOf("\\nfunction miniTerminalCategory", outputStart);
+const outputEnd = app.indexOf("\nfunction miniTerminalCategory", outputStart);
 if (outputStart < 0 || outputEnd < 0) throw new Error("Could not locate mini terminal simulation output function");
 const output = app.slice(outputStart, outputEnd);
 const requiredFamilies = [
