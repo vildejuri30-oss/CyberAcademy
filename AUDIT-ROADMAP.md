@@ -250,3 +250,18 @@
 - Commits: be9a0593fca823470df7ff13e3c5286f3540012c (visual map); fef3d846b4bcd2a4acb6e41f8d038d120751b977 (theory); 4073c421f5d2a28d9af6dd87b7e7baa99ee131de (audit).
 - Question Bank Quality Gate 52828724956 — PASS; JavaScript syntax, Learning coverage, Lab simulation validation, Current State Audit и Question Bank Quality Gate успешны.
 - Ограничение: проверены базовые различия последовательности для common WLAN security modes; детальные обмены каждого 802.11 amendment и vendor-specific roaming не моделируются.
+
+
+### Пакет 31 — точность security architecture: Kerberos, federated IAM, SOC, IR, DFIR и DNSSEC (30 декабря 2026)
+
+- Kerberos: уточнено разделение TGT (для TGS) и service ticket (для целевой службы); добавлены SPN, authenticator, шифрование service ticket ключом сервисной учётной записи, опциональная mutual authentication через AP-REP и отдельная авторизация.
+- Cloud IAM: workload identity assertion проходит проверку issuer/audience/subject/signature/expiry и trust policy; STS может обменять assertion на временные credentials; затем IAM отдельно оценивает principal/action/resource/context и policies.
+- SOC: ATT&CK mapping оформлен как гипотеза поведения, а не доказательство компрометации; добавлены baseline, независимая телеметрия, false positives/false negatives и tuning.
+- Incident Response: уточнено, что containment должен быть пропорциональным; volatile evidence сохраняется до разрушительных действий, когда это безопасно и требуется, но срочная локализация активного ущерба не откладывается.
+- DFIR: усилена последовательность question/scope → acquisition/preservation → correlation/testing → conclusion/limits; отражены chain of custody, SHA-256, verified copy, альтернативные объяснения и уровень уверенности.
+- DNSSEC: уточнена роль recursive resolver; добавлены DS/DNSKEY/RRSIG и подписанное доказательство отсутствия через NSEC/NSEC3; bogus не должен считаться secure.
+- Добавлено 12 предметных semantic contracts; устаревшие sequence/quality assertions согласованы с обновлёнными моделями.
+- Изменены visual-learning-core.js, deep-theory.js и scripts/audit-current-state.mjs.
+- Основные commits: cdcda0da2586675e956a8e620e78775494e9d2e5; d943c4f39bd387caeeb647df7157fa4c6139d114; 6e9c5a51c20754dfe833dedc4f7afdc7087b8bf9; 166672549fb30466694285a1d9ebafa8279fabde; 27816355dc861392afb0042b879f44daca879fbc; 6c18566d9b65eded5295fea505c98d639d0c2d91; 0e2185a2d9bf513138dcc43ac461e9838e14756a; 8091beb675dd70ae2c6945113a54fdb22eadcf0a; 6518a40dc3a933e1dd0d4087ed397aefbb61690a.
+- Question Bank Quality Gate 52829577589 — PASS; JavaScript syntax, Learning coverage, Lab simulation validation, Current State Audit и Question Bank Quality Gate успешны.
+- Ограничение: проверены указанные критические свойства и выбранные потоки; это не полный протокольный аудит всех вариантов Kerberos, всех облачных STS реализаций, всех ATT&CK техник или всех IR/DFIR процедур.
