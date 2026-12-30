@@ -622,3 +622,12 @@ Question Bank Quality Gate run **52786639549** — PASS. GitHub Pages build/depl
 Итог visual quality gate: **48 checks, 0 failures**; 100/100 maps rendered, 400 steps, 100 unique map IDs, 100 unique flow diagrams, 17 unique decision maps, 0 duplicate signatures. Question Bank Quality Gate **52787903866** — PASS. GitHub Pages build/deploy **52787902222** — PASS. Service Worker cache `cyber-academy-v218`; visual core `visual-learning-core.js?v=29`.
 
 Ручная проверка в iPhone Safari, desktop browsers и VoiceOver/NVDA остаётся незакрытой; автоматические проверки не подменяют её.
+
+
+## Разделение TCP и UDP в интерактивной карте — пакет 22 (30 декабря 2026)
+
+В повторной проверке обнаружено, что карта урока TCP/UDP показывала `TCP SYN → SYN-ACK/ACK → UDP datagram → socket`, что могло восприниматься как единая последовательность. Это методически неверно: TCP и UDP — отдельные транспортные пути. Карта переименована в четыре этапа: выбор транспорта, TCP connection path, UDP datagram path, socket delivery and teardown. Описания отдельно объясняют handshake TCP и независимые UDP datagrams.
+
+Валидатор дополнен проверкой всех четырёх новых labels и обновлён предметный assertion по деталям схемы. Удалено временное дублирование определения `tcp-udp-ports`; итоговый реестр содержит ровно 100 уникальных map definitions. Question Bank Quality Gate **52789702629** — PASS. GitHub Pages build/deploy **52789700790** — PASS. PWA: `visual-learning-core.js?v=32`, cache `cyber-academy-v221`.
+
+Этап 2 продолжается. Автоматические semantic checks не заменяют ручную проверку реального интерфейса в iPhone Safari/desktop и screen readers.
