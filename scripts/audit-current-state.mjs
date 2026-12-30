@@ -224,10 +224,14 @@ const decisionDiagramData = renderedVisualMaps.filter(([, html]) => String(html)
   };
 });
 const visualDiagramData = renderedVisualMaps.filter(([, html]) => String(html).includes("learning-flow-diagram")).map(([id, html]) => {
-  const rowMarkup = [...String(html).matchAll(/<div class="learning-flow-row[^"]*" data-diagram-step="(\d+)">([\s\S]*?)<\/div>/g)].map(match => ({ index: Number(match[1]), html: match[2] }));
-  const actors = rowMarkup.map(row => [...row.html.matchAll(/<span class="learning-flow-actor">([^<]*)<\/span>/g)].map(match => match[1]));
-  const messages = rowMarkup.map(row => /<strong class="learning-flow-message">[^<]+<\/strong>/.test(row.html));
-  return { id, rows: rowMarkup.length, rowMarkup, actors, messages, signature: rowMarkup.map(row => row.html.replace(/\s+/g, " ").trim()).join("|") };
+  const rowMarkup = String(html).split('<div class="learning-flow-row ').slice(1).map((part, index) => {
+    const markerEnd = part.indexOf('">');
+    const body = markerEnd >= 0 ? part.slice(markerEnd + 2).split("</div>")[0] : "";
+    return { index, html: body };
+  });
+  const actors = rowMarkup.map(row => row.html.split('<span class="learning-flow-actor">').slice(1).map(part => part.split("</span>")[0]));
+  const messages = rowMarkup.map(row => row.html.includes('<strong class="learning-flow-message">') && row.html.includes("</strong>"));
+  return { id, rows: rowMarkup.length, rowMarkup, actors, messages, signature: rowMarkup.map(row => row.html.replaceAll("\n", " ").trim()).join("|") };
 });
 const diagramSignatures = visualDiagramData.map(item => item.signature);
 const duplicateDiagramSignatures = diagramSignatures.filter((signature, index) => diagramSignatures.indexOf(signature) !== index);
