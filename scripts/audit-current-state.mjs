@@ -583,6 +583,30 @@ const failedAdditionalVisualSequenceContracts = additionalVisualSequenceContract
 }).map(function(contract) { return contract[0]; });
 if (failedAdditionalVisualSequenceContracts.length) fail("Additional visual step sequence contracts failed: " + failedAdditionalVisualSequenceContracts.join(", "));
 
+const protocolSequenceContracts = [
+  ["dhcp", ["Discover · UDP 68→67", "Offer · yiaddr + options", "Request · option 50/54", "ACK · lease active"]],
+  ["nat-routing", ["Route lookup", "Conntrack state", "SNAT/PAT mapping", "Reverse translation"]],
+  ["http-tls", ["TCP transport", "TLS ClientHello", "Certificate validation", "HTTP over TLS"]],
+  ["nsec-dns", ["Client query", "Resolver policy", "Validation", "Monitoring"]],
+  ["win-identity-acl", ["Security principal", "Access token", "ACL evaluation", "Access decision"]],
+  ["arch-ethernet-mac", ["Device controller", "DMA mapping", "IOMMU and interrupt", "Driver completion"]],
+  ["arch-dhcp-dns-nat", ["UEFI firmware", "Secure Boot policy", "OS loader", "Kernel startup"]],
+  ["arch-http-tls", ["Hypervisor", "Guest VM", "Container runtime", "Workload policy"]],
+  ["ethernet-mac", ["Frame construction", "Local lookup", "Forward or flood", "Delivery and update"]],
+  ["lnet-http", ["Name and route", "TCP/TLS", "HTTP request", "Response analysis"]]
+];
+const failedProtocolSequenceContracts = protocolSequenceContracts.filter(function(contract) {
+  const html = visualMapHtml(contract[0]);
+  let previous = -1;
+  for (const label of contract[1]) {
+    const position = html.indexOf('data-step-label="' + label + '"');
+    if (position <= previous) return true;
+    previous = position;
+  }
+  return false;
+}).map(function(contract) { return contract[0]; });
+if (failedProtocolSequenceContracts.length) fail("Protocol sequence contracts failed: " + failedProtocolSequenceContracts.join(", "));
+
 const visualMapQualityChecks = [
   ["all 400 visual steps have meaningful descriptions", visualStepDetails.length === 400 && visualStepDetails.every(step => step.detail.trim().length >= 20)],
   ["flow diagram supporting text meets WCAG AA normal-text contrast", styles.includes(".learning-flow-message{") && styles.includes("color:#5f748c") && contrastRatio("#5f748c", "#ffffff") >= 4.5],
