@@ -1,4 +1,4 @@
-const CACHE="cyber-academy-v189";
+const CACHE="cyber-academy-v190";
 const ASSETS=["./","./index.html","./styles.css","./app.js?v=128","./deep-theory.js?v=48","./question-expansion.js?v=32","./architecture-theory.js?v=3","./visual-learning-core.js?v=19","./lab-platforms.js?v=14","./lab-catalog.js?v=3","./manifest.webmanifest"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));
