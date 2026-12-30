@@ -179,3 +179,13 @@
 - Commit: `0efed803f27a980a387cad5145de5afc467cb2e8`.
 - Question Bank Quality Gate **52826475664** — PASS: JavaScript syntax, learning coverage, lab simulation validation, current-state audit и merged question bank.
 - GitHub Pages deployment для этого audit-only commit был superseded/cancelled; runtime assets не менялись.
+
+
+### Пакет 24 — проверка направления ветвей всех decision maps (30 декабря 2026)
+
+- Усилен аудит 17 branching maps: теперь проверяется не только наличие смысловых фраз, но и точное соответствие каждого вопроса его ветвям «ДА» и «НЕТ».
+- Добавлены 17 контрактов question → yes → no; ручная независимая сверка исходных определений подтвердила 17/17 совпадений.
+- Изменён только `scripts/audit-current-state.mjs`; учебный runtime и PWA assets не менялись.
+- Question Bank Quality Gate **52826692023** — PASS, включая JavaScript syntax и полный current-state audit.
+- Commit: `8cd236cb6d7bd586071f43ac944f2c6da3037b5c`.
+- Ручная проверка в реальном браузере и screen readers по-прежнему отдельная незакрытая задача.
