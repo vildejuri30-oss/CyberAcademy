@@ -1,0 +1,36 @@
+name: Question bank quality gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app.js"
+      - "question-expansion.js"
+      - "scripts/validate-question-bank.mjs"
+      - ".github/workflows/question-bank-quality.yml"
+  pull_request:
+    paths:
+      - "app.js"
+      - "question-expansion.js"
+      - "scripts/validate-question-bank.mjs"
+      - ".github/workflows/question-bank-quality.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check question-expansion.js
+      - name: Validate the complete merged question bank
+        run: node scripts/validate-question-bank.mjs
