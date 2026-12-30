@@ -6,7 +6,7 @@ const read = path => fs.readFileSync(path, "utf8");
 const fail = message => { console.error("CURRENT STATE AUDIT: FAIL"); console.error(message); process.exit(1); };
 
 function extractObject(source, declaration) {
-  const marker = \`const \${declaration}=\`;
+  const marker = "const " + declaration + "=";
   const start = source.indexOf(marker);
   if (start < 0) fail("Missing declaration: " + declaration);
   let depth = 0, quote = null, escaped = false, lineComment = false, blockComment = false, begun = false;
