@@ -125,7 +125,7 @@ const webSecurityRegression = [
   ["web-http-architecture-q8", /TLS handshake/i, /Источник 503/i],
   ["web-sessions-auth-q1", /session fixation/i, /Ротация session ID/i],
   ["web-sessions-auth-q2", /cookie-атрибутах/i, /Secure ограничивает отправку HTTPS/i],
-  ["web-sessions-auth-q3", /SameSite не всегда заменяет/i, /anti-CSRF/i],
+  ["web-sessions-auth-q3", /SameSite не всегда заменяет/i, /CSRF-защиты/i],
   ["web-sessions-auth-q4", /валидации JWT/i, /Подпись, разрешённый алгоритм/i],
   ["web-sessions-auth-q5", /Logout/i, /Серверная сессия не была аннулирована/i],
   ["web-sessions-auth-q6", /хранить пароли/i, /Argon2id/i],
