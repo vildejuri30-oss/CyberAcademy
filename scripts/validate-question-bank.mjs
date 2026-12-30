@@ -194,6 +194,22 @@ semanticChecks.push(...dfirRegression);
 const semanticFailures = semanticChecks.filter(([id, check]) => !byQuestionId.has(id) || !check(byQuestionId.get(id))).map(([id]) => id);
 if (semanticFailures.length) errors.push("manual semantic regression checks failed: " + semanticFailures.join(", "));
 
+const assessmentEngineChecks = [
+  ["spaced review intervals", /return \[1, 3, 7, 14, 30, 60\]/.test(app)],
+  ["wrong/unknown answers scheduled for quick review", /if\(outcome!==\"correct\"\)return 1/.test(app)],
+  ["review mode selects only wrong/unknown questions", /mode===\"review\"\?ranked\.filter\(item=>item\.needsReview\)/.test(app)],
+  ["due mode selects only due questions", /mode===\"due\"\?ranked\.filter\(item=>item\.due\)/.test(app)],
+  ["lesson assessment capped at five questions", /candidates\.slice\(0,Math\.min\(5,candidates\.length\)\)/.test(app)],
+  ["cumulative exam capped at twenty questions", /if\(chosen\.length>=20\)break/.test(app)],
+  ["cumulative exam capped at three questions per lesson", /if\(count>=3\)continue/.test(app)],
+  ["unknown answer tracked separately", /quizChoice===q\.a\.length\?\"unknown\"/.test(app) && /state\.quizUnknown\+\+/.test(app)],
+  ["exam feedback hidden until completion", /Ответ сохранён/.test(app) && /Правильность и пояснение будут показаны после завершения контрольной/.test(app)],
+  ["exam review shown after completion", /exam-review/.test(app) && /Правильный ответ:/.test(app)],
+  ["exam pass threshold is eighty percent", /state\.quizMode===\"exam\"\?0\.8:0\.67/.test(app)]
+];
+const failedAssessmentEngineChecks = assessmentEngineChecks.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedAssessmentEngineChecks.length) errors.push("assessment engine regression checks failed: " + failedAssessmentEngineChecks.join(", "));
+
 // Reproduce the app's deterministic answer-option normalization without changing answer meaning.
 questions.forEach((q, index) => {
   const target = index % 4;
@@ -235,6 +251,8 @@ console.log(JSON.stringify({
   orphanBankIds,
   answerTextPreservedDuringNormalization: true,
   manualSemanticRegressionChecks: semanticChecks.length,
+  assessmentEngineRegressionChecks: assessmentEngineChecks.length,
+  assessmentEngineRegressionFailures: failedAssessmentEngineChecks,
   manualSemanticRegressionFailures: semanticFailures,
   exactDuplicatePrompts: 0,
   nearDuplicateThreshold: 0.78
