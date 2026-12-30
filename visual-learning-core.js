@@ -1,38 +1,583 @@
 /* Cyber Academy — curated visual flows for core networking, Linux and security lessons. */
 (function(){
  const maps={
-  "network-basics":[["Устройство-источник","ПК или телефон формирует запрос приложению."],["Локальная сеть","Коммутатор передаёт кадр внутри сегмента LAN."],["Маршрутизация","Шлюз выбирает следующий hop к другой сети."],["Сервис назначения","Сервер принимает запрос и возвращает ответ."]],
-  "osi":[["Данные приложения","HTTP, DNS и другие протоколы формируют сообщение."],["Транспорт","TCP/UDP добавляет порты и транспортную информацию."],["Сетевой уровень","IP определяет адрес источника и назначения."],["Канальный уровень","Ethernet/Wi-Fi доставляет кадр по локальному каналу."]],
-  "ipv4":[["IPv4 address","32-битный адрес идентифицирует интерфейс."],["Prefix length","Префикс отделяет сетевую часть от host bits."],["Network decision","Хост определяет: назначение локальное или удалённое."],["Next hop","Для удалённой сети пакет отправляется шлюзу."]],
-  "subnet-cidr":[["CIDR prefix","Например, /24 задаёт число сетевых битов."],["Subnet mask","Префикс преобразуется в маску подсети."],["Network boundary","Вычисляется сетевой адрес и broadcast."],["Host capacity","Определяется диапазон допустимых адресов хостов."]],
-  "wifi":[["Association","Клиент обнаруживает сеть и связывается с AP."],["Authentication","Проверяется допустимость подключения."],["Protected link","Согласуются ключи и параметры шифрования."],["Network access","Трафик проходит в назначенный сетевой сегмент."]],
-  "network-security":[["Asset and zone","Определяются системы и границы сегментов."],["Policy","Firewall разрешает только нужные потоки."],["Enforcement","Пакет оценивается по правилам и состоянию."],["Visibility","Журналы помогают проверить фактический трафик."]],
-  "network-diagnostics":[["Link","Проверить интерфейс, кабель/Wi-Fi и link state."],["Address","Проверить IP, prefix, gateway и DHCP."],["Name and route","Проверить DNS resolution и таблицу маршрутов."],["Service","Проверить порт, TLS и ответ приложения."]],
-  "linux-terminal":[["Shell input","Shell читает строку и разбирает синтаксис."],["Expansion","Обрабатываются переменные, кавычки и подстановки."],["Process launch","Shell запускает builtin или внешний executable."],["Exit status","Результат доступен через код завершения и потоки вывода."]],
-  "linux-filesystem":[["Path resolution","Путь разбирается относительно текущего каталога или root."],["Directory entry","Каталог связывает имя с inode/объектом файловой системы."],["Metadata","Права, владелец, тип и timestamps описывают объект."],["File content","Чтение/запись зависит от прав и режима доступа."]],
-  "linux-permissions":[["Identity","Определяются UID, primary и supplementary groups."],["Mode bits","Проверяются права owner, group и others."],["Access decision","Ядро сопоставляет credentials и права объекта."],["Least privilege","Права назначаются только нужным субъектам."]],
-  "linux-processes":[["Process creation","Программа запускается как процесс с PID."],["Scheduling","Планировщик распределяет CPU time."],["Resources","Процесс использует память, файлы и сокеты."],["Lifecycle","Exit или signal завершает/меняет состояние процесса."]],
-  "lnet-interface":[["Interface state","Проверить наличие интерфейса и состояние link."],["Address config","Посмотреть IPv4/IPv6 и prefix."],["Route association","Проверить маршруты, связанные с интерфейсом."],["Traffic test","Проверить достижимость следующего узла."]],
-  "lnet-route":[["Destination","Определить адрес или prefix назначения."],["Longest prefix match","Таблица выбирает наиболее специфичный маршрут."],["Next hop","Определяется gateway или on-link доставка."],["Egress","Пакет отправляется через выбранный интерфейс."]],
-  "lnet-dns":[["Resolver config","Проверить resolver и search domains."],["Query","Клиент отправляет DNS-запрос."],["Response","Получает record type, данные и TTL."],["Application","Приложение использует разрешённый адрес."]],
-  "lnet-connectivity":[["Local interface","Проверить адрес, маску и состояние интерфейса."],["Default gateway","Проверить доступность локального шлюза."],["Remote destination","Проверить маршрут и DNS отдельно."],["Service port","Проверить TCP/UDP endpoint и приложение."]],
-  "nsec-firewall":[["Packet arrival","Пакет приходит на контролируемый интерфейс."],["Rule evaluation","Правила сопоставляют source, destination, port и protocol."],["State tracking","Stateful firewall учитывает состояние соединения."],["Decision and logs","Разрешение/отказ фиксируется согласно политике логирования."]],
-  "nsec-segmentation":[["Asset groups","Системы группируются по роли и уровню доверия."],["Security zones","Сегменты разделяют разные классы ресурсов."],["Allowed flows","Между зонами задаются необходимые потоки."],["Validation","Проверяются маршруты, правила и журналы."]],
-  "nsec-wireshark":[["Capture scope","Выбрать свой интерфейс и ограниченный capture scope."],["Display filter","Отфильтровать нужные протоколы и endpoints."],["Decode","Изучить handshake, DNS, HTTP metadata и ошибки."],["Correlate","Сопоставить время и события с другими источниками."]],
-  "lsec-logs":[["Event source","Процесс или служба формирует событие."],["Journal","Система журналирования сохраняет запись."],["Context","Проверить время, unit, PID, severity и message."],["Triage","Сопоставить события и определить дальнейшую проверку."]],
-  "sec-iam":[["Identity","Определить пользователя или workload."],["Authentication","Проверить credentials и MFA/federation."],["Authorization","Policy оценивает subject, action и resource."],["Decision","Доступ разрешается или отклоняется и журналируется."]],
-  "sec-crypto":[["Plaintext / data","Определить, что именно требуется защитить."],["Cryptographic operation","Для конфиденциальности использовать authenticated encryption; для целостности — hash; для подлинности — MAC или цифровую подпись."],["Key management","Защитить ключи, назначение, доступ, ротацию и срок действия."],["Verification","Проверить целостность и подлинность отдельно: hash сам по себе не подтверждает источник данных."]],
-  "sec-vuln":[["Asset inventory","Установить владельца, версию и экспозицию актива."],["Discovery","Получить сигнал из advisory, scanner или SBOM."],["Prioritization","Оценить применимость, exploitability и impact."],["Remediation and retest","Исправить, повторно проверить и зафиксировать остаточный риск."]],
-  "sec-cloud":[["Responsibility model","Определить границу обязанностей провайдера и клиента."],["Identity controls","Проверить IAM, MFA и минимальные роли."],["Network and data","Ограничить экспозицию, доступ и хранение данных."],["Monitoring","Собирать audit events, findings и проверять recovery."]],
-  "win-active-directory":[["Identity objects","Пользователи, группы и компьютеры хранятся как directory objects."],["Domain controller","DC предоставляет directory services и участвует в аутентификации."],["Kerberos","Клиент получает ticket для доступа к сервисам."],["Policy and audit","GPO и журналы помогают централизованно управлять средой."]],
-  "script-shell-basics":[["Command line","Shell разбирает команду, аргументы и операторы."],["Expansion","Переменные и quoting формируют итоговые аргументы."],["Execution","Команда выполняется в текущем shell или отдельном процессе."],["Status and pipeline","Exit code и stdout/stderr передают результат."]],
-  "soc-workflow":[["Alert intake","Событие поступает из detection source."],["Triage","Аналитик проверяет контекст, качество и приоритет."],["Scope","Определяются затронутые identities, assets и время."],["Escalation","Кейс документируется и передаётся по процедуре."]],
-  "ir-lifecycle":[["Preparation","Роли, контакты, доступы, playbooks и telemetry готовы заранее."],["Detection and analysis","Событие подтверждается, классифицируется и ограничивается по scope."],["Contain and eradicate","Риск локализуется, причина устраняется и фиксируется."],["Recover and learn","Сервис восстанавливается, проверяется и улучшения отслеживаются."]],
-  "web-api-security":[["Authenticate principal","Validate token signature, issuer, audience, expiry and purpose."],["Authorize function","Check role and permission for the requested endpoint/action."],["Authorize object","Check subject, tenant, object ownership and allowed fields."],["Limit and audit","Apply quotas, return minimal data and log a redacted decision."]],
-  "vuln-recon":[["Written scope","Зафиксировать владельца, активы, методы, окна и stop conditions."],["Passive discovery","Собрать разрешённые сведения без активного воздействия."],["Approved validation","Проверять только активы и методы, указанные в scope."],["Evidence","Документировать источник, время, ограничения и неопределённость."]],
-  "dfir-analysis-report":[["Question","Сформулировать факт, который требуется установить."],["Evidence","Собрать источник, метаданные и сведения о целостности."],["Correlation","Сопоставить timeline и независимые артефакты."],["Conclusion","Отделить наблюдение от вывода и описать ограничения."]],
-  "cloud-iam-secrets":[["Workload identity","Сервис получает идентичность от доверенной платформы."],["Token validation","Проверить issuer, audience, subject и expiry."],["Policy evaluation","Решение ограничено субъектом, действием и ресурсом."],["Secret access","Секрет выдаётся по least privilege и журналируется."]]
- };
+  "network-basics": [
+    [
+      "Устройство-источник",
+      "ПК или телефон формирует запрос приложению."
+    ],
+    [
+      "Локальная сеть",
+      "Коммутатор передаёт кадр внутри сегмента LAN."
+    ],
+    [
+      "Маршрутизация",
+      "Шлюз выбирает следующий hop к другой сети."
+    ],
+    [
+      "Сервис назначения",
+      "Сервер принимает запрос и возвращает ответ."
+    ]
+  ],
+  "osi": [
+    [
+      "Данные приложения",
+      "HTTP, DNS и другие протоколы формируют сообщение."
+    ],
+    [
+      "Транспорт",
+      "TCP/UDP добавляет порты и транспортную информацию."
+    ],
+    [
+      "Сетевой уровень",
+      "IP определяет адрес источника и назначения."
+    ],
+    [
+      "Канальный уровень",
+      "Ethernet/Wi-Fi доставляет кадр по локальному каналу."
+    ]
+  ],
+  "ipv4": [
+    [
+      "IPv4 address",
+      "32-битный адрес идентифицирует интерфейс."
+    ],
+    [
+      "Prefix length",
+      "Префикс отделяет сетевую часть от host bits."
+    ],
+    [
+      "Network decision",
+      "Хост определяет: назначение локальное или удалённое."
+    ],
+    [
+      "Next hop",
+      "Для удалённой сети пакет отправляется шлюзу."
+    ]
+  ],
+  "subnet-cidr": [
+    [
+      "CIDR prefix",
+      "Например, /24 задаёт число сетевых битов."
+    ],
+    [
+      "Subnet mask",
+      "Префикс преобразуется в маску подсети."
+    ],
+    [
+      "Network boundary",
+      "Вычисляется сетевой адрес и broadcast."
+    ],
+    [
+      "Host capacity",
+      "Определяется диапазон допустимых адресов хостов."
+    ]
+  ],
+  "wifi": [
+    [
+      "Association",
+      "Клиент обнаруживает сеть и связывается с AP."
+    ],
+    [
+      "Authentication",
+      "Проверяется допустимость подключения."
+    ],
+    [
+      "Protected link",
+      "Согласуются ключи и параметры шифрования."
+    ],
+    [
+      "Network access",
+      "Трафик проходит в назначенный сетевой сегмент."
+    ]
+  ],
+  "network-security": [
+    [
+      "Asset and zone",
+      "Определяются системы и границы сегментов."
+    ],
+    [
+      "Policy",
+      "Firewall разрешает только нужные потоки."
+    ],
+    [
+      "Enforcement",
+      "Пакет оценивается по правилам и состоянию."
+    ],
+    [
+      "Visibility",
+      "Журналы помогают проверить фактический трафик."
+    ]
+  ],
+  "network-diagnostics": [
+    [
+      "Link",
+      "Проверить интерфейс, кабель/Wi-Fi и link state."
+    ],
+    [
+      "Address",
+      "Проверить IP, prefix, gateway и DHCP."
+    ],
+    [
+      "Name and route",
+      "Проверить DNS resolution и таблицу маршрутов."
+    ],
+    [
+      "Service",
+      "Проверить порт, TLS и ответ приложения."
+    ]
+  ],
+  "linux-terminal": [
+    [
+      "Shell input",
+      "Shell читает строку и разбирает синтаксис."
+    ],
+    [
+      "Expansion",
+      "Обрабатываются переменные, кавычки и подстановки."
+    ],
+    [
+      "Process launch",
+      "Shell запускает builtin или внешний executable."
+    ],
+    [
+      "Exit status",
+      "Результат доступен через код завершения и потоки вывода."
+    ]
+  ],
+  "linux-filesystem": [
+    [
+      "Path resolution",
+      "Путь разбирается относительно текущего каталога или root."
+    ],
+    [
+      "Directory entry",
+      "Каталог связывает имя с inode/объектом файловой системы."
+    ],
+    [
+      "Metadata",
+      "Права, владелец, тип и timestamps описывают объект."
+    ],
+    [
+      "File content",
+      "Чтение/запись зависит от прав и режима доступа."
+    ]
+  ],
+  "linux-permissions": [
+    [
+      "Identity",
+      "Определяются UID, primary и supplementary groups."
+    ],
+    [
+      "Mode bits",
+      "Проверяются права owner, group и others."
+    ],
+    [
+      "Access decision",
+      "Ядро сопоставляет credentials и права объекта."
+    ],
+    [
+      "Least privilege",
+      "Права назначаются только нужным субъектам."
+    ]
+  ],
+  "linux-processes": [
+    [
+      "Process creation",
+      "Программа запускается как процесс с PID."
+    ],
+    [
+      "Scheduling",
+      "Планировщик распределяет CPU time."
+    ],
+    [
+      "Resources",
+      "Процесс использует память, файлы и сокеты."
+    ],
+    [
+      "Lifecycle",
+      "Exit или signal завершает/меняет состояние процесса."
+    ]
+  ],
+  "lnet-interface": [
+    [
+      "Interface state",
+      "Проверить наличие интерфейса и состояние link."
+    ],
+    [
+      "Address config",
+      "Посмотреть IPv4/IPv6 и prefix."
+    ],
+    [
+      "Route association",
+      "Проверить маршруты, связанные с интерфейсом."
+    ],
+    [
+      "Traffic test",
+      "Проверить достижимость следующего узла."
+    ]
+  ],
+  "lnet-route": [
+    [
+      "Destination",
+      "Определить адрес или prefix назначения."
+    ],
+    [
+      "Longest prefix match",
+      "Таблица выбирает наиболее специфичный маршрут."
+    ],
+    [
+      "Next hop",
+      "Определяется gateway или on-link доставка."
+    ],
+    [
+      "Egress",
+      "Пакет отправляется через выбранный интерфейс."
+    ]
+  ],
+  "lnet-dns": [
+    [
+      "Resolver config",
+      "Проверить resolver и search domains."
+    ],
+    [
+      "Query",
+      "Клиент отправляет DNS-запрос."
+    ],
+    [
+      "Response",
+      "Получает record type, данные и TTL."
+    ],
+    [
+      "Application",
+      "Приложение использует разрешённый адрес."
+    ]
+  ],
+  "lnet-connectivity": [
+    [
+      "Local interface",
+      "Проверить адрес, маску и состояние интерфейса."
+    ],
+    [
+      "Default gateway",
+      "Проверить доступность локального шлюза."
+    ],
+    [
+      "Remote destination",
+      "Проверить маршрут и DNS отдельно."
+    ],
+    [
+      "Service port",
+      "Проверить TCP/UDP endpoint и приложение."
+    ]
+  ],
+  "nsec-firewall": [
+    [
+      "Packet arrival",
+      "Пакет приходит на контролируемый интерфейс."
+    ],
+    [
+      "Rule evaluation",
+      "Правила сопоставляют source, destination, port и protocol."
+    ],
+    [
+      "State tracking",
+      "Stateful firewall учитывает состояние соединения."
+    ],
+    [
+      "Decision and logs",
+      "Разрешение/отказ фиксируется согласно политике логирования."
+    ]
+  ],
+  "nsec-segmentation": [
+    [
+      "Asset groups",
+      "Системы группируются по роли и уровню доверия."
+    ],
+    [
+      "Security zones",
+      "Сегменты разделяют разные классы ресурсов."
+    ],
+    [
+      "Allowed flows",
+      "Между зонами задаются необходимые потоки."
+    ],
+    [
+      "Validation",
+      "Проверяются маршруты, правила и журналы."
+    ]
+  ],
+  "nsec-wireshark": [
+    [
+      "Capture scope",
+      "Выбрать свой интерфейс и ограниченный capture scope."
+    ],
+    [
+      "Display filter",
+      "Отфильтровать нужные протоколы и endpoints."
+    ],
+    [
+      "Decode",
+      "Изучить handshake, DNS, HTTP metadata и ошибки."
+    ],
+    [
+      "Correlate",
+      "Сопоставить время и события с другими источниками."
+    ]
+  ],
+  "lsec-logs": [
+    [
+      "Event source",
+      "Процесс или служба формирует событие."
+    ],
+    [
+      "Journal",
+      "Система журналирования сохраняет запись."
+    ],
+    [
+      "Context",
+      "Проверить время, unit, PID, severity и message."
+    ],
+    [
+      "Triage",
+      "Сопоставить события и определить дальнейшую проверку."
+    ]
+  ],
+  "sec-iam": [
+    [
+      "Identity",
+      "Определить пользователя или workload."
+    ],
+    [
+      "Authentication",
+      "Проверить credentials и MFA/federation."
+    ],
+    [
+      "Authorization",
+      "Policy оценивает subject, action и resource."
+    ],
+    [
+      "Decision",
+      "Доступ разрешается или отклоняется и журналируется."
+    ]
+  ],
+  "sec-crypto": [
+    [
+      "Plaintext / data",
+      "Определить, что именно требуется защитить."
+    ],
+    [
+      "Cryptographic operation",
+      "Для конфиденциальности использовать authenticated encryption; для целостности — hash; для подлинности — MAC или цифровую подпись."
+    ],
+    [
+      "Key management",
+      "Защитить ключи, назначение, доступ, ротацию и срок действия."
+    ],
+    [
+      "Verification",
+      "Проверить целостность и подлинность отдельно: hash сам по себе не подтверждает источник данных."
+    ]
+  ],
+  "sec-vuln": [
+    [
+      "Asset inventory",
+      "Установить владельца, версию и экспозицию актива."
+    ],
+    [
+      "Discovery",
+      "Получить сигнал из advisory, scanner или SBOM."
+    ],
+    [
+      "Prioritization",
+      "Оценить применимость, exploitability и impact."
+    ],
+    [
+      "Remediation and retest",
+      "Исправить, повторно проверить и зафиксировать остаточный риск."
+    ]
+  ],
+  "sec-cloud": [
+    [
+      "Responsibility model",
+      "Определить границу обязанностей провайдера и клиента."
+    ],
+    [
+      "Identity controls",
+      "Проверить IAM, MFA и минимальные роли."
+    ],
+    [
+      "Network and data",
+      "Ограничить экспозицию, доступ и хранение данных."
+    ],
+    [
+      "Monitoring",
+      "Собирать audit events, findings и проверять recovery."
+    ]
+  ],
+  "win-active-directory": [
+    [
+      "Identity objects",
+      "Пользователи, группы и компьютеры хранятся как directory objects."
+    ],
+    [
+      "Domain controller",
+      "DC предоставляет directory services и участвует в аутентификации."
+    ],
+    [
+      "Kerberos",
+      "Клиент получает ticket для доступа к сервисам."
+    ],
+    [
+      "Policy and audit",
+      "GPO и журналы помогают централизованно управлять средой."
+    ]
+  ],
+  "script-shell-basics": [
+    [
+      "Command line",
+      "Shell разбирает команду, аргументы и операторы."
+    ],
+    [
+      "Expansion",
+      "Переменные и quoting формируют итоговые аргументы."
+    ],
+    [
+      "Execution",
+      "Команда выполняется в текущем shell или отдельном процессе."
+    ],
+    [
+      "Status and pipeline",
+      "Exit code и stdout/stderr передают результат."
+    ]
+  ],
+  "soc-workflow": [
+    [
+      "Alert intake",
+      "Событие поступает из detection source."
+    ],
+    [
+      "Triage",
+      "Аналитик проверяет контекст, качество и приоритет."
+    ],
+    [
+      "Scope",
+      "Определяются затронутые identities, assets и время."
+    ],
+    [
+      "Escalation",
+      "Кейс документируется и передаётся по процедуре."
+    ]
+  ],
+  "ir-lifecycle": [
+    [
+      "Preparation",
+      "Роли, контакты, доступы, playbooks и telemetry готовы заранее."
+    ],
+    [
+      "Detection and analysis",
+      "Событие подтверждается, классифицируется и ограничивается по scope."
+    ],
+    [
+      "Contain and eradicate",
+      "Риск локализуется, причина устраняется и фиксируется."
+    ],
+    [
+      "Recover and learn",
+      "Сервис восстанавливается, проверяется и улучшения отслеживаются."
+    ]
+  ],
+  "web-api-security": [
+    [
+      "Authenticate principal",
+      "Validate token signature, issuer, audience, expiry and purpose."
+    ],
+    [
+      "Authorize function",
+      "Check role and permission for the requested endpoint/action."
+    ],
+    [
+      "Authorize object",
+      "Check subject, tenant, object ownership and allowed fields."
+    ],
+    [
+      "Limit and audit",
+      "Apply quotas, return minimal data and log a redacted decision."
+    ]
+  ],
+  "vuln-recon": [
+    [
+      "Written scope",
+      "Зафиксировать владельца, активы, методы, окна и stop conditions."
+    ],
+    [
+      "Passive discovery",
+      "Собрать разрешённые сведения без активного воздействия."
+    ],
+    [
+      "Approved validation",
+      "Проверять только активы и методы, указанные в scope."
+    ],
+    [
+      "Evidence",
+      "Документировать источник, время, ограничения и неопределённость."
+    ]
+  ],
+  "dfir-analysis-report": [
+    [
+      "Question",
+      "Сформулировать факт, который требуется установить."
+    ],
+    [
+      "Evidence",
+      "Собрать источник, метаданные и сведения о целостности."
+    ],
+    [
+      "Correlation",
+      "Сопоставить timeline и независимые артефакты."
+    ],
+    [
+      "Conclusion",
+      "Отделить наблюдение от вывода и описать ограничения."
+    ]
+  ],
+  "cloud-iam-secrets": [
+    [
+      "Workload identity",
+      "Сервис получает идентичность от доверенной платформы."
+    ],
+    [
+      "Token validation",
+      "Проверить issuer, audience, subject и expiry."
+    ],
+    [
+      "Policy evaluation",
+      "Решение ограничено субъектом, действием и ресурсом."
+    ],
+    [
+      "Secret access",
+      "Секрет выдаётся по least privilege и журналируется."
+    ]
+  ],
+  "tcp-udp-ports": [
+    [
+      "Transport choice",
+      "Choose TCP for a reliable ordered byte stream or UDP for independent datagrams; these are separate transport paths."
+    ],
+    [
+      "TCP connection path",
+      "TCP uses SYN, SYN-ACK and ACK to establish connection state before application data."
+    ],
+    [
+      "UDP datagram path",
+      "UDP sends independent datagrams without a transport handshake or built-in delivery guarantee."
+    ],
+    [
+      "Socket delivery and teardown",
+      "The OS demultiplexes data to sockets by protocol and port; TCP uses FIN/ACK or RST for teardown."
+    ]
+  ]
+};
  Object.assign(maps,{"win-architecture":[["Firmware","UEFI initializes hardware and validates boot policy."],["Boot manager","Windows Boot Manager selects the OS loader."],["Kernel and drivers","The loader starts the kernel and boot-start drivers."],["Logon","Session manager and authentication services establish the user session."]],"win-identity-acl":[["Security principal","A user or group is represented by a SID."],["Access token","Windows attaches identity and group SIDs to a token."],["ACL evaluation","The security descriptor contains DACL entries."],["Access decision","Requested rights are evaluated against applicable ACEs."]],"win-process-services":[["Process","Executable code runs in a process with a PID."],["Service control manager","SCM tracks service configuration and state."],["Service account","A service runs under a defined security identity."],["Telemetry","Process and service changes can be audited in event logs."]],"win-event-logs":[["Event provider","Windows component emits a structured event."],["Event channel","Event Log stores it in a channel such as System or Security."],["Filter and context","Time, provider, Event ID and level narrow the search."],["Triage","Correlate related events before drawing a conclusion."]],"win-kerberos":[["AS exchange","Client requests initial authentication from the KDC."],["TGT","KDC issues a ticket-granting ticket after successful authentication."],["TGS exchange","Client requests a service ticket for a target service."],["Service access","Service validates the ticket; credentials are not sent as plaintext."]],"win-group-policy":[["GPO creation","Policy settings are stored in a Group Policy Object."],["Link and scope","GPO is linked to a site, domain or OU."],["Filtering","Security/WMI filtering determines applicability."],["Processing","Client processes applicable policy and records diagnostics."]],"script-powershell":[["Command discovery","PowerShell resolves cmdlet, function, alias or executable."],["Object pipeline","Commands pass structured .NET objects through the pipeline."],["Filter and select","Where-Object filters; Select-Object shapes output."],["Safe output","Format or export only after inspecting object properties."]],"script-python-security":[["Input boundary","Validate type, size, encoding and allowed values."],["Transformation","Use pathlib, json and explicit data structures."],["External process","Use subprocess argument arrays and avoid shell interpolation."],["Error and secret handling","Catch expected errors and never print credentials or tokens."]],"script-git-api":[["Working tree","Git tracks changes in the working directory."],["Stage and commit","Index selects changes for a recorded commit."],["HTTP request","Client sends method, URL, headers and optional body."],["JSON response","Parse structured data and check status/error fields."]],"soc-telemetry-logs":[["Event source","Endpoint, identity or network component generates telemetry."],["Collection","Agent or forwarder transports events to a collector."],["Normalization","Parser maps fields into a consistent schema."],["Retention and access","Storage, time sync and access controls preserve investigation value."]],"soc-siem-search":[["Ingestion","Logs arrive from registered data sources."],["Parsing","Timestamp, host, user and event fields are extracted."],["Correlation","Queries connect events by identity, host, time or indicator."],["Triage","Analyst validates context and records false-positive rationale."]],"soc-attack-detection":[["Technique hypothesis","ATT&CK technique describes adversary behavior at a useful level."],["Telemetry requirement","Identify logs that can reveal the behavior."],["Detection logic","Rule or query matches a behavior pattern."],["Validation","Test against benign and synthetic cases; tune false positives."]],"ir-containment-recovery":[["Containment decision","Choose proportionate isolation based on impact and evidence."],["Eradication","Remove persistence or root cause after preserving required evidence."],["Recovery","Restore from trusted state and validate service integrity."],["Monitoring","Watch for recurrence and document residual risk."]],"ir-evidence":[["Identify source","Record device, account, log source and acquisition context."],["Preserve","Protect original evidence and document handling."],["Integrity","Calculate cryptographic hashes and retain acquisition records."],["Analyze copy","Work from verified copies; separate observations from interpretation."]],"ir-reporting":[["Timeline","Build a UTC-normalized sequence with source references."],["Impact","Describe affected assets, data and business services."],["Findings","Separate confirmed facts, hypotheses and unknowns."],["Actions","Assign remediation owners, due dates and retest criteria."]],"web-http-architecture":[["Client request","Browser sends method, target, headers and optional body."],["Name and transport","DNS resolves the host; TCP establishes transport; TLS protects the channel."],["HTTP edge","Reverse proxy routes the request and applies trusted edge policy."],["Application response","Backend returns status, headers and body; request ID links logs."]],"web-sessions-auth":[["Authenticate","Verify credentials and required MFA; do not reuse an anonymous session ID."],["Rotate session","Create a new high-entropy ID after login or privilege change."],["Cookie controls","Set Secure, HttpOnly and context-appropriate SameSite attributes."],["Revoke and authorize","Invalidate server-side session and check permissions on every protected action."]],"web-owasp-injection":[["Untrusted source","Identify input from path, query, header, body or stored data."],["Interpreter sink","Determine SQL, HTML, shell, URL or filesystem context."],["Contextual control","Parameterize SQL; encode output; avoid shell; constrain destinations."],["Regression evidence","Test the local case and confirm the unsafe interpretation no longer occurs."]],"dfir-filesystems":[["Filesystem metadata","Inspect timestamps, ownership, permissions and file identifiers."],["Artifact context","Relate file path, user, process and system activity."],["Timeline normalization","Normalize time zones and note clock uncertainty."],["Corroboration","Compare independent artifacts before asserting a sequence."]],"dfir-disk-images":[["Acquisition","Create a forensic image using a documented process."],["Integrity check","Hash source and image; record tool and acquisition details."],["Read-only analysis","Mount or inspect a working copy without altering the source."],["Findings","Record paths, offsets, timestamps and interpretation limits."]],"dfir-memory-network":[["Volatile state","Capture process, connection and memory context under authorization."],["Artifact extraction","Identify processes, sockets and relevant memory structures."],["Correlation","Compare network events, process activity and endpoint logs."],["Confidence","Document tool limits, missing data and alternative explanations."]],"cloud-network-logging":[["Network boundary","Define VPC/VNet, subnet and routing boundaries."],["Policy enforcement","Security groups and network controls restrict traffic."],["Telemetry","Flow logs and control-plane audit logs capture activity."],["Detection","Correlate denied flows, configuration changes and identity events."]]});
  Object.assign(maps,{
   "arch-hardware": [
