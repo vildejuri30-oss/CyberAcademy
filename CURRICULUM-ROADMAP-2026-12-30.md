@@ -215,3 +215,8 @@ P0 — обязательная часть общего ядра. P1 — нео�
 ### Реализация Scripting & Security Automation — 30 декабря 2026
 
 Добавлен второй курс P0 — **Scripting & Security Automation** (4 урока): Bash/shell safety, PowerShell object pipeline, Python automation, Git/JSON/HTTP API. Теория включает безопасное quoting, обработку ошибок, безопасный subprocess, валидацию JSON и управление секретами. Практика ограничена чтением локальных данных и безопасными учебными запросами. Общий каталог — 10 курсов, 76 уроков и 608 вопросов.
+
+
+### Реализация Security Operations & Detection — 30 декабря 2026
+
+Добавлен третий P0 курс — **Security Operations & Detection** (4 урока): SOC workflow, Windows/Linux telemetry и Sysmon, SIEM search/correlation, MITRE ATT&CK и detection logic. В теории раскрыты alert/case/incident, triage, parsing, нормализация, временные шкалы, false positives/negatives, IOC/IOA, Sigma и YARA. Практика использует синтетические данные и read-only локальные команды. Общий каталог — 11 курсов, 80 уроков, 640 вопросов.
