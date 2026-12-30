@@ -1,0 +1,88 @@
+# Cyber Academy — карта компетенций текущей программы
+
+Дата: 30 декабря 2026  
+Связанные документы: [дорожная карта](./CURRICULUM-ROADMAP-2026-12-30.md), [аудит](./CURRICULUM-AUDIT-2026-12-30.md)
+
+## 1. Назначение карты
+
+Карта показывает, что фактически представлено в существующих 64 уроках и какие области требуют отдельного развития. Она не является оценкой индивидуальных навыков учащегося и не приравнивает прочитанный урок к подтверждённой компетенции.
+
+Статусы:
+- **Есть** — область явно представлена отдельными уроками и/или практическими заданиями.
+- **Частично** — есть вводное понятие или отдельные элементы, но не хватает системной последовательности.
+- **Нет отдельного модуля** — в текущем каталоге нет полноценного тематического курса; отдельные упоминания не считаются покрытием.
+
+## 2. Существующее ядро: 8 курсов / 64 урока
+
+| Курс | Уроки | Основные компетенции | Оценка покрытия |
+|---|---:|---|---|
+| Основы кибербезопасности | 3 | базовые принципы, компьютерная среда, ОС | Частично: слишком короткий вводный курс, но базовую цифровую грамотность с нуля расширять не требуется |
+| Computer Networks | 15 | сетевые модели, Ethernet, ARP, IPv4, CIDR, DHCP, маршрутизация, TCP/UDP, HTTP/TLS, Wi-Fi, firewall | Есть: одна из наиболее сильных частей программы |
+| Linux Fundamentals | 5 | shell, файловая система, навигация, права, процессы | Есть на базовом уровне; нужна дальнейшая системная администрация |
+| Архитектура компьютера | 9 | аппаратная архитектура, данные, шины, DMA, память, загрузка, процессы, виртуализация | Частично/есть: важные темы представлены, но глубину и последовательность следует проверить |
+| Linux Networking & Diagnostics | 8 | интерфейсы, маршруты, DNS, доступность, сокеты, HTTP, диагностика | Есть на начальном диагностическом уровне |
+| Network Security Fundamentals | 8 | firewall, сегментация, Wireshark, TCP, DNS security, VPN, угрозы | Есть как основы; не заменяет SOC и detection engineering |
+| Linux Security Fundamentals | 8 | учётные записи, права, sudo, обновления, службы, журналы, SSH | Есть на базовом уровне; нужен более глубокий hardening и анализ событий |
+| Cybersecurity Core | 8 | риск, defence in depth, IAM, криптография, данные, уязвимости, облака, governance | Частично: обзорная база есть, но большинство тем требует отдельных модулей |
+
+## 3. Карта профессиональных компетенций
+
+| Область | Текущий статус | Что уже есть | Что требуется добавить |
+|---|---|---|---|
+| Компьютерная архитектура и ОС | Есть / частично | аппаратные компоненты, память, загрузка, процессы, виртуализация | углубить Windows internals, системные вызовы, драйверы и границы доверия |
+| Сети и протоколы | Есть | полный базовый сетевой курс и диагностика | углубить анализ реального трафика, DNS/HTTP/TLS и troubleshooting |
+| Linux administration/security | Есть на базовом уровне | CLI, права, users, sudo, services, logs, SSH | systemd, процессы и сигналы, PAM, audit, hardening, конфигурационное управление |
+| Windows administration/security | Частично | Windows-команды для сетевой диагностики и отдельные PowerShell-примеры | полноценный Windows security и enterprise курс |
+| Active Directory / enterprise identity | Нет отдельного модуля | отдельные упоминания IAM/LDAP | AD DS, Kerberos, LDAP, GPO, NTLM legacy context, domain trusts, tiering, identity attack surface |
+| Scripting / automation | Частично | отдельные Bash/PowerShell команды | системные основы Python, PowerShell, Bash, JSON/API, обработка ошибок, Git и безопасная автоматизация |
+| SOC / detection engineering | Нет отдельного модуля | основы журналов и сетевой телеметрии | SIEM, EDR, Sysmon, ATT&CK, IOC/IOA, Sigma, YARA, triage, threat hunting |
+| Incident response | Частично | общие принципы защиты и риск | lifecycle, containment, eradication, recovery, evidence handling, коммуникация и post-incident |
+| DFIR | Нет отдельного модуля | отдельные упоминания evidence и хеширования | сбор артефактов, timeline, disk image, volatile data, chain of custody, базовая memory forensics |
+| Web / API security | Нет отдельного модуля | HTTP/TLS и отдельные web concepts | сессии, authz, OWASP Top 10, SQLi, XSS, CSRF, SSRF, CORS/CSP, API security |
+| Pentest methodology | Нет отдельного модуля | отдельные упоминания угроз/эксплуатации | scope, authorization, reconnaissance, enumeration, validation, reporting, retesting |
+| Vulnerability management | Частично | CVE/CVSS и обновления | lifecycle, asset inventory, prioritization, CWE, remediation verification, exception handling |
+| Cloud security | Частично | обзор IAM и shared responsibility | provider IAM, cloud networking, storage, logging, secrets, workload security |
+| Containers / DevSecOps | Нет отдельного модуля | отдельные упоминания контейнеров | image/container security, CI/CD, secrets, IaC, Kubernetes concepts |
+| Cryptography / PKI | Частично | hashing, encryption, signatures | certificates, PKI, TLS trust chain, key lifecycle, rotation, KMS/HSM concepts |
+| GRC / resilience | Частично | risk, policies, governance, NIST/ISO overview | risk register, control mapping, third-party risk, BCP/DR, backup strategy and exercises |
+
+## 4. Приоритеты разработки
+
+### P0 — обязательное общее ядро
+1. Windows & Enterprise Fundamentals.
+2. Scripting & Security Automation.
+3. Security Operations & Detection.
+4. Incident Response Fundamentals.
+
+### P1 — ширина до специализации
+5. Web & API Security.
+6. Vulnerability Management & Pentest Methodology.
+7. Digital Forensics Foundations.
+
+### P2 — обзор и дальнейшие специализации
+8. Cloud & DevSecOps Foundations.
+9. Governance, Risk & Resilience.
+
+## 5. Принцип оценки учащегося
+
+Карта компетенций программы не должна автоматически присваивать учащемуся уровень по факту открытия или завершения урока.
+
+Для каждой компетенции нужно различать:
+- **изучено** — теория прочитана;
+- **проверено** — результат теста достиг установленного порога;
+- **применено** — учащийся выполнил задачу в новом сценарии;
+- **подтверждено** — навык проявлен повторно в независимой проверке или интеграционном задании.
+
+Тест 15/15 по базовым сетевым понятиям является положительным диагностическим сигналом только по соответствующему ограниченному набору тем. Он не должен автоматически закрывать весь сетевой курс или другие компетенции.
+
+## 6. Правило адаптивного обучения
+
+1. Сначала короткая диагностика по конкретной компетенции.
+2. Если есть устойчивое понимание и применение — не заставлять повторять вводную теорию; переходить к более сложному сценарию.
+3. Если термин узнаётся, но механизм не объясняется — назначать точечное углубление.
+4. Если есть ошибка в диагностике — дать разбор и новое независимое задание.
+5. Считать компетенцию освоенной только по заранее определённым критериям, а не по субъективному впечатлению.
+
+## 7. Ограничения
+
+Статусы отражают структуру текущего каталога и не являются независимой сертификацией полноты каждого урока. Наличие темы в тексте не означает, что учащийся освоил её. Требуется отдельная редакторская проверка технической точности и практическая валидация лабораторий.
