@@ -925,3 +925,30 @@ Commits: 6c1c2fd5bde5b76326067b04d9d59edd925670e9, fc87bf296a520d0b51790040886d3
 ### Ограничения
 
 Это предметная проверка общих Kubernetes security patterns, а не аудит конкретного production cluster. Реальное применение NetworkPolicy зависит от CNI; поведение admission, projected tokens, runtime и cloud integrations зависит от версии и конфигурации платформы. Реальные кластеры и workloads не тестировались.
+
+
+## Пакет 37 — Kubernetes image supply chain и runtime assurance
+
+### Предметная проверка
+
+1. **Image identity.** Mutable tags отделены от immutable digest. Digest идентифицирует содержимое manifest/image index, но не подтверждает доверенное происхождение. Учитывается multi-architecture index и platform-specific manifest.
+2. **Image signatures.** Описана проверка Sigstore/Cosign с ограничением signer identity, OIDC issuer, repository/workflow context и ожидаемого digest. Наличие произвольной подписи не принимается как достаточная гарантия.
+3. **Provenance и SBOM.** Проверяются trusted builder identity, source revision, build type/parameters и материалы. SBOM связывается с тем же immutable digest через attestation; наличие provenance не приравнивается автоматически к SLSA level.
+4. **Admission verification.** Проверка image reference/digest, signature и provenance должна происходить до запуска. Проверяется охват Deployments, StatefulSets, DaemonSets, Jobs и прямого создания Pod, fail-closed behavior, исключения namespaces, cache freshness и bypass paths.
+5. **Registry/build isolation.** Разделены push/pull и build/sign/deploy identities; production cluster не получает права публикации образов; недоверенные PR jobs не получают production credentials. Рассмотрены registry audit/retention и vulnerability scan limitations.
+6. **Runtime threat detection.** Описаны eBPF sensors и Falco, process/syscall/file/network telemetry, triage, sensor compatibility, privileges, overhead, dropped events и blind spots. Runtime event не объявляется автоматическим доказательством компрометации.
+7. **Correlation и response.** Runtime events коррелируются по Pod UID, namespace, node, image digest, ServiceAccount и deployment revision. Предусмотрено сохранение evidence, ограничение workload, отзыв signer identity при компрометации и блокирование старого digest admission policy.
+
+### Регрессионные проверки и результат
+
+Добавлены 10 theory accuracy contracts и 4 map contracts. Карта cloud-devsecops обновлена в четыре этапа: Pin image identity → Verify signature and provenance → Enforce admission policy → Detect and respond at runtime. Сохранены предыдущие Kubernetes workload и CI/CD supply-chain regression terms. Промежуточные CI failures исправлены по точным логам, финальный прогон успешен.
+
+Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+
+Commits: c9e29d7b8609bf4189520cc0dfb20aba2513cd50, a73ae35336f8310de183c35a9285f15ea0aa56d8, 3b2ce3bc37794721068671db08c5f99cda7ea251, 0b035263dca0e5bfb67df451d7b9a4fea3aebc29, 881bb226b1a2282ddef5c28e36fe67d224947a1f, 9dc2eea4d68ae277bb1717ef6e48a11528fe252f, b7c37ea2fdd96108f0fef9c2de9ec0c532cedc7f.
+
+**Question Bank Quality Gate 52835903078 — PASS.** JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно. Coverage: 100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios. Question bank: 816 questions; 166 manual semantic regression checks; 0 manual semantic regression failures.
+
+### Ограничения
+
+Подпись подтверждает signer identity только в пределах заданной trust policy; provenance не гарантирует безопасность исходного кода или зависимостей; runtime sensors имеют платформенные ограничения и blind spots. Реальный Kubernetes cluster, registry и workload runtime не тестировались.
