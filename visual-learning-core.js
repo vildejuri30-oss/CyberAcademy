@@ -412,24 +412,6 @@
       "Verify",
       "Установить обновление и проверить версию/состояние."
     ]
-  ],
-  "arch-network-devices": [
-    [
-      "Motherboard",
-      "CPU, RAM, chipset and expansion slots connect through board interfaces."
-    ],
-    [
-      "Chipset and buses",
-      "PCIe, SATA and USB provide distinct paths for expansion, storage and peripherals."
-    ],
-    [
-      "Power and firmware",
-      "VRM supplies regulated power; UEFI initializes hardware and applies boot policy."
-    ],
-    [
-      "I/O topology",
-      "Device controllers and buses determine how components exchange data."
-    ]
   ]
 });
 
