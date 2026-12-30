@@ -429,7 +429,7 @@ const lessonIntegrationChecks = [
   ["lesson renders structured practice case card", renderedLessonHtml.includes("lesson-practice-cases") && renderedLessonHtml.includes("Audit practice case") && renderedLessonHtml.includes("Network audit case")],
   ["practice answer and hint stay hidden before reveal", practiceAnswerInitiallyHidden && practiceRevealControlPresent],
   ["practice answer and hint appear after reveal", practiceAnswerRevealed],
-  ["practice reveal control supports hide/show toggle", /if\(b\.dataset\.exercise\)\{if\(state\.revealedExercises\.includes/.test(app)],
+  ["practice reveal control supports hide/show toggle after active recall", /if\(b\.dataset\.exercise\)\{const key=b\.dataset\.exercise/.test(app) && app.includes("draft.length<20") && app.includes("data-exercise-unknown")],
   ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 172],
   ["all stored practice answers stay hidden before reveal", structuredPracticeAnswersHidden],
   ["all 172 structured practice prompts are unique", practiceCaseRecords.length === 172 && duplicatePracticePrompts.length === 0],
