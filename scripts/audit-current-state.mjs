@@ -650,7 +650,7 @@ const securityArchitectureAccuracyContracts = [
   ["Container map separates namespaces from cgroup resource accounting", ["namespaces isolate resource views", "cgroups account for and limit usage"].every(term => visualMapHtml("arch-http-tls").includes(term))],
   ["VM and container theory explains shared-kernel risks and layered hardening", ["разделяют ядро хоста", "namespaces", "cgroups", "seccomp", "AppArmor/SELinux", "rootless"].every(term => theoryBlocks.find(item => item.id === "arch-http-tls")?.body.includes(term))],
   ["Virtual network theory distinguishes NAT, bridged, host-only and internal reachability", ["port forwarding", "внешнему L2-сегменту", "internal network", "дополнительные адаптеры"].every(term => theoryBlocks.find(item => item.id === "arch-routing-wifi")?.body.includes(term))],
-  ["Container networking theory explains veth, bridge, network namespace and published-port exposure", ["network namespace", "veth", "masquerade/NAT", "0.0.0.0", "host network mode"].every(term => theoryBlocks.find(item => item.id === "arch-routing-wifi")?.body.includes(term))]
+  ["Container networking theory explains veth, bridge, network namespace and published-port exposure", ["network namespace", "veth", "masquerade/NAT", "0.0.0.0", "Host network mode"].every(term => theoryBlocks.find(item => item.id === "arch-routing-wifi")?.body.includes(term))]
 ];
 const failedSecurityArchitectureAccuracyContracts = securityArchitectureAccuracyContracts.filter(contract => !contract[1]).map(contract => contract[0]);
 if (failedSecurityArchitectureAccuracyContracts.length) fail("Security architecture accuracy contracts failed: " + failedSecurityArchitectureAccuracyContracts.join(", "));
