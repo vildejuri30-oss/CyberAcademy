@@ -203,7 +203,15 @@ vm.runInNewContext(visualCore, visualSandbox, { timeout: 1000 });
 const renderedVisualMaps = Object.entries(visualSandbox.window.CA_DEEP_THEORY || {}).filter(([, html]) => String(html).includes("learning-map-curated"));
 const visualStepData = renderedVisualMaps.map(([id, html]) => ({ id, steps: [...String(html).matchAll(/data-step-label="([^"]*)" data-step-detail="([^"]*)"/g)].map(match => ({ label: match[1], detail: match[2] })) }));
 const visualStepCounts = visualStepData.map(item => item.steps.length);
-const visualDiagramData = renderedVisualMaps.filter(([, html]) => String(html).includes("learning-flow-diagram")).map(([id, html]) => ({ id, rows: (String(html).match(/data-diagram-step=/g) || []).length }));
+const visualDiagramData = renderedVisualMaps.filter(([, html]) => String(html).includes("learning-flow-diagram")).map(([id, html]) => {
+  const rowMarkup = [...String(html).matchAll(/<div class="learning-flow-row[^"]*" data-diagram-step="(\\d+)">([\\s\\S]*?)<\\/div>/g)].map(match => ({ index: Number(match[1]), html: match[2] }));
+  const actors = rowMarkup.map(row => [...row.html.matchAll(/<span class="learning-flow-actor">([^<]*)<\\/span>/g)].map(match => match[1]));
+  const messages = rowMarkup.map(row => /<strong class="learning-flow-message">[^<]+<\\/strong>/.test(row.html));
+  return { id, rows: rowMarkup.length, rowMarkup, actors, messages, signature: rowMarkup.map(row => row.html.replace(/\\s+/g, " ").trim()).join("|") };
+});
+const diagramSignatures = visualDiagramData.map(item => item.signature);
+const duplicateDiagramSignatures = diagramSignatures.filter((signature, index) => diagramSignatures.indexOf(signature) !== index);
+const malformedDiagramIds = visualDiagramData.filter(item => item.rows !== 4 || item.actors.some(pair => pair.length !== 2 || !pair[0] || !pair[1] || pair[0] === pair[1]) || item.messages.some(present => !present)).map(item => item.id);
 const visualDiagramIdSet = new Set(visualDiagramData.map(item => item.id));
 const visualMapsWithoutDiagram = visualIds.filter(id => !visualDiagramIdSet.has(id));
 const visualMapHtml = id => String(visualSandbox.window.CA_DEEP_THEORY?.[id] || "");
@@ -359,6 +367,8 @@ const visualMapQualityChecks = [
   ["100 lessons render four-row subject-specific diagrams", visualDiagramData.length === 100 && visualDiagramData.every(item => item.rows === 4)],
   ["process diagram highlight follows the selected lesson step", /data-diagram-step/.test(visualCore) && /classList.toggle\("active",Number\(node.dataset.diagramStep\)===index\)/.test(app)],
   ["process diagrams show domain-specific evidence and consistent arrow direction", ["DHCPDISCOVER", "ARP Request", "RRset lookup", "Conntrack table", "SYN-ACK", "ClientHello"].every(term => visualCore.includes(term)) && !visualCore.includes(',"←",')],
+  ["all 100 diagrams contain four valid source/destination/message rows", visualDiagramData.length === 100 && malformedDiagramIds.length === 0],
+  ["all 100 diagrams have distinct row content", duplicateDiagramSignatures.length === 0],
   ["system and security diagrams cover their domain-specific mechanisms: " + JSON.stringify(missingDiagramTerms), systemDiagramContentCoverage],
   ["process diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles)],
   ["legacy duplicate visual source is no longer loaded or precached", !indexHtml.includes("visual-learning.js") && !serviceWorker.includes("visual-learning.js")],
@@ -602,6 +612,8 @@ const report = {
     qualityChecks: visualMapQualityChecks.length,
     qualityFailures: failedVisualMapQualityChecks,
     missingDiagramTerms,
+    duplicateDiagramSignatures: duplicateDiagramSignatures.length,
+    malformedDiagramIds,
     format: "100/100 maps include subject-specific four-stage exchange diagrams",
     legacyMapSourceLoaded: indexHtml.includes("visual-learning.js") || serviceWorker.includes("visual-learning.js")
   },
