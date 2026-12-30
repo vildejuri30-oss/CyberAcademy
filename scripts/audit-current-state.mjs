@@ -110,6 +110,21 @@ const theoryMarkers = { headings: theoryBlocks.reduce((sum, item) => sum + (item
 const theoryWithoutSummary = theoryBlocks.filter(item => !item.body.includes("deep-summary")).map(item => item.id);
 const theoryWithoutCode = theoryBlocks.filter(item => !/<(?:pre|code)(?:\s|>)/.test(item.body)).map(item => item.id);
 const visualIds = [...visualCore.matchAll(/"([^"]+)":\s*\[\s*\[/g)].map(match => match[1]);
+const visualSandbox = { window: { CA_DEEP_THEORY: Object.fromEntries([...uniqueLessonIds].map(id => [id, '<section class="learning-map"></section>'])) } };
+vm.runInNewContext(visualCore, visualSandbox, { timeout: 1000 });
+const renderedVisualMaps = Object.entries(visualSandbox.window.CA_DEEP_THEORY || {}).filter(([, html]) => String(html).includes("learning-map-curated"));
+const visualStepData = renderedVisualMaps.map(([id, html]) => ({ id, steps: [...String(html).matchAll(/data-step-label="([^"]*)" data-step-detail="([^"]*)"/g)].map(match => ({ label: match[1], detail: match[2] })) }));
+const visualStepCounts = visualStepData.map(item => item.steps.length);
+const visualStepDetails = visualStepData.flatMap(item => item.steps.map(step => ({ lessonId: item.id, label: step.label, detail: step.detail })));
+const visualLabelCounts = new Map();
+const visualDetailCounts = new Map();
+for (const step of visualStepDetails) {
+  visualLabelCounts.set(step.label, (visualLabelCounts.get(step.label) || 0) + 1);
+  visualDetailCounts.set(step.detail, (visualDetailCounts.get(step.detail) || 0) + 1);
+}
+const visualDetailLengths = visualStepDetails.map(step => step.detail.length);
+const reusedVisualLabels = [...visualLabelCounts.entries()].filter(([, count]) => count >= 3).sort((a, b) => b[1] - a[1]).map(([label, count]) => ({ label, count }));
+const repeatedVisualDetails = [...visualDetailCounts.entries()].filter(([, count]) => count > 1).length;
 const visualUnique = new Set(visualIds);
 const legacyVisualIds = [...visualLegacy.matchAll(/window\.CA_DEEP_THEORY\["([^"]+)"\]/g)].map(match => match[1]);
 const platformSandbox = { window: {} };
@@ -185,6 +200,10 @@ const outputSource = app.slice(outputStart, outputEnd);
 const linuxCommandStrings = lessons.flatMap(lesson => (lesson.lab?.commands || []).map(entry => entry[1]));
 const outputPatterns = [...outputSource.matchAll(/re:\/((?:\\.|[^/])*)\/([gimsuy]*)/g)].map(match => new RegExp(match[1], match[2]));
 const unmatchedLinuxCommands = linuxCommandStrings.filter(command => !outputPatterns.some(pattern => { pattern.lastIndex = 0; return pattern.test(command); }));
+const hasSpecificOutput = command => outputPatterns.some(pattern => { pattern.lastIndex = 0; return pattern.test(command); });
+const unmatchedLinuxCommandsByLesson = lessons.flatMap(lesson => (lesson.lab?.commands || [])
+  .filter(entry => !hasSpecificOutput(entry[1]))
+  .map(entry => ({ lessonId: lesson.id, label: entry[0], command: entry[1] })));
 
 const outputFamilies = [
   /get-netipconfiguration/, /get-netroute/, /resolve-dnsname/, /get-netneighbor/,
@@ -204,9 +223,20 @@ const report = {
   lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
   assessments: { total: totalQuestions, perLesson: 8, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons },
   expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, withoutSummary: theoryWithoutSummary, withoutCodeExample: theoryWithoutCode },
-  visualLearning: { curatedMaps: visualUnique.size, format: "four-stage process maps; semantic depth requires manual review", legacyMapUniqueKeys: legacyUnique.size, duplicateLegacyMapSource: legacyUnique.size === visualUnique.size },
+  visualLearning: {
+    curatedMaps: visualUnique.size,
+    renderedCuratedMaps: renderedVisualMaps.length,
+    mapsWithExactlyFourSteps: visualStepCounts.filter(count => count === 4).length,
+    totalStepDetails: visualStepDetails.length,
+    stepDetailChars: visualDetailLengths.length ? { min: Math.min(...visualDetailLengths), max: Math.max(...visualDetailLengths), average: Math.round(visualDetailLengths.reduce((sum, value) => sum + value, 0) / visualDetailLengths.length) } : null,
+    labelsUsedInThreeOrMoreSteps: reusedVisualLabels,
+    repeatedStepDetails: repeatedVisualDetails,
+    format: "four-stage text process maps; semantic depth and suitability require manual review",
+    legacyMapUniqueKeys: legacyUnique.size,
+    duplicateLegacyMapSource: legacyUnique.size === visualUnique.size
+  },
   commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
-  miniTerminal: { requiredCommandSpecificOutputFamilies: outputFamilies.length, missingFamilies: missingOutputFamilies, linuxCommandsWithoutSpecificHandler: unmatchedLinuxCommands.length, unmatchedLinuxCommandSamples: unmatchedLinuxCommands.slice(0, 20), commandsAreSynthetic: /SAFE MODE/.test(outputSource) && /команда не запускалась/.test(outputSource) },
+  miniTerminal: { requiredCommandSpecificOutputFamilies: outputFamilies.length, missingFamilies: missingOutputFamilies, linuxCommandsWithoutSpecificHandler: unmatchedLinuxCommands.length, unmatchedLinuxCommandSamples: unmatchedLinuxCommands.slice(0, 20), unmatchedLinuxCommandsByLesson, commandsAreSynthetic: /SAFE MODE/.test(outputSource) && /команда не запускалась/.test(outputSource) },
   diagnostics: { scenarios: scenarioIds.length, steps: scenarioSteps, coverageOfLessons: scenarioIds.length + "/100" },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames },
   persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets },
