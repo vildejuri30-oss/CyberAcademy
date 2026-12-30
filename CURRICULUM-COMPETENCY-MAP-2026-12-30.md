@@ -174,3 +174,13 @@
 | Анализ артефактов и форензический вывод | DFIR-ANALYSIS-01 | Формировать evidence-based вывод с альтернативами и уровнем уверенности |
 
 Эти модули формируют вводный уровень понимания. Они не подтверждают право выполнять тестирование чужих систем или квалификацию forensic examiner.
+
+
+## 16. Компетенции Cloud Security & DevSecOps
+
+| Урок | Компетенция | Проверяемый результат |
+|---|---|---|
+| Облачная безопасность и shared responsibility | CLOUD-FOUND-01 | Различать обязанности провайдера и клиента, control plane и tenant boundaries |
+| Cloud IAM: идентичности, роли и секреты | CLOUD-IAM-01 | Анализировать RBAC/ABAC, least privilege, federation и secrets lifecycle |
+| Облачные сети, сегментация и логирование | CLOUD-NET-01 | Разбирать VPC/VNet, маршруты, private endpoints и cloud telemetry |
+| DevSecOps: безопасность CI/CD, контейнеров и IaC | CLOUD-DEVSECOPS-01 | Различать security checks, SBOM, container controls и IaC policy gates |
