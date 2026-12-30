@@ -167,7 +167,7 @@ const webSecurityRegression = [
   ["web-sessions-auth-q4", /валидации JWT/i, /Подпись, разрешённый алгоритм/i],
   ["web-sessions-auth-q5", /Logout/i, /Серверная сессия не была аннулирована/i],
   ["web-sessions-auth-q6", /хранить пароли/i, /Argon2id/i],
-  ["web-sessions-auth-q7", /refresh-token rotation/i, /новый refresh token/i],
+  ["web-sessions-auth-q7", /refresh-token rotation/i, /семейство refresh tokens/i],
   ["web-sessions-auth-q8", /MFA-подход лучше против phishing/i, /FIDO2\/WebAuthn/i],
   ["web-owasp-injection-q1", /параметризованный SQL-запрос/i, /передаёт SQL-структуру и значения отдельно/i],
   ["web-owasp-injection-q2", /output encoding/i, /разные правила интерпретации/i],
