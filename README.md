@@ -79,8 +79,13 @@ https://github.com/vildejuri30-oss/CyberAcademy
 
 ### Visual Learning Maps — расширение 2.2
 
-В `visual-learning-core.js` теперь 59 предметно-специфичных интерактивных карт. Дополнительно охвачены Windows boot/ACL/process/event logs/Kerberos/GPO, PowerShell/Python/Git, SOC telemetry/SIEM/detection, Incident Response, Web sessions/injection/HTTP architecture, DFIR filesystem/disk/memory and cloud network logging. Каждая карта содержит четыре последовательных этапа с пояснением каждого шага. Остальные уроки сохраняют общую интерактивную карту.
+В `visual-learning-core.js` теперь 80 предметно-специфичных интерактивных карт. Дополнительно охвачены Windows boot/ACL/process/event logs/Kerberos/GPO, PowerShell/Python/Git, SOC telemetry/SIEM/detection, Incident Response, Web sessions/injection/HTTP architecture, DFIR filesystem/disk/memory and cloud network logging. Каждая карта содержит четыре последовательных этапа с пояснением каждого шага. Остальные уроки сохраняют общую интерактивную карту.
 
 ### Mini Terminal — ввод и allowlist
 
 Ввод команды проверяется по точному совпадению с каталогом текущего урока до симуляции. Кнопка запуска отключается для произвольной или изменённой команды; статус allowlist отображается рядом с полем. Команды не исполняются на устройстве. Также исправлено условное отображение пустого результата поиска в каталоге команд.
+
+
+### Visual Learning Maps 2.3
+
+Количество curated maps увеличено до **80**. Дополнительно добавлены схемы архитектуры памяти и загрузки, TCP/UDP, Wi-Fi, Linux identity/sudo/updates, VPN/DNS security, маршрутизации и сетевой диагностики. Все карты состоят из четырёх связанных этапов и поддерживают пошаговое переключение на мобильном экране.
