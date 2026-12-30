@@ -675,3 +675,14 @@ Question Bank Quality Gate run **52786639549** — PASS. GitHub Pages build/depl
 **CI:** Question Bank Quality Gate **52827493410** — PASS. В логах подтверждены JavaScript syntax, Learning coverage validation, Lab simulation quality gate, Current State Audit и Question Bank Quality Gate. Визуальный аудит подтверждает 100/100 карт, 400 описаний шагов и отсутствие ошибок в проверяемых контрактах.
 
 Ограничение: проверены 10 критических последовательностей. Это не является полной независимой технической редактурой всех 100 визуальных моделей и не заменяет браузерную проверку iPhone Safari/desktop и screen readers.
+
+
+## Пакет 27 — расширение контроля последовательностей (30 декабря 2026)
+
+К 10 ordered sequence contracts пакета 26 добавлены ещё 10 проверок: network diagnostics (link → address → name/route → service), firewall (packet arrival → rule evaluation → state tracking → decision/logs), Active Directory, IR evidence, DFIR memory/network, cloud network logging, Linux permissions, Web API authorization, TCP/UDP и Wi-Fi. Контракты проверяют точный порядок обязательных labels в фактической HTML-разметке визуальных карт.
+
+Общий набор включает 20 выбранных критических последовательностей. Проверки основаны на текущих картах и сверены с назначением соответствующих уроков. Изменён только scripts/audit-current-state.mjs; runtime, теория, вопросный банк и PWA assets не менялись. Commit: **36518e6e0649b1297f1adfc0b4da9ffb9a412c1a**.
+
+**CI:** Question Bank Quality Gate **52827637040** — PASS. JavaScript syntax, learning coverage, lab simulation validation, current-state audit и merged question bank завершились успешно.
+
+Ограничение: проверка порядка шагов не доказывает полноту или корректность каждой детали внутри шага. Полная независимая техническая редактура всех 100 карт и ручное тестирование в iPhone Safari/desktop/VoiceOver/NVDA остаются открытыми задачами.
