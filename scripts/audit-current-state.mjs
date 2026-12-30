@@ -449,7 +449,6 @@ const lessonIntegrationChecks = [
   ["cloud practice separates flow-log metadata from SBOM provenance", corePracticeContent.includes("Flow logs обычно описывают метаданные потока") && corePracticeContent.includes("SBOM описывает состав компонентов, но не доказывает происхождение сборки")],
   ["Python practice constrains subprocess and canonical file paths", corePracticeContent.includes("shell=False") && corePracticeContent.includes("итоговый путь остаётся внутри разрешённого каталога") ]
 ];
-console.log("Structured practice detail outliers: " + JSON.stringify(shortPracticeCases.map(item => ({ lessonId: item.lessonId, title: item.title, promptLength: item.prompt.length, answerLength: item.answer.length, hintLength: item.hint.length }))));
 const failedLessonIntegrationChecks = lessonIntegrationChecks.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedLessonIntegrationChecks.length) fail("Lesson runtime integration failed: " + failedLessonIntegrationChecks.join(", "));
 
