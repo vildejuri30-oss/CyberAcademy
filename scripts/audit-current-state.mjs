@@ -445,6 +445,7 @@ const lessonIntegrationChecks = [
   ["all Linux Security lessons have two structured practice cases", linuxSecurityPracticeCoverage],
   ["Linux process practice distinguishes PID reuse and avoids SIGKILL as first response", linuxArchitectureContent.includes("PID повторно используются") && linuxArchitectureContent.includes("SIGKILL — крайний вариант")],
   ["Linux security practice verifies SSH host keys and revokes exposed credentials", linuxSecurityContent.includes("доверенный независимый канал") && linuxSecurityContent.includes("Считать ключ скомпрометированным")],
+  ["POSIX ACL mask is documented as limiting the group class including owning group", linuxSecurityContent.includes("group class entries, включая owning group")],
   ["Architecture practice distinguishes TLB miss, page fault, VM and container boundaries", linuxArchitectureContent.includes("TLB miss означает только отсутствие записи в кэше трансляций") && linuxArchitectureContent.includes("Контейнеры обычно разделяют ядро хоста") ],
   ["all Linux Networking lessons have two structured practice cases", linuxNetworkingPracticeCoverage],
   ["all Network Security lessons have two structured practice cases", networkSecurityPracticeCoverage],
