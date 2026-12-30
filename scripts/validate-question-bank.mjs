@@ -124,7 +124,10 @@ const semanticChecks = [
   ["lnet-dns-dns6", question => /nslookup.*getent ahosts/i.test(question.q) && /цепочке NSS.*nsswitch\.conf/i.test(question.a[question.correct]) && question.a.filter(option => /NSS/i.test(option)).length === 1],
   ["lnet-connectivity-con6", question => /1\.1\.1\.1.*getent hosts/i.test(question.q) && /Сравнить ответ dig.*getent hosts/i.test(question.a[question.correct]) && question.a.filter(option => /resolver/i.test(option)).length === 1],
   ["nsec-segmentation-vlan-06", question => /VLAN 30.*VLAN 10.*VLAN 20/i.test(question.q) && /межсегментные ACL\/firewall rules.*маршрутизацию/i.test(question.a[question.correct]) && question.a.filter(option => /ACL|firewall|межсегмент/i.test(option)).length === 1],
-  ["nsec-vpn-vpn-06", question => /10\.20\.0\.15.*files\.corp/i.test(question.q) && /Split-DNS policy VPN.*зоны corp/i.test(question.a[question.correct]) && question.a.filter(option => /DNS/i.test(option)).length === 1]
+  ["nsec-vpn-vpn-06", question => /10\.20\.0\.15.*files\.corp/i.test(question.q) && /Split-DNS policy VPN.*зоны corp/i.test(question.a[question.correct]) && question.a.filter(option => /DNS/i.test(option)).length === 1],
+  ["win-kerb-q5", question => /KRB_AP_ERR_SKEW/i.test(question.q) && /Синхронизацию времени клиента.*контроллера домена.*clock skew/i.test(question.a[question.correct]) && /расхождени.*времени/i.test(question.why)],
+  ["win-gpo-q2", question => /Group Policy Template \(GPT\)/i.test(question.q) && /SYSVOL/i.test(question.a[question.correct]) && /GPC.*Active Directory/i.test(question.why)],
+  ["lsec-logs-log6", question => /ошибки доступа к файлу/i.test(question.q) && /SELinux\/AppArmor denials/i.test(question.a[question.correct])]
 ];
 const webSecurityRegression = [
   ["web-http-architecture-q1", /стартовую строку HTTP\/1\.1/i, /Метод, request-target и версия HTTP/i],
@@ -200,6 +203,15 @@ const dfirRegression = [
   ["dfir-analysis-report-q8", /Limitations/i, /пробелы телеметрии/i]
 ].map(([id, stem, answer]) => [id, question => new RegExp(stem, "i").test(question.q) && new RegExp(answer, "i").test(question.a[question.correct])]);
 semanticChecks.push(...dfirRegression);
+const implausibleDistractorPatterns = [
+  /цвет интерфейса|цвет логотипа|цвет кабеля|цвет терминала|цвет маршрутизатора|цвет кнопки|цвет носителя|цветовую тему/i,
+  /яркость дисплея|яркость экрана|обои рабочего стола|корзину ОС|права на изображения|скорость вентиляторов|заряд батареи|температуру CPU|права \/boot|переустановить браузер/i
+];
+const implausibleDistractors = questions.flatMap(question => question.a.flatMap((option, index) =>
+  index !== question.correct && implausibleDistractorPatterns.some(pattern => pattern.test(option))
+    ? [{ id: question.id, lessonId: question.lessonId, option }] : []));
+if (implausibleDistractors.length) errors.push("implausible off-topic distractors found: " + JSON.stringify(implausibleDistractors.slice(0, 12)));
+
 const semanticFailures = semanticChecks.filter(([id, check]) => !byQuestionId.has(id) || !check(byQuestionId.get(id))).map(([id]) => id);
 if (semanticFailures.length) errors.push("manual semantic regression checks failed: " + semanticFailures.join(", "));
 
