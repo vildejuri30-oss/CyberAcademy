@@ -93,7 +93,7 @@ const requiredFamilies = [
 const missingFamilies = requiredFamilies.filter(([, pattern]) => !pattern.test(output)).map(([name]) => name);
 if (missingFamilies.length) throw new Error("Missing command-specific synthetic output families: " + missingFamilies.join(", "));
 const commandStrings = Object.values(platforms).flatMap(entries => entries.map(entry => entry[1].toLowerCase()));
-const outputPatterns = [...output.matchAll(/re:\/((?:\\\\.|[^/])*)\/([gimsuy]*)/g)].map(match => new RegExp(match[1], match[2]));
+const outputPatterns = [...output.matchAll(/re:\/((?:\\.|[^/])*)\/([gimsuy]*)/g)].map(match => new RegExp(match[1], match[2]));
 const unmatchedCommands = commandStrings.filter(command => !outputPatterns.some(pattern => {
   pattern.lastIndex = 0;
   return pattern.test(command);
@@ -110,6 +110,8 @@ console.log(JSON.stringify({
   lessons: lessonIds.length,
   platformEntries: platformIds.length,
   windowsCommandExamples: commandCount,
+  matchedCommandExamples: commandStrings.length,
+  unmatchedCommandExamples: unmatchedCommands.length,
   commandSpecificOutputFamilies: requiredFamilies.length,
   malformedEntries: 0
 }, null, 2));
