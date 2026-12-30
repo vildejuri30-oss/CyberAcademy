@@ -352,13 +352,14 @@
 В `scripts/audit-current-state.mjs` добавлены source-level runtime checks фактического экрана урока и localStorage:
 
 - 7/7 проверок: карта из фактической теории, реальный Mini Terminal, каталог команд, поиск, фильтры, маркировка симуляции, точка входа в тест и завершение урока.
-- 6/6 проверок сохранения: все основные разделы прогресса, частичный отказ хранилища, сохранение outcome/selectedAnswer и исключение дублируемых prompt/correct answer из истории.
-- 4/4 проверок чтения хранилища и 3/3 проверок миграции старых результатов тестов в историю.
-- 100/100 визуальных карт, 400/400 шагов.
-- 8/8 script assets из index.html присутствуют в precache Service Worker.
+- 8/8 проверок обработчиков Mini Terminal: поиск, выбор команды, allowlisted запуск симуляции, фильтры, mini-challenge, история, очистка вывода и отказ произвольной команды.
+- 9/9 мобильных проверок touch targets и переноса длинных меток на узких экранах.
+- 6/6 проверок сохранения, 4/4 проверок чтения хранилища и 3/3 проверок миграции старых результатов тестов в историю.
+- 100/100 визуальных карт, 400/400 шагов; 8/8 script assets из index.html присутствуют в precache Service Worker.
 
-GitHub Actions run 52745109385: PASS. Полная проверка банка: 100 уроков, 816 вопросов, 0 generic template questions, 0 near-duplicate prompts; 118 semantic checks и 11 assessment-engine regression checks.
+GitHub Actions run 52745616204: PASS. Полная проверка банка: 100 уроков, 816 вопросов, 0 generic template questions, 0 near-duplicate prompts; 118 semantic checks и 11 assessment-engine regression checks. GitHub Pages build/deploy run 52745614786: PASS на commit 41d4aebb.
 
 **Граница доказанности:** тесты выполняются в изолированном JavaScript runtime. Реальное приложение на iPhone Safari/desktop browser в этой сессии не запускалось. Поэтому touch behavior, реальная вёрстка, PWA install/update flow и browser-specific storage quotas ещё не подтверждены.
 
 **Синхронизация с Lab Manager:** в текущем мобильном репозитории механизм межприложенческой синхронизации не обнаружен. Автономное локальное сохранение работает, но это не синхронизация. Для будущей интеграции сохраняется узкий контракт: читать/завершать теорию и результаты/история теоретических тестов; лаборатории и практический прогресс остаются только в Lab Manager.
+
