@@ -211,7 +211,7 @@ vm.runInNewContext(catalogSource, catalogSandbox, { timeout: 1000 });
 const catalogEntries = catalogSandbox.window.CA_LAB_CATALOG || [];
 const wslCatalog = catalogEntries.find(item => item.id === "wsl");
 const dockerCatalog = catalogEntries.find(item => item.id === "docker");
-if (!wslCatalog?.platform?.includes("build 19041") || !dockerCatalog?.platform?.includes("build 19045") || !wslCatalog?.platform?.includes("ESU") || !dockerCatalog?.platform?.includes("ESU") || !dockerCatalog?.steps?.some(step => step.includes("2.1.5"))) {
+if (!wslCatalog?.steps?.some(step => step.includes("build 19041")) || !dockerCatalog?.platform?.includes("build 19045") || !wslCatalog?.platform?.includes("ESU") || !dockerCatalog?.platform?.includes("ESU") || !dockerCatalog?.steps?.some(step => step.includes("2.1.5"))) {
   fail("WSL/Docker catalog requirements are missing or outdated");
 }
 const persistenceKeys = [...new Set([
