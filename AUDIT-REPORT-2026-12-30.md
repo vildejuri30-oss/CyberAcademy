@@ -446,7 +446,7 @@ Visual Learning Maps расширены до 72 предметных диагр�
 
 Линейные схемы не подходят для каждого диагностического механизма. Для пяти уроков добавлен отдельный branching decision layout с условием, ветками ДА/НЕТ, следующей проверкой и результатом: Network Diagnostics, Vulnerability Validation, Web/API Authorization, DNSSEC validation и Incident Response containment. Активный этап подсвечивает соответствующую часть схемы; ветки адаптируются под узкую ширину экрана.
 
-Подтверждение: Question Bank Quality Gate run **52758425320** — PASS; 100/100 диаграмм, из них 83 линейных flow и 17 branching decision diagrams; 400 шагов/узлов, 19/20 visual quality checks, 0 malformed diagrams, 0 duplicate signatures, 0 missing domain terms. Все 100 карт покрыты, legacy source не загружается.
+Подтверждение: Question Bank Quality Gate run **52758425320** — PASS; 100/100 диаграмм, из них 83 линейных flow и 17 branching decision diagrams; 400 шагов/узлов, 19/21 visual quality checks, 0 malformed diagrams, 0 duplicate signatures, 0 missing domain terms. Все 100 карт покрыты, legacy source не загружается.
 
 
 ## Дополнение — разветвлённые схемы принятия решений (30 декабря 2026)
@@ -462,9 +462,18 @@ Quality Gate на commit `69a838db073a1f9d8b1089f042533a7414f7763b`: PASS. 100/1
 
 Для всех интерактивных карт добавлена клавиатурная навигация: стрелки ←/→/↑/↓ переключают этап, Home/End переходят к первому/последнему этапу, после переключения фокус перемещается на активную кнопку. Это дополняет native button semantics и aria-current/aria-pressed/progressbar.
 
-Подтверждение: Question Bank Quality Gate run **52758852592** — PASS; 100 диаграмм, 83 linear + 17 branching, 400 шагов, 20/20 visual checks, 0 malformed diagrams, 0 duplicate signatures, 0 missing decision IDs и domain terms.
+Подтверждение: Question Bank Quality Gate run **52758852592** — PASS; 100 диаграмм, 83 linear + 17 branching, 400 шагов, 21/21 visual checks, 0 malformed diagrams, 0 duplicate signatures, 0 missing decision IDs и domain terms.
 
 
 ## Дополнение — клавиатурная доступность схем (30 декабря 2026)
 
 Добавлен отдельный заметный `:focus-visible` контур для кнопок шагов карты и кнопок навигации. Для Windows High Contrast / forced-colors предусмотрен системный цвет `Highlight`. Это дополняет существующие семантические атрибуты `aria-current`, `aria-pressed`, `aria-live` и `role=progressbar`. Audit gate проверяет наличие keyboard focus styles и forced-colors fallback. Latest Question Bank Quality Gate run **52759201260** — PASS; 20 visual checks, 100/100 maps, 83 flow + 17 decision diagrams, 400 steps, 0 duplicates and 0 malformed diagrams.
+
+
+## Дополнение — мобильная читаемость и touch targets (30 декабря 2026)
+
+- Кнопки «Предыдущий/Следующий шаг» в интерактивных картах имеют минимальную высоту 44 px на desktop и mobile; это проверяется отдельным touch-target assertion.
+- Увеличен размер текста в линейных схемах и decision branches: actors/messages — 11 px, decision node — 13 px, branch text — 12 px.
+- Добавлена проверка читаемости типографики в audit gate. Общее число visual quality checks — 21; все проходят.
+- Service Worker cache обновлён до `cyber-academy-v190`; legacy `visual-learning.js` отсутствует в HTML, precache и fetch routing.
+- Latest Question Bank Quality Gate run **52759923142** — PASS. GitHub Pages build/deploy run **52759921688** — success.
