@@ -220,3 +220,8 @@ P0 — обязательная часть общего ядра. P1 — нео�
 ### Реализация Security Operations & Detection — 30 декабря 2026
 
 Добавлен третий P0 курс — **Security Operations & Detection** (4 урока): SOC workflow, Windows/Linux telemetry и Sysmon, SIEM search/correlation, MITRE ATT&CK и detection logic. В теории раскрыты alert/case/incident, triage, parsing, нормализация, временные шкалы, false positives/negatives, IOC/IOA, Sigma и YARA. Практика использует синтетические данные и read-only локальные команды. Общий каталог — 11 курсов, 80 уроков, 640 вопросов.
+
+
+### Реализация Incident Response Fundamentals — 30 декабря 2026
+
+Добавлен четвёртый P0 курс — **Incident Response Fundamentals** (4 урока): подготовка/обнаружение/анализ, containment/eradication/recovery, цифровые доказательства и chain of custody, отчётность и post-incident review. Теория опирается на NIST SP 800-61 Rev. 3, NIST SP 800-86 и материалы CISA. Практика использует синтетические сценарии и временные учебные файлы. Все четыре курса P0 теперь представлены в каталоге, но глубина и качество должны продолжать проверяться по мере расширения.
