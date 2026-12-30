@@ -591,7 +591,7 @@ const protocolSequenceContracts = [
   ["win-identity-acl", ["Security principal", "Access token", "ACL evaluation", "Access decision"]],
   ["arch-ethernet-mac", ["Device controller", "DMA mapping", "IOMMU and interrupt", "Driver completion"]],
   ["arch-dhcp-dns-nat", ["UEFI firmware", "Secure Boot policy", "OS loader", "Kernel startup"]],
-  ["arch-http-tls", ["Hypervisor", "Guest VM", "Container runtime", "Workload policy"]],
+  ["arch-http-tls", ["Hypervisor boundary", "Container boundary", "Kernel security controls", "Workload hardening"]],
   ["ethernet-mac", ["Frame construction", "Local lookup", "Forward or flood", "Delivery and update"]],
   ["lnet-http", ["Name and route", "TCP/TLS", "HTTP request", "Response analysis"]]
 ];
