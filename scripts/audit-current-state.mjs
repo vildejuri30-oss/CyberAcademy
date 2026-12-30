@@ -343,9 +343,10 @@ const systemDiagramContentCoverage = missingDiagramTerms.length === 0;
 if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
 
 const renderLessonSource = extractFunction(app, "function renderLesson(){");
+const renderStructuredPracticeSource = extractFunction(app, "function renderStructuredPractice(l){");
 const renderMiniTerminalSource = extractFunction(app, "function renderMiniTerminal(l){");
 const lessonRenderContext = {
-  allLessons: () => [{ id: "dhcp", title: "DHCP и выдача адресов", duration: "12 мин", level: "Средний", course: { title: "Computer Networks" }, sections: [["DHCP", "Основы DHCP"]], key: "DORA", lab: { commands: [] } }],
+  allLessons: () => [{ id: "dhcp", title: "DHCP и выдача адресов", duration: "12 мин", level: "Средний", course: { title: "Computer Networks" }, sections: [["DHCP", "Основы DHCP"]], key: "DORA", practice: [["Audit practice case", "Audit practice prompt", "EXPECTED_PRACTICE_ANSWER", "EXPECTED_PRACTICE_HINT"]], lab: { commands: [] } }],
   window: { CA_DEEP_THEORY: visualSandbox.window.CA_DEEP_THEORY },
   questionBank: { dhcp: questionPools.dhcp },
   countReviewQuestions: () => 0,
@@ -354,15 +355,24 @@ const lessonRenderContext = {
   miniTerminalExplain: () => ({ summary: "Показывает адреса интерфейсов.", pieces: [], pitfalls: [] }),
   miniTerminalCategory: () => "Сети",
   renderDiagnosticScenario: () => "",
+  renderStructuredPractice: null,
   miniTerminalChallenge: () => null,
-  state: { lesson: "dhcp", quizRun: [], quizIndex: 0, completed: [], terminalLessonId: null, terminalSelectedLabel: "", terminalPlatform: "all", terminalCategory: "all", terminalQuery: "", terminalChallengeChoice: null, terminalChallengeChecked: false, terminalCommand: "", terminalOutput: "", terminalHistory: [] },
+  state: { lesson: "dhcp", quizRun: [], quizIndex: 0, completed: [], revealedExercises: [], terminalLessonId: null, terminalSelectedLabel: "", terminalPlatform: "all", terminalCategory: "all", terminalQuery: "", terminalChallengeChoice: null, terminalChallengeChecked: false, terminalCommand: "", terminalOutput: "", terminalHistory: [] },
   escapeHtml: value => String(value),
   view: { innerHTML: "" }
 };
 lessonRenderContext.renderMiniTerminal = vm.runInNewContext("(" + renderMiniTerminalSource + ")", lessonRenderContext, { timeout: 1000 });
+lessonRenderContext.renderStructuredPractice = vm.runInNewContext("(" + renderStructuredPracticeSource + ")", lessonRenderContext, { timeout: 1000 });
 const renderLessonRuntime = vm.runInNewContext("(" + renderLessonSource + ")", lessonRenderContext, { timeout: 1000 });
 renderLessonRuntime();
 const renderedLessonHtml = lessonRenderContext.view.innerHTML;
+const practiceAnswerInitiallyHidden = !renderedLessonHtml.includes("EXPECTED_PRACTICE_ANSWER") && !renderedLessonHtml.includes("EXPECTED_PRACTICE_HINT");
+const practiceRevealControlPresent = renderedLessonHtml.includes('data-exercise="practice-dhcp-0"') && renderedLessonHtml.includes('aria-expanded="false"') && renderedLessonHtml.includes('aria-controls="practice-answer-dhcp-0"');
+lessonRenderContext.state.revealedExercises.push("practice-dhcp-0");
+renderLessonRuntime();
+const revealedPracticeHtml = lessonRenderContext.view.innerHTML;
+const practiceAnswerRevealed = revealedPracticeHtml.includes("EXPECTED_PRACTICE_ANSWER") && revealedPracticeHtml.includes("EXPECTED_PRACTICE_HINT") && revealedPracticeHtml.includes('aria-expanded="true"');
+
 const lessonIntegrationChecks = [
   ["lesson renders actual curated visual map", renderedLessonHtml.includes("learning-map-curated")],
   ["lesson renders Mini Terminal", renderedLessonHtml.includes("mini-terminal-panel")],
@@ -370,7 +380,11 @@ const lessonIntegrationChecks = [
   ["Mini Terminal renders platform/category filters", renderedLessonHtml.includes("data-terminal-platform") && renderedLessonHtml.includes("data-terminal-category")],
   ["Mini Terminal declares simulation-only safety boundary", renderedLessonHtml.includes("Команды не исполняются на устройстве")],
   ["lesson renders assessment entry point", renderedLessonHtml.includes("data-action=\"start-quiz\"")],
-  ["lesson renders completion control", renderedLessonHtml.includes("data-action=\"complete\"")]
+  ["lesson renders completion control", renderedLessonHtml.includes("data-action=\"complete\"")],
+  ["lesson renders structured practice case card", renderedLessonHtml.includes("lesson-practice-cases") && renderedLessonHtml.includes("Audit practice case")],
+  ["practice answer and hint stay hidden before reveal", practiceAnswerInitiallyHidden && practiceRevealControlPresent],
+  ["practice answer and hint appear after reveal", practiceAnswerRevealed],
+  ["practice reveal control supports hide/show toggle", /if\(b\.dataset\.exercise\)\{if\(state\.revealedExercises\.includes/.test(app)]
 ];
 const failedLessonIntegrationChecks = lessonIntegrationChecks.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedLessonIntegrationChecks.length) fail("Lesson runtime integration failed: " + failedLessonIntegrationChecks.join(", "));
