@@ -108,3 +108,15 @@
 | Group Policy и базовая защита домена | WIN-GPO-01 | Объяснять GPO scope, LSDOU, SYSVOL, gpresult и tiered administration |
 
 Курс Windows & Enterprise Fundamentals теперь состоит из 8 уроков. Его завершение даёт фундаментальное понимание доменной среды, но не означает готовность самостоятельно администрировать production Active Directory или проводить аудит домена.
+
+
+## 10. Компетенции Scripting & Security Automation — 30 декабря 2026
+
+| Урок | Компетенция | Проверяемый результат |
+|---|---|---|
+| Основы Bash и безопасная работа в shell | SCRIPT-SHELL-01 | Понимать потоки, pipeline, quoting, exit status и риски eval |
+| PowerShell: объекты, pipeline и диагностика | SCRIPT-PS-01 | Фильтровать объекты, выбирать свойства, читать справку и обрабатывать ошибки |
+| Python для безопасной автоматизации | SCRIPT-PY-01 | Читать файлы, валидировать JSON, безопасно запускать subprocess и не раскрывать секреты |
+| Git, JSON и основы HTTP API | SCRIPT-GIT-API-01 | Читать diff, понимать commit/branch, интерпретировать HTTP и защищать API tokens |
+
+Курс даёт основу автоматизации и чтения скриптов, но не заменяет подготовку software engineer или secure developer.
