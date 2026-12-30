@@ -719,7 +719,7 @@ const visualMapQualityChecks = [
   ["cloud shared-responsibility map covers service/control/data planes", ["IaaS", "Control plane", "Data plane", "владельца"].every(term => cloudMapText("cloud-shared-responsibility").includes(term))],
   ["cloud IAM map covers workload identity and token/policy validation", ["Workload identity", "issuer", "audience", "STS", "Authorization policy", "Secret retrieval"].every(term => cloudMapText("cloud-iam-secrets").includes(term))],
   ["cloud network map covers segmentation and telemetry", ["VPC/VNet", "Route and connectivity", "security-group", "network-ACL", "flow"].every(term => cloudMapText("cloud-network-logging").includes(term))],
-  ["cloud DevSecOps map covers checks and artifact provenance", ["SAST", "SBOM", "provenance", "runtime"].every(term => cloudMapText("cloud-devsecops").includes(term))],
+  ["cloud DevSecOps map covers untrusted-code isolation, provenance and immutable promotion", ["недоверенный PR", "builder identity", "тот же проверенный digest", "runtime"].every(term => cloudMapText("cloud-devsecops").includes(term))],
   ["visual map steps expose current state accessibly", /aria-current=/.test(visualCore) && /aria-pressed=/.test(visualCore)],
   ["visual map progress exposes accessible values", /role="progressbar"/.test(visualCore) && /aria-valuenow=/.test(visualCore) && /setAttribute\("aria-valuenow"/.test(app)],
   ["visual maps support arrow and Home/End keyboard navigation", /view\.addEventListener\("keydown"/.test(app) && /ArrowRight/.test(app) && /ArrowLeft/.test(app) && /key==="Home"/.test(app) && /key==="End"/.test(app) && /buttons\[target\]\.focus\(\)/.test(app)],
