@@ -526,3 +526,10 @@ Question Bank Quality Gate run **52768059276** — success. Визуальный
 ## Контроль качества structured practice (30 декабря 2026)
 
 Добавлена source-level проверка уникальности и специфичности всех практических вопросов. Результат: **170 уникальных prompts / 170 кейсов**, 0 точных дублей, 0 generic template cases, 0 malformed cases. Все 170 карточек отрисованы; ответы и подсказки скрыты до раскрытия. Quality Gate run **52768379771** — PASS. GitHub Pages build/deploy run **52768376364** — PASS.
+
+
+## Проверка достаточности объяснений (30 декабря 2026)
+
+Добавлен пороговый контроль объёма prompt, answer и hint для всех структурированных кейсов. Результат: **170/170 прошли**, 0 коротких/недостаточно объяснённых кейсов. Все 170 prompts уникальны; 0 generic templates, 0 malformed cases. Ответы и подсказки скрыты до раскрытия.
+
+Question Bank Quality Gate run **52769277315** — PASS. GitHub Pages build/deploy run **52769275207** — PASS. Текущие версии: `app.js?v=136`, Service Worker `cyber-academy-v201`.
