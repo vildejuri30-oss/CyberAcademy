@@ -819,3 +819,28 @@ Expanded theory дополнена явным различением:
 ### Ограничения
 
 Проверены выбранные свойства сетевой архитектуры. Это не полная проверка каждого облачного провайдера, всех вариантов транзитной маршрутизации, NAT и сетевых фильтров. UI не тестировался вручную на всех устройствах.
+
+
+## Пакет 33 — виртуализация, контейнерная изоляция и виртуальные сети
+
+### Предметная проверка
+
+1. **VM и контейнер — разные границы.** VM запускает отдельное ядро гостевой ОС под гипервизором. Контейнер обычно использует общее ядро хоста; namespaces разделяют видимость ресурсов, а cgroups учитывают и ограничивают потребление ресурсов. Cgroups сами по себе не заменяют контроль доступа.
+2. **Изоляция контейнера требует нескольких механизмов.** В теорию включены user namespaces/rootless, минимальные capabilities, seccomp, AppArmor/SELinux, read-only mounts, ограничение устройств и host mounts. UID 0 внутри контейнера не трактуется одинаково при наличии и отсутствии user namespace.
+3. **Изоляция VM не абсолютна.** Рассмотрены риски гипервизора, эмуляции устройств, passthrough и управляющей плоскости, а также дополнительные каналы shared folders, clipboard и guest tools.
+4. **Сетевые режимы.** NAT, bridged, host-only и internal network описаны как распространённые модели, чья фактическая достижимость зависит от дополнительных адаптеров, маршрутов, port forwarding и firewall rules. Отдельно отмечены ограничения bridged networking поверх Wi-Fi.
+5. **Linux/Docker networking.** Добавлены network namespaces, veth pairs, bridge, host routing, masquerade/NAT, published ports и риски публикации на 0.0.0.0. Host network mode не считается эквивалентом изолированной bridge-сети.
+
+### Регрессионные проверки и результат
+
+Добавлены пять accuracy contracts для VM/container boundaries, namespaces/cgroups, layered hardening, virtual network modes и container port exposure. Обновлены sequence и diagram assertions для изменённых visual maps.
+
+Изменённые файлы: architecture-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+
+Основные commits: 2f6a002c6bc4477cf0c64c398a37594c639bb071, a05ae1d7c564b691422c344ee4e12fb66c7be895, 1789f13defd63a51f0aaffc6006210d26b7be1f3, a0117882ed726afce7210c4d398fd5526065b785, 832f44de8aaea580e790d4740e90661557f24bd5, b5f22b94e166c76ddf5ff27407f8061cd751b9dd, edab8b092b310356b49da06b3159aacb218e4632.
+
+**Question Bank Quality Gate 52831816501 — PASS.** JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно.
+
+### Ограничения
+
+Проверены типовые Linux/Docker и VM networking patterns. Конкретное поведение зависит от гипервизора, ОС, container runtime и версии WSL/Docker; универсальные гарантии изоляции не заявляются. Ручная проверка на всех хостовых платформах и устройствах не проводилась.
