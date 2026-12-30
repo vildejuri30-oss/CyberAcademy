@@ -102,6 +102,21 @@ for (const lessonId of lessonIds) {
   }
 }
 
+// Guard against known semantic regressions found during the manual stage-one review.
+const byQuestionId = new Map(questions.map(question => [question.id, question]));
+const semanticChecks = [
+  ["network-basics-diagnosis-03", question => /локальных настройках ПК/i.test(question.a[question.correct]) && question.a.filter(option => /DNS|proxy|браузер/i.test(option)).length === 1],
+  ["ipv4-diagnosis-06", question => /DHCP-сервера/i.test(question.a[question.correct]) && question.a.filter(option => /DHCP|VLAN|relay|аренд/i.test(option)).length === 1],
+  ["dns-diagnosis-03", question => /кэше.*TTL/i.test(question.a[question.correct]) && question.a.filter(option => /кэш.*TTL/i.test(option)).length === 1],
+  ["network-hardware-diagnosis-06", question => /Только одно устройство/i.test(question.q) && /конкретного порта/i.test(question.why) && /кабел/i.test(question.a[question.correct])],
+  ["nat-routing-reasoning-05", question => /SNAT и DNAT/i.test(question.q) && /адрес источника.*адрес назначения/i.test(question.a[question.correct])],
+  ["tcp-udp-ports-application-04", question => /минимальная задержка/i.test(question.q) && /^UDP,/i.test(question.a[question.correct])],
+  ["http-tls-diagnosis-06", question => /срок действия TLS-сертификата истёк/i.test(question.q) && /системное время/i.test(question.a[question.correct])],
+  ["wifi-diagnosis-06", question => /корпоративного Wi-Fi/i.test(question.q) && /VLAN.*ACL.*маршрут/i.test(question.a[question.correct])]
+];
+const semanticFailures = semanticChecks.filter(([id, check]) => !byQuestionId.has(id) || !check(byQuestionId.get(id))).map(([id]) => id);
+if (semanticFailures.length) errors.push("manual semantic regression checks failed: " + semanticFailures.join(", "));
+
 // Reproduce the app's deterministic answer-option normalization without changing answer meaning.
 questions.forEach((q, index) => {
   const target = index % 4;
@@ -142,6 +157,8 @@ console.log(JSON.stringify({
   competencyMappings: questions.length,
   orphanBankIds,
   answerTextPreservedDuringNormalization: true,
+  manualSemanticRegressionChecks: semanticChecks.length,
+  manualSemanticRegressionFailures: semanticFailures,
   exactDuplicatePrompts: 0,
   nearDuplicateThreshold: 0.78
 }, null, 2));
