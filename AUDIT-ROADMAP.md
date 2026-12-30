@@ -238,3 +238,15 @@
 - Commits: e9aef30fdd5b1313f7ee58b55555a98fa6e11be2 (карта); 01c63299bf44d832cdfd6f1f4ac4af5a13595e69 и 3dc9c8c88de13ad97259979193c0ceae7d03fbc2 (аудит и согласование старого assertion).
 - Question Bank Quality Gate 52828508049 — PASS; JavaScript syntax, Learning coverage, Lab simulation validation, Current State Audit и Question Bank Quality Gate успешны.
 - Ограничение: проверены восемь критических семантических свойств, а не все технические утверждения во всех 100 картах.
+
+
+### Пакет 30 — техническая точность Wi-Fi authentication/association (30 декабря 2026)
+
+- Найдена неоднозначность в исходной Wi-Fi модели: Association стояла до Authentication, а термин Authentication не разделял 802.11 Authentication и корпоративный 802.1X/EAP.
+- Исправлена визуальная последовательность: Discovery → 802.11 authentication → Association and 802.1X/EAP → Key establishment and access.
+- Уточнена расширенная теория: 802.11 Authentication предшествует Association; WPA3-Personal SAE выполняется до Association; WPA2/WPA3-Enterprise EAP обычно выполняется после Association; после успешной аутентификации следует key handshake.
+- Добавлены четыре регрессионных контракта, проверяющие порядок этапов, различие SAE/EAP и наличие 4-way handshake.
+- Изменены visual-learning-core.js, deep-theory.js и scripts/audit-current-state.mjs.
+- Commits: be9a0593fca823470df7ff13e3c5286f3540012c (visual map); fef3d846b4bcd2a4acb6e41f8d038d120751b977 (theory); 4073c421f5d2a28d9af6dd87b7e7baa99ee131de (audit).
+- Question Bank Quality Gate 52828724956 — PASS; JavaScript syntax, Learning coverage, Lab simulation validation, Current State Audit и Question Bank Quality Gate успешны.
+- Ограничение: проверены базовые различия последовательности для common WLAN security modes; детальные обмены каждого 802.11 amendment и vendor-specific roaming не моделируются.
