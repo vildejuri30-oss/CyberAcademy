@@ -327,3 +327,19 @@
 - Commits: theory bcefe61746299b532ee5648b8f4c4790ab3391e8; map c3ac92b3e5f930e8649aa08956f60af7d9b62249; audit 10941b71fd0729557a22ec704dd0f39e567b1bb5 и assertion correction 4f2e97b4c030677b0523b87c215b7b1c4c7b9b32.
 - Question Bank Quality Gate run 52833803916 — PASS. JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно.
 - Ограничение: проверены общие модели GitHub-style CI/CD, artifact provenance и IaC. Конкретные security guarantees зависят от CI provider, runner executor, registry, signing infrastructure и deployment platform; проверка конкретной production configuration не проводилась.
+
+
+### Пакет 36 — Kubernetes workload security (30 декабря 2026)
+
+- Углублена теория cloud-devsecops: ServiceAccount и короткоживущие audience-bound projected tokens; разделение identity и RBAC authorization; Role/ClusterRole и bindings.
+- Добавлены Pod Security Standards (Privileged/Baseline/Restricted), Pod Security Admission modes (enforce/audit/warn), admission webhooks, policy exceptions и failure policy.
+- Уточнено, что NetworkPolicy требует поддержки CNI; ingress/egress isolation независимы, отсутствие policy не означает deny-all; требуется проверка реальных потоков.
+- Разобраны Kubernetes Secrets, base64 vs encryption, etcd encryption at rest, минимальный RBAC и внешние secret stores.
+- Добавлены runtime/node controls: privileged containers, host namespaces, runtime socket, seccomp, capabilities, node/runtime patching.
+- Добавлены Kubernetes audit policy levels, чувствительность request/response data, log sink protection и detection use cases.
+- Переработана карта cloud-devsecops в четыре этапа: workload identity/RBAC → admission/hardening → network/secrets → runtime/audit. Сохранены предыдущие CI/CD supply-chain regression terms.
+- Добавлены восемь theory accuracy contracts и четыре map contracts; исправлены выявленные несовпадения assertions с картой.
+- Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+- Commits: theory 6c1c2fd5bde5b76326067b04d9d59edd925670e9; map fc87bf296a520d0b51790040886d3942fc67665f, f8362f26ccde63cb713d3f6f2227c1c4ce04ea17, 6fddc61c67913fdd1bfca40f25547ed1d680dec7, 7d2507367777c3f2f984f07a434c716d5fb8a882; audit e72e55418e215c69a25d74b584a08dfe0c45b7fa.
+- Question Bank Quality Gate run 52834751088 — PASS. JavaScript syntax, Learning coverage validation (100/100), Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно. Question bank: 100 lessons, 816 questions, 166 manual semantic regression checks.
+- Ограничение: проверены общие Kubernetes security patterns; фактическое enforcement NetworkPolicy зависит от CNI, а admission/runtime controls — от версии кластера, конфигурации и провайдера. Реальный кластер и runtime на iPhone/PC не тестировались.
