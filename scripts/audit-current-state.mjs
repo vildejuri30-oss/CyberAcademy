@@ -397,7 +397,7 @@ lessonRenderContext.state.masteryScores = { "web-http-architecture::layer": 3, "
 const masteryScoredHtml = lessonRenderContext.renderLearningOutcomes({ id: "web-http-architecture" });
 const masteryScoreUpdates = masteryScoredHtml.includes("Оценено критериев: 2 из 4") && masteryScoredHtml.includes("набрать 4 из 6 возможных баллов") && masteryScoredHtml.includes('data-mastery-score="web-http-architecture|layer|3" aria-pressed="true"');
 const masteryRubricInteraction = app.includes("if(b.dataset.masteryScore)") && app.includes('state.masteryScores[lessonId+"::"+criterionId]=score') && app.includes("masteryScores:{}");
-if (!masteryRubricRendered || !masteryRubricInteraction || !masteryScoreUpdates) fail("Mastery rubric rendering, scoring summary or self-assessment interaction is missing.");
+if (!masteryRubricRendered || !masteryRubricInteraction || !masteryScoreUpdates) fail("Mastery rubric checks: rendered=" + masteryRubricRendered + ", interaction=" + masteryRubricInteraction + ", scoreSummary=" + masteryScoreUpdates + ", criteria=" + (learningOutcomeHtml.match(/class="mastery-criterion"/g) || []).length + ", choices=" + (learningOutcomeHtml.match(/data-mastery-score=/g) || []).length + ", fixture=" + masteryScoredHtml.slice(-1400));
 
 
 lessonRenderContext.renderStructuredPractice = vm.runInNewContext("(" + renderStructuredPracticeSource + ")", lessonRenderContext, { timeout: 1000 });
