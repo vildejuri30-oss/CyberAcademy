@@ -418,7 +418,7 @@ const lessonIntegrationChecks = [
   ["all Architecture lessons have two structured practice cases", architecturePracticeCoverage],
   ["all Linux Security lessons have two structured practice cases", linuxSecurityPracticeCoverage],
   ["Linux process practice distinguishes PID reuse and avoids SIGKILL as first response", linuxArchitectureContent.includes("PID повторно используются") && linuxArchitectureContent.includes("SIGKILL — крайний вариант")],
-  ["Linux security practice verifies SSH host keys and revokes exposed credentials", linuxSecurityContent.includes("доверенный независимый канал") && linuxSecurityContent.includes("считать ключ скомпрометированным")],
+  ["Linux security practice verifies SSH host keys and revokes exposed credentials", linuxSecurityContent.includes("доверенный независимый канал") && linuxSecurityContent.includes("Считать ключ скомпрометированным")],
   ["Architecture practice distinguishes TLB miss, page fault, VM and container boundaries", linuxArchitectureContent.includes("TLB miss означает только отсутствие записи в кэше трансляций") && linuxArchitectureContent.includes("Контейнеры обычно разделяют ядро хоста") ]
 ];
 const failedLessonIntegrationChecks = lessonIntegrationChecks.filter(([, passed]) => !passed).map(([name]) => name);
