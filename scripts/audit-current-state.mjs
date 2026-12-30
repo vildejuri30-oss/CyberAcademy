@@ -364,6 +364,14 @@ const lessonRenderContext = {
 };
 lessonRenderContext.renderMiniTerminal = vm.runInNewContext("(" + renderMiniTerminalSource + ")", lessonRenderContext, { timeout: 1000 });
 lessonRenderContext.renderStructuredPractice = vm.runInNewContext("(" + renderStructuredPracticeSource + ")", lessonRenderContext, { timeout: 1000 });
+const networkPracticeFixture = lessonRenderContext.networkPractice;
+lessonRenderContext.networkPractice = {};
+const allStructuredPracticeHtml = [...structuredPractice.entries()].map(([id, cases]) => lessonRenderContext.renderStructuredPractice({ id, practice: cases })).join("");
+lessonRenderContext.networkPractice = networkPracticeFixture;
+const totalStructuredPracticeCases = [...structuredPractice.values()].reduce((sum, cases) => sum + cases.length, 0);
+const renderedStructuredPracticeCaseCount = (allStructuredPracticeHtml.match(/<article class="lesson-practice-card">/g) || []).length;
+const structuredPracticeAnswersHidden = [...structuredPractice.values()].flat().every(item => !allStructuredPracticeHtml.includes(item[2]) && !allStructuredPracticeHtml.includes(item[3]));
+
 const renderLessonRuntime = vm.runInNewContext("(" + renderLessonSource + ")", lessonRenderContext, { timeout: 1000 });
 renderLessonRuntime();
 const renderedLessonHtml = lessonRenderContext.view.innerHTML;
@@ -385,7 +393,9 @@ const lessonIntegrationChecks = [
   ["lesson renders structured practice case card", renderedLessonHtml.includes("lesson-practice-cases") && renderedLessonHtml.includes("Audit practice case") && renderedLessonHtml.includes("Network audit case")],
   ["practice answer and hint stay hidden before reveal", practiceAnswerInitiallyHidden && practiceRevealControlPresent],
   ["practice answer and hint appear after reveal", practiceAnswerRevealed],
-  ["practice reveal control supports hide/show toggle", /if\(b\.dataset\.exercise\)\{if\(state\.revealedExercises\.includes/.test(app)]
+  ["practice reveal control supports hide/show toggle", /if\(b\.dataset\.exercise\)\{if\(state\.revealedExercises\.includes/.test(app)],
+  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 46],
+  ["all stored practice answers stay hidden before reveal", structuredPracticeAnswersHidden]
 ];
 const failedLessonIntegrationChecks = lessonIntegrationChecks.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedLessonIntegrationChecks.length) fail("Lesson runtime integration failed: " + failedLessonIntegrationChecks.join(", "));
