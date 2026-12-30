@@ -384,7 +384,7 @@ GitHub Actions run 52745616204: PASS. Полная проверка банка: 
 
 ## Дополнение — предметные схемы обмена и архитектуры (30 декабря 2026)
 
-Visual Learning Maps расширены за пределы четырёх текстовых этапов. Для 14 ключевых уроков добавлены отдельные схемы обмена/взаимодействия, каждая содержит четыре строки с участниками, направлением и конкретным сообщением или результатом:
+Visual Learning Maps расширены за пределы четырёх текстовых этапов. Для 29 ключевых уроков добавлены отдельные схемы обмена/взаимодействия, каждая содержит четыре строки с участниками, направлением и конкретным сообщением или результатом:
 
 - Сети: DHCP/DORA, ARP, DNS, NAT/PAT, TCP/UDP, HTTP/TLS.
 - Системы и безопасность: Windows boot chain, Windows SID/access token/DACL, Linux permission check, SOC triage, Incident Response lifecycle, Cloud IAM/secrets, DevSecOps pipeline, DFIR evidence-to-report.
@@ -393,6 +393,15 @@ Visual Learning Maps расширены за пределы четырёх те�
 
 Обнаружено и устранено дублирование двух источников визуальных карт. Старый `visual-learning.js` содержал 100 legacy-карт (около 193 KB текста), которые загружались, а затем заменялись curated-слоем. Legacy-файл удалён из веб-PWA, Service Worker precache и CI syntax list. Теперь загружается один авторитетный источник — `visual-learning-core.js`. Это также убирает лишнюю загрузку и парсинг примерно 193 KB устаревшего содержимого.
 
-Подтверждение на commit `63ee821cda204dfb10343ad4681d7defbedf8b12`: Question Bank Quality Gate PASS; Current State Audit PASS; 100/100 карт, 400 шагов, 14 диаграмм, 56 строк обмена, 14 visual quality checks, 0 failures; legacy source loaded = false. GitHub Pages build/deploy run **52753719929** — success. Вопросный банк: 816 вопросов, 118 semantic regression checks, 11 assessment-engine checks.
+Подтверждение на commit `b6191120591c15e6974bf277701d94a988de9c74`: Question Bank Quality Gate PASS; Current State Audit PASS; 100/100 карт, 400 шагов, 29 диаграмм, 116 строк обмена, 14 visual quality checks, 0 failures; legacy source loaded = false. Вопросный банк: 816 вопросов, 118 semantic regression checks, 11 assessment-engine checks.
 
 Реальная браузерная проверка в Safari/Chrome всё ещё не заявляется. Источник схем и их семантика проверены в CI; визуальный runtime на устройствах требует отдельного осмотра.
+
+
+## Дополнение — полнота Mini Terminal и диагностических команд (30 декабря 2026)
+
+Предметная проверка обнаружила, что часть команд из учебного каталога и диагностических цепочек попадала только в общий синтетический fallback. Это затрудняло связь между командой и ожидаемым наблюдением. Добавлены отдельные обработчики для системных, сетевых, Linux, Windows/AD, SOC/SIEM, DFIR и cloud-policy примеров: интерфейсы и маршруты, resolver, TLS, память и процессы, /proc, службы, SPN/Kerberos, audit policy, SIEM-запросы, forensic file metadata, копирование образа и evidence records.
+
+Валидатор теперь требует предметный synthetic output для каждого Linux command example и каждой команды диагностического сценария. Проверка выполняется по нормализованному регистру, чтобы команды в верхнем/нижнем регистре сопоставлялись одинаково.
+
+Подтверждение: Question Bank Quality Gate run **52755051999** — PASS на audit commit; 116 отдельных output patterns, 290/290 Linux command entries с предметным handler, 117/117 diagnostic scenario commands с предметным handler, 0 пропусков. Все результаты остаются синтетическими: shell и сетевые команды не исполняются на устройстве.
