@@ -1,11 +1,10 @@
 [object Object]
 
-### Этап 3 — пакет 10: отображение structured practice cases (30 декабря 2026)
+### Этап 3 — пакет 11: SOC, Incident Response и Web/API practice (30 декабря 2026)
 
-- Исправлено отсутствие практических кейсов в UI: блок «Практические ситуации» теперь отображает networkPractice и lesson.practice.
-- Ответы/подсказки скрыты до явного раскрытия; поддерживаются hide/show, aria-expanded и aria-controls.
-- Добавлены 10 кейсов для Windows & Enterprise и Scripting & Security Automation.
-- Подтверждено 56/56 rendered cases, 0 malformed, answersHiddenBeforeReveal=true; 13/13 lesson runtime integration checks PASS.
-- В 33/100 уроках теперь есть structured practice; 67 уроков остаются без отдельного кейса и должны быть оценены по необходимости добавления практики.
+- Добавлены 10 новых structured practice cases: 4 SOC, 4 IR, 2 Web/API.
+- Общее количество — 66 cases в 43 уроках; 57 уроков пока без отдельного case.
+- Все 66/66 отображаются; ответы и подсказки скрыты до раскрытия; 0 malformed cases.
+- 13/13 lesson runtime integration checks PASS.
 
-Следующий контентный пакет — SOC, Incident Response и Web/API, с упором на разбор решений, evidence и безопасные ограничения, а не на дополнительные вопросы с выбором ответа.
+Следующий приоритет — Vulnerability Management, DFIR и Cloud Security, затем Linux/Architecture. При добавлении кейсов сохранять связь с теорией, командным выводом и критериями принятия решения.
