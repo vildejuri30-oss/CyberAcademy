@@ -611,3 +611,14 @@ Question Bank Quality Gate run **52774243041** — PASS. Итоговый наб
 Проверены все 17 разветвлённых decision maps. Найдена логическая ошибка в карте криптографии: вопрос не задавал бинарного условия, но ветви «да/нет» предлагали разные операции. Условие изменено на «Требуется ли конфиденциальность вместе с защитой целостности?»: при ответе «да» предлагается authenticated encryption/AEAD; при «нет» отдельно различаются hash для целостности и MAC/подпись для аутентичности. Добавлена semantic regression check, а устаревшая проверка обновлена под новую формулировку.
 
 Question Bank Quality Gate run **52786639549** — PASS. GitHub Pages build/deploy run **52786637269** — PASS. PWA: `visual-learning-core.js?v=28`, cache `cyber-academy-v216`. Проверка decision maps продолжится по мере дальнейшего предметного аудита; весь этап 2 пока не закрывается.
+
+
+## Decision maps и контраст supporting text — пакет 21 (30 декабря 2026)
+
+Продолжена проверка 17 branching decision maps. Уточнена логика shared responsibility: вопрос теперь явно привязан к унаследованному контролю в рамках выбранной модели сервиса, а следующий шаг требует подтвердить IaaS/PaaS/SaaS и отметить shared duties. Добавлены отдельные semantic regression checks для cloud responsibility, DFIR hash mismatch, письменного scope, разделения authentication/function/object authorization в API, containment/evidence в IR, DNSSEC status, firewall default deny и проверки Windows token/DACL.
+
+В визуальном CSS обнаружен недостаточный контраст supporting text линейных схем: `#657b93` на белом фоне давал **4.37:1**, ниже WCAG AA 4.5:1 для обычного текста. Цвет изменён на `#5f748c`, контраст **4.81:1**. В audit gate добавлена автоматическая проверка расчёта contrast ratio.
+
+Итог visual quality gate: **48 checks, 0 failures**; 100/100 maps rendered, 400 steps, 100 unique map IDs, 100 unique flow diagrams, 17 unique decision maps, 0 duplicate signatures. Question Bank Quality Gate **52787903866** — PASS. GitHub Pages build/deploy **52787902222** — PASS. Service Worker cache `cyber-academy-v218`; visual core `visual-learning-core.js?v=29`.
+
+Ручная проверка в iPhone Safari, desktop browsers и VoiceOver/NVDA остаётся незакрытой; автоматические проверки не подменяют её.
