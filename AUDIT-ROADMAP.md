@@ -360,3 +360,21 @@
 - Commits: theory c9e29d7b8609bf4189520cc0dfb20aba2513cd50; map a73ae35336f8310de183c35a9285f15ea0aa56d8, 3b2ce3bc37794721068671db08c5f99cda7ea251, 0b035263dca0e5bfb67df451d7b9a4fea3aebc29, 881bb226b1a2282ddef5c28e36fe67d224947a1f; audit 9dc2eea4d68ae277bb1717ef6e48a11528fe252f, b7c37ea2fdd96108f0fef9c2de9ec0c532cedc7f.
 - Question Bank Quality Gate run 52835903078 — PASS. JavaScript syntax, Learning coverage validation (100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios), Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно. Question bank: 816 questions, 166 manual semantic regression checks, 0 semantic regression failures.
 - Ограничения: подпись подтверждает signer identity только в пределах доверенной verification policy; provenance не гарантирует безопасность исходного кода; runtime sensors зависят от kernel/runtime compatibility и не исключают blind spots. Реальный Kubernetes cluster и workload не тестировались.
+
+
+### Пакет 38 — Kubernetes Incident Response и восстановление доверия (30 декабря 2026)
+
+- В существующий урок cloud-devsecops добавлена углублённая теория реагирования на компрометацию Kubernetes workload и control plane; новые lesson IDs не создавались.
+- Triage: фиксация cluster/context, namespace, Pod UID, owner reference, node, container ID, image digest, ServiceAccount, deployment revision, source IP и UTC timeline; корреляция runtime, Kubernetes audit, cloud control-plane, CNI/flow и registry telemetry с учётом coverage, retention, clock skew и ingestion lag.
+- Evidence: сохранение workload metadata, manifests, events, audit/runtime records, image signature/provenance и cloud logs; hashes, collector, acquisition time, custodian и transfer history. Отдельно оговорено, что kubectl describe не является полноценным forensic image.
+- Containment: workload/network/node isolation, ограничение egress, остановка rollout, cordon node и проверка фактического CNI enforcement; изменения не считаются эффективными только по YAML.
+- ServiceAccount token theft: проверка bound token, audience, expiry, RoleBindings/ClusterRoleBindings и downstream trust; разбор ротации cloud IAM federation, vault roles и registry credentials. Уточнено, что удаление Pod не является универсальной немедленной отменой всех credentials.
+- RBAC abuse/persistence: анализ Role/ClusterRole/RoleBinding/ClusterRoleBinding, secrets access, exec, bind/escalate/impersonate, admission/webhook changes и controller persistence.
+- Lateral movement: анализ Pod-to-Pod, node, hostPath, hostNetwork, runtime socket, cloud metadata, shared credentials и повторного использования identity в других namespaces/clusters.
+- Eradication/recovery: устранение root cause, восстановление из trusted Git/IaC baseline, повторная проверка image digest/signature/provenance/admission, rotation downstream credentials и positive/negative validation.
+- Карта cloud-devsecops дополнена response действиями при сохранении четырёх регрессионных заголовков и требований пакетов 36–37.
+- Добавлены 12 incident-response theory contracts и 4 map contracts. Первый CI прогон выявил только несовпадение капитализации Projected/projected в одном contract; исправлено по точному логу.
+- Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+- Commits: theory c2b8ce309bd4f487a8c990074d6c7b78fd9513db; map d7976c8c10ba13df0403c5ca2746f0a0d6e78966; audit 8dc99a98abf1132c5f3ae3f0a16f901786dd67a5, eac4b88fcd5cf4cf23515358de6535f6c30e2b33.
+- Question Bank Quality Gate run 52836660205 — PASS. JavaScript syntax, Learning coverage validation (100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios), Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно. Question bank semantic regression: 166 checks, 0 failures.
+- Ограничения: теоретические controls и regression contracts не доказывают фактическое containment в конкретном CNI/cluster; Kubernetes cluster, node forensic acquisition и внешние credential providers в live environment не тестировались.
