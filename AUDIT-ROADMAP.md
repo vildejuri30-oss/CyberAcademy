@@ -117,3 +117,13 @@
 - 0 level-three knowledge questions, 0 implausible distractors, 0 exact duplicate prompts.
 - Quality Gate **52779700168** — PASS; Pages build/deploy **52779698794** — PASS.
 - PWA: `question-expansion.js?v=39`, cache `cyber-academy-v210`.
+
+
+### Пакет 18 — semantic audit архитектурных визуальных схем
+
+- Исправлены 7 схем, которые не соответствовали содержанию архитектурных уроков: motherboard/chipset, DMA/IOMMU, virtual memory, UEFI/Secure Boot, processes/syscalls, virtualization, virtual networks.
+- Добавлены 7 предметных regression checks для привязки схем к темам.
+- Runtime gate: 100/100 карт, 100/100 схем по 4 шага, 400 описаний шагов.
+- Current State Audit **52783897665** — PASS; Pages build/deploy **52783894267** — PASS.
+- PWA: `visual-learning-core.js?v=24`, cache `cyber-academy-v212`.
+- Полная ручная проверка в браузерах и screen readers остаётся отдельной задачей; этап визуального аудита не объявляется завершённым.
