@@ -67,12 +67,12 @@
  });
  const escapeHTML=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const diagrams={
-  "dhcp":[["Client","Server","→","DHCPDISCOVER · UDP 68→67"],["Server","Client","←","DHCPOFFER · yiaddr + lease"],["Client","Server","→","DHCPREQUEST · options 50/54"],["Server","Client","←","DHCPACK · lease confirmed"]],
-  "arp":[["Host A","LAN broadcast","→","ARP Request · who has IPv4?"],["Host B","Host A","←","ARP Reply · sender MAC"],["Host A","Host B","→","Ethernet frame · destination MAC"],["Host A","Neighbor cache","→","IP-to-MAC mapping stored"]],
-  "dns":[["Stub resolver","Recursive resolver","→","Query · cache lookup"],["Recursive resolver","Root / TLD","→","Iterative referral"],["Recursive resolver","Authoritative","→","Query · requested RRset"],["Recursive resolver","Stub resolver","←","Answer · record + TTL"]],
-  "nat-routing":[["Private client","NAT gateway","→","Original tuple · source IP:port"],["NAT gateway","Public service","→","SNAT/PAT · translated tuple"],["Public service","NAT gateway","←","Reply · public tuple"],["NAT gateway","Private client","←","Conntrack · reverse translation"]],
-  "tcp-udp-ports":[["Client socket","Server listener","→","TCP SYN · connection start"],["Server listener","Client socket","←","SYN-ACK · sequence acknowledged"],["Client socket","Server listener","→","ACK · established; data follows"],["UDP endpoint","Application socket","→","UDP datagram · no handshake"]],
-  "http-tls":[["Client","Server :443","→","TCP connect · transport first"],["Client","Server :443","→","TLS ClientHello · SNI + offers"],["Server","Client","←","Certificate chain · identity validation"],["Client","Server","→","HTTP request · encrypted application data"]]
+  "dhcp":[["Client","Server","→","DHCPDISCOVER · UDP 68→67"],["Server","Client","→","DHCPOFFER · yiaddr + lease"],["Client","Server","→","DHCPREQUEST · options 50/54"],["Server","Client","→","DHCPACK · lease confirmed"]],
+  "arp":[["Host A","Route table","→","Route decision · local subnet or gateway"],["Host A","LAN broadcast","→","ARP Request · who has IPv4?"],["Host B","Host A","→","ARP Reply · sender MAC"],["Host A","Neighbor cache","→","IP-to-MAC mapping stored"]],
+  "dns":[["Application","Stub resolver","→","Query · hosts and local cache first"],["Stub resolver","Recursive resolver","→","Cache miss · recursive query"],["Recursive resolver","Authoritative","→","RRset lookup · record + TTL"],["Recursive resolver","Stub resolver","→","Answer · validated result returned"]],
+  "nat-routing":[["Private client","Route table","→","Route lookup · longest prefix + metric"],["NAT gateway","Conntrack table","→","Flow state · protocol and 5-tuple"],["NAT gateway","Public service","→","SNAT/PAT · translated source tuple"],["Public service","NAT gateway","→","Reply · reverse translation to client"]],
+  "tcp-udp-ports":[["Client socket","Server listener","→","TCP SYN · connection start"],["Server listener","Client socket","→","SYN-ACK · sequence acknowledged"],["Client socket","Application socket","→","UDP datagram · no handshake or delivery guarantee"],["TCP stack","Application socket","→","Socket delivery · FIN/ACK close or RST abort"]],
+  "http-tls":[["Client","Server :443","→","TCP connect · transport first"],["Client","Server :443","→","TLS ClientHello · SNI + offers"],["Server","Client","→","Certificate chain · identity validation"],["Client","Server","→","HTTP request · encrypted application data"]]
  };
  for(const [lessonId,steps] of Object.entries(maps)){
   const original=window.CA_DEEP_THEORY&&window.CA_DEEP_THEORY[lessonId]; if(!original||!Array.isArray(steps)||steps.length!==4)continue;
