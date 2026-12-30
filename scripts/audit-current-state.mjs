@@ -747,29 +747,38 @@ if (failedKubernetesRuntimeMapContracts.length) fail("Kubernetes runtime map con
 
 const kubernetesSandboxIsolationContracts = [
   ["Standard OCI containers are distinguished from user-space kernel sandboxes", ["ordinary OCI container", "shared host kernel", "gVisor", "user-space kernel"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["gVisor Sentry mediates the workload syscall interface in user space", ["gVisor", "Sentry", "system calls", "user-space kernel"].every(term => cloudDevsecopsTheory.includes(term))],
   ["MicroVM isolation and guest-kernel boundary are described", ["Kata Containers", "guest kernel", "hypervisor/virtualization boundary", "virtual devices"].every(term => cloudDevsecopsTheory.includes(term))],
   ["Firecracker is not misrepresented as a universal Kubernetes runtime handler", ["Firecracker", "не следует считать Firecracker автоматическим Kubernetes runtime handler"].every(term => cloudDevsecopsTheory.includes(term))],
   ["RuntimeClass handler availability and fail-closed behavior are validated", ["RuntimeClass", "runtimeClassName", "handler", "fail-closed"].every(term => cloudDevsecopsTheory.includes(term))],
   ["RuntimeClass scheduling constraints and overhead are covered", ["nodeSelector", "tolerations", "overhead", "capacity planning"].every(term => cloudDevsecopsTheory.includes(term))],
   ["Untrusted code receives a separate execution profile", ["недоверенным", "execution worker", "production secrets", "host credentials"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Sandbox execution results remain untrusted data", ["Результаты выполнения считай недоверенными", "content type", "не исполняй их автоматически"].every(term => cloudDevsecopsTheory.includes(term))],
   ["Sandboxing is not treated as a replacement for network policy", ["Sandbox runtime не заменяет NetworkPolicy", "CNI", "metadata endpoints"].every(term => cloudDevsecopsTheory.includes(term))],
   ["Storage and cross-tenant data boundaries remain independently enforced", ["CSI driver", "cross-tenant", "PVC", "cleanup"].every(term => cloudDevsecopsTheory.includes(term))],
   ["ServiceAccount token and cloud identity exposure are constrained", ["automountServiceAccountToken", "projected token", "cloud instance credentials"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Shared-kernel and virtualization side-channel risks are not dismissed by resource limits", ["cache and timing side channels", "Resource limits уменьшают denial-of-service, но не доказывают отсутствие side channels"].every(term => cloudDevsecopsTheory.includes(term))],
   ["Admission policy enforces sandbox selection across workload creation paths", ["RuntimeClass", "fail closed", "CronJobs", "ephemeral containers", "break-glass"].every(term => cloudDevsecopsTheory.includes(term))],
   ["Sandbox runtime, guest kernel and VMM supply chain are verified", ["guest kernel image", "VMM/hypervisor packages", "immutable digests", "provenance"].every(term => cloudDevsecopsTheory.includes(term))],
   ["Isolation validation includes compatibility and negative/positive tests", ["negative/positive isolation", "resource exhaustion tests", "остаточные риски"].every(term => cloudDevsecopsTheory.includes(term))]
 ];
 const failedKubernetesSandboxIsolationContracts = kubernetesSandboxIsolationContracts.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedKubernetesSandboxIsolationContracts.length) fail("Kubernetes sandbox isolation contracts failed: " + failedKubernetesSandboxIsolationContracts.join("; "));
+const kubernetesSandboxMapSteps = visualStepData.find(item => item.id === "cloud-devsecops")?.steps || [];
 const kubernetesSandboxMapContracts = [
-  ["Select the isolation boundary", "Select the isolation boundary"],
-  ["Bind RuntimeClass to prepared nodes", "Bind RuntimeClass to prepared nodes"],
-  ["Isolate tenant identity, network and storage", "Isolate tenant identity, network and storage"],
-  ["Enforce, verify and maintain the sandbox", "Enforce, verify and maintain the sandbox"]
-];
-const failedKubernetesSandboxMapContracts = kubernetesSandboxMapContracts.filter(([, label]) => !cloudDevsecopsMapHtml.includes(label)).map(([name]) => name);
-if (failedKubernetesSandboxMapContracts.length) fail("Kubernetes sandbox map contracts failed: " + failedKubernetesSandboxMapContracts.join("; "));
-
+  ["Select the isolation boundary", 0, ["Shared-kernel OCI", "user-space kernel", "microVM", "host kernel", "guest kernel", "VMM/hypervisor"]],
+  ["Bind RuntimeClass to prepared nodes", 1, ["runtimeClassName", "configured handler", "nodeSelector", "tolerations", "runtime overhead", "node drift"]],
+  ["Isolate tenant identity, network and storage", 2, ["ServiceAccount/token", "cloud credentials", "metadata access", "ingress/egress", "PVC/CSI", "CNI NetworkPolicy", "storage ACL", "cross-tenant access"]],
+  ["Enforce, verify and maintain the sandbox", 3, ["admission fail-closed", "exception paths", "RBAC", "Pod creation paths", "image provenance", "guest kernel/VMM/runtime patching", "negative/positive isolation tests", "recovery path"]]
+].map(([name, index, terms]) => [
+  name,
+  kubernetesSandboxMapSteps[index]?.label === name &&
+    terms.every(term => kubernetesSandboxMapSteps[index].detail.includes(term))
+]);
+const failedKubernetesSandboxMapContracts = kubernetesSandboxMapContracts.filter(([, passed]) => !passed).map(([name]) => name);
+if (kubernetesSandboxMapSteps.length !== 4 || failedKubernetesSandboxMapContracts.length) {
+  fail("Kubernetes sandbox isolation map contracts failed: " + failedKubernetesSandboxMapContracts.join("; "));
+}
 
 
 
