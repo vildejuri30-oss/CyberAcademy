@@ -92,6 +92,15 @@ const requiredFamilies = [
 ];
 const missingFamilies = requiredFamilies.filter(([, pattern]) => !pattern.test(output)).map(([name]) => name);
 if (missingFamilies.length) throw new Error("Missing command-specific synthetic output families: " + missingFamilies.join(", "));
+const commandStrings = Object.values(platforms).flatMap(entries => entries.map(entry => entry[1].toLowerCase()));
+const outputPatterns = [...output.matchAll(/re:\/((?:\\\\.|[^/])*)\/([gimsuy]*)/g)].map(match => new RegExp(match[1], match[2]));
+const unmatchedCommands = commandStrings.filter(command => !outputPatterns.some(pattern => {
+  pattern.lastIndex = 0;
+  return pattern.test(command);
+}));
+if (unmatchedCommands.length) {
+  throw new Error("Commands without a specific simulation output (" + unmatchedCommands.length + "):\\n" + unmatchedCommands.join("\\n"));
+}
 if (!/SAFE MODE/.test(output) || !/команда не запускалась/.test(output)) {
   throw new Error("Simulation output must explicitly state that commands are not executed");
 }
