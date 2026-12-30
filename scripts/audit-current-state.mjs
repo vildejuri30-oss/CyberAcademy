@@ -259,7 +259,8 @@ const requiredDiagramTerms = {
   "ir-evidence": ["Acquisition record", "Preservation", "Hash verification", "Analysis workspace"],
   "ir-reporting": ["UTC timeline", "Impact assessment", "Findings", "Action register"]
 };
-const systemDiagramContentCoverage = Object.entries(requiredDiagramTerms).every(([id, terms]) => terms.every(term => visualMapHtml(id).includes(term)));
+const missingDiagramTerms = Object.entries(requiredDiagramTerms).flatMap(([id, terms]) => terms.filter(term => !visualMapHtml(id).includes(term)).map(term => ({ id, term })));
+const systemDiagramContentCoverage = missingDiagramTerms.length === 0;
 if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
 
 const renderLessonSource = extractFunction(app, "function renderLesson(){");
@@ -554,6 +555,7 @@ const report = {
     flowDiagramRows: visualDiagramData.reduce((sum, item) => sum + item.rows, 0),
     qualityChecks: visualMapQualityChecks.length,
     qualityFailures: failedVisualMapQualityChecks,
+    missingDiagramTerms,
     format: "58 maps include protocol/system exchange diagrams; remaining maps use four-stage interactive flows",
     legacyMapSourceLoaded: indexHtml.includes("visual-learning.js") || serviceWorker.includes("visual-learning.js")
   },
