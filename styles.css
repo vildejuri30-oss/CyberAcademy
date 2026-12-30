@@ -352,3 +352,7 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .terminal-history-item{min-height:44px}
 .learning-map-nav button{min-height:44px}
 .terminal-challenge-option{min-height:56px}
+
+/* Mobile narrow-column text wrapping */
+.learning-stage{min-width:0}
+.learning-stage strong{overflow-wrap:anywhere;word-break:normal}
