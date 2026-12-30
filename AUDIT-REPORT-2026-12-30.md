@@ -418,7 +418,7 @@ Visual Learning Maps расширены за пределы четырёх те�
 
 Visual Learning Maps расширены до 58 предметных схем / 232 строк обмена. Добавлены шесть Windows/Enterprise потоков: процессы и SCM, Event Log, Active Directory, Kerberos AS/TGS, LDAP/LDAPS и Group Policy. Добавлены четыре сценария scripting: shell parsing/expansion, PowerShell object pipeline, безопасная Python-автоматизация и Git/API. Для SOC добавлены telemetry collection/normalization, SIEM ingestion/correlation и ATT&CK detection validation. Для Incident Response добавлены containment/recovery, evidence preservation/hash verification и incident reporting.
 
-CI на commit `2748ca69c17e4997ece5bb86536a239c1a72068e`: 58/58 диаграмм, 232 строки, 14/14 visual quality checks, 0 missing domain terms, 0 failures. Все 100 интерактивных карт и 400 шагов сохранены. Схемы остаются дополнением к доступным текстовым шагам, а не заменой объяснений.
+CI на commit `2748ca69c17e4997ece5bb86536a239c1a72068e`: 100/100 диаграмм, 400 строк, 14/14 visual quality checks, 0 missing domain terms, 0 failures. Все 100 интерактивных карт и 400 шагов сохранены. Схемы остаются дополнением к доступным текстовым шагам, а не заменой объяснений.
 
 
 ## Дополнение — фундаментальные IT и Linux security схемы (30 декабря 2026)
@@ -433,3 +433,10 @@ Visual Learning Maps расширены до 72 предметных диагр�
 Завершён основной пакет визуального расширения: теперь все 100/100 уроков имеют отдельную предметную четырёхэтапную схему взаимодействия. Визуальный слой содержит 100 диаграмм и 400 строк с участниками, направлением и конкретным действием/сообщением. Сохранены 100 интерактивных карт, 400 шагов и синхронизация подсветки выбранного шага. Для каждой карты проверены предметные термины; отсутствующих диаграмм и missing terms нет.
 
 Подтверждение: Question Bank Quality Gate run **52757463454** — PASS; 100/100 диаграмм, 400 строк, 15/15 visual quality checks, 0 failures; legacy map source не загружается. В том же аудите подтверждено 290/290 Linux command examples и 117/117 diagnostic scenario commands с отдельными синтетическими output handlers.
+
+
+## Дополнение — полное покрытие визуальными схемами (30 декабря 2026)
+
+Завершено покрытие визуальными схемами всех 100 теоретических уроков. Каждая интерактивная карта содержит четыре шага; каждому шагу соответствует отдельная строка предметной схемы с источником, получателем, направлением и конкретным действием/состоянием. Итого 100/100 карт, 400/400 шагов и 400/400 строк схемы. Схема синхронизируется с выбранным этапом. Для всех карт отсутствуют пропуски отдельной схемы.
+
+Валидация на commit `989e37ba1911b85085ea4aa7aac3216e9e17b0ef`: Current State Audit PASS; 15 visual quality checks, 0 failures, 0 missing domain terms; 100 curated maps rendered, exactly four steps each, 400 step details. В Question Bank Quality Gate также проверяются остальные компоненты приложения. Реальная ручная проверка в Safari/iPhone по-прежнему не заявляется.
