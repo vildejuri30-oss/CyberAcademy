@@ -472,19 +472,19 @@
   "ir-lifecycle": [
     [
       "Preparation",
-      "Роли, контакты, доступы, playbooks и telemetry готовы заранее."
+      "Роли, полномочия, playbooks, контакты, telemetry и evidence procedures подготовлены и проверены."
     ],
     [
       "Detection and analysis",
-      "Событие подтверждается, классифицируется и ограничивается по scope."
+      "Сигнал проверяется по источникам и контексту; подтверждённые факты отделяются от гипотез, определяется scope и severity."
     ],
     [
-      "Contain and eradicate",
-      "Риск локализуется, причина устраняется и фиксируется."
+      "Containment and eradication",
+      "Сначала выбирается пропорциональная локализация; volatile evidence сохраняется, когда это безопасно и требуется. Затем устраняются persistence и root cause."
     ],
     [
-      "Recover and learn",
-      "Сервис восстанавливается, проверяется и улучшения отслеживаются."
+      "Recovery and lessons learned",
+      "Сервис восстанавливается из trusted state, целостность проверяется, проводится усиленный мониторинг и фиксируются улучшения."
     ]
   ],
   "web-api-security": [
@@ -525,42 +525,42 @@
   ],
   "dfir-analysis-report": [
     [
-      "Question",
-      "Сформулировать факт, который требуется установить."
+      "Question and scope",
+      "Сформулировать проверяемый вопрос, scope и критерии, которые поддержат или опровергнут гипотезу."
     ],
     [
-      "Evidence",
-      "Собрать источник, метаданные и сведения о целостности."
+      "Acquire and preserve",
+      "Зафиксировать источник, время, метод, chain of custody и метаданные; проверить SHA-256 и работать с verified copy."
     ],
     [
-      "Correlation",
-      "Сопоставить timeline и независимые артефакты."
+      "Correlate and test",
+      "Нормализовать timeline, сопоставить независимые артефакты и проверить альтернативные объяснения."
     ],
     [
-      "Conclusion",
-      "Отделить наблюдение от вывода и описать ограничения."
+      "Conclusion and limits",
+      "Разделить факты, выводы и гипотезы; указать уровень уверенности, пробелы и ограничения доказательств."
     ]
   ],
   "cloud-iam-secrets": [
     [
       "Workload identity",
-      "Сервис получает идентичность от доверенной платформы."
+      "Workload получает краткоживущий identity assertion от доверенной платформы или федеративного провайдера."
     ],
     [
-      "Token validation",
-      "Проверить issuer, audience, subject и expiry."
+      "Trust and token validation",
+      "Проверяются issuer, audience, subject, подпись, срок действия и условия trust policy; при необходимости STS обменивает assertion на временные credentials."
     ],
     [
-      "Policy evaluation",
-      "Решение ограничено субъектом, действием и ресурсом."
+      "Authorization policy",
+      "IAM оценивает principal, action, resource и context вместе с identity/resource policies и явными deny."
     ],
     [
-      "Secret access",
-      "Секрет выдаётся по least privilege и журналируется."
+      "Secret retrieval",
+      "Только разрешённый workload получает нужный секрет; доступ журналируется, секрет не встраивается в образ или исходный код."
     ]
   ]
 };
- Object.assign(maps,{"win-architecture":[["Firmware","UEFI initializes hardware and validates boot policy."],["Boot manager","Windows Boot Manager selects the OS loader."],["Kernel and drivers","The loader starts the kernel and boot-start drivers."],["Logon","Session manager and authentication services establish the user session."]],"win-identity-acl":[["Security principal","A user or group is represented by a SID."],["Access token","Windows attaches identity and group SIDs to a token."],["ACL evaluation","The security descriptor contains DACL entries."],["Access decision","Requested rights are evaluated against applicable ACEs."]],"win-process-services":[["Process","Executable code runs in a process with a PID."],["Service control manager","SCM tracks service configuration and state."],["Service account","A service runs under a defined security identity."],["Telemetry","Process and service changes can be audited in event logs."]],"win-event-logs":[["Event provider","Windows component emits a structured event."],["Event channel","Event Log stores it in a channel such as System or Security."],["Filter and context","Time, provider, Event ID and level narrow the search."],["Triage","Correlate related events before drawing a conclusion."]],"win-kerberos":[["AS exchange","Client requests initial authentication from the KDC."],["TGT","KDC issues a ticket-granting ticket after successful authentication."],["TGS exchange","Client requests a service ticket for a target service."],["Service access","Service validates the ticket; credentials are not sent as plaintext."]],"win-group-policy":[["GPO creation","Policy settings are stored in a Group Policy Object."],["Link and scope","GPO is linked to a site, domain or OU."],["Filtering","Security/WMI filtering determines applicability."],["Processing","Client processes applicable policy and records diagnostics."]],"script-powershell":[["Command discovery","PowerShell resolves cmdlet, function, alias or executable."],["Object pipeline","Commands pass structured .NET objects through the pipeline."],["Filter and select","Where-Object filters; Select-Object shapes output."],["Safe output","Format or export only after inspecting object properties."]],"script-python-security":[["Input boundary","Validate type, size, encoding and allowed values."],["Transformation","Use pathlib, json and explicit data structures."],["External process","Use subprocess argument arrays and avoid shell interpolation."],["Error and secret handling","Catch expected errors and never print credentials or tokens."]],"script-git-api":[["Working tree","Git tracks changes in the working directory."],["Stage and commit","Index selects changes for a recorded commit."],["HTTP request","Client sends method, URL, headers and optional body."],["JSON response","Parse structured data and check status/error fields."]],"soc-telemetry-logs":[["Event source","Endpoint, identity or network component generates telemetry."],["Collection","Agent or forwarder transports events to a collector."],["Normalization","Parser maps fields into a consistent schema."],["Retention and access","Storage, time sync and access controls preserve investigation value."]],"soc-siem-search":[["Ingestion","Logs arrive from registered data sources."],["Parsing","Timestamp, host, user and event fields are extracted."],["Correlation","Queries connect events by identity, host, time or indicator."],["Triage","Analyst validates context and records false-positive rationale."]],"soc-attack-detection":[["Technique hypothesis","ATT&CK technique describes adversary behavior at a useful level."],["Telemetry requirement","Identify logs that can reveal the behavior."],["Detection logic","Rule or query matches a behavior pattern."],["Validation","Test against benign and synthetic cases; tune false positives."]],"ir-containment-recovery":[["Containment decision","Choose proportionate isolation based on impact and evidence."],["Eradication","Remove persistence or root cause after preserving required evidence."],["Recovery","Restore from trusted state and validate service integrity."],["Monitoring","Watch for recurrence and document residual risk."]],"ir-evidence":[["Identify source","Record device, account, log source and acquisition context."],["Preserve","Protect original evidence and document handling."],["Integrity","Calculate cryptographic hashes and retain acquisition records."],["Analyze copy","Work from verified copies; separate observations from interpretation."]],"ir-reporting":[["Timeline","Build a UTC-normalized sequence with source references."],["Impact","Describe affected assets, data and business services."],["Findings","Separate confirmed facts, hypotheses and unknowns."],["Actions","Assign remediation owners, due dates and retest criteria."]],"web-http-architecture":[["Client request","Browser sends method, target, headers and optional body."],["Name and transport","DNS resolves the host; TCP establishes transport; TLS protects the channel."],["HTTP edge","Reverse proxy routes the request and applies trusted edge policy."],["Application response","Backend returns status, headers and body; request ID links logs."]],"web-sessions-auth":[["Authenticate","Verify credentials and required MFA; do not reuse an anonymous session ID."],["Rotate session","Create a new high-entropy ID after login or privilege change."],["Cookie controls","Set Secure, HttpOnly and context-appropriate SameSite attributes."],["Revoke and authorize","Invalidate server-side session and check permissions on every protected action."]],"web-owasp-injection":[["Untrusted source","Identify input from path, query, header, body or stored data."],["Interpreter sink","Determine SQL, HTML, shell, URL or filesystem context."],["Contextual control","Parameterize SQL; encode output; avoid shell; constrain destinations."],["Regression evidence","Test the local case and confirm the unsafe interpretation no longer occurs."]],"dfir-filesystems":[["Filesystem metadata","Inspect timestamps, ownership, permissions and file identifiers."],["Artifact context","Relate file path, user, process and system activity."],["Timeline normalization","Normalize time zones and note clock uncertainty."],["Corroboration","Compare independent artifacts before asserting a sequence."]],"dfir-disk-images":[["Acquisition","Create a forensic image using a documented process."],["Integrity check","Hash source and image; record tool and acquisition details."],["Read-only analysis","Mount or inspect a working copy without altering the source."],["Findings","Record paths, offsets, timestamps and interpretation limits."]],"dfir-memory-network":[["Volatile state","Capture process, connection and memory context under authorization."],["Artifact extraction","Identify processes, sockets and relevant memory structures."],["Correlation","Compare network events, process activity and endpoint logs."],["Confidence","Document tool limits, missing data and alternative explanations."]],"cloud-network-logging":[["Network boundary","Define VPC/VNet, subnet and routing boundaries."],["Policy enforcement","Security groups and network controls restrict traffic."],["Telemetry","Flow logs and control-plane audit logs capture activity."],["Detection","Correlate denied flows, configuration changes and identity events."]]});
+ Object.assign(maps,{"win-architecture":[["Firmware","UEFI initializes hardware and validates boot policy."],["Boot manager","Windows Boot Manager selects the OS loader."],["Kernel and drivers","The loader starts the kernel and boot-start drivers."],["Logon","Session manager and authentication services establish the user session."]],"win-identity-acl":[["Security principal","A user or group is represented by a SID."],["Access token","Windows attaches identity and group SIDs to a token."],["ACL evaluation","The security descriptor contains DACL entries."],["Access decision","Requested rights are evaluated against applicable ACEs."]],"win-process-services":[["Process","Executable code runs in a process with a PID."],["Service control manager","SCM tracks service configuration and state."],["Service account","A service runs under a defined security identity."],["Telemetry","Process and service changes can be audited in event logs."]],"win-event-logs":[["Event provider","Windows component emits a structured event."],["Event channel","Event Log stores it in a channel such as System or Security."],["Filter and context","Time, provider, Event ID and level narrow the search."],["Triage","Correlate related events before drawing a conclusion."]],"win-kerberos":[["AS exchange","Client authenticates to the KDC; AS issues an encrypted reply containing a TGT and client-side session key material."],["TGT","Client caches the TGT; it is presented to the TGS, not directly to the target application service."],["TGS exchange","Client requests a service ticket for the target SPN; KDC returns a ticket encrypted for the service account."],["Service authentication","Client presents the service ticket and authenticator; service validates them and may provide mutual authentication. Authorization remains a separate service decision."]],"win-group-policy":[["GPO creation","Policy settings are stored in a Group Policy Object."],["Link and scope","GPO is linked to a site, domain or OU."],["Filtering","Security/WMI filtering determines applicability."],["Processing","Client processes applicable policy and records diagnostics."]],"script-powershell":[["Command discovery","PowerShell resolves cmdlet, function, alias or executable."],["Object pipeline","Commands pass structured .NET objects through the pipeline."],["Filter and select","Where-Object filters; Select-Object shapes output."],["Safe output","Format or export only after inspecting object properties."]],"script-python-security":[["Input boundary","Validate type, size, encoding and allowed values."],["Transformation","Use pathlib, json and explicit data structures."],["External process","Use subprocess argument arrays and avoid shell interpolation."],["Error and secret handling","Catch expected errors and never print credentials or tokens."]],"script-git-api":[["Working tree","Git tracks changes in the working directory."],["Stage and commit","Index selects changes for a recorded commit."],["HTTP request","Client sends method, URL, headers and optional body."],["JSON response","Parse structured data and check status/error fields."]],"soc-telemetry-logs":[["Event source","Endpoint, identity or network component generates telemetry."],["Collection","Agent or forwarder transports events to a collector."],["Normalization","Parser maps fields into a consistent schema."],["Retention and access","Storage, time sync and access controls preserve investigation value."]],"soc-siem-search":[["Ingestion","Logs arrive from registered data sources."],["Parsing","Timestamp, host, user and event fields are extracted."],["Correlation","Queries connect events by identity, host, time or indicator."],["Triage","Analyst validates context and records false-positive rationale."]],"soc-attack-detection":[["Behavior hypothesis","Map an observed behavior to a plausible ATT&CK technique; mapping is a hypothesis, not proof of compromise."],["Telemetry and context","Identify required event fields, source coverage, identity/asset context and expected baseline."],["Detection logic","Correlate events and time windows; document gaps, exclusions and severity rationale."],["Validation and tuning","Test benign and synthetic attack cases; measure false positives and false negatives before deployment."]],"ir-containment-recovery":[["Containment decision","Choose proportionate isolation based on impact and evidence."],["Eradication","Remove persistence or root cause after preserving required evidence."],["Recovery","Restore from trusted state and validate service integrity."],["Monitoring","Watch for recurrence and document residual risk."]],"ir-evidence":[["Identify source","Record device, account, log source and acquisition context."],["Preserve","Protect original evidence and document handling."],["Integrity","Calculate cryptographic hashes and retain acquisition records."],["Analyze copy","Work from verified copies; separate observations from interpretation."]],"ir-reporting":[["Timeline","Build a UTC-normalized sequence with source references."],["Impact","Describe affected assets, data and business services."],["Findings","Separate confirmed facts, hypotheses and unknowns."],["Actions","Assign remediation owners, due dates and retest criteria."]],"web-http-architecture":[["Client request","Browser sends method, target, headers and optional body."],["Name and transport","DNS resolves the host; TCP establishes transport; TLS protects the channel."],["HTTP edge","Reverse proxy routes the request and applies trusted edge policy."],["Application response","Backend returns status, headers and body; request ID links logs."]],"web-sessions-auth":[["Authenticate","Verify credentials and required MFA; do not reuse an anonymous session ID."],["Rotate session","Create a new high-entropy ID after login or privilege change."],["Cookie controls","Set Secure, HttpOnly and context-appropriate SameSite attributes."],["Revoke and authorize","Invalidate server-side session and check permissions on every protected action."]],"web-owasp-injection":[["Untrusted source","Identify input from path, query, header, body or stored data."],["Interpreter sink","Determine SQL, HTML, shell, URL or filesystem context."],["Contextual control","Parameterize SQL; encode output; avoid shell; constrain destinations."],["Regression evidence","Test the local case and confirm the unsafe interpretation no longer occurs."]],"dfir-filesystems":[["Filesystem metadata","Inspect timestamps, ownership, permissions and file identifiers."],["Artifact context","Relate file path, user, process and system activity."],["Timeline normalization","Normalize time zones and note clock uncertainty."],["Corroboration","Compare independent artifacts before asserting a sequence."]],"dfir-disk-images":[["Acquisition","Create a forensic image using a documented process."],["Integrity check","Hash source and image; record tool and acquisition details."],["Read-only analysis","Mount or inspect a working copy without altering the source."],["Findings","Record paths, offsets, timestamps and interpretation limits."]],"dfir-memory-network":[["Volatile state","Capture process, connection and memory context under authorization."],["Artifact extraction","Identify processes, sockets and relevant memory structures."],["Correlation","Compare network events, process activity and endpoint logs."],["Confidence","Document tool limits, missing data and alternative explanations."]],"cloud-network-logging":[["Network boundary","Define VPC/VNet, subnet and routing boundaries."],["Policy enforcement","Security groups and network controls restrict traffic."],["Telemetry","Flow logs and control-plane audit logs capture activity."],["Detection","Correlate denied flows, configuration changes and identity events."]]});
  Object.assign(maps,{
   "arch-hardware": [
     [
@@ -817,19 +817,19 @@
   "nsec-dns": [
     [
       "Client query",
-      "Клиент отправляет запрос настроенному resolver."
+      "Клиент отправляет запрос recursive resolver; stub обычно доверяет полученному ответу и не строит DNSSEC chain сам."
     ],
     [
-      "Resolver policy",
-      "Resolver применяет кэширование и защитные политики."
+      "Recursive resolution",
+      "Валидирующий resolver получает данные и DNSSEC records по цепочке root → TLD → authoritative zone."
     ],
     [
-      "Validation",
-      "DNSSEC при наличии проверяет подлинность данных зоны."
+      "Chain validation",
+      "Resolver проверяет DS/DNSKEY и RRSIG; NSEC/NSEC3 могут аутентифицировать отсутствие имени или записи. Bogus не должен приниматься как secure."
     ],
     [
-      "Monitoring",
-      "Логи помогают обнаружить аномалии и ошибки разрешения."
+      "Result and policy",
+      "Resolver возвращает валидированный результат или ошибку согласно политике; DNSSEC подтверждает подлинность данных, но не шифрует запрос."
     ]
   ],
   "nsec-vpn": [
