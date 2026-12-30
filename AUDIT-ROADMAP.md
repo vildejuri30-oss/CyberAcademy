@@ -158,3 +158,13 @@
 - Quality Gate **52787903866** — PASS; Pages build/deploy **52787902222** — PASS.
 - PWA cache `cyber-academy-v218`; visual core `visual-learning-core.js?v=29`.
 - Ручная проверка iPhone Safari/desktop/VoiceOver/NVDA остаётся отдельной незавершённой задачей.
+
+
+### Пакет 22 — отдельные транспортные пути TCP и UDP
+
+- Устранена последовательная визуализация TCP handshake и UDP datagram в одном пути.
+- Карта `tcp-udp-ports` теперь различает выбор транспорта, TCP connection path, UDP datagram path и socket delivery/teardown.
+- Добавлена semantic regression check для четырёх этапов; обновлена проверка технических деталей схемы.
+- Удалено временное дублирование определения; 100 уникальных map definitions.
+- Quality Gate **52789702629** — PASS; Pages build/deploy **52789700790** — PASS.
+- PWA: `visual-learning-core.js?v=32`, cache `cyber-academy-v221`.
