@@ -127,3 +127,14 @@
 - Current State Audit **52783897665** — PASS; Pages build/deploy **52783894267** — PASS.
 - PWA: `visual-learning-core.js?v=24`, cache `cyber-academy-v212`.
 - Полная ручная проверка в браузерах и screen readers остаётся отдельной задачей; этап визуального аудита не объявляется завершённым.
+
+
+### Пакет 19 — соответствие интерактивных этапов содержанию уроков
+
+- Исправлены шесть наборов интерактивных шагов архитектурного курса: motherboard/chipset, DMA/IOMMU, UEFI/Secure Boot, processes/syscalls, virtualization, virtual networks.
+- Удалено временное дублирование `arch-network-devices`; в реестре 100 уникальных map IDs.
+- Добавлены шесть предметных проверок `data-step-label` против тем уроков.
+- Визуальный quality gate: 38 checks, 0 failures; 100/100 rendered maps, 400 step details.
+- Question Bank Quality Gate **52785947355** — PASS; Pages build/deploy **52785943082** — PASS.
+- PWA: `visual-learning-core.js?v=27`, cache `cyber-academy-v215`.
+- Этап 2 продолжается: дальнейший semantic review decision branches и ручная браузерная/assistive-technology проверка.
