@@ -596,6 +596,7 @@ const report = {
     repeatedStepDetails: repeatedVisualDetails,
     flowDiagramMaps: visualDiagramData.length,
     flowDiagramRows: visualDiagramData.reduce((sum, item) => sum + item.rows, 0),
+    renderedDiagramIds: visualDiagramData.map(item => item.id),
     mapsWithoutSeparateDiagram: visualMapsWithoutDiagram.length,
     mapsWithoutSeparateDiagramIds: visualMapsWithoutDiagram,
     qualityChecks: visualMapQualityChecks.length,
