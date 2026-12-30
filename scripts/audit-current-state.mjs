@@ -204,7 +204,7 @@ vm.runInNewContext(visualCore, visualSandbox, { timeout: 1000 });
 const renderedVisualMaps = Object.entries(visualSandbox.window.CA_DEEP_THEORY || {}).filter(([, html]) => String(html).includes("learning-map-curated"));
 const visualStepData = renderedVisualMaps.map(([id, html]) => ({ id, steps: [...String(html).matchAll(/data-step-label="([^"]*)" data-step-detail="([^"]*)"/g)].map(match => ({ label: match[1], detail: match[2] })) }));
 const visualStepCounts = visualStepData.map(item => item.steps.length);
-const visualDiagramData = renderedVisualMaps.filter(([, html]) => String(html).includes("learning-flow-diagram")).map(([id, html]) => ({ id, rows: [...String(html).matchAll(/data-diagram-step="(\\d+)"/g)].length }));
+const visualDiagramData = renderedVisualMaps.filter(([, html]) => String(html).includes("learning-flow-diagram")).map(([id, html]) => ({ id, rows: [...String(html).matchAll(/data-diagram-step="(\d+)"/g)].length }));
 if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
 
 const renderLessonSource = extractFunction(app, "function renderLesson(){");
