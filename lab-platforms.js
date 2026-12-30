@@ -535,5 +535,136 @@ window.CA_LAB_WINDOWS = {
 "ir-lifecycle":[["Incident note","printf '%s\\n' 'Incident: IR-TRAIN-01' 'Detected: [UTC]' 'Affected asset: [training asset]' 'Observed facts: [facts]' 'Unknowns: [unknowns]' 'Initial severity: [reason]'","Creates a fictional incident note."],["UTC timestamp","date -u +%FT%TZ","Records current UTC time."]],
 "ir-containment-recovery":[["Decision options","printf '%s\\n' 'Option A: isolate training endpoint' 'Option B: disable all network access' 'Option C: preserve evidence and escalate'","Fictional options for impact and authority analysis."],["Hash training marker","printf '%s\\n' 'IR-RECOVERY-TRAINING' | sha256sum","Hashes a fixed training string."]],
 "ir-evidence":[["Create training artifact","printf '%s\\n' 'Cyber Academy IR training artifact' > /tmp/ca-ir-evidence.txt","Creates a temporary text file in the Linux environment."],["Calculate SHA-256","sha256sum /tmp/ca-ir-evidence.txt","Calculates integrity hash of the training file."],["Read metadata","stat /tmp/ca-ir-evidence.txt","Reads size, permissions and timestamps."]],
-"ir-reporting":[["Report template","printf '%s\\n' 'Summary: [what happened]' 'Impact: [confirmed impact]' 'Timeline: [UTC events]' 'Root cause: [evidence-based]' 'Actions: [owner and due date]' 'Residual risk: [remaining risk]'","Creates a fictional final report structure."],["Hash report marker","printf '%s\\n' 'IR-REPORT-TEMPLATE' | sha256sum","Demonstrates integrity hashing of a training marker."]]
+"ir-reporting":[["Report template","printf '%s\\n' 'Summary: [what happened]' 'Impact: [confirmed impact]' 'Timeline: [UTC events]' 'Root cause: [evidence-based]' 'Actions: [owner and due date]' 'Residual risk: [remaining risk]'","Creates a fictional final report structure."],["Hash report marker","printf '%s\\n' 'IR-REPORT-TEMPLATE' | sha256sum","Demonstrates integrity hashing of a training marker."]],
+{
+  "web-http-architecture": [
+    [
+      "HTTP headers",
+      "(Invoke-WebRequest -Method Head -Uri https://example.com -TimeoutSec 10).Headers",
+      "Безопасный HEAD-запрос к публичному учебному домену."
+    ],
+    [
+      "TLS certificate summary",
+      "(Invoke-WebRequest -Method Head -Uri https://example.com -TimeoutSec 10).BaseResponse.StatusCode",
+      "Проверяет HTTP status; не делает выводов о безопасности приложения."
+    ]
+  ],
+  "web-sessions-auth": [
+    [
+      "Cookie security note",
+      "'Secure; HttpOnly; SameSite; short lifetime; server-side revocation'",
+      "Текстовая памятка, не читает пользовательские cookie."
+    ]
+  ],
+  "web-owasp-injection": [
+    [
+      "Parameterized query note",
+      "'Use parameters for SQL values; encode output for its HTML/JS context'",
+      "Памятка по защитным контролям."
+    ]
+  ],
+  "web-api-security": [
+    [
+      "API authorization note",
+      "'Check subject, object, action and tenant on the server'",
+      "Памятка, не отправляет API-запросы."
+    ]
+  ],
+  "vuln-lifecycle": [
+    [
+      "Windows version inventory",
+      "Get-ComputerInfo | Select-Object WindowsProductName,WindowsVersion,OsBuildNumber",
+      "Read-only локальная инвентаризация."
+    ],
+    [
+      "Installed hotfixes",
+      "Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10",
+      "Read-only список последних обновлений."
+    ]
+  ],
+  "vuln-recon": [
+    [
+      "DNS lookup",
+      "Resolve-DnsName example.com",
+      "Read-only запрос публичного учебного имени."
+    ],
+    [
+      "Scope template",
+      "'In scope: [owned asset] | Excluded: [systems] | Window: [UTC] | Stop contact: [role]'",
+      "Текстовая заготовка scope."
+    ]
+  ],
+  "vuln-validation": [
+    [
+      "OS build",
+      "Get-ComputerInfo | Select-Object OsName,OsVersion,OsBuildNumber",
+      "Read-only данные ОС; применимость CVE проверяй по официальному advisory."
+    ],
+    [
+      "Hotfix inventory",
+      "Get-HotFix | Select-Object -First 10 HotFixID,InstalledOn",
+      "Read-only список обновлений."
+    ]
+  ],
+  "vuln-pentest-report": [
+    [
+      "UTC timestamp",
+      "(Get-Date).ToUniversalTime().ToString('o')",
+      "Фиксирует время UTC."
+    ],
+    [
+      "Report template",
+      "'Scope: [approved] | Finding: [title] | Evidence: [source] | Fix: [root cause] | Retest: [result]'",
+      "Текстовая структура finding."
+    ]
+  ],
+  "dfir-filesystems": [
+    [
+      "File metadata",
+      "Get-Item $env:windir\\win.ini | Select-Object FullName,Length,CreationTimeUtc,LastWriteTimeUtc",
+      "Read-only метаданные файла."
+    ],
+    [
+      "File hash",
+      "Get-FileHash $env:windir\\win.ini -Algorithm SHA256",
+      "Хеширует системный учебный файл для демонстрации."
+    ]
+  ],
+  "dfir-disk-images": [
+    [
+      "Training file hash",
+      "Get-FileHash $env:windir\\win.ini -Algorithm SHA256",
+      "Демонстрирует хеширование файла, не выполняет acquisition образа."
+    ],
+    [
+      "UTC timestamp",
+      "(Get-Date).ToUniversalTime().ToString('o')",
+      "Фиксирует время UTC."
+    ]
+  ],
+  "dfir-memory-network": [
+    [
+      "Process inventory",
+      "Get-Process | Select-Object -First 12 Id,ProcessName,StartTime",
+      "Read-only локальные процессы; не является сбором дампа памяти."
+    ],
+    [
+      "TCP connections",
+      "Get-NetTCPConnection | Select-Object -First 12 LocalAddress,LocalPort,RemoteAddress,RemotePort,State",
+      "Read-only локальные соединения."
+    ]
+  ],
+  "dfir-analysis-report": [
+    [
+      "UTC timestamp",
+      "(Get-Date).ToUniversalTime().ToString('o')",
+      "Фиксирует время UTC."
+    ],
+    [
+      "Evidence hash",
+      "Get-FileHash $env:windir\\win.ini -Algorithm SHA256",
+      "Демонстрация SHA-256 на системном файле."
+    ]
+  ]
+}
 };
