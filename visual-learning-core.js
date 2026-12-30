@@ -34,7 +34,404 @@
   "cloud-iam-secrets":[["Workload identity","Сервис получает идентичность от доверенной платформы."],["Token validation","Проверить issuer, audience, subject и expiry."],["Policy evaluation","Решение ограничено субъектом, действием и ресурсом."],["Secret access","Секрет выдаётся по least privilege и журналируется."]]
  };
  Object.assign(maps,{"win-architecture":[["Firmware","UEFI initializes hardware and validates boot policy."],["Boot manager","Windows Boot Manager selects the OS loader."],["Kernel and drivers","The loader starts the kernel and boot-start drivers."],["Logon","Session manager and authentication services establish the user session."]],"win-identity-acl":[["Security principal","A user or group is represented by a SID."],["Access token","Windows attaches identity and group SIDs to a token."],["ACL evaluation","The security descriptor contains DACL entries."],["Access decision","Requested rights are evaluated against applicable ACEs."]],"win-process-services":[["Process","Executable code runs in a process with a PID."],["Service control manager","SCM tracks service configuration and state."],["Service account","A service runs under a defined security identity."],["Telemetry","Process and service changes can be audited in event logs."]],"win-event-logs":[["Event provider","Windows component emits a structured event."],["Event channel","Event Log stores it in a channel such as System or Security."],["Filter and context","Time, provider, Event ID and level narrow the search."],["Triage","Correlate related events before drawing a conclusion."]],"win-kerberos":[["AS exchange","Client requests initial authentication from the KDC."],["TGT","KDC issues a ticket-granting ticket after successful authentication."],["TGS exchange","Client requests a service ticket for a target service."],["Service access","Service validates the ticket; credentials are not sent as plaintext."]],"win-group-policy":[["GPO creation","Policy settings are stored in a Group Policy Object."],["Link and scope","GPO is linked to a site, domain or OU."],["Filtering","Security/WMI filtering determines applicability."],["Processing","Client processes applicable policy and records diagnostics."]],"script-powershell":[["Command discovery","PowerShell resolves cmdlet, function, alias or executable."],["Object pipeline","Commands pass structured .NET objects through the pipeline."],["Filter and select","Where-Object filters; Select-Object shapes output."],["Safe output","Format or export only after inspecting object properties."]],"script-python-security":[["Input boundary","Validate type, size, encoding and allowed values."],["Transformation","Use pathlib, json and explicit data structures."],["External process","Use subprocess argument arrays and avoid shell interpolation."],["Error and secret handling","Catch expected errors and never print credentials or tokens."]],"script-git-api":[["Working tree","Git tracks changes in the working directory."],["Stage and commit","Index selects changes for a recorded commit."],["HTTP request","Client sends method, URL, headers and optional body."],["JSON response","Parse structured data and check status/error fields."]],"soc-telemetry-logs":[["Event source","Endpoint, identity or network component generates telemetry."],["Collection","Agent or forwarder transports events to a collector."],["Normalization","Parser maps fields into a consistent schema."],["Retention and access","Storage, time sync and access controls preserve investigation value."]],"soc-siem-search":[["Ingestion","Logs arrive from registered data sources."],["Parsing","Timestamp, host, user and event fields are extracted."],["Correlation","Queries connect events by identity, host, time or indicator."],["Triage","Analyst validates context and records false-positive rationale."]],"soc-attack-detection":[["Technique hypothesis","ATT&CK technique describes adversary behavior at a useful level."],["Telemetry requirement","Identify logs that can reveal the behavior."],["Detection logic","Rule or query matches a behavior pattern."],["Validation","Test against benign and synthetic cases; tune false positives."]],"ir-containment-recovery":[["Containment decision","Choose proportionate isolation based on impact and evidence."],["Eradication","Remove persistence or root cause after preserving required evidence."],["Recovery","Restore from trusted state and validate service integrity."],["Monitoring","Watch for recurrence and document residual risk."]],"ir-evidence":[["Identify source","Record device, account, log source and acquisition context."],["Preserve","Protect original evidence and document handling."],["Integrity","Calculate cryptographic hashes and retain acquisition records."],["Analyze copy","Work from verified copies; separate observations from interpretation."]],"ir-reporting":[["Timeline","Build a UTC-normalized sequence with source references."],["Impact","Describe affected assets, data and business services."],["Findings","Separate confirmed facts, hypotheses and unknowns."],["Actions","Assign remediation owners, due dates and retest criteria."]],"web-http-architecture":[["Client request","Browser sends method, target, headers and optional body."],["Name and transport","DNS resolves the host; TCP establishes transport; TLS protects the channel."],["HTTP edge","Reverse proxy routes the request and applies trusted edge policy."],["Application response","Backend returns status, headers and body; request ID links logs."]],"web-sessions-auth":[["Authenticate","Verify credentials and required MFA; do not reuse an anonymous session ID."],["Rotate session","Create a new high-entropy ID after login or privilege change."],["Cookie controls","Set Secure, HttpOnly and context-appropriate SameSite attributes."],["Revoke and authorize","Invalidate server-side session and check permissions on every protected action."]],"web-owasp-injection":[["Untrusted source","Identify input from path, query, header, body or stored data."],["Interpreter sink","Determine SQL, HTML, shell, URL or filesystem context."],["Contextual control","Parameterize SQL; encode output; avoid shell; constrain destinations."],["Regression evidence","Test the local case and confirm the unsafe interpretation no longer occurs."]],"dfir-filesystems":[["Filesystem metadata","Inspect timestamps, ownership, permissions and file identifiers."],["Artifact context","Relate file path, user, process and system activity."],["Timeline normalization","Normalize time zones and note clock uncertainty."],["Corroboration","Compare independent artifacts before asserting a sequence."]],"dfir-disk-images":[["Acquisition","Create a forensic image using a documented process."],["Integrity check","Hash source and image; record tool and acquisition details."],["Read-only analysis","Mount or inspect a working copy without altering the source."],["Findings","Record paths, offsets, timestamps and interpretation limits."]],"dfir-memory-network":[["Volatile state","Capture process, connection and memory context under authorization."],["Artifact extraction","Identify processes, sockets and relevant memory structures."],["Correlation","Compare network events, process activity and endpoint logs."],["Confidence","Document tool limits, missing data and alternative explanations."]],"cloud-network-logging":[["Network boundary","Define VPC/VNet, subnet and routing boundaries."],["Policy enforcement","Security groups and network controls restrict traffic."],["Telemetry","Flow logs and control-plane audit logs capture activity."],["Detection","Correlate denied flows, configuration changes and identity events."]]});
- Object.assign(maps,{"arch-hardware":[["Power delivery","Питание поступает через блок питания и VRM."],["CPU and memory","Процессор выполняет инструкции и обращается к RAM."],["I/O controllers","Контроллеры связывают периферию и системные интерфейсы."],["Firmware boundary","UEFI и Secure Boot участвуют в доверенной загрузке."]],"arch-binary":[["Bit representation","Бит принимает значение 0 или 1."],["Byte and word","Биты группируются в байты и машинные слова."],["Encoding","Числа, текст и данные кодируются по разным правилам."],["Interpretation","Программа интерпретирует последовательность бит по типу и контексту."]],"arch-ethernet-mac":[["Application data","Приложение передаёт данные сетевому стеку."],["IP packet","Сетевой уровень определяет адреса IP."],["Ethernet frame","Кадр содержит MAC адреса и payload."],["Physical medium","Биты передаются по Ethernet или Wi-Fi среде."]],"arch-ip-subnet":[["Virtual address","Процесс использует виртуальные адреса."],["Page tables","MMU сопоставляет виртуальные страницы с физическими."],["Protection","Права страниц ограничивают доступ к памяти."],["Fault handling","Page fault передаёт управление ядру для обработки."]],"arch-dhcp-dns-nat":[["DHCP lease","Клиент получает IP-конфигурацию и срок аренды."],["DNS resolution","Имя преобразуется в адрес через resolver."],["Routing","Пакет направляется к следующему hop."],["NAT state","Пограничное устройство отслеживает трансляцию адресов и портов."]],"arch-tcp-udp-ports":[["Application socket","Процесс открывает socket endpoint."],["Port demultiplexing","Порт помогает ОС выбрать целевой сокет."],["TCP or UDP","Транспорт определяет поведение доставки."],["Application receive","Данные передаются процессу-владельцу сокета."]],"arch-http-tls":[["DNS","Клиент получает адрес назначения."],["TCP connection","Для HTTP/1.1 и HTTP/2 поверх TCP устанавливается соединение."],["TLS handshake","Стороны согласуют защищённый канал и проверяют сертификат."],["HTTP exchange","Запрос и ответ передаются внутри защищённого канала."]],"arch-routing-wifi":[["Wi-Fi association","Станция обнаруживает и выбирает access point."],["Link security","Аутентификация и согласование ключей защищают радиоканал."],["IP configuration","DHCP или статическая настройка задаёт сетевые параметры."],["Route selection","Таблица маршрутов выбирает путь к назначению."]],"lnet-sockets":[["Process request","Приложение создаёт socket."],["Bind or connect","Сокет связывается с локальным или удалённым endpoint."],["Kernel state","Ядро отслеживает состояние соединения и очереди."],["Inspect","ss показывает сокеты и состояние соединений."]],"lnet-path":[["Source host","Пакет формируется и проверяется таблица маршрутов."],["Gateway","Пакет передаётся следующему маршрутизатору."],["Transit network","Маршрутизаторы пересылают пакет по hop-by-hop пути."],["Destination","Сервис получает пакет; обратный путь может отличаться."]],"lnet-http":[["Name and route","Проверить DNS и маршрут до сервера."],["TCP/TLS","Установить соединение и проверить сертификат."],["HTTP request","Отправить метод, path и заголовки."],["Response analysis","Проверить статус, заголовки, задержку и тело ответа."]],"lnet-troubleshoot":[["Layer 1/2","Проверить link, интерфейс и локальный сегмент."],["Layer 3","Проверить адрес, prefix, gateway и route."],["Name resolution","Отдельно проверить DNS."],["Application","Проверить порт, TLS и ответ службы."]],"nsec-basics":[["Asset","Определить защищаемые системы и данные."],["Threat","Описать источник угрозы и возможное действие."],["Control","Выбрать preventive, detective или corrective меры."],["Evidence","Проверить работу контроля по журналам и тестам."]],"nsec-tcp":[["SYN","Клиент инициирует TCP handshake."],["SYN-ACK","Сервер подтверждает и предлагает собственный sequence number."],["ACK","Клиент подтверждает ответ; соединение установлено."],["State tracking","Firewall и endpoint telemetry наблюдают состояние потока."]],"nsec-dns":[["Client query","Клиент отправляет запрос настроенному resolver."],["Resolver policy","Resolver применяет кэширование и защитные политики."],["Validation","DNSSEC при наличии проверяет подлинность данных зоны."],["Monitoring","Логи помогают обнаружить аномалии и ошибки разрешения."]],"nsec-vpn":[["Peer identity","Проверяется идентичность удалённого peer."],["Key exchange","Стороны согласуют криптографические параметры и ключи."],["Tunnel","Формируется защищённый туннель между endpoints."],["Routing and policy","Маршруты и ACL определяют доступные сети."]],"nsec-threats":[["Threat source","Определить источник и возможности угрозы."],["Attack surface","Выявить доступные интерфейсы и точки доверия."],["Potential impact","Оценить конфиденциальность, целостность и доступность."],["Mitigation","Снизить риск контролями и проверить их эффективность."]],"lsec-mindset":[["Identify context","Определить систему, пользователя и задачу."],["Least privilege","Не использовать административные права без необходимости."],["Read before change","Проверить команду и её побочные эффекты."],["Verify outcome","Проверить результат и записать важные изменения."]],"lsec-users":[["Account identity","UID идентифицирует пользователя в Linux."],["Groups","GID и supplementary groups задают групповой контекст."],["Credentials","Пароль и другие механизмы аутентификации подтверждают личность."],["Authorization","Права и capabilities ограничивают действия процесса."]],"lsec-sudo":[["User command","Пользователь запрашивает выполнение команды."],["Policy lookup","sudo проверяет применимые правила и ограничения."],["Authentication","При необходимости подтверждается личность пользователя."],["Audited execution","Команда выполняется с заданной effective identity и журналируется."]],"lsec-updates":[["Advisory","Поставщик публикует сведения об уязвимости и исправлении."],["Package mapping","Сопоставить установленный пакет с исправленной версией."],["Change window","Проверить зависимости, backup и окно обслуживания."],["Verify","Установить обновление и проверить версию/состояние."]]});
+ Object.assign(maps,{
+  "arch-hardware": [
+    [
+      "Power delivery",
+      "Питание поступает через блок питания и VRM."
+    ],
+    [
+      "CPU and memory",
+      "Процессор выполняет инструкции и обращается к RAM."
+    ],
+    [
+      "I/O controllers",
+      "Контроллеры связывают периферию и системные интерфейсы."
+    ],
+    [
+      "Firmware boundary",
+      "UEFI и Secure Boot участвуют в доверенной загрузке."
+    ]
+  ],
+  "arch-binary": [
+    [
+      "Bit representation",
+      "Бит принимает значение 0 или 1."
+    ],
+    [
+      "Byte and word",
+      "Биты группируются в байты и машинные слова."
+    ],
+    [
+      "Encoding",
+      "Числа, текст и данные кодируются по разным правилам."
+    ],
+    [
+      "Interpretation",
+      "Программа интерпретирует последовательность бит по типу и контексту."
+    ]
+  ],
+  "arch-ethernet-mac": [
+    [
+      "Device controller",
+      "The device requests or performs I/O through its controller and driver."
+    ],
+    [
+      "DMA mapping",
+      "DMA transfers data between device and memory using mappings configured by the OS."
+    ],
+    [
+      "IOMMU and interrupt",
+      "IOMMU can constrain DMA; MSI/MSI-X signals completion to the CPU."
+    ],
+    [
+      "Driver completion",
+      "The driver handles completion and may defer work to a bottom-half or softirq."
+    ]
+  ],
+  "arch-ip-subnet": [
+    [
+      "Virtual address",
+      "Процесс использует виртуальные адреса."
+    ],
+    [
+      "Page tables",
+      "MMU сопоставляет виртуальные страницы с физическими."
+    ],
+    [
+      "Protection",
+      "Права страниц ограничивают доступ к памяти."
+    ],
+    [
+      "Fault handling",
+      "Page fault передаёт управление ядру для обработки."
+    ]
+  ],
+  "arch-dhcp-dns-nat": [
+    [
+      "UEFI firmware",
+      "Firmware initializes platform hardware and selects a permitted boot entry."
+    ],
+    [
+      "Secure Boot policy",
+      "EFI boot components are checked against trusted and revoked signature databases."
+    ],
+    [
+      "OS loader",
+      "The loader prepares and starts the operating-system kernel."
+    ],
+    [
+      "Kernel startup",
+      "Kernel initialization proceeds to system services and user-space startup."
+    ]
+  ],
+  "arch-tcp-udp-ports": [
+    [
+      "Process and threads",
+      "A process owns resources and an address space; its threads share that process context."
+    ],
+    [
+      "System call",
+      "A thread enters the kernel through a controlled system-call interface."
+    ],
+    [
+      "Scheduler",
+      "The scheduler chooses runnable threads and switches CPU execution context."
+    ],
+    [
+      "Return to user space",
+      "The system call returns a result or error to the calling thread."
+    ]
+  ],
+  "arch-http-tls": [
+    [
+      "Hypervisor",
+      "The hypervisor allocates virtual CPU, memory and device resources to virtual machines."
+    ],
+    [
+      "Guest VM",
+      "Each virtual machine runs a guest operating system with isolated virtual hardware."
+    ],
+    [
+      "Container runtime",
+      "Containers use namespaces and cgroups to isolate processes while sharing the host kernel."
+    ],
+    [
+      "Workload policy",
+      "Capabilities, mounts, image integrity and resource limits constrain workload behavior."
+    ]
+  ],
+  "arch-routing-wifi": [
+    [
+      "Virtual NIC",
+      "A VM or container attaches to a virtual network interface."
+    ],
+    [
+      "Virtual switch",
+      "A bridge or virtual switch connects workload interfaces within a segment."
+    ],
+    [
+      "Network mode",
+      "NAT, bridged, host-only and internal modes define connectivity and isolation."
+    ],
+    [
+      "Routing boundary",
+      "Routes, firewall policy and NAT determine which external networks are reachable."
+    ]
+  ],
+  "lnet-sockets": [
+    [
+      "Process request",
+      "Приложение создаёт socket."
+    ],
+    [
+      "Bind or connect",
+      "Сокет связывается с локальным или удалённым endpoint."
+    ],
+    [
+      "Kernel state",
+      "Ядро отслеживает состояние соединения и очереди."
+    ],
+    [
+      "Inspect",
+      "ss показывает сокеты и состояние соединений."
+    ]
+  ],
+  "lnet-path": [
+    [
+      "Source host",
+      "Пакет формируется и проверяется таблица маршрутов."
+    ],
+    [
+      "Gateway",
+      "Пакет передаётся следующему маршрутизатору."
+    ],
+    [
+      "Transit network",
+      "Маршрутизаторы пересылают пакет по hop-by-hop пути."
+    ],
+    [
+      "Destination",
+      "Сервис получает пакет; обратный путь может отличаться."
+    ]
+  ],
+  "lnet-http": [
+    [
+      "Name and route",
+      "Проверить DNS и маршрут до сервера."
+    ],
+    [
+      "TCP/TLS",
+      "Установить соединение и проверить сертификат."
+    ],
+    [
+      "HTTP request",
+      "Отправить метод, path и заголовки."
+    ],
+    [
+      "Response analysis",
+      "Проверить статус, заголовки, задержку и тело ответа."
+    ]
+  ],
+  "lnet-troubleshoot": [
+    [
+      "Layer 1/2",
+      "Проверить link, интерфейс и локальный сегмент."
+    ],
+    [
+      "Layer 3",
+      "Проверить адрес, prefix, gateway и route."
+    ],
+    [
+      "Name resolution",
+      "Отдельно проверить DNS."
+    ],
+    [
+      "Application",
+      "Проверить порт, TLS и ответ службы."
+    ]
+  ],
+  "nsec-basics": [
+    [
+      "Asset",
+      "Определить защищаемые системы и данные."
+    ],
+    [
+      "Threat",
+      "Описать источник угрозы и возможное действие."
+    ],
+    [
+      "Control",
+      "Выбрать preventive, detective или corrective меры."
+    ],
+    [
+      "Evidence",
+      "Проверить работу контроля по журналам и тестам."
+    ]
+  ],
+  "nsec-tcp": [
+    [
+      "SYN",
+      "Клиент инициирует TCP handshake."
+    ],
+    [
+      "SYN-ACK",
+      "Сервер подтверждает и предлагает собственный sequence number."
+    ],
+    [
+      "ACK",
+      "Клиент подтверждает ответ; соединение установлено."
+    ],
+    [
+      "State tracking",
+      "Firewall и endpoint telemetry наблюдают состояние потока."
+    ]
+  ],
+  "nsec-dns": [
+    [
+      "Client query",
+      "Клиент отправляет запрос настроенному resolver."
+    ],
+    [
+      "Resolver policy",
+      "Resolver применяет кэширование и защитные политики."
+    ],
+    [
+      "Validation",
+      "DNSSEC при наличии проверяет подлинность данных зоны."
+    ],
+    [
+      "Monitoring",
+      "Логи помогают обнаружить аномалии и ошибки разрешения."
+    ]
+  ],
+  "nsec-vpn": [
+    [
+      "Peer identity",
+      "Проверяется идентичность удалённого peer."
+    ],
+    [
+      "Key exchange",
+      "Стороны согласуют криптографические параметры и ключи."
+    ],
+    [
+      "Tunnel",
+      "Формируется защищённый туннель между endpoints."
+    ],
+    [
+      "Routing and policy",
+      "Маршруты и ACL определяют доступные сети."
+    ]
+  ],
+  "nsec-threats": [
+    [
+      "Threat source",
+      "Определить источник и возможности угрозы."
+    ],
+    [
+      "Attack surface",
+      "Выявить доступные интерфейсы и точки доверия."
+    ],
+    [
+      "Potential impact",
+      "Оценить конфиденциальность, целостность и доступность."
+    ],
+    [
+      "Mitigation",
+      "Снизить риск контролями и проверить их эффективность."
+    ]
+  ],
+  "lsec-mindset": [
+    [
+      "Identify context",
+      "Определить систему, пользователя и задачу."
+    ],
+    [
+      "Least privilege",
+      "Не использовать административные права без необходимости."
+    ],
+    [
+      "Read before change",
+      "Проверить команду и её побочные эффекты."
+    ],
+    [
+      "Verify outcome",
+      "Проверить результат и записать важные изменения."
+    ]
+  ],
+  "lsec-users": [
+    [
+      "Account identity",
+      "UID идентифицирует пользователя в Linux."
+    ],
+    [
+      "Groups",
+      "GID и supplementary groups задают групповой контекст."
+    ],
+    [
+      "Credentials",
+      "Пароль и другие механизмы аутентификации подтверждают личность."
+    ],
+    [
+      "Authorization",
+      "Права и capabilities ограничивают действия процесса."
+    ]
+  ],
+  "lsec-sudo": [
+    [
+      "User command",
+      "Пользователь запрашивает выполнение команды."
+    ],
+    [
+      "Policy lookup",
+      "sudo проверяет применимые правила и ограничения."
+    ],
+    [
+      "Authentication",
+      "При необходимости подтверждается личность пользователя."
+    ],
+    [
+      "Audited execution",
+      "Команда выполняется с заданной effective identity и журналируется."
+    ]
+  ],
+  "lsec-updates": [
+    [
+      "Advisory",
+      "Поставщик публикует сведения об уязвимости и исправлении."
+    ],
+    [
+      "Package mapping",
+      "Сопоставить установленный пакет с исправленной версией."
+    ],
+    [
+      "Change window",
+      "Проверить зависимости, backup и окно обслуживания."
+    ],
+    [
+      "Verify",
+      "Установить обновление и проверить версию/состояние."
+    ]
+  ],
+  "arch-network-devices": [
+    [
+      "Motherboard",
+      "CPU, RAM, chipset and expansion slots connect through board interfaces."
+    ],
+    [
+      "Chipset and buses",
+      "PCIe, SATA and USB provide distinct paths for expansion, storage and peripherals."
+    ],
+    [
+      "Power and firmware",
+      "VRM supplies regulated power; UEFI initializes hardware and applies boot policy."
+    ],
+    [
+      "I/O topology",
+      "Device controllers and buses determine how components exchange data."
+    ]
+  ]
+});
 
  Object.assign(maps,{
   "intro":[["Asset and scope","Определить, какие данные, устройства и сервисы входят в защищаемую среду."],["Threat","Рассмотреть источник угрозы, его возможности и намерение."],["Control","Выбрать организационные и технические меры защиты."],["Assurance","Проверить, действительно ли контроль снижает риск и сохраняет CIA."]],
