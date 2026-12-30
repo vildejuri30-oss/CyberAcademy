@@ -306,7 +306,7 @@ persistenceRuntimeChecks.push(["other stores continue after one storage failure"
 const failedPersistenceChecks = persistenceRuntimeChecks.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedPersistenceChecks.length) fail("Progress persistence regression checks failed: " + failedPersistenceChecks.join(", "));
 
-const assetsMatch = serviceWorker.match(/const ASSETS=\\[([\\s\\S]*?)\\];/);
+const assetsMatch = serviceWorker.match(/const ASSETS=\[([\s\S]*?)\];/);
 if (!assetsMatch) fail("Service Worker precache list not found");
 const precacheAssets = vm.runInNewContext("([" + assetsMatch[1] + "])");
 const missingPrecacheScripts = loadedAssets.filter(asset => !precacheAssets.includes("./" + asset));
