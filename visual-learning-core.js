@@ -544,19 +544,19 @@
   "cloud-iam-secrets": [
     [
       "Workload identity",
-      "Workload получает краткоживущий identity assertion от доверенной платформы или федеративного провайдера."
+      "Workload получает краткоживущий assertion от платформы или IdP; для OIDC различай ID token и access token, а к API передавай только предназначенный для него access token."
     ],
     [
       "Trust and token validation",
-      "Проверяются issuer, audience, subject, подпись, срок действия и условия trust policy; при необходимости STS обменивает assertion на временные credentials."
+      "Проверяются подпись, допустимый алгоритм, issuer, audience, subject, expiry и узкие trust conditions; STS отдельно выдаёт временную session с ограниченным сроком и scope."
     ],
     [
       "Authorization policy",
-      "IAM оценивает principal, action, resource и context вместе с identity/resource policies и явными deny."
+      "Trust policy определяет возможность принять роль; permission evaluation отдельно учитывает identity/resource policies, inheritance, session limits, boundaries и explicit deny."
     ],
     [
       "Secret retrieval",
-      "Только разрешённый workload получает нужный секрет; доступ журналируется, секрет не встраивается в образ или исходный код."
+      "Разрешённый workload получает нужную версию секрета; ротация включает обновление consumers, проверку, revoke старого значения и аудит без записи самого секрета."
     ]
   ]
 };
