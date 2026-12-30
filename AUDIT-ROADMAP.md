@@ -91,3 +91,14 @@
 - Question Bank Quality Gate **52774243041** — PASS.
 - Итог практики: 172/172 rendered, 172 уникальных prompts, 0 duplicates, 0 generic cases, 0 malformed cases.
 - PWA: `app.js?v=138`, cache `cyber-academy-v203`.
+
+
+### Пакет 16 — неоднозначность и качество дистракторов
+
+- Исправлены 5 неоднозначных диагностических вопросов: VPN routes, NSS/DNS, DNS diagnostics, VLAN ACL/routing и split DNS.
+- В 31 вопросе заменены 50 off-topic distractors на варианты из предметной области.
+- Уточнены KRB_AP_ERR_SKEW (Kerberos clock skew), GPT vs GPC (SYSVOL vs Active Directory) и Linux file-access diagnostics (ACL + SELinux/AppArmor).
+- Quality gate: 126 semantic checks, 11 assessment-engine checks, 0 implausible off-topic distractors.
+- Вопросный банк: 816 вопросов / 100 уроков; баланс правильных позиций — 204/204/204/204.
+- Question Bank Quality Gate **52776423053** — PASS.
+- `question-expansion.js?v=34`, cache `cyber-academy-v205`.
