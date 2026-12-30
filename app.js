@@ -589,37 +589,6 @@ function renderCumulativeExam(){
  const done=state.quizIndex>=state.quizRun.length,q=state.quizRun[state.quizIndex];
  view.innerHTML=`<div class="lesson-page"><button class="back-link" data-action="exit-cumulative">← К прогрессу</button><div class="lesson-heading-panel"><p class="eyebrow">CUMULATIVE ASSESSMENT</p><h1>${state.quizMode==="due-all"?"Повторение по расписанию":"Контрольная по изученным темам"}</h1><p>${state.quizMode==="due-all"?"Вопросы по темам, для которых наступил срок повторения.":"Вопросы из уже изученных уроков. Результат показывает текущее удержание материала, а не прохождение отдельного урока."}</p></div><div class="card quiz-card">${done?`<h3>Контрольная завершена</h3><div class="callout"><strong>Результат: ${state.quizScore}/${state.quizRun.length}</strong><p>Ошибки: ${state.quizWrong} · «Не знаю»: ${state.quizUnknown}</p><p>${state.quizScore>=Math.ceil(state.quizRun.length*(state.quizMode==="exam"?.8:.67))?(state.quizMode==="exam"?"Контрольный порог достигнут.":"Повторение завершено успешно."):"Материал требует повторения. Вернись к вопросам, в которых были ошибки."}</p></div><button class="btn full" data-action="restart-cumulative">Повторить контрольную</button><button class="btn secondary full" data-action="exit-cumulative">Вернуться к прогрессу</button>`:`<div class="row between"><span class="pill">Вопрос ${state.quizIndex+1} из ${state.quizRun.length}</span><span class="pill">Верно: ${state.quizScore}</span></div><h3>${q.q}</h3><p class="small muted">Тема: ${(allLessons().find(l=>l.id===q.lessonId)||{}).title||q.lessonId}</p><div class="quiz-options">${[...q.a,"Не знаю"].map((v,i)=>`<button class="quiz-option ${state.quizChoice===i?"selected":""}" data-quiz-answer="${i}" ${state.quizChecked?"disabled":""}>${i===q.a.length?"?":String.fromCharCode(65+i)+". "}${v}</button>`).join("")}</div>${state.quizChecked?`<div class="callout ${state.quizChoice===q.correct?"":"warning"}"><strong>${state.quizChoice===q.a.length?"Пробел знаний — «Не знаю»":state.quizChoice===q.correct?"Верно!":"Ответ неверный"}</strong><p>${q.why}</p></div><button class="btn full" data-action="next-question">${state.quizIndex===state.quizRun.length-1?"Показать результат":"Следующий вопрос →"}</button>`:`<button class="btn full" data-action="check-quiz" ${state.quizChoice===null?"disabled":""}>Проверить ответ</button>`}`}</div></div>`;
 }
-function questionHistorySnapshot(lessonId){
- const history=state.questionHistory.filter(item=>item.lessonId===lessonId);
- const grouped={};
- for(const item of history){const key=item.questionId;if(!grouped[key])grouped[key]=[];grouped[key].push(item);}
- const result={};
- for(const [id,items] of Object.entries(grouped)){
-  items.sort((a,b)=>String(a.at||"").localeCompare(String(b.at||"")));
-  let streak=0;for(let i=items.length-1;i>=0&&items[i].outcome==="correct";i--)streak++;
-  result[id]={latest:items[items.length-1],wrong:items.filter(x=>x.outcome==="wrong").length,unknown:items.filter(x=>x.outcome==="unknown").length,streak};
- }
- return result;
-}
-function countReviewQuestions(lessonId,pool){
- const snapshot=questionHistorySnapshot(lessonId);
- return pool.filter(question=>{const record=snapshot[question.id];return record&&record.latest&&(record.latest.outcome==="wrong"||record.latest.outcome==="unknown");}).length;
-}
-function selectAssessmentQuestions(lessonId,mode="standard"){
- const pool=questionBank[lessonId]||[],snapshot=questionHistorySnapshot(lessonId);
- const ranked=pool.map(question=>{
-  const record=snapshot[question.id],latest=record&&record.latest,difficulty=Number(question.difficulty)||1;
-  let priority=0;
-  if(!record)priority=60+difficulty*2;
-  else if(latest.outcome==="wrong")priority=120+record.wrong*8+difficulty*3;
-  else if(latest.outcome==="unknown")priority=105+record.unknown*7+difficulty*3;
-  else{const days=Math.max(0,(Date.now()-new Date(latest.at||Date.now()).getTime())/86400000);priority=25+difficulty*5+Math.min(days,30)*1.5-record.streak*12;}
-  return {question,priority,tieBreaker:Math.random(),needsReview:!!(latest&&(latest.outcome==="wrong"||latest.outcome==="unknown"))};
- });
- const candidates=mode==="review"?ranked.filter(item=>item.needsReview):ranked;
- candidates.sort((a,b)=>(b.priority-a.priority)||(a.tieBreaker-b.tieBreaker));
- return candidates.slice(0,Math.min(5,candidates.length)).map(item=>shuffleQuestionOptions(item.question));
-}
 function renderLesson(){
   const l=allLessons().find(x=>x.id===state.lesson);if(!l)return;
   const deepTheory=window.CA_DEEP_THEORY&&window.CA_DEEP_THEORY[l.id];
