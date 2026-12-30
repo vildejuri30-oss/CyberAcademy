@@ -356,6 +356,7 @@ const lessonRenderContext = {
   miniTerminalCategory: () => "Сети",
   renderDiagnosticScenario: () => "",
   renderStructuredPractice: null,
+  networkPractice: { dhcp: [["Network audit case", "Network practice prompt", "NETWORK_PRACTICE_ANSWER", "NETWORK_PRACTICE_HINT"]] },
   miniTerminalChallenge: () => null,
   state: { lesson: "dhcp", quizRun: [], quizIndex: 0, completed: [], revealedExercises: [], terminalLessonId: null, terminalSelectedLabel: "", terminalPlatform: "all", terminalCategory: "all", terminalQuery: "", terminalChallengeChoice: null, terminalChallengeChecked: false, terminalCommand: "", terminalOutput: "", terminalHistory: [] },
   escapeHtml: value => String(value),
@@ -366,12 +367,12 @@ lessonRenderContext.renderStructuredPractice = vm.runInNewContext("(" + renderSt
 const renderLessonRuntime = vm.runInNewContext("(" + renderLessonSource + ")", lessonRenderContext, { timeout: 1000 });
 renderLessonRuntime();
 const renderedLessonHtml = lessonRenderContext.view.innerHTML;
-const practiceAnswerInitiallyHidden = !renderedLessonHtml.includes("EXPECTED_PRACTICE_ANSWER") && !renderedLessonHtml.includes("EXPECTED_PRACTICE_HINT");
-const practiceRevealControlPresent = renderedLessonHtml.includes('data-exercise="practice-dhcp-0"') && renderedLessonHtml.includes('aria-expanded="false"') && renderedLessonHtml.includes('aria-controls="practice-answer-dhcp-0"');
-lessonRenderContext.state.revealedExercises.push("practice-dhcp-0");
+const practiceAnswerInitiallyHidden = !renderedLessonHtml.includes("EXPECTED_PRACTICE_ANSWER") && !renderedLessonHtml.includes("EXPECTED_PRACTICE_HINT") && !renderedLessonHtml.includes("NETWORK_PRACTICE_ANSWER") && !renderedLessonHtml.includes("NETWORK_PRACTICE_HINT");
+const practiceRevealControlPresent = renderedLessonHtml.includes('data-exercise="practice-dhcp-0"') && renderedLessonHtml.includes('data-exercise="practice-dhcp-1"') && renderedLessonHtml.includes('aria-expanded="false"') && renderedLessonHtml.includes('aria-controls="practice-answer-dhcp-0"') && renderedLessonHtml.includes('aria-controls="practice-answer-dhcp-1"');
+lessonRenderContext.state.revealedExercises.push("practice-dhcp-0", "practice-dhcp-1");
 renderLessonRuntime();
 const revealedPracticeHtml = lessonRenderContext.view.innerHTML;
-const practiceAnswerRevealed = revealedPracticeHtml.includes("EXPECTED_PRACTICE_ANSWER") && revealedPracticeHtml.includes("EXPECTED_PRACTICE_HINT") && revealedPracticeHtml.includes('aria-expanded="true"');
+const practiceAnswerRevealed = revealedPracticeHtml.includes("EXPECTED_PRACTICE_ANSWER") && revealedPracticeHtml.includes("EXPECTED_PRACTICE_HINT") && revealedPracticeHtml.includes("NETWORK_PRACTICE_ANSWER") && revealedPracticeHtml.includes("NETWORK_PRACTICE_HINT") && revealedPracticeHtml.includes('aria-expanded="true"');
 
 const lessonIntegrationChecks = [
   ["lesson renders actual curated visual map", renderedLessonHtml.includes("learning-map-curated")],
@@ -381,7 +382,7 @@ const lessonIntegrationChecks = [
   ["Mini Terminal declares simulation-only safety boundary", renderedLessonHtml.includes("Команды не исполняются на устройстве")],
   ["lesson renders assessment entry point", renderedLessonHtml.includes("data-action=\"start-quiz\"")],
   ["lesson renders completion control", renderedLessonHtml.includes("data-action=\"complete\"")],
-  ["lesson renders structured practice case card", renderedLessonHtml.includes("lesson-practice-cases") && renderedLessonHtml.includes("Audit practice case")],
+  ["lesson renders structured practice case card", renderedLessonHtml.includes("lesson-practice-cases") && renderedLessonHtml.includes("Audit practice case") && renderedLessonHtml.includes("Network audit case")],
   ["practice answer and hint stay hidden before reveal", practiceAnswerInitiallyHidden && practiceRevealControlPresent],
   ["practice answer and hint appear after reveal", practiceAnswerRevealed],
   ["practice reveal control supports hide/show toggle", /if\(b\.dataset\.exercise\)\{if\(state\.revealedExercises\.includes/.test(app)]
