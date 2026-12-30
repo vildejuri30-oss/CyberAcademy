@@ -500,9 +500,6 @@ const decisionBranchContractFailures = decisionBranchContracts.filter(([id, ques
   const expected = '"' + id + '":{question:"' + question + '",yes:"' + yes + '",no:"' + no + '"';
   return !decisionDiagramSource.includes(expected);
 }).map(([id]) => id);
-  const pattern = new RegExp('"' + escapeRegExp(id) + '":\\{question:"' + escapeRegExp(question) + '",yes:"' + escapeRegExp(yes) + '",no:"' + escapeRegExp(no) + '"');
-  return !pattern.test(decisionDiagramSource);
-}).map(([id]) => id);
 
 const duplicateSourceIds = ids => [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 const hexLuminance = hex => {
