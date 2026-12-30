@@ -711,7 +711,7 @@ const visualMapQualityChecks = [
   ["every curated map has a subject-specific diagram", visualDiagramData.length === 100 && visualMapsWithoutDiagram.length === 0]
 ];
 const failedVisualMapQualityChecks = visualMapQualityChecks.filter(([, passed]) => !passed).map(([name]) => name);
-if (failedVisualMapQualityChecks.length) fail("Visual map quality checks failed: " + failedVisualMapQualityChecks.join(", "));
+if (failedVisualMapQualityChecks.length) fail("Visual map quality checks failed: " + failedVisualMapQualityChecks.join(", ") + (failedVisualMapQualityChecks.includes("cloud network map covers segmentation and telemetry") ? "; cloud map actual=" + cloudMapText("cloud-network-logging") : ""));
 
 const reusedVisualLabels = [...visualLabelCounts.entries()].filter(([, count]) => count >= 3).sort((a, b) => b[1] - a[1]).map(([label, count]) => ({ label, count }));
 const repeatedVisualDetails = [...visualDetailCounts.entries()].filter(([, count]) => count > 1).length;
