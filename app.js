@@ -1625,7 +1625,7 @@ function renderMiniTerminal(l){
 }
 
 function renderStructuredPractice(l){
- const cases=Array.isArray(l.practice)?l.practice:[];
+ const cases=[...(networkPractice?.[l.id]||[]),...(Array.isArray(l.practice)?l.practice:[])];
  if(!cases.length)return "";
  return '<section class="lesson-practice-cases" aria-labelledby="lesson-practice-title"><div class="lesson-practice-head"><h2 id="lesson-practice-title">Практические ситуации</h2><p>Сначала сформулируй решение самостоятельно. Разбор и подсказка открываются отдельно.</p></div><div class="lesson-practice-grid">'+cases.map((item,index)=>{const key="practice-"+l.id+"-"+index;const answerId="practice-answer-"+l.id+"-"+index;const open=state.revealedExercises.includes(key);return '<article class="lesson-practice-card"><h3>'+escapeHtml(item[0]||("Ситуация "+(index+1)))+'</h3><p class="lesson-practice-prompt">'+escapeHtml(item[1]||"")+'</p><button type="button" class="btn secondary" data-exercise="'+key+'" aria-expanded="'+(open?"true":"false")+'" aria-controls="'+answerId+'">'+(open?"Скрыть разбор":"Показать разбор")+'</button><div class="lesson-practice-answer" id="'+answerId+'"'+(open?'':' hidden aria-hidden="true"')+'>'+(open?'<p><strong>Ожидаемый разбор:</strong> '+escapeHtml(item[2]||"")+'</p><p><strong>Подсказка:</strong> '+escapeHtml(item[3]||"")+'</p>':'')+'</div></article>';}).join("")+'</div></section>';
 }
