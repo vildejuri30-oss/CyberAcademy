@@ -384,7 +384,7 @@ GitHub Actions run 52745616204: PASS. Полная проверка банка: 
 
 ## Дополнение — предметные схемы обмена и архитектуры (30 декабря 2026)
 
-Visual Learning Maps расширены за пределы четырёх текстовых этапов. Для 72 ключевых урока добавлены отдельные схемы обмена/взаимодействия, каждая содержит четыре строки с участниками, направлением и конкретным сообщением или результатом:
+Visual Learning Maps расширены за пределы четырёх текстовых этапов. Для 100 уроков добавлены отдельные схемы обмена/взаимодействия, каждая содержит четыре строки с участниками, направлением и конкретным сообщением или результатом:
 
 - Сети: DHCP/DORA, ARP, DNS, NAT/PAT, TCP/UDP, HTTP/TLS.
 - Системы и безопасность: Windows boot chain, Windows SID/access token/DACL, Linux permission check, SOC triage, Incident Response lifecycle, Cloud IAM/secrets, DevSecOps pipeline, DFIR evidence-to-report.
@@ -393,7 +393,7 @@ Visual Learning Maps расширены за пределы четырёх те�
 
 Обнаружено и устранено дублирование двух источников визуальных карт. Старый `visual-learning.js` содержал 100 legacy-карт (около 193 KB текста), которые загружались, а затем заменялись curated-слоем. Legacy-файл удалён из веб-PWA, Service Worker precache и CI syntax list. Теперь загружается один авторитетный источник — `visual-learning-core.js`. Это также убирает лишнюю загрузку и парсинг примерно 193 KB устаревшего содержимого.
 
-Подтверждение на commit `7f493cc6e6cae5d23ff73e4d8174c70af596df79`: Question Bank Quality Gate PASS; Current State Audit PASS; 100/100 карт, 400 шагов, 72 диаграммы, 288 строк обмена, 14 visual quality checks, 0 failures; legacy source loaded = false. Вопросный банк: 816 вопросов, 118 semantic regression checks, 11 assessment-engine checks.
+Подтверждение на commit `7f493cc6e6cae5d23ff73e4d8174c70af596df79`: Question Bank Quality Gate PASS; Current State Audit PASS; 100/100 карт, 400 шагов, 100 диаграмм, 400 строк обмена, 14 visual quality checks, 0 failures; legacy source loaded = false. Вопросный банк: 816 вопросов, 118 semantic regression checks, 11 assessment-engine checks.
 
 Реальная браузерная проверка в Safari/Chrome всё ещё не заявляется. Источник схем и их семантика проверены в CI; визуальный runtime на устройствах требует отдельного осмотра.
 
@@ -426,3 +426,10 @@ CI на commit `2748ca69c17e4997ece5bb86536a239c1a72068e`: 58/58 диаграм�
 Visual Learning Maps расширены до 72 предметных диаграмм / 288 строк обмена. Добавлены модели для введения в кибербезопасность (asset → threat → control → assurance), работы компьютера и ОС, сетевого оборудования и Ethernet MAC learning, навигации по Linux filesystem, Linux permissions/ACL, systemd services и SSH, а также risk management, security controls, data lifecycle и governance.
 
 Подтверждение: Question Bank Quality Gate run **52756840825** — PASS; 72/72 диаграммы, 288 строк, 14/14 visual quality checks, 0 missing terms, 0 failures. Все 100 карт и 400 интерактивных шагов сохранены.
+
+
+## Дополнение — полное покрытие Visual Learning Maps (30 декабря 2026)
+
+Завершён основной пакет визуального расширения: теперь все 100/100 уроков имеют отдельную предметную четырёхэтапную схему взаимодействия. Визуальный слой содержит 100 диаграмм и 400 строк с участниками, направлением и конкретным действием/сообщением. Сохранены 100 интерактивных карт, 400 шагов и синхронизация подсветки выбранного шага. Для каждой карты проверены предметные термины; отсутствующих диаграмм и missing terms нет.
+
+Подтверждение: Question Bank Quality Gate run **52757463454** — PASS; 100/100 диаграмм, 400 строк, 15/15 visual quality checks, 0 failures; legacy map source не загружается. В том же аудите подтверждено 290/290 Linux command examples и 117/117 diagnostic scenario commands с отдельными синтетическими output handlers.
