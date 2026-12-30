@@ -686,3 +686,14 @@ Question Bank Quality Gate run **52786639549** — PASS. GitHub Pages build/depl
 **CI:** Question Bank Quality Gate **52827637040** — PASS. JavaScript syntax, learning coverage, lab simulation validation, current-state audit и merged question bank завершились успешно.
 
 Ограничение: проверка порядка шагов не доказывает полноту или корректность каждой детали внутри шага. Полная независимая техническая редактура всех 100 карт и ручное тестирование в iPhone Safari/desktop/VoiceOver/NVDA остаются открытыми задачами.
+
+
+## Пакет 28 — последовательности сетевых протоколов и системных механизмов (30 декабря 2026)
+
+Добавлены 10 ordered sequence contracts для карт DHCP, NAT/PAT, HTTP/TLS, DNSSEC, Windows identity/ACL, DMA/IOMMU, UEFI/Secure Boot, virtualization, Ethernet forwarding и HTTP request/response. В совокупности пакеты 26–28 содержат **30 последовательностных регрессионных контрактов** для критических процессов в сетях, Windows/Linux, Web, Cloud, SOC, IR и DFIR.
+
+Проверки требуют, чтобы этапы присутствовали в точном заданном порядке в фактической разметке карты. Для DHCP контролируется Discover → Offer → Request → ACK; для NAT — route lookup → conntrack → source translation → reverse translation; для HTTP/TLS — TCP transport → TLS ClientHello → certificate validation → HTTP over TLS. Остальные контракты аналогично фиксируют порядок системных механизмов и защитных решений.
+
+Изменён только scripts/audit-current-state.mjs. Commit: **f456ef5b8ca814e3367c157244f25dfefa7e42f3**. **Question Bank Quality Gate 52827769999 — PASS**, включая JavaScript syntax и полный validation workflow.
+
+Ограничение: эти проверки контролируют порядок ключевых этапов, но не подтверждают полноту протокольных нюансов, корректность каждого объяснения или визуальную читаемость в реальном интерфейсе. Независимая техническая редактура всех 100 карт и ручное тестирование iPhone Safari/desktop/VoiceOver/NVDA остаются открытыми задачами.
