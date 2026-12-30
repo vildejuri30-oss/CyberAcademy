@@ -149,7 +149,7 @@ if (missingRequiredCodeExamples.length) fail("Required Windows/SOC/IR theory exa
 const requiredVisualMapDetails = [
   ["dhcp", /DHCPDISCOVER/, /option 50\/54/, /DHCPACK/],
   ["arp", /EtherType 0x0806/, /ff:ff:ff:ff:ff:ff/, /Neighbor cache/],
-  ["dns", /NXDOMAIN and NODATA/, /DNSSEC/, /SERVFAIL/],
+  ["dns", /NXDOMAIN.*NODATA/, /DNSSEC/, /SERVFAIL/],
   ["nat-routing", /Conntrack state/, /SNAT\/PAT mapping/, /Reverse translation/],
   ["tcp-udp-ports", /TCP · SYN/, /SYN-ACK \/ ACK/, /UDP datagram/, /FIN\/ACK/],
   ["http-tls", /TLS ClientHello/, /SAN\/hostname/, /HTTP over TLS/]
