@@ -317,3 +317,5 @@ CI #52737766746: PASS; 40/40 semantic regression checks, 0 failures, 800 воп�
 - Audit перестал создавать фиктивные placeholder blocks и теперь запускает visual-learning-core.js на фактическом объекте теории после загрузки deep-theory.js и architecture-theory.js.
 - Проверка в изолированном JavaScript runtime: 100 theory blocks, 100 curated map IDs, 100 rendered maps, 400 управляемых шагов, 0 missing maps.
 - Это source-level runtime simulation, а не ручная проверка браузера/iPhone. UI interaction и визуальную вёрстку на реальном устройстве ещё нужно проверить отдельно.
+
+- Последний подтверждённый quality gate: PASS — 816 вопросов, 118 semantic checks, 11 assessment-engine checks, 0 failures, 0 near-duplicate prompts. GitHub Pages build/deploy также PASS на commit d9c3d2ae; source-level audit подтвердил 100 rendered maps и 400 шагов. Реальный iPhone runtime по-прежнему не заявляется.
