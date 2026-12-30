@@ -164,7 +164,7 @@ const dfirRegression = [
   ["dfir-filesystems-q7", /UTC timestamp/i, /исходное представление.*offset/i],
   ["dfir-filesystems-q8", /STANDARD_INFORMATION/i, /действию пользователя/i],
   ["dfir-disk-images-q1", /SHA-256/i, /не обязательно/i],
-  ["dfir-disk-images-q2", /нечитаемых секторов/i, /диапазоны.*количество ошибок/i],
+  ["dfir-disk-images-q2", /нечитаемых секторах/i, /диапазоны.*количество ошибок/i],
   ["dfir-disk-images-q3", /рабочей копии/i, /мастер-образ неизменным/i],
   ["dfir-disk-images-q4", /sparse regions/i, /логический размер/i],
   ["dfir-disk-images-q5", /цепочке хранения/i, /непрерывность custody/i],
