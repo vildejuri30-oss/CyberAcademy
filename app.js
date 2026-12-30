@@ -427,7 +427,7 @@ function allQuestionBankAudit(){
  }
  const totalQuestions=Object.values(questionBank).reduce((sum,questions)=>sum+questions.length,0);
  const positions=Object.values(correctIndexCounts),answerPositionBalanced=Math.max(...positions)-Math.min(...positions)<=1;
- const qualityGatePassed=!(missing.length||orphanBanks.length||malformed.length||duplicateQuestionIds.length||duplicatePrompts.length||duplicateOptions.length||invalidTypes.length||invalidCompetencyMappings.length||invalidTags.length||thinBanks.length||missingCompetencies.length||missingTheory.length)||answerPositionBalanced;
+ const qualityGatePassed=!(missing.length||orphanBanks.length||malformed.length||duplicateQuestionIds.length||duplicatePrompts.length||duplicateOptions.length||invalidTypes.length||invalidCompetencyMappings.length||invalidTags.length||thinBanks.length||missingCompetencies.length||missingTheory.length)&&answerPositionBalanced;
  const report={qualityGatePassed,lessonCount:lessonIds.length,bankCount:bankIds.length,covered:lessonIds.length-missing.length,totalQuestions,typeCounts,difficultyCounts,correctIndexCounts,answerPositionBalanced,perLessonType,answerOptionsRandomizedPerAttempt:true,missing,orphanBanks,malformed,duplicateQuestionIds,duplicatePrompts,duplicateOptions,invalidTypes,invalidCompetencyMappings,invalidTags,thinBanks,missingCompetencies,missingTheory};
  if(!qualityGatePassed)console.error("Cyber Academy question bank quality gate FAILED:",report);
  else console.info("Cyber Academy question bank quality gate PASSED:",report);
