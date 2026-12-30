@@ -4,7 +4,16 @@ on:
   push:
     branches: [main]
     paths:
+      - "*.js"
       - "app.js"
+      - "deep-theory.js"
+      - "architecture-theory.js"
+      - "visual-learning.js"
+      - "visual-learning-core.js"
+      - "lab-platforms.js"
+      - "lab-catalog.js"
+      - "index.html"
+      - "sw.js"
       - "question-expansion.js"
       - "scripts/validate-question-bank.mjs"
       - ".github/workflows/question-bank-quality.yml"
@@ -30,7 +39,9 @@ jobs:
           node-version: 20
       - name: Check JavaScript syntax
         run: |
-          node --check app.js
-          node --check question-expansion.js
+          for file in app.js deep-theory.js architecture-theory.js visual-learning.js visual-learning-core.js question-expansion.js lab-platforms.js lab-catalog.js sw.js; do
+            node --check "$file"
+          done
+          node --check scripts/validate-question-bank.mjs
       - name: Validate the complete merged question bank
         run: node scripts/validate-question-bank.mjs
