@@ -521,3 +521,8 @@ Quality Gate на commit `69a838db073a1f9d8b1089f042533a7414f7763b`: PASS. 100/1
 Итог: **100/100 уроков имеют structured practice; 170/170 кейсов рендерятся; 0 уроков без кейсов; 0 malformed cases**. Ответы и подсказки скрыты до раскрытия. Проверены сценарии про PID reuse, ACL mask, sudo wildcard, SSH host-key changes, route selection, ICMP limitations, DNSSEC vs DoT/DoH, VLAN enforcement, packet capture/display filters, SQLi/XSS, BOLA, SSRF, flow logs и SBOM provenance.
 
 Question Bank Quality Gate run **52768059276** — success. Визуальный аудит — 25/25 PASS, 100 уникальных карт, 100 уникальных flow diagrams, 17 уникальных decision maps. Публикация Pages проверяется отдельно по run **52768057146**.
+
+
+## Контроль качества structured practice (30 декабря 2026)
+
+Добавлена source-level проверка уникальности и специфичности всех практических вопросов. Результат: **170 уникальных prompts / 170 кейсов**, 0 точных дублей, 0 generic template cases, 0 malformed cases. Все 170 карточек отрисованы; ответы и подсказки скрыты до раскрытия. Quality Gate run **52768379771** — PASS. GitHub Pages build/deploy run **52768376364** — PASS.
