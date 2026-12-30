@@ -386,9 +386,9 @@ const questionBank=Object.fromEntries([...new Set([...Object.keys(quizzes),...Ob
  ];
  return [id,questions];
 }));
+let questionBankIndex=0;for(const lesson of validCourses.flatMap(course=>course.lessons)){for(const question of questionBank[lesson.id]||[]){if(!Array.isArray(question.a)||question.a.length!==4||!Number.isInteger(question.correct)||question.correct<0||question.correct>3){questionBankIndex++;continue;}const options=[...question.a];const target=questionBankIndex%4;const current=question.correct;if(current!==target){const correctOption=options.splice(current,1)[0];options.splice(target,0,correctOption);}question.a=options;question.correct=target;questionBankIndex++;}}
 const questionBankAudit=allQuestionBankAudit();
 if(!questionBankAudit.qualityGatePassed)console.error("Question bank is loaded with quality-gate findings; do not release new question content until all blocking findings are resolved.");
-let questionBankIndex=0;for(const lesson of validCourses.flatMap(course=>course.lessons)){for(const question of questionBank[lesson.id]||[]){if(!Array.isArray(question.a)||question.a.length!==4||!Number.isInteger(question.correct)||question.correct<0||question.correct>3){questionBankIndex++;continue;}const options=[...question.a];const target=questionBankIndex%4;const current=question.correct;if(current!==target){const correctOption=options.splice(current,1)[0];options.splice(target,0,correctOption);}question.a=options;question.correct=target;questionBankIndex++;}}
 
 function allQuestionBankAudit(){
  const lessons=validCourses.flatMap(course=>course.lessons.map(lesson=>({...lesson,course})));
@@ -426,8 +426,9 @@ function allQuestionBankAudit(){
   }
  }
  const totalQuestions=Object.values(questionBank).reduce((sum,questions)=>sum+questions.length,0);
- const qualityGatePassed=!(missing.length||orphanBanks.length||malformed.length||duplicateQuestionIds.length||duplicatePrompts.length||duplicateOptions.length||invalidTypes.length||invalidCompetencyMappings.length||invalidTags.length||thinBanks.length||missingCompetencies.length||missingTheory.length);
- const report={qualityGatePassed,lessonCount:lessonIds.length,bankCount:bankIds.length,covered:lessonIds.length-missing.length,totalQuestions,typeCounts,difficultyCounts,correctIndexCounts,perLessonType,answerOptionsRandomizedPerAttempt:true,missing,orphanBanks,malformed,duplicateQuestionIds,duplicatePrompts,duplicateOptions,invalidTypes,invalidCompetencyMappings,invalidTags,thinBanks,missingCompetencies,missingTheory};
+ const positions=Object.values(correctIndexCounts),answerPositionBalanced=Math.max(...positions)-Math.min(...positions)<=1;
+ const qualityGatePassed=!(missing.length||orphanBanks.length||malformed.length||duplicateQuestionIds.length||duplicatePrompts.length||duplicateOptions.length||invalidTypes.length||invalidCompetencyMappings.length||invalidTags.length||thinBanks.length||missingCompetencies.length||missingTheory.length)||answerPositionBalanced;
+ const report={qualityGatePassed,lessonCount:lessonIds.length,bankCount:bankIds.length,covered:lessonIds.length-missing.length,totalQuestions,typeCounts,difficultyCounts,correctIndexCounts,answerPositionBalanced,perLessonType,answerOptionsRandomizedPerAttempt:true,missing,orphanBanks,malformed,duplicateQuestionIds,duplicatePrompts,duplicateOptions,invalidTypes,invalidCompetencyMappings,invalidTags,thinBanks,missingCompetencies,missingTheory};
  if(!qualityGatePassed)console.error("Cyber Academy question bank quality gate FAILED:",report);
  else console.info("Cyber Academy question bank quality gate PASSED:",report);
  return report;
