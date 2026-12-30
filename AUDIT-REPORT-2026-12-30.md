@@ -496,3 +496,10 @@ Quality Gate на commit `69a838db073a1f9d8b1089f042533a7414f7763b`: PASS. 100/1
 Добавлены ещё 10 сценариев: четыре для SOC (alert triage, telemetry gap, SIEM correlation, detection tuning), четыре для Incident Response (initial assessment, containment decision, chain of custody, reporting) и два для Web/API (redirect loop/session cookies, session fixation). Кейсы проверяют анализ контекста, ограничения доказательств, выбор безопасного действия и обоснование решения.
 
 Текущий результат: 66/66 structured practice cases отображаются, 43 урока имеют кейсы, 57 пока без отдельного structured case; ответы скрыты до раскрытия, 0 malformed cases. Question Bank Quality Gate run **52761501243** — PASS; lesson runtime integration 13/13 checks.
+
+
+## Дополнение — Vulnerability Management, DFIR и Cloud practice cases (30 декабря 2026)
+
+Добавлены 10 кейсов: CVE prioritization, scope violation, vendor backport validation, pentest reporting, NTFS timeline interpretation, E01 completeness, PID reuse/process-socket correlation, forensic fact-vs-inference, cloud shared responsibility и IAM secret exposure.
+
+Текущий результат: 76/76 structured practice cases рендерятся в UI; 53 урока содержат кейсы, 47 пока без отдельного structured case; ответы и подсказки скрыты до раскрытия; 0 malformed cases. Question Bank Quality Gate run **52761829385** — PASS, GitHub Pages build/deploy run **52761827798** — success.
