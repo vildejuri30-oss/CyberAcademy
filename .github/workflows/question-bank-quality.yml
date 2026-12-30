@@ -18,6 +18,7 @@ on:
       - "scripts/validate-question-bank.mjs"
       - "scripts/validate-learning-coverage.mjs"
       - "scripts/validate-lab-simulation.mjs"
+      - "scripts/audit-current-state.mjs"
       - ".github/workflows/question-bank-quality.yml"
   pull_request:
     paths:
@@ -48,7 +49,9 @@ jobs:
           node --check scripts/validate-question-bank.mjs
           node --check scripts/validate-learning-coverage.mjs
           node --check scripts/validate-lab-simulation.mjs
+          node --check scripts/audit-current-state.mjs
           node scripts/validate-learning-coverage.mjs
           node scripts/validate-lab-simulation.mjs
+          node scripts/audit-current-state.mjs
       - name: Validate the complete merged question bank
         run: node scripts/validate-question-bank.mjs
