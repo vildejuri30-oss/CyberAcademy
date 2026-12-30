@@ -569,7 +569,7 @@ const additionalVisualSequenceContracts = [
   ["linux-permissions", ["Identity", "Mode bits", "Access decision", "Least privilege"]],
   ["web-api-security", ["Authenticate principal", "Authorize function", "Authorize object", "Limit and audit"]],
   ["tcp-udp-ports", ["Transport choice", "TCP connection path", "UDP datagram path", "Socket delivery and teardown"]],
-  ["wifi", ["Association", "Authentication", "Protected link", "Network access"]]
+  ["wifi", ["Discovery", "802.11 authentication", "Association and 802.1X/EAP", "Key establishment and access"]]
 ];
 const failedAdditionalVisualSequenceContracts = additionalVisualSequenceContracts.filter(function(contract) {
   const html = visualMapHtml(contract[0]);
@@ -619,6 +619,15 @@ const protocolAccuracyContracts = [
 ];
 const failedProtocolAccuracyContracts = protocolAccuracyContracts.filter(contract => !contract[1]).map(contract => contract[0]);
 if (failedProtocolAccuracyContracts.length) fail("Protocol accuracy contracts failed: " + failedProtocolAccuracyContracts.join(", "));
+
+const wifiAccuracyContracts = [
+  ["Wi-Fi map separates discovery, 802.11 authentication, association/EAP and key establishment", ["Discovery", "802.11 authentication", "Association and 802.1X/EAP", "Key establishment and access"].every(term => visualMapHtml("wifi").includes(term))],
+  ["Wi-Fi theory states 802.11 authentication precedes association", /802\.11 Authentication[\s\S]{0,300}предшествует Association/.test(theoryBlocks.find(item => item.id === "wifi")?.body || "")],
+  ["Wi-Fi theory distinguishes WPA3 SAE before association from Enterprise EAP after association", ["SAE — обмен аутентификации до Association", "802.1X и EAP после Association"].every(term => theoryBlocks.find(item => item.id === "wifi")?.body.includes(term))],
+  ["Wi-Fi theory includes the post-authentication four-way key handshake", /4-way handshake/.test(theoryBlocks.find(item => item.id === "wifi")?.body || "")]
+];
+const failedWifiAccuracyContracts = wifiAccuracyContracts.filter(contract => !contract[1]).map(contract => contract[0]);
+if (failedWifiAccuracyContracts.length) fail("Wi-Fi accuracy contracts failed: " + failedWifiAccuracyContracts.join(", "));
 
 const visualMapQualityChecks = [
   ["all 400 visual steps have meaningful descriptions", visualStepDetails.length === 400 && visualStepDetails.every(step => step.detail.trim().length >= 20)],
