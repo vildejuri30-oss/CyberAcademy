@@ -719,6 +719,33 @@ if (failedKubernetesControlPlaneMapContracts.length) fail("Kubernetes control-pl
 
 
 
+const kubernetesRuntimeSecurityContracts = [
+  ["CRI, containerd and OCI runtime responsibilities are distinguished", ["Container Runtime Interface (CRI)", "containerd", "OCI runtime", "RuntimeClass"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Container runtime socket access is treated as privileged node access", ["containerd or CRI socket", "hostPath", "node workloads"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Container escape causes include kernel, runtime and configuration boundaries", ["Container escape", "host kernel", "container runtime/OCI runtime", "runtime socket"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Linux capability sets and CAP_SYS_ADMIN risk are covered", ["effective, permitted, inheritable, bounding и ambient sets", "CAP_SYS_ADMIN", "drop: ALL"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["seccomp RuntimeDefault and Localhost profiles are distinguished", ["seccompProfile", "RuntimeDefault", "Localhost profile", "seccomp user notification"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["AppArmor and SELinux policy models are not conflated", ["AppArmor", "SELinux", "type enforcement", "unconfined"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Kernel exposure through host namespaces, mounts and devices is addressed", ["hostPID", "hostNetwork", "hostIPC", "device passthrough", "mount propagation"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Kernel and runtime patching are treated as preventive controls", ["Kernel patching", "container runtime", "kubelet", "node image lifecycle"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["eBPF and Falco detection limitations and sensor coverage are covered", ["eBPF-based sensors", "Falco", "dropped events", "sensor downtime"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Runtime events are correlated with workload and node identity", ["Pod UID", "container ID", "image digest", "Kubernetes audit events"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Cordon and drain are distinguished during node incident response", ["cordon запрещает новое scheduling", "drain может прервать workload", "volatile evidence"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Compromised nodes are recovered from a trusted image rather than manual cleanup", ["reimage", "immutable node image", "trusted immutable image", "post-recovery validation"].every(term => cloudDevsecopsTheory.includes(term))]
+];
+const failedKubernetesRuntimeSecurityContracts = kubernetesRuntimeSecurityContracts.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedKubernetesRuntimeSecurityContracts.length) fail("Kubernetes runtime security contracts failed: " + failedKubernetesRuntimeSecurityContracts.join("; "));
+const kubernetesRuntimeMapContracts = [
+  ["Runtime stack and node boundary", "Runtime stack and node boundary"],
+  ["Least privilege and syscall restrictions", "Least privilege and syscall restrictions"],
+  ["Kernel and mandatory access controls", "Kernel and mandatory access controls"],
+  ["Runtime telemetry and node recovery", "Runtime telemetry and node recovery"]
+];
+const failedKubernetesRuntimeMapContracts = kubernetesRuntimeMapContracts.filter(([, label]) => !cloudDevsecopsMapHtml.includes(label)).map(([name]) => name);
+if (failedKubernetesRuntimeMapContracts.length) fail("Kubernetes runtime map contracts failed: " + failedKubernetesRuntimeMapContracts.join("; "));
+
+
+
 
 const visualSequenceContracts = [
   ["osi", ["Данные приложения", "Транспорт", "Сетевой уровень", "Канальный уровень"]],
