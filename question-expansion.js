@@ -1,3 +1,4 @@
+/* CI rerun after syntax correction: Web/API, vulnerability and DFIR question banks. */
 window.CA_QUESTION_EXPANSION = {
   "intro": [
     {
