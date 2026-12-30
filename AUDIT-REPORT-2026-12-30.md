@@ -655,3 +655,23 @@ Question Bank Quality Gate run **52786639549** — PASS. GitHub Pages build/depl
 **CI:** Question Bank Quality Gate run **52826692023** — PASS, включая JavaScript syntax, learning coverage, lab simulation validation, current-state audit и merged question bank. Commit: `8cd236cb6d7bd586071f43ac944f2c6da3037b5c`.
 
 Реальное браузерное тестирование iPhone Safari/desktop, а также VoiceOver/NVDA этим пакетом не выполнялось и остаётся отдельной задачей.
+
+
+## Пакет 25 — предметные контракты интерактивных этапов (30 декабря 2026)
+
+В scripts/audit-current-state.mjs добавлены 16 дополнительных контрактов для предметного соответствия интерактивных шагов. Проверяются точные подписи data-step-label и обязательные термины в описаниях для карт network-basics, lnet-route, lnet-dns, linux-filesystem, linux-permissions, win-active-directory, win-kerberos, web-api-security, cloud-shared-responsibility, cloud-iam-secrets, soc-workflow, soc-attack-detection, ir-lifecycle, ir-evidence, dfir-analysis-report и vuln-recon.
+
+Первый запуск выявил два несоответствия между ожидаемыми строками и реальным содержимым визуальных карт: в lnet-route описания были русскоязычными; в soc-attack-detection символ & был HTML-экранирован. Assertions скорректированы по фактическому исходному содержимому. Исправленный Quality Gate **52827339777** — PASS. Pages build/deploy **52827337234** — PASS. Commit с финальными assertions: **b5edd012504681e8ad3396426a8c50583fe8d355**.
+
+Проверки являются регрессионными контрактами для выбранных приоритетных тем, а не доказательством экспертной корректности каждого шага всех 100 карт.
+
+
+## Пакет 26 — контроль последовательности критических визуальных этапов (30 декабря 2026)
+
+Добавлены 10 ordered sequence contracts для предметно значимых последовательностей в картах OSI, CIDR, route selection, Kerberos, web injection, web sessions, cloud workload IAM, SOC attack detection, incident response и DFIR disk imaging. Проверяется, что обязательные этапы присутствуют в нужном порядке, а не просто встречаются где-либо в тексте карты.
+
+Сверка выполнена по текущим определениям визуальных карт и соответствующим разделам expanded theory. Изменён только scripts/audit-current-state.mjs; runtime, теория, вопросы и PWA assets не менялись. Commit: **e59a8d115c2fe184afbed6e735682b002f4b30ce**.
+
+**CI:** Question Bank Quality Gate **52827493410** — PASS. В логах подтверждены JavaScript syntax, Learning coverage validation, Lab simulation quality gate, Current State Audit и Question Bank Quality Gate. Визуальный аудит подтверждает 100/100 карт, 400 описаний шагов и отсутствие ошибок в проверяемых контрактах.
+
+Ограничение: проверены 10 критических последовательностей. Это не является полной независимой технической редактурой всех 100 визуальных моделей и не заменяет браузерную проверку iPhone Safari/desktop и screen readers.
