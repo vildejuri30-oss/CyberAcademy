@@ -736,3 +736,31 @@ Question Bank Quality Gate run **52786639549** — PASS. GitHub Pages build/depl
 Первый запуск после изменения карты выявил устаревшее требование аудита к прежним labels TCP transport/TLS ClientHello/HTTP over TLS. Это требование было заменено контрактом новой последовательности. После согласования аудит прошёл.
 
 Ограничение: проверены восемь выбранных критических свойств. Это не является полной экспертной проверкой всех утверждений во всех 100 картах, а также не подтверждает реальную отрисовку на мобильном устройстве.
+
+
+## Пакет 30 — техническая точность Wi-Fi authentication/association (30 декабря 2026)
+
+### Найденная неоднозначность и исправление
+
+В исходной Wi-Fi карте этап Association предшествовал Authentication. Кроме того, один общий label Authentication не различал управление 802.11 и корпоративную аутентификацию 802.1X/EAP. Это могло сформировать неверную универсальную последовательность.
+
+Карта теперь использует четыре этапа:
+1. **Discovery** — обнаружение SSID/BSSID и выбор AP.
+2. **802.11 authentication** — management authentication до Association; для WPA3-Personal SAE выполняется на этом этапе.
+3. **Association and 802.1X/EAP** — AP принимает association; в WPA2/WPA3-Enterprise EAP обычно проходит после Association через authenticator и RADIUS.
+4. **Key establishment and access** — стороны выполняют key handshake; controlled port открывается согласно результату аутентификации и политике.
+
+Expanded theory дополнена явным различением:
+- WPA2-Personal: Open System Authentication → Association → 4-way handshake;
+- WPA3-Personal: SAE до Association → 4-way handshake;
+- WPA2/WPA3-Enterprise: Association → 802.1X/EAP через RADIUS → key handshake и controlled port.
+
+### Регрессионные проверки
+
+Добавлены четыре Wi-Fi accuracy contracts: порядок четырёх этапов карты, предшествование 802.11 Authentication перед Association, различие SAE до Association и Enterprise EAP после Association, наличие последующего 4-way key handshake.
+
+Изменены **visual-learning-core.js**, **deep-theory.js** и **scripts/audit-current-state.mjs**. Commits: **be9a0593fca823470df7ff13e3c5286f3540012c**, **fef3d846b4bcd2a4acb6e41f8d038d120751b977**, **4073c421f5d2a28d9af6dd87b7e7baa99ee131de**.
+
+**CI:** Question Bank Quality Gate **52828724956 — PASS**. Подтверждены JavaScript syntax, Learning coverage validation, Lab simulation quality gate, Current State Audit и Question Bank Quality Gate.
+
+Ограничение: модель фиксирует базовую последовательность для распространённых режимов WLAN, но не расписывает все варианты обменов каждого 802.11 amendment и особенности vendor-specific roaming.
