@@ -1398,20 +1398,20 @@
   ],
   "http-tls": [
     [
-      "TCP transport",
-      "Для HTTPS сначала устанавливается TCP-соединение с адресом и портом 443; сбой TCP происходит до TLS."
+      "Transport setup",
+      "HTTP/1.1 и HTTP/2 обычно используют TCP; HTTP/3 использует QUIC поверх UDP. Для HTTP/3 TLS 1.3 интегрирован в QUIC."
     ],
     [
-      "TLS ClientHello",
-      "Клиент предлагает версии, cipher suites и SNI; сервер выбирает параметры и отправляет сертификатную цепочку."
+      "TLS handshake",
+      "Стороны согласуют параметры и ключи; клиент получает сертификатную цепочку сервера."
     ],
     [
       "Certificate validation",
       "Клиент проверяет trust chain, SAN/hostname, срок действия и назначение сертификата; шифрование без проверки identity недостаточно."
     ],
     [
-      "HTTP over TLS",
-      "После handshake HTTP request/response идёт внутри защищённого канала; status 4xx/5xx — ответ прикладного уровня."
+      "HTTP exchange",
+      "HTTP request/response передаётся по выбранному защищённому транспорту: TLS поверх TCP или HTTP/3 через QUIC."
     ]
   ]
 });
