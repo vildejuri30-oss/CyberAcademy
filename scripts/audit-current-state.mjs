@@ -205,6 +205,18 @@ const renderedVisualMaps = Object.entries(visualSandbox.window.CA_DEEP_THEORY ||
 const visualStepData = renderedVisualMaps.map(([id, html]) => ({ id, steps: [...String(html).matchAll(/data-step-label="([^"]*)" data-step-detail="([^"]*)"/g)].map(match => ({ label: match[1], detail: match[2] })) }));
 const visualStepCounts = visualStepData.map(item => item.steps.length);
 const visualDiagramData = renderedVisualMaps.filter(([, html]) => String(html).includes("learning-flow-diagram")).map(([id, html]) => ({ id, rows: (String(html).match(/data-diagram-step=/g) || []).length }));
+const visualMapHtml = id => String(visualSandbox.window.CA_DEEP_THEORY?.[id] || "");
+const requiredDiagramTerms = {
+  "win-architecture": ["UEFI", "Boot Manager", "OS Loader", "Kernel"],
+  "win-identity-acl": ["SID", "DACL", "ACE", "access denied"],
+  "linux-permissions": ["UID", "GID", "mode bits", "ACL"],
+  "soc-workflow": ["SIEM alert", "Triage", "Case scope", "Escalate"],
+  "ir-lifecycle": ["playbook", "Incident analysis", "Contain", "Restore"],
+  "cloud-iam-secrets": ["issuer", "audience", "Policy", "Secret manager"],
+  "cloud-devsecops": ["SAST", "SCA", "SBOM", "provenance"],
+  "dfir-analysis-report": ["Evidence register", "hash", "Timeline", "limitations"]
+};
+const systemDiagramContentCoverage = Object.entries(requiredDiagramTerms).every(([id, terms]) => terms.every(term => visualMapHtml(id).includes(term)));
 if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
 
 const renderLessonSource = extractFunction(app, "function renderLesson(){");
@@ -258,9 +270,10 @@ const visualMapQualityChecks = [
   ["cloud DevSecOps map covers checks and artifact provenance", ["SAST", "SBOM", "provenance", "runtime"].every(term => cloudMapText("cloud-devsecops").includes(term))],
   ["visual map steps expose current state accessibly", /aria-current=/.test(visualCore) && /aria-pressed=/.test(visualCore)],
   ["visual map progress exposes accessible values", /role="progressbar"/.test(visualCore) && /aria-valuenow=/.test(visualCore) && /setAttribute\("aria-valuenow"/.test(app)],
-  ["six protocol lessons render four-row exchange diagrams", visualDiagramData.length === 6 && visualDiagramData.every(item => item.rows === 4)],
+  ["six protocol lessons render four-row exchange diagrams", visualDiagramData.length === 14 && visualDiagramData.every(item => item.rows === 4)],
   ["protocol diagram highlight follows the selected lesson step", /data-diagram-step/.test(visualCore) && /classList.toggle\("active",Number\(node.dataset.diagramStep\)===index\)/.test(app)],
   ["protocol diagrams show protocol-specific evidence and consistent arrow direction", ["DHCPDISCOVER", "ARP Request", "RRset lookup", "Conntrack table", "SYN-ACK", "ClientHello"].every(term => visualCore.includes(term)) && !visualCore.includes(',"←",')],
+  ["system and security diagrams cover their domain-specific mechanisms", systemDiagramContentCoverage],
   ["protocol diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles)]
 ];
 const failedVisualMapQualityChecks = visualMapQualityChecks.filter(([, passed]) => !passed).map(([name]) => name);
