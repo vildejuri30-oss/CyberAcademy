@@ -213,7 +213,22 @@ const requiredDiagramTerms = {
   "ir-lifecycle": ["playbook", "Incident analysis", "Contain", "Restore"],
   "cloud-iam-secrets": ["issuer", "audience", "Policy", "Secret manager"],
   "cloud-devsecops": ["SAST", "SCA", "SBOM", "provenance"],
-  "dfir-analysis-report": ["Evidence register", "hash", "Timeline", "limitations"]
+  "dfir-analysis-report": ["Evidence register", "hash", "Timeline", "limitations"],
+  "arch-hardware": ["Power supply", "VRM", "PCIe", "trusted boot"],
+  "arch-binary": ["Byte / word", "Encoding", "integer", "CPU operation"],
+  "arch-ethernet-mac": ["IP layer", "Ethernet frame", "MAC table", "Physical medium"],
+  "arch-ip-subnet": ["Virtual address", "Page table", "Physical memory", "page fault"],
+  "arch-dhcp-dns-nat": ["DHCP client", "DNS resolver", "Router", "Conntrack"],
+  "arch-tcp-udp-ports": ["Socket API", "Socket table", "TCP / UDP", "Receive queue"],
+  "arch-http-tls": ["Server address", "TCP endpoint", "TLS session", "HTTP server"],
+  "arch-routing-wifi": ["Access point", "Protected link", "DHCP client", "Routing table"],
+  "lnet-interface": ["Link state", "IP configuration", "Routing table", "Next hop"],
+  "lnet-route": ["Best route", "longest prefix", "Next hop", "Egress interface"],
+  "lnet-dns": ["Stub resolver", "Recursive resolver", "record type", "Application"],
+  "lnet-connectivity": ["Default gateway", "Remote network", "DNS resolver", "Service port"],
+  "nsec-firewall": ["Firewall engine", "Rule set", "Connection tracker", "allow or deny"],
+  "nsec-segmentation": ["Security zones", "Policy boundary", "Allowed flow", "Telemetry"],
+  "nsec-wireshark": ["Capture buffer", "Display filter", "Packet decoder", "Incident context"]
 };
 const systemDiagramContentCoverage = Object.entries(requiredDiagramTerms).every(([id, terms]) => terms.every(term => visualMapHtml(id).includes(term)));
 if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
@@ -270,10 +285,10 @@ const visualMapQualityChecks = [
   ["visual map steps expose current state accessibly", /aria-current=/.test(visualCore) && /aria-pressed=/.test(visualCore)],
   ["visual map progress exposes accessible values", /role="progressbar"/.test(visualCore) && /aria-valuenow=/.test(visualCore) && /setAttribute\("aria-valuenow"/.test(app)],
   ["six protocol lessons render four-row exchange diagrams", visualDiagramData.length === 14 && visualDiagramData.every(item => item.rows === 4)],
-  ["protocol diagram highlight follows the selected lesson step", /data-diagram-step/.test(visualCore) && /classList.toggle\("active",Number\(node.dataset.diagramStep\)===index\)/.test(app)],
-  ["protocol diagrams show protocol-specific evidence and consistent arrow direction", ["DHCPDISCOVER", "ARP Request", "RRset lookup", "Conntrack table", "SYN-ACK", "ClientHello"].every(term => visualCore.includes(term)) && !visualCore.includes(',"←",')],
+  ["process diagram highlight follows the selected lesson step", /data-diagram-step/.test(visualCore) && /classList.toggle\("active",Number\(node.dataset.diagramStep\)===index\)/.test(app)],
+  ["process diagrams show domain-specific evidence and consistent arrow direction", ["DHCPDISCOVER", "ARP Request", "RRset lookup", "Conntrack table", "SYN-ACK", "ClientHello"].every(term => visualCore.includes(term)) && !visualCore.includes(',"←",')],
   ["system and security diagrams cover their domain-specific mechanisms", systemDiagramContentCoverage],
-  ["protocol diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles)],
+  ["process diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles)],
   ["legacy duplicate visual source is no longer loaded or precached", !indexHtml.includes("visual-learning.js") && !serviceWorker.includes("visual-learning.js")]
 ];
 const failedVisualMapQualityChecks = visualMapQualityChecks.filter(([, passed]) => !passed).map(([name]) => name);
@@ -506,8 +521,8 @@ const report = {
     stepDetailChars: visualDetailLengths.length ? { min: Math.min(...visualDetailLengths), max: Math.max(...visualDetailLengths), average: Math.round(visualDetailLengths.reduce((sum, value) => sum + value, 0) / visualDetailLengths.length) } : null,
     labelsUsedInThreeOrMoreSteps: reusedVisualLabels,
     repeatedStepDetails: repeatedVisualDetails,
-    protocolDiagramMaps: visualDiagramData.length,
-    protocolDiagramRows: visualDiagramData.reduce((sum, item) => sum + item.rows, 0),
+    flowDiagramMaps: visualDiagramData.length,
+    flowDiagramRows: visualDiagramData.reduce((sum, item) => sum + item.rows, 0),
     qualityChecks: visualMapQualityChecks.length,
     qualityFailures: failedVisualMapQualityChecks,
     format: "14 maps include protocol/system exchange diagrams; remaining maps use four-stage interactive flows",
