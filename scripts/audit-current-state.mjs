@@ -204,6 +204,8 @@ const renderedVisualMaps = Object.entries(visualSandbox.window.CA_DEEP_THEORY ||
 const visualStepData = renderedVisualMaps.map(([id, html]) => ({ id, steps: [...String(html).matchAll(/data-step-label="([^"]*)" data-step-detail="([^"]*)"/g)].map(match => ({ label: match[1], detail: match[2] })) }));
 const visualStepCounts = visualStepData.map(item => item.steps.length);
 const visualDiagramData = renderedVisualMaps.filter(([, html]) => String(html).includes("learning-flow-diagram")).map(([id, html]) => ({ id, rows: (String(html).match(/data-diagram-step=/g) || []).length }));
+const visualDiagramIdSet = new Set(visualDiagramData.map(item => item.id));
+const visualMapsWithoutDiagram = visualIds.filter(id => !visualDiagramIdSet.has(id));
 const visualMapHtml = id => String(visualSandbox.window.CA_DEEP_THEORY?.[id] || "");
 const requiredDiagramTerms = {
   "win-architecture": ["UEFI", "Boot Manager", "OS Loader", "Kernel"],
@@ -567,6 +569,8 @@ const report = {
     repeatedStepDetails: repeatedVisualDetails,
     flowDiagramMaps: visualDiagramData.length,
     flowDiagramRows: visualDiagramData.reduce((sum, item) => sum + item.rows, 0),
+    mapsWithoutSeparateDiagram: visualMapsWithoutDiagram.length,
+    mapsWithoutSeparateDiagramIds: visualMapsWithoutDiagram,
     qualityChecks: visualMapQualityChecks.length,
     qualityFailures: failedVisualMapQualityChecks,
     missingDiagramTerms,
