@@ -1006,3 +1006,30 @@ Commits: ad781b211265b291def91300f10bd2083a7409b2, 100f44ace157f438ea6db43542544
 ### Ограничения
 
 Проверки не доказывают фактическую защиту конкретного API server, etcd, kubelet, CNI или storage backend. Реальная изоляция зависит от Kubernetes distribution, cloud provider, plugins и конфигурации cluster. Live cluster и межtenant negative tests не выполнялись.
+
+## Пакет 40 — Kubernetes Runtime Security и защита worker nodes
+
+### Предметная проверка
+
+1. **Runtime stack.** Разведены CRI, containerd/CRI-O, OCI runtime, RuntimeClass и роль kubelet. Отдельно выделен runtime socket как привилегированный путь управления node workloads.
+2. **Container escape.** Рассмотрены классы причин: host kernel/runtime vulnerabilities, privileged mode, excessive capabilities, host namespaces, hostPath/device mounts, user namespace mapping и runtime socket exposure.
+3. **Linux capabilities.** Добавлены effective/permitted/inheritable/bounding/ambient sets, риск CAP_SYS_ADMIN и модель drop ALL с минимальным добавлением разрешений. Подчёркнуто, что runAsNonRoot не равен отсутствию capabilities.
+4. **seccomp.** Разведены RuntimeDefault и Localhost profiles, version/runtime dependency, контроль профилей на node и ограничения seccomp user notification.
+5. **AppArmor/SELinux.** Различены profile-based ограничения AppArmor и SELinux labels/type enforcement. Проверяются фактический LSM, enforcing mode, denials и policy exceptions.
+6. **Kernel boundary.** Проверяются hostPID/hostNetwork/hostIPC, hostPath, devices, /proc-/sys exposure, ptrace, mount propagation, writable host mounts и node patching.
+7. **Runtime detection.** Добавлены eBPF/Falco sensor privileges, kernel/runtime compatibility, dropped events, downtime, workload coverage и корреляция с Pod UID, container ID, node, image digest и Kubernetes audit events.
+8. **Node compromise response.** Разведены cordon и drain; указано, что drain может уничтожить volatile evidence. Восстановление предполагает trusted immutable node image/reimage, credential revocation и post-recovery validation, а не только ручную очистку.
+
+### Регрессионные проверки и результат
+
+Добавлены 12 theory accuracy contracts и 4 map contracts. Карта cloud-devsecops обновлена до четырёх этапов: runtime stack/node boundary → least privilege/syscall restrictions → kernel and mandatory access controls → runtime telemetry/node recovery. Сохранены регрессионные условия предыдущих Kubernetes пакетов.
+
+**Question Bank Quality Gate 52843264531 — PASS.** JavaScript syntax, Learning coverage validation (100/100 theory, maps, question banks и lab scenarios), Lab Simulation Quality Gate и Current State Audit прошли успешно. Существующие 100 lesson IDs и coverage не изменялись.
+
+Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+
+Commits: 5ff2c0f4d1a348ffbfa931531681b91ea5ae3ba0, 9ff8c5df46f7c8ccc2184ae473ef5951f2783979, 30d25667493bf7be69fb8181b5ecb419e8dfacec.
+
+### Ограничения
+
+CI не запускает реальные container escape tests и не доказывает фактическое enforcement seccomp/AppArmor/SELinux на конкретном kernel/runtime. Совместимость и event coverage eBPF/Falco, а также node recovery workflow требуют проверки на целевой платформе. Live worker-node testing не выполнялось.
