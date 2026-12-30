@@ -72,3 +72,12 @@ Mini Terminal — не shell и не эмулятор полноценной О�
 - Incident Response: qualification, roles, scope, severity, containment, preservation, recovery, evidence custody и post-incident reporting.
 
 Все команды — учебные примеры. Сценарии не очищают журналы, не меняют Active Directory, не отключают системы и не выполняют действия в реальной SIEM.
+
+
+Дополнительно закрыты четыре практических сценария Windows:
+- win-identity-acl: пользовательские группы, NTFS ACL, share permissions и минимальное исправление;
+- win-process-services: служба, путь, учётная запись запуска, PID и процесс;
+- win-ldap-identity: DNS SRV, DC name resolution, LDAP/LDAPS connectivity и layered diagnosis;
+- win-group-policy: gpresult, operational log, DC locator и план проверки GPO scope/SYSVOL.
+
+Все действия диагностики read-only; изменения ACL, служб, домена и GPO не выполняются.
