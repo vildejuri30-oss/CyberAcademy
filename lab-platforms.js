@@ -1322,7 +1322,8 @@ window.CA_LAB_WINDOWS = {
       "UTC timestamp",
       "date -u +%FT%TZ",
       "Records current UTC time."
-    ]
+    ],
+    ["Severity triage fields","printf '%s\\n' 'Severity: [low/medium/high]' 'Impact: [asset and service]' 'Confidence: [evidence quality]' 'Escalation owner: [role]'","Creates a fictional triage note; no event data is accessed."],
   ],
   "soc-telemetry-logs": [
     [
@@ -1351,7 +1352,8 @@ window.CA_LAB_WINDOWS = {
       "Aggregate synthetic results",
       "python3 -c 'from collections import Counter; print(Counter([\"fail\",\"fail\",\"success\"]))'",
       "Demonstrates simple event aggregation."
-    ]
+    ],
+    ["Count synthetic event outcomes","python3 -c 'from collections import Counter; events=[\"fail\",\"fail\",\"success\",\"unknown\"]; print(Counter(events))'","Counts a fixed in-memory example; no SIEM is queried."],
   ],
   "soc-attack-detection": [
     [
@@ -1363,7 +1365,8 @@ window.CA_LAB_WINDOWS = {
       "Hash training artifact",
       "printf '%s\\n' 'SOC-TRAINING-EVENT-01' | sha256sum",
       "Calculates a hash of a fixed training string."
-    ]
+    ],
+    ["Detection hypothesis template","printf '%s\\n' 'Behavior: [observable action]' 'Telemetry: [required source]' 'Expected false positives: [benign cases]' 'Validation: [test evidence]'","Creates a fictional detection hypothesis template."],
   ],
   "ir-lifecycle": [
     [
@@ -1375,7 +1378,8 @@ window.CA_LAB_WINDOWS = {
       "UTC timestamp",
       "date -u +%FT%TZ",
       "Records current UTC time."
-    ]
+    ],
+    ["Lifecycle checklist","printf '%s\\n' 'Prepare: [roles and contacts]' 'Detect: [signal and timestamp]' 'Analyze: [scope and confidence]' 'Contain: [approved action]' 'Recover: [validation]' 'Improve: [owner and due date]'","Prints a fictional incident-response checklist."],
   ],
   "ir-containment-recovery": [
     [
@@ -1387,7 +1391,8 @@ window.CA_LAB_WINDOWS = {
       "Hash training marker",
       "printf '%s\\n' 'IR-RECOVERY-TRAINING' | sha256sum",
       "Hashes a fixed training string."
-    ]
+    ],
+    ["Recovery validation note","printf '%s\\n' 'Restore source: [trusted backup]' 'Integrity: [verification]' 'Service health: [checks]' 'Monitoring window: [duration]' 'Residual risk: [owner]'","Creates a fictional recovery validation note."],
   ],
   "ir-evidence": [
     [
@@ -1416,7 +1421,8 @@ window.CA_LAB_WINDOWS = {
       "Hash report marker",
       "printf '%s\\n' 'IR-REPORT-TEMPLATE' | sha256sum",
       "Demonstrates integrity hashing of a training marker."
-    ]
+    ],
+    ["Corrective action tracker","printf '%s\\n' 'Finding: [evidence-backed]' 'Action: [specific change]' 'Owner: [role]' 'Due: [date]' 'Retest: [acceptance criteria]'","Creates a fictional corrective-action record."],
   ],
   "web-http-architecture": [
     [
