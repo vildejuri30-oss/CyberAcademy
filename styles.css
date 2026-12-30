@@ -221,3 +221,41 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .mini-terminal-output{min-height:70px;max-height:230px;overflow:auto;margin:0;padding:13px;color:#b8e4c6;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .mini-terminal-safety{font-size:11px;color:#637890;margin:10px 0 0}
 @media(max-width:520px){.mini-terminal-panel{padding:13px}.mini-terminal-command-list{grid-template-columns:1fr}.mini-terminal-heading{align-items:flex-start;flex-direction:column}.mini-terminal-input-row{flex-wrap:wrap}.mini-terminal-input-row input{flex-basis:calc(100% - 24px)}.mini-terminal-input-row .btn{width:100%}}
+
+/* Mini Terminal 2.0 — command reference and safe simulator */
+.terminal-toolbar{display:grid;gap:9px;margin:15px 0}
+.terminal-search-label{font-size:11px;font-weight:750;color:#50657d}
+.terminal-search{width:100%;min-height:43px;border:1px solid #cbd8e7;border-radius:10px;background:#fff;padding:10px 12px;color:#183452;font:13px inherit}
+.terminal-platform-tabs,.terminal-category-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.terminal-filter,.terminal-category{border:1px solid #d5e0ec;border-radius:999px;background:#fff;color:#405b78;padding:7px 10px;font-size:11px;font-weight:650;min-height:34px}
+.terminal-filter.active,.terminal-category.active{background:#e8f1ff;border-color:#80a9dc;color:#124e91}
+.terminal-catalog-meta{display:flex;justify-content:space-between;gap:10px;margin:10px 0;color:#62758e;font-size:10px}
+.mini-command-chip.selected{border-color:#397bc4;background:#edf5ff;box-shadow:inset 0 0 0 1px #397bc4}
+.terminal-detail-panel{margin-top:14px;padding:14px;border:1px solid #d7e2ee;border-radius:12px;background:#fff}
+.terminal-detail-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.terminal-detail-heading h4{margin:3px 0 7px;font-size:15px}
+.terminal-syntax{display:grid;gap:5px;margin:12px 0;padding:10px;border-radius:9px;background:#102238;color:#c5d9ef}
+.terminal-syntax span{font-size:9px;letter-spacing:.1em;color:#9bb2ca}
+.terminal-syntax code{font-size:12px;line-height:1.55;overflow-wrap:anywhere;color:#b8e4c6}
+.terminal-token-list{display:grid;gap:6px;margin:12px 0}
+.terminal-token{display:grid;grid-template-columns:minmax(74px,auto) 1fr;gap:9px;align-items:start;padding:8px 9px;border:1px solid #e4ebf3;border-radius:8px;background:#f8fbff}
+.terminal-token code{font-size:11px;font-weight:750;color:#175a9f;overflow-wrap:anywhere}
+.terminal-token span{font-size:11px;line-height:1.5;color:#4e6279}
+.terminal-pitfalls{padding:10px 12px;border-left:3px solid #d7a64b;border-radius:7px;background:#fffaf0;color:#5f4b24;font-size:11px;line-height:1.55}
+.terminal-pitfalls ul{padding-left:17px;margin:6px 0 0}
+.terminal-pitfalls li{margin:3px 0}
+.terminal-history{margin-top:14px;padding:13px;border:1px solid #dbe5ef;border-radius:12px;background:#f5f8fc}
+.terminal-history-item{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:8px 10px;margin-top:6px;border:1px solid #e0e8f1;border-radius:8px;background:#fff;text-align:left}
+.terminal-history-item code{font-size:11px;color:#175a9f;overflow-wrap:anywhere}
+.terminal-history-item small{font-size:10px;color:#687b90}
+.terminal-empty{padding:12px;color:#667b91;font-size:12px}
+.mini-terminal-panel [hidden]{display:none!important}
+.learning-map{margin:20px 0 4px;padding:14px;border:1px solid #d7e3ef;border-radius:13px;background:linear-gradient(180deg,#f8fbff,#fff)}
+.learning-map-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.learning-map-head span{font-size:9px;letter-spacing:.12em;font-weight:800;color:#3972a9}
+.learning-map-head strong{font-size:11px;color:#5a6f87}
+.learning-map .deep-diagram{margin:0}
+.learning-map .deep-layer{position:relative}
+.learning-map .deep-layer b{font-size:12px}
+.learning-map .deep-layer span{font-size:11px;line-height:1.5}
+@media(max-width:520px){.terminal-catalog-meta{flex-direction:column;gap:3px}.terminal-detail-panel{padding:11px}.terminal-token{grid-template-columns:1fr;gap:3px}.terminal-platform-tabs>*{flex:1}.learning-map{padding:11px}}
