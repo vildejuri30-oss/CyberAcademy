@@ -43,6 +43,7 @@ Cyber Academy — учебная платформа по техническим 
 - [Дорожная карта и целевой профиль учащегося](./CURRICULUM-ROADMAP-2026-12-30.md)
 - [Карта компетенций и пробелов](./CURRICULUM-COMPETENCY-MAP-2026-12-30.md)
 - [Стандарт и аудит банка вопросов](./ASSESSMENT-ENGINE.md)
+- [Mini Terminal 2.0 и интерактивные схемы](./LEARNING-INTERFACE.md)
 
 ## Запуск мобильной PWA локально
 
