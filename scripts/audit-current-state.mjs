@@ -535,6 +535,32 @@ const failedSubjectSpecificStepContracts = subjectSpecificStepContracts.filter(f
 }).map(function(contract) { return contract[0]; });
 if (failedSubjectSpecificStepContracts.length) fail("Subject-specific interactive step contracts failed: " + failedSubjectSpecificStepContracts.join(", "));
 
+const cloudIamTheory = theoryBlocks.find(item => item.id === "cloud-iam-secrets")?.body || "";
+const cloudIamAccuracyContracts = [
+  ["OIDC ID token and access token are distinguished", /ID token[\\s\\S]*access token/.test(cloudIamTheory)],
+  ["JWT validation requires cryptographic and claim validation", /проверить подпись[\\s\\S]*issuer[\\s\\S]*audience[\\s\\S]*срок действия/.test(cloudIamTheory)],
+  ["Federation trust conditions are constrained by issuer and subject", /issuer[\\s\\S]*subject[\\s\\S]*wildcard subject conditions/.test(cloudIamTheory)],
+  ["STS issuance is separated from assertion validation", /STS[\\s\\S]*временные credentials/.test(cloudIamTheory)],
+  ["Trust policy is distinguished from permission policy", /Trust policy[\\s\\S]*permission policy/.test(cloudIamTheory)],
+  ["Effective permissions include boundaries and explicit deny", /permission boundaries[\\s\\S]*Явный Deny/.test(cloudIamTheory)],
+  ["Secret rotation updates consumers before old credential revocation", /обновить consumers[\\s\\S]*отозвать старое значение/.test(cloudIamTheory)],
+  ["Compromised secrets are revoked without waiting for scheduled rotation", /При компрометации[\\s\\S]*revoke/.test(cloudIamTheory)],
+  ["KMS and envelope encryption are not confused with authorization", /envelope encryption[\\s\\S]*контроль доступа/.test(cloudIamTheory)]
+];
+const failedCloudIamAccuracyContracts = cloudIamAccuracyContracts.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedCloudIamAccuracyContracts.length) fail("Cloud IAM technical accuracy contracts failed: " + failedCloudIamAccuracyContracts.join("; "));
+const cloudIamMapHtml = visualMapHtml("cloud-iam-secrets");
+const cloudIamMapContracts = [
+  ["OIDC token purpose and access token", "ID token и access token"],
+  ["narrow trust claims", "узкие trust conditions"],
+  ["session scope", "ограниченным сроком и scope"],
+  ["trust and permission separation", "Trust policy определяет"],
+  ["consumer-aware rotation", "обновление consumers"]
+];
+const failedCloudIamMapContracts = cloudIamMapContracts.filter(([, term]) => !cloudIamMapHtml.includes(term)).map(([name]) => name);
+if (failedCloudIamMapContracts.length) fail("Cloud IAM map accuracy contracts failed: " + failedCloudIamMapContracts.join("; "));
+
+
 const visualSequenceContracts = [
   ["osi", ["Данные приложения", "Транспорт", "Сетевой уровень", "Канальный уровень"]],
   ["subnet-cidr", ["CIDR prefix", "Subnet mask", "Network boundary", "Host capacity"]],
