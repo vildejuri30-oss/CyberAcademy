@@ -77,7 +77,7 @@ const positionCounts = { 0: 0, 1: 0, 2: 0, 3: 0 };
 const questions = [];
 for (const lessonId of lessonIds) {
   const pool = bank[lessonId];
-  const expectedCount = ["vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-filesystems", "dfir-disk-images", "dfir-memory-network", "dfir-analysis-report"].includes(lessonId) ? 10 : 8;
+  const expectedCount = lessonId === "cloud-devsecops" ? 14 : ["vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-filesystems", "dfir-disk-images", "dfir-memory-network", "dfir-analysis-report"].includes(lessonId) ? 10 : 8;
   if (pool.length !== expectedCount) errors.push(`${lessonId}: expected ${expectedCount} questions, found ${pool.length}`);
   if (!competencies[lessonId]) errors.push(`${lessonId}: missing lesson competency`);
   for (const q of pool) {
@@ -307,7 +307,7 @@ console.log("QUESTION BANK QUALITY GATE: PASS");
 console.log(JSON.stringify({
   lessons: lessonIds.length,
   questions: questions.length,
-  perLesson: { default: 8, expandedStage2Lessons: 10 },
+  perLesson: { default: 8, expandedStage2Lessons: 10, cloudDevsecopsMultiTenant: 14 },
   types: typeCounts,
   difficulty: difficultyCounts,
   correctAnswerPositions: positionCounts,
