@@ -423,3 +423,19 @@
 - Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs, index.html, sw.js.
 - Commits: theory 7399063983ec27330695fd67ca43ea703967d8ab; map 9d607b089ad3e353307527673b47d82aab46f73d; initial audit d0389457765e866644d60365ae7e8bb9fd0f7c5e; strengthened audit 20c7baf3f7924c0ca92837d1b1a55c974b14330f; runtime asset loading 4d760e6481830bb9f11a6f0403d7222d5e7c818c; Service Worker refresh 58fa6465a20abdf0a56d8927a8d6065e566c9aa5.
 - Ограничения: CI проверяет содержательные контракты и согласованность runtime assets, но не запускает реальные workloads на gVisor/Kata/других sandbox handlers. Реальная изоляция, compatibility, fail-closed behavior, runtime escape, cross-tenant network/storage isolation и resource exhaustion tests требуют отдельной проверки на целевых Kubernetes nodes.
+
+### Пакет 42 — Kubernetes Multi-Tenant Security и защита shared cluster (30 декабря 2026)
+
+- Углублена теория cloud-devsecops: namespace limits, cluster-scoped resources, tenant trust models и node-level blast radius.
+- Разведены ResourceQuota и LimitRange: aggregate consumption, object counts, PVC/ephemeral storage, extended resources, defaults, min/max и admission behavior.
+- Добавлены CPU throttling vs memory OOM, requests vs limits, QoS, Priority/preemption, PDB limitations и noisy-neighbor dimensions (disk/inodes, PIDs, conntrack, API rate, DNS, external shared services).
+- Рассмотрены shared ingress/Gateway, DNS discovery, service mesh identity/mTLS/authorization и control-plane risks.
+- Углублены NetworkPolicy: CNI enforcement, independent ingress/egress isolation, selector semantics, hostNetwork/node/gateway bypass paths и positive/negative connectivity tests.
+- Добавлены PVC/PV/StorageClass/CSI lifecycle, reclaimPolicy, snapshots/backups, encryption key separation, cross-tenant storage authorization и data sanitization.
+- Добавлены node pool separation, protected labels/taints, NodeRestriction, DaemonSets, autoscaler/upgrade/drain paths и shared controllers/webhooks/ClusterRoleBindings.
+- Добавлено 12 theory accuracy contracts, 4 map contracts и 6 scenario questions (cloud-devsecops-q9…q14).
+- Question Bank Quality Gate run **52846342111 — PASS**. Подтверждены JavaScript syntax, Learning coverage validation (100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios), Lab Simulation Quality Gate и Current State Audit.
+- Общее число question bank items после расширения — **822**; cloud-devsecops — 14 вопросов.
+- Изменённые файлы: deep-theory.js, visual-learning-core.js, question-expansion.js, scripts/audit-current-state.mjs, index.html, sw.js.
+- Commits: theory 1f627a417c16be938b37ddf63cf7dcc9a7715531; map 44f927b84d535b933a3453c54dbe150ccfb59521; questions 66ad01ee004731333829fedbc7fff941e252eef8; audit 40751c1dd28517704f5669e539d9a8c4f27e4c0c; index 54020c9ca32ad6ff70751dce898dcaa5469d5eb1; Service Worker 241ebcbd70d97415b239e048875e19286ff42cbb.
+- Ограничения: CI проверяет теорию, карты, вопросный банк и структурные contracts. Live cross-tenant attack simulation, нагрузочные тесты, CNI/CSI enforcement, node pool separation и shared ingress/service mesh behavior на реальном кластере не тестировались.
