@@ -241,7 +241,23 @@ const requiredDiagramTerms = {
   "vuln-pentest-report": ["Rules of Engagement", "Approved assets", "Minimal proof", "Retest"],
   "dfir-filesystems": ["Metadata", "User / process context", "Normalized timeline", "Corroborated sequence"],
   "dfir-disk-images": ["Acquisition process", "Hash verification", "Read-only analysis", "Forensic finding"],
-  "dfir-memory-network": ["Volatile state", "Artifact extraction", "Correlation", "Confidence statement"]
+  "dfir-memory-network": ["Volatile state", "Artifact extraction", "Correlation", "Confidence statement"],
+  "win-process-services": ["Service Control Manager", "Service state", "Service identity", "Event telemetry"],
+  "win-event-logs": ["Event provider", "Event record", "Event channel", "Timeline"],
+  "win-active-directory": ["Directory object", "Domain controller", "KDC", "GPO / audit"],
+  "win-kerberos": ["AS-REQ", "AS-REP", "TGS-REQ", "Service ticket"],
+  "win-ldap-identity": ["DNS SRV", "LDAPS", "Directory objects", "Directory ACL"],
+  "win-group-policy": ["Group Policy Object", "Site / domain / OU", "WMI filter", "Policy result"],
+  "script-shell-basics": ["Shell parser", "Argument expansion", "Process", "Exit status / streams"],
+  "script-powershell": ["Command resolver", "Pipeline", "Filtered objects", "Output formatter"],
+  "script-python-security": ["Untrusted input", "Validation", "Subprocess", "Audit log"],
+  "script-git-api": ["Git index", "Commit", "API endpoint", "JSON parser"],
+  "soc-telemetry-logs": ["Telemetry event", "Collector", "Normalized event", "SIEM storage"],
+  "soc-siem-search": ["SIEM ingestion", "Parser", "Correlation query", "Triage decision"],
+  "soc-attack-detection": ["ATT&CK technique", "Telemetry requirement", "Detection rule", "Detection result"],
+  "ir-containment-recovery": ["Containment plan", "Eradication", "Recovery", "Residual risk"],
+  "ir-evidence": ["Acquisition record", "Preservation", "Hash verification", "Analysis workspace"],
+  "ir-reporting": ["UTC timeline", "Impact assessment", "Findings", "Action register"]
 };
 const systemDiagramContentCoverage = Object.entries(requiredDiagramTerms).every(([id, terms]) => terms.every(term => visualMapHtml(id).includes(term)));
 if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
@@ -297,7 +313,7 @@ const visualMapQualityChecks = [
   ["cloud DevSecOps map covers checks and artifact provenance", ["SAST", "SBOM", "provenance", "runtime"].every(term => cloudMapText("cloud-devsecops").includes(term))],
   ["visual map steps expose current state accessibly", /aria-current=/.test(visualCore) && /aria-pressed=/.test(visualCore)],
   ["visual map progress exposes accessible values", /role="progressbar"/.test(visualCore) && /aria-valuenow=/.test(visualCore) && /setAttribute\("aria-valuenow"/.test(app)],
-  ["42 selected lessons render four-row process diagrams", visualDiagramData.length === 42 && visualDiagramData.every(item => item.rows === 4)],
+  ["58 selected lessons render four-row process diagrams", visualDiagramData.length === 58 && visualDiagramData.every(item => item.rows === 4)],
   ["process diagram highlight follows the selected lesson step", /data-diagram-step/.test(visualCore) && /classList.toggle\("active",Number\(node.dataset.diagramStep\)===index\)/.test(app)],
   ["process diagrams show domain-specific evidence and consistent arrow direction", ["DHCPDISCOVER", "ARP Request", "RRset lookup", "Conntrack table", "SYN-ACK", "ClientHello"].every(term => visualCore.includes(term)) && !visualCore.includes(',"←",')],
   ["system and security diagrams cover their domain-specific mechanisms", systemDiagramContentCoverage],
@@ -538,7 +554,7 @@ const report = {
     flowDiagramRows: visualDiagramData.reduce((sum, item) => sum + item.rows, 0),
     qualityChecks: visualMapQualityChecks.length,
     qualityFailures: failedVisualMapQualityChecks,
-    format: "42 maps include protocol/system exchange diagrams; remaining maps use four-stage interactive flows",
+    format: "58 maps include protocol/system exchange diagrams; remaining maps use four-stage interactive flows",
     legacyMapSourceLoaded: indexHtml.includes("visual-learning.js") || serviceWorker.includes("visual-learning.js")
   },
   commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
