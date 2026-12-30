@@ -175,7 +175,7 @@ const report = {
   lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
   assessments: { total: totalQuestions, perLesson: 8, competencyMappings: Object.keys(competencies).length },
   expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size },
-  visualLearning: { curatedMaps: visualUnique.size, stepCountDistribution: Object.fromEntries([...new Set(visualStepCounts)].sort((a,b)=>a-b).map(count => [count, visualStepCounts.filter(value => value === count).length])), legacyMapUniqueKeys: legacyUnique.size, duplicateLegacyMapSource: legacyUnique.size === visualUnique.size },
+  visualLearning: { curatedMaps: visualUnique.size, format: "four-stage process maps; semantic depth requires manual review", legacyMapUniqueKeys: legacyUnique.size, duplicateLegacyMapSource: legacyUnique.size === visualUnique.size },
   commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
   miniTerminal: { requiredCommandSpecificOutputFamilies: outputFamilies.length, missingFamilies: missingOutputFamilies, linuxCommandsWithoutSpecificHandler: unmatchedLinuxCommands.length, unmatchedLinuxCommandSamples: unmatchedLinuxCommands.slice(0, 20), commandsAreSynthetic: /SAFE MODE/.test(outputSource) && /команда не запускалась/.test(outputSource) },
   diagnostics: { scenarios: scenarioIds.length, steps: scenarioSteps, coverageOfLessons: scenarioIds.length + "/100" },
