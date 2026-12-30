@@ -631,3 +631,16 @@ Question Bank Quality Gate run **52786639549** — PASS. GitHub Pages build/depl
 Валидатор дополнен проверкой всех четырёх новых labels и обновлён предметный assertion по деталям схемы. Удалено временное дублирование определения `tcp-udp-ports`; итоговый реестр содержит ровно 100 уникальных map definitions. Question Bank Quality Gate **52789702629** — PASS. GitHub Pages build/deploy **52789700790** — PASS. PWA: `visual-learning-core.js?v=32`, cache `cyber-academy-v221`.
 
 Этап 2 продолжается. Автоматические semantic checks не заменяют ручную проверку реального интерфейса в iPhone Safari/desktop и screen readers.
+
+
+## Пакет 23 — semantic regression coverage для 17 decision maps (30 декабря 2026)
+
+В текущем исходном коде зарегистрировано 17 уникальных branching decision maps. Существующий audit проверял структуру каждой карты (4 состояния, ветви «да/нет», вопрос и результат), но предметные assertions явно покрывали только часть карт. Это оставляло регрессионный пробел: некоторые изменения текста могли сохранять структуру схемы, но нарушать ключевой учебный смысл.
+
+В `scripts/audit-current-state.mjs` добавлены 8 предметных проверок для оставшихся направлений: порядок сетевой диагностики; проверка применимости уязвимости к точной сборке и backport; разделение IP/route/DNS/service-port диагностики; корреляция независимой телеметрии SOC; проверка claims workload identity; разделение session validity и resource authorization; проверка виртуального сетевого подключения и границы forwarding; точное соответствие sudo policy перед привилегированной операцией.
+
+Изменён один файл: `scripts/audit-current-state.mjs`. Runtime-код, учебные блоки, вопросный банк, lesson IDs и PWA assets не менялись. Commit: `0efed803f27a980a387cad5145de5afc467cb2e8`.
+
+**CI:** Question bank quality gate run 52826475664 и GitHub Pages deployment run 52826472766 запущены, статус на момент записи — queued. Локальный запуск Node.js в этой сессии не выполнялся. Результат пакета остаётся pending до завершения Actions.
+
+**Ограничение:** semantic assertions проверяют наличие обязательных смысловых условий и формулировок, но не заменяют независимую экспертную редактуру каждой ветви и ручное тестирование iPhone Safari/VoiceOver.
