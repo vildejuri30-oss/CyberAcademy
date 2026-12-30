@@ -980,3 +980,29 @@ Commits: c2b8ce309bd4f487a8c990074d6c7b78fd9513db, d7976c8c10ba13df0403c5ca2746f
 ### Ограничения
 
 Regression contracts проверяют наличие и согласованность учебного содержания, но не подтверждают фактическое containment в конкретном CNI/cluster. Реальный Kubernetes cluster, node forensic acquisition и внешние credential providers не тестировались.
+
+## Пакет 39 — Kubernetes control plane и multi-tenancy boundaries
+
+### Предметная проверка
+
+1. **API server exposure.** Добавлены проверки public/private endpoint, доверенных source networks, TLS/CA, rate limiting и риска доступности API server из peered/compromised workload networks.
+2. **Authentication и authorization.** Разведены client certificates, bearer tokens и OIDC identity; подчеркнуто, что authenticator и authorizer — разные этапы. Конфигурация authorizer modes проверяется для конкретной версии/платформы. Impersonation permissions обозначены как привилегированные и требующие аудита.
+3. **etcd.** Добавлены network restrictions, TLS/mTLS для client/peer communication, encryption at rest, защищённые snapshots и проверка восстановления в изолированной среде. Отдельно указано, что encryption at rest не препятствует чтению Secret через API при достаточных правах.
+4. **Kubelet/node management.** Проверяются anonymous/read-only access, webhook authentication/authorization, TLS, node management plane и чувствительные API verbs. Node compromise обозначен как путь обхода части Pod-level controls.
+5. **Multi-tenancy.** Namespace не считается полноценной security boundary. Проверяются tenant-specific RBAC, ResourceQuota, LimitRange, Pod Security, CNI-enforced NetworkPolicy, secrets, PersistentVolumes, cross-namespace selectors и service discovery. Для недоверенных tenants рассматривается отдельный cluster.
+6. **Resource isolation.** Разведены requests/limits и гарантии изоляции; добавлены ephemeral storage, PID limits, device plugins, GPU, QoS и noisy-neighbor risks.
+7. **Shared services и node pools.** Ingress, DNS, CNI, CSI, monitoring и admission services рассматриваются как privileged shared services. Taints/tolerations и node affinity не выдаются за самостоятельные security controls.
+
+### Регрессионные проверки и результат
+
+Добавлены 10 theory accuracy contracts и 4 map contracts. Карта cloud-devsecops обновлена до четырёх этапов: API server/etcd boundary → kubelet/identity/node access → tenant/shared-service isolation → effective boundary validation. Сохранены regression labels предыдущих Kubernetes workload, supply-chain и incident-response пакетов.
+
+**Question Bank Quality Gate 52842054166 — PASS.** JavaScript syntax, Learning coverage validation (100/100 theory, maps, question banks и lab scenarios), Lab Simulation Quality Gate и Current State Audit прошли успешно. Coverage и существующие ID уроков не изменялись.
+
+Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+
+Commits: ad781b211265b291def91300f10bd2083a7409b2, 100f44ace157f438ea6db43542544db5bd2974cd, df00e4eaa261034f35d3db3f7f061bfed5250603.
+
+### Ограничения
+
+Проверки не доказывают фактическую защиту конкретного API server, etcd, kubelet, CNI или storage backend. Реальная изоляция зависит от Kubernetes distribution, cloud provider, plugins и конфигурации cluster. Live cluster и межtenant negative tests не выполнялись.
