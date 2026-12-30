@@ -565,7 +565,7 @@ const additionalVisualSequenceContracts = [
   ["win-active-directory", ["Identity objects", "Domain controller", "Kerberos", "Policy and audit"]],
   ["ir-evidence", ["Identify source", "Preserve", "Integrity", "Analyze copy"]],
   ["dfir-memory-network", ["Volatile state", "Artifact extraction", "Correlation", "Confidence"]],
-  ["cloud-network-logging", ["Network boundary", "Policy enforcement", "Telemetry", "Detection"]],
+  ["cloud-network-logging", ["Network boundary", "Route and connectivity", "Traffic enforcement", "Telemetry and detection"]],
   ["linux-permissions", ["Identity", "Mode bits", "Access decision", "Least privilege"]],
   ["web-api-security", ["Authenticate principal", "Authorize function", "Authorize object", "Limit and audit"]],
   ["tcp-udp-ports", ["Transport choice", "TCP connection path", "UDP datagram path", "Socket delivery and teardown"]],
@@ -641,7 +641,11 @@ const securityArchitectureAccuracyContracts = [
   ["DFIR process includes chain of custody, verified copies and explicit uncertainty", ["chain of custody", "verified copy", "альтернативные объяснения", "уровень уверенности"].every(term => visualMapHtml("dfir-analysis-report").includes(term))],
   ["DFIR theory preserves original timestamps and evidence handling provenance", ["исходные метки времени", "chain of custody", "проверенной копией"].every(term => theoryBlocks.find(item => item.id === "dfir-analysis-report")?.body.includes(term))],
   ["DNSSEC map includes DS/DNSKEY/RRSIG validation and authenticated denial", ["DS/DNSKEY", "RRSIG", "NSEC/NSEC3", "bogus"].every(term => visualMapHtml("nsec-dns").includes(term))],
-  ["DNSSEC theory explains DS delegation, signatures and denial-of-existence proofs", ["DS связывает делегирование", "RRSIG содержит подпись", "доказательство отсутствия", "не должны считаться secure"].every(term => theoryBlocks.find(item => item.id === "nsec-dns")?.body.includes(term))]
+  ["DNSSEC theory explains DS delegation, signatures and denial-of-existence proofs", ["DS связывает делегирование", "RRSIG содержит подпись", "доказательство отсутствия", "не должны считаться secure"].every(term => theoryBlocks.find(item => item.id === "nsec-dns")?.body.includes(term))],
+  ["Cloud network theory distinguishes route selection from successful connectivity", ["наиболее специфичный prefix", "next hop", "обратный путь", "прошёл фильтрацию"].every(term => theoryBlocks.find(item => item.id === "cloud-network-logging")?.body.includes(term))],
+  ["Cloud peering is not assumed to provide transitive routing", ["не следует считать его транзитивным", "transit gateway", "с обеих сторон"].every(term => theoryBlocks.find(item => item.id === "cloud-network-logging")?.body.includes(term))],
+  ["Cloud NAT is distinguished from inbound service publishing", ["исходящую трансляцию", "не является механизмом публикации", "NAT, firewall и route table"].every(term => theoryBlocks.find(item => item.id === "cloud-network-logging")?.body.includes(term))],
+  ["Cloud stateful and stateless filtering models include return-path considerations", ["stateful security group", "Stateless ACL", "ephemeral ports", "обоих направлений"].every(term => theoryBlocks.find(item => item.id === "cloud-network-logging")?.body.includes(term))]
 ];
 const failedSecurityArchitectureAccuracyContracts = securityArchitectureAccuracyContracts.filter(contract => !contract[1]).map(contract => contract[0]);
 if (failedSecurityArchitectureAccuracyContracts.length) fail("Security architecture accuracy contracts failed: " + failedSecurityArchitectureAccuracyContracts.join(", "));
@@ -656,7 +660,7 @@ const visualMapQualityChecks = [
   ["visual steps contain no generic placeholder language", !/Практика с безопасными|Cloud control checklist|JSON policy inspection|Печатает синтетический checklist|Показывает локальный пример policy JSON/i.test(visualStepDetails.map(step => step.detail).join(" "))],
   ["cloud shared-responsibility map covers service/control/data planes", ["IaaS", "Control plane", "Data plane", "владельца"].every(term => cloudMapText("cloud-shared-responsibility").includes(term))],
   ["cloud IAM map covers workload identity and token/policy validation", ["Workload identity", "issuer", "audience", "STS", "Authorization policy", "Secret retrieval"].every(term => cloudMapText("cloud-iam-secrets").includes(term))],
-  ["cloud network map covers segmentation and telemetry", ["VPC/VNet", "Security groups", "Flow logs", "Correlate"].every(term => cloudMapText("cloud-network-logging").includes(term))],
+  ["cloud network map covers segmentation and telemetry", ["VPC/VNet", "Route and connectivity", "Security group", "network ACL", "Flow"].every(term => cloudMapText("cloud-network-logging").includes(term))],
   ["cloud DevSecOps map covers checks and artifact provenance", ["SAST", "SBOM", "provenance", "runtime"].every(term => cloudMapText("cloud-devsecops").includes(term))],
   ["visual map steps expose current state accessibly", /aria-current=/.test(visualCore) && /aria-pressed=/.test(visualCore)],
   ["visual map progress exposes accessible values", /role="progressbar"/.test(visualCore) && /aria-valuenow=/.test(visualCore) && /setAttribute\("aria-valuenow"/.test(app)],
