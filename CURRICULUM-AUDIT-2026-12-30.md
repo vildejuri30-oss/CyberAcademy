@@ -243,3 +243,7 @@ Blue Team/SOC, Pentest, AppSec, Cloud/DevSecOps, Digital Forensics, GRC. Каж�
 Для 12 продвинутых уроков Web/API, Vulnerability Management и DFIR добавлены 48 предметных критериев самооценки (по четыре на урок). Каждый критерий описывает наблюдаемое evidence: точность технического вывода, качество проверки, учёт границ/ограничений или обоснованное безопасное действие. Учащийся выбирает уровень 0–3; интерфейс считает только выбранные критерии и их баллы.
 
 Это не автоматическая оценка и не доказательство профессиональной квалификации. Оценка временная, не сохраняется и не влияет на существующие тестовые результаты, повторение, completion state или синхронизацию. Следующий этап — независимая проверка артефактов по этим рубрикам и привязка рубрик к конкретным диагностическим/лабораторным заданиям.
+
+### Final CI verification update — Mastery Assessment 1.0
+
+The final implementation and runtime-render fixture are validated by Question Bank Quality Gate run 52840567477 — PASS, head d13db7b119eef2462014d92d1c57aac3f2635305. Current State Audit confirms: 12 lesson rubrics, 48 criteria, four score choices per criterion, all rubric controls rendered, interaction present, live summary updates verified, and no localStorage persistence. The audit fixture explicitly selects scores 3 and 1 and verifies the displayed 2/4 assessed criteria and 4/6 points summary. This validates the client-side rendering and state calculation, not human scoring reliability or actual browser/device usability.
