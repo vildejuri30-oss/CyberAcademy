@@ -192,6 +192,22 @@ const scenarioSource = extractFunction(app, "function diagnosticScenarioFor(l){"
 const scenarioFactory = vm.runInNewContext("(" + scenarioSource + ")", {}, { timeout: 1000 });
 const scenarioIds = [...scenarioSource.matchAll(/^\s*"([^"]+)":\{title:/gm)].map(match => match[1]);
 const scenarioSteps = scenarioIds.reduce((sum, id) => sum + (scenarioFactory({ id })?.steps?.length || 0), 0);
+const scenarioCommandLinks = scenarioIds.map(id => {
+  const lesson = lessons.find(item => item.id === id);
+  const lessonCommands = (lesson?.lab?.commands || []).map(entry => entry[1]);
+  const steps = scenarioFactory({ id })?.steps || [];
+  const linkedSteps = steps.filter(step => lessonCommands.includes(step.cmd));
+  return {
+    lessonId: id,
+    scenarioSteps: steps.length,
+    lessonLabCommands: lessonCommands.length,
+    exactCommandMatches: linkedSteps.length,
+    unmatchedScenarioCommands: steps.filter(step => !lessonCommands.includes(step.cmd)).map(step => step.cmd)
+  };
+});
+const scenariosWithoutExactCommandLinks = scenarioCommandLinks.filter(item => item.exactCommandMatches === 0);
+const scenarioStepsWithExactCommandLinks = scenarioCommandLinks.reduce((sum, item) => sum + item.exactCommandMatches, 0);
+
 
 const outputStart = app.indexOf("function miniTerminalOutput(command,description){");
 const outputEnd = app.indexOf("\nfunction miniTerminalCategory", outputStart);
@@ -237,7 +253,14 @@ const report = {
   },
   commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
   miniTerminal: { requiredCommandSpecificOutputFamilies: outputFamilies.length, missingFamilies: missingOutputFamilies, linuxCommandsWithoutSpecificHandler: unmatchedLinuxCommands.length, unmatchedLinuxCommandSamples: unmatchedLinuxCommands.slice(0, 20), unmatchedLinuxCommandsByLesson, commandsAreSynthetic: /SAFE MODE/.test(outputSource) && /команда не запускалась/.test(outputSource) },
-  diagnostics: { scenarios: scenarioIds.length, steps: scenarioSteps, coverageOfLessons: scenarioIds.length + "/100" },
+  diagnostics: {
+    scenarios: scenarioIds.length,
+    steps: scenarioSteps,
+    coverageOfLessons: scenarioIds.length + "/100",
+    stepsWithExactLessonLabCommandMatch: scenarioStepsWithExactCommandLinks,
+    scenariosWithoutExactLessonLabCommandLinks: scenariosWithoutExactCommandLinks.length,
+    commandLinkDetails: scenarioCommandLinks
+  },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames },
   persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets },
   limits: [
