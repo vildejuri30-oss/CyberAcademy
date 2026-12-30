@@ -395,7 +395,7 @@ const visualMapQualityChecks = [
   ["95 flow diagrams contain source/destination/message rows and 5 decision diagrams contain yes/no branches", flowDiagramData.length === 95 && decisionDiagramData.length === 5 && malformedDiagramIds.length === 0],
   ["all 100 diagrams have distinct row content", duplicateDiagramSignatures.length === 0],
   ["system and security diagrams cover their domain-specific mechanisms: " + JSON.stringify(missingDiagramTerms), systemDiagramContentCoverage],
-  ["process diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles)],
+  ["flow and decision diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /\.learning-decision-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles) && /@media\(max-width:480px\)/.test(styles)],
   ["legacy duplicate visual source is no longer loaded or precached", !indexHtml.includes("visual-learning.js") && !serviceWorker.includes("visual-learning.js")],
   ["every curated map has a subject-specific diagram", visualDiagramData.length === 100 && visualMapsWithoutDiagram.length === 0]
 ];
@@ -630,6 +630,8 @@ const report = {
     labelsUsedInThreeOrMoreSteps: reusedVisualLabels,
     repeatedStepDetails: repeatedVisualDetails,
     flowDiagramMaps: visualDiagramData.length,
+    linearFlowDiagramMaps: flowDiagramData.length,
+    branchingDecisionMaps: decisionDiagramData.length,
     flowDiagramRows: visualDiagramData.reduce((sum, item) => sum + item.rows, 0),
     renderedDiagramIds: visualDiagramData.map(item => item.id),
     mapsWithoutSeparateDiagram: visualMapsWithoutDiagram.length,
