@@ -1324,43 +1324,115 @@
 });
 
  Object.assign(maps, {
-  "dhcp":[
-   ["Discover · UDP 68→67","Клиент без IPv4 отправляет DHCPDISCOVER с transaction ID и параметрами запроса на broadcast 255.255.255.255."],
-   ["Offer · yiaddr + options","Сервер предлагает yiaddr, subnet mask, router, DNS и lease time; клиент ещё не обязан использовать предложение."],
-   ["Request · option 50/54","Клиент указывает requested IP и server identifier, чтобы выбрать предложение; остальные DHCP-серверы видят отказ от их Offer."],
-   ["ACK · lease active","DHCPACK подтверждает параметры и срок аренды. Клиент применяет адрес, проверяет конфликт и обновляет состояние lease."]
+  "dhcp": [
+    [
+      "Discover · UDP 68→67",
+      "Клиент без IPv4 отправляет DHCPDISCOVER с transaction ID и параметрами запроса на broadcast 255.255.255.255."
+    ],
+    [
+      "Offer · yiaddr + options",
+      "Сервер предлагает yiaddr, subnet mask, router, DNS и lease time; клиент ещё не обязан использовать предложение."
+    ],
+    [
+      "Request · option 50/54",
+      "Клиент указывает requested IP и server identifier, чтобы выбрать предложение; остальные DHCP-серверы видят отказ от их Offer."
+    ],
+    [
+      "ACK · lease active",
+      "DHCPACK подтверждает параметры и срок аренды. Клиент применяет адрес, проверяет конфликт и обновляет состояние lease."
+    ]
   ],
-  "arp":[
-   ["Route decision","Хост определяет, что IPv4 назначения находится в локальной подсети; для удалённого адреса ищется MAC next-hop gateway."],
-   ["ARP Request · broadcast","Кадр EtherType 0x0806 отправляется на ff:ff:ff:ff:ff:ff и спрашивает MAC для целевого IPv4."],
-   ["ARP Reply · mapping","Узел с нужным IPv4 возвращает свой MAC; хост связывает protocol address и hardware address."],
-   ["Neighbor cache","Запись попадает в ARP/neighbor cache и используется до старения или обновления; конфликтующие ответы требуют расследования."]
+  "arp": [
+    [
+      "Route decision",
+      "Хост определяет, что IPv4 назначения находится в локальной подсети; для удалённого адреса ищется MAC next-hop gateway."
+    ],
+    [
+      "ARP Request · broadcast",
+      "Кадр EtherType 0x0806 отправляется на ff:ff:ff:ff:ff:ff и спрашивает MAC для целевого IPv4."
+    ],
+    [
+      "ARP Reply · mapping",
+      "Узел с нужным IPv4 возвращает свой MAC; хост связывает protocol address и hardware address."
+    ],
+    [
+      "Neighbor cache",
+      "Запись попадает в ARP/neighbor cache и используется до старения или обновления; конфликтующие ответы требуют расследования."
+    ]
   ],
-  "dns":[
-   ["Stub resolver · local cache","Приложение обращается к системному resolver; локальный кэш и hosts могут дать ответ без внешнего запроса."],
-   ["Recursive resolver","При cache miss resolver выполняет итеративный поиск: root → TLD → authoritative, соблюдая delegation и TTL."],
-   ["Authoritative response","Авторитетный сервер возвращает нужный RRset и TTL; NXDOMAIN и NODATA имеют разный смысл."],
-   ["Validation and cache","Resolver проверяет DNSSEC при включённой validation и кэширует ответ по TTL; SERVFAIL может указывать на сбой цепочки доверия."]
+  "dns": [
+    [
+      "Stub resolver · local cache",
+      "Приложение обращается к системному resolver; локальный кэш и hosts могут дать ответ без внешнего запроса."
+    ],
+    [
+      "Recursive resolver",
+      "При cache miss resolver выполняет итеративный поиск: root → TLD → authoritative, соблюдая delegation и TTL."
+    ],
+    [
+      "Authoritative response",
+      "Авторитетный сервер возвращает нужный RRset и TTL; NXDOMAIN и NODATA имеют разный смысл."
+    ],
+    [
+      "Validation and cache",
+      "Resolver проверяет DNSSEC при включённой validation и кэширует ответ по TTL; SERVFAIL может указывать на сбой цепочки доверия."
+    ]
   ],
-  "nat-routing":[
-   ["Route lookup","Маршрут выбирается по longest-prefix match и metric; решение определяет выходной интерфейс и next hop."],
-   ["Conntrack state","Пограничный узел создаёт состояние потока по protocol, source/destination address и port."],
-   ["SNAT/PAT mapping","Для исходящего потока меняется source address и иногда source port; таблица хранит обратное соответствие."],
-   ["Reverse translation","Ответ сопоставляется с conntrack entry и переводится обратно к внутреннему адресу; timeout удаляет состояние."]
+  "nat-routing": [
+    [
+      "Route lookup",
+      "Маршрут выбирается по longest-prefix match и metric; решение определяет выходной интерфейс и next hop."
+    ],
+    [
+      "Conntrack state",
+      "Пограничный узел создаёт состояние потока по protocol, source/destination address и port."
+    ],
+    [
+      "SNAT/PAT mapping",
+      "Для исходящего потока меняется source address и иногда source port; таблица хранит обратное соответствие."
+    ],
+    [
+      "Reverse translation",
+      "Ответ сопоставляется с conntrack entry и переводится обратно к внутреннему адресу; timeout удаляет состояние."
+    ]
   ],
-  "tcp-udp-ports":[
-   ["TCP · SYN","Клиент начинает соединение SYN с initial sequence number; сервер проверяет listener и ресурсы."],
-   ["SYN-ACK / ACK","Стороны подтверждают sequence numbers и переходят в established; это не доказывает готовность приложения."],
-   ["UDP datagram","UDP передаёт отдельные датаграммы без handshake и гарантии доставки; приложение отвечает за timeout/retry при необходимости."],
-   ["Socket and teardown","ОС доставляет данные сокету по protocol/port; TCP закрывается FIN/ACK или прерывается RST."]
+  "tcp-udp-ports": [
+    [
+      "Transport choice",
+      "Choose TCP for a reliable ordered byte stream or UDP for independent datagrams; these are separate transport paths."
+    ],
+    [
+      "TCP connection path",
+      "TCP uses SYN, SYN-ACK and ACK to establish connection state before application data."
+    ],
+    [
+      "UDP datagram path",
+      "UDP sends independent datagrams without a transport handshake or built-in delivery guarantee."
+    ],
+    [
+      "Socket delivery and teardown",
+      "The OS demultiplexes data to sockets by protocol and port; TCP uses FIN/ACK or RST for teardown."
+    ]
   ],
-  "http-tls":[
-   ["TCP transport","Для HTTPS сначала устанавливается TCP-соединение с адресом и портом 443; сбой TCP происходит до TLS."],
-   ["TLS ClientHello","Клиент предлагает версии, cipher suites и SNI; сервер выбирает параметры и отправляет сертификатную цепочку."],
-   ["Certificate validation","Клиент проверяет trust chain, SAN/hostname, срок действия и назначение сертификата; шифрование без проверки identity недостаточно."],
-   ["HTTP over TLS","После handshake HTTP request/response идёт внутри защищённого канала; status 4xx/5xx — ответ прикладного уровня."]
+  "http-tls": [
+    [
+      "TCP transport",
+      "Для HTTPS сначала устанавливается TCP-соединение с адресом и портом 443; сбой TCP происходит до TLS."
+    ],
+    [
+      "TLS ClientHello",
+      "Клиент предлагает версии, cipher suites и SNI; сервер выбирает параметры и отправляет сертификатную цепочку."
+    ],
+    [
+      "Certificate validation",
+      "Клиент проверяет trust chain, SAN/hostname, срок действия и назначение сертификата; шифрование без проверки identity недостаточно."
+    ],
+    [
+      "HTTP over TLS",
+      "После handshake HTTP request/response идёт внутри защищённого канала; status 4xx/5xx — ответ прикладного уровня."
+    ]
   ]
- });
+});
  const escapeHTML=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const decisionDiagrams={
   "network-diagnostics":{question:"Link is UP?",yes:"Check address, prefix and gateway",no:"Check cable, radio and AP association",next:"Test DNS and route separately",outcome:"Then verify service port, TLS and application"},
