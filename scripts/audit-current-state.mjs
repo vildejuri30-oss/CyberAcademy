@@ -107,10 +107,11 @@ const questionIssues = [];
 for (const lesson of lessons) {
   if (!Array.isArray(lesson.sections) || lesson.sections.length < 2) questionIssues.push(lesson.id + ": fewer than two base theory sections");
   const pool = questionPools[lesson.id] || [];
-  if (pool.length !== 8) questionIssues.push(lesson.id + ": " + pool.length + " questions instead of 8");
+  const expectedCount = ["vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report"].includes(lesson.id) ? 10 : 8;
+  if (pool.length !== expectedCount) questionIssues.push(lesson.id + ": " + pool.length + " questions instead of " + expectedCount);
   if (!competencies[lesson.id]) questionIssues.push(lesson.id + ": missing competency mapping");
 }
-if (totalQuestions !== 800 || questionIssues.length) fail("Question/lesson structure: " + totalQuestions + " questions; " + questionIssues.slice(0, 20).join("; "));
+if (totalQuestions !== 808 || questionIssues.length) fail("Question/lesson structure: " + totalQuestions + " questions; " + questionIssues.slice(0, 20).join("; "));
 
 const normalizeQuestionText = value => String(value || "").toLowerCase().replace(/[^a-zа-яё0-9 ]/gi, " ").replace(/\\s+/g, " ").trim();
 const questionTokenSet = value => new Set(normalizeQuestionText(value).split(" ").filter(token => token.length > 2));
@@ -290,7 +291,7 @@ if (missingOutputFamilies) fail("Missing Mini Terminal output families: " + miss
 
 const report = {
   lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, exactDuplicateSectionBodyGroups: duplicateSectionBodies.length, duplicateSectionBodies, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
-  assessments: { total: totalQuestions, perLesson: 8, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons, nearDuplicateQuestionPairs: nearDuplicateQuestionPairs.length, nearDuplicateQuestionPairDetails: nearDuplicateQuestionPairs },
+  assessments: { total: totalQuestions, perLesson: { default: 8, expandedStage2Lessons: 10 }, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons, nearDuplicateQuestionPairs: nearDuplicateQuestionPairs.length, nearDuplicateQuestionPairDetails: nearDuplicateQuestionPairs },
   expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, withoutSummary: theoryWithoutSummary, withoutCodeExample: theoryWithoutCode },
   visualLearning: {
     curatedMaps: visualUnique.size,
