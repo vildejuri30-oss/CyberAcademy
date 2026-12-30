@@ -265,3 +265,19 @@
 - Основные commits: cdcda0da2586675e956a8e620e78775494e9d2e5; d943c4f39bd387caeeb647df7157fa4c6139d114; 6e9c5a51c20754dfe833dedc4f7afdc7087b8bf9; 166672549fb30466694285a1d9ebafa8279fabde; 27816355dc861392afb0042b879f44daca879fbc; 6c18566d9b65eded5295fea505c98d639d0c2d91; 0e2185a2d9bf513138dcc43ac461e9838e14756a; 8091beb675dd70ae2c6945113a54fdb22eadcf0a; 6518a40dc3a933e1dd0d4087ed397aefbb61690a.
 - Question Bank Quality Gate 52829577589 — PASS; JavaScript syntax, Learning coverage, Lab simulation validation, Current State Audit и Question Bank Quality Gate успешны.
 - Ограничение: проверены указанные критические свойства и выбранные потоки; это не полный протокольный аудит всех вариантов Kerberos, всех облачных STS реализаций, всех ATT&CK техник или всех IR/DFIR процедур.
+
+
+### Пакет 32 — облачная маршрутизация, сегментация и изоляция (30 декабря 2026)
+
+- Переработана основная схема cloud-network-logging: Network boundary → Route and connectivity → Traffic enforcement → Telemetry and detection.
+- Уточнено, что VPC/VNet и subnet задают адресные/маршрутные границы, но не гарантируют приватность сами по себе.
+- В расширенную теорию добавлены проверки route selection, next hop и обратного маршрута; асимметричная маршрутизация и отсутствие return route рассматриваются отдельно от фильтрации и доступности приложения.
+- Добавлено различие direct peering и транзитной маршрутизации: peering не считается автоматически транзитивным; для транзитной топологии могут требоваться transit gateway/virtual WAN/router/VPN в зависимости от платформы.
+- NAT gateway описан как типичный механизм исходящей трансляции, а не как универсальный способ публикации входящего сервиса.
+- Уточнены типовые stateful security-group и stateless network-ACL модели, включая обратные направления и ephemeral ports; отмечено, что привязка и порядок enforcement зависят от провайдера.
+- Сохранено различие между flow logs, control-plane audit и workload telemetry; отдельно подчёркнуты coverage, retention и ограничения отсутствующих событий.
+- Обновлены обе исходные map definitions и эффективная расширенная теория. В аудите добавлены четыре предметных контракта для route/return path, non-transitive peering, NAT и stateful/stateless filtering.
+- Изменённые файлы: visual-learning-core.js, deep-theory.js, scripts/audit-current-state.mjs.
+- Основные commits: 9b943fa51c09e374aec8267b3a3ddcdf0faf0c48, 357088c3f3fd3b453f248839e6d3204ee2596a87, 072321a2a232048b88c1caa17fe3647f33c01bd8, 89f6407d4ca478f27e7b47ef8f5a549df1e280ff, 0bf1b475213c11ae218dc19bb7a1e36e888bf04f, a760a3131f33cbf61a95e4aa1dfeda2e6c70ec39, 14bcff294b7fa58cc2bfc7ac88106457f2d65db7, 9cbf660d3b97f919c400a8169a7d4565502474cf, f0b01bda966d4ca2e0b272fd483b91bc236f0f12, e7c41f7e79154914665801206f48e1ec2c15fdd6, 1287eeef388fca526edcf9c1581ec85b332bac23.
+- Question Bank Quality Gate run 52831024793 — PASS. Подтверждены JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate.
+- Ограничение: проверены выбранные свойства архитектуры и правила, не все варианты маршрутизации, реализации NAT, сетевые фильтры и особенности каждого облачного провайдера.
