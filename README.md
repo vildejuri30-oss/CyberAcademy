@@ -6,9 +6,11 @@ Cyber Academy — учебная платформа по техническим 
 
 - 16 учебных курсов.
 - 100 уроков.
-- Расширенная теория для всех 96 уроков. В последнем расширении 12 новых уроков получили около 6 100 слов дополнительной теории.
+- Расширенная теория для всех 100 уроков. В последнем расширении 12 новых уроков получили около 6 100 слов дополнительной теории.
 - 800 вопросов в банке — по 8 на урок.
-- Темы: компьютерная архитектура, сети, Linux, диагностика, Windows и enterprise fundamentals, сетевая безопасность, SOC, реагирование, Web/API Security, vulnerability management, pentest methodology и Digital Forensics Foundations.
+- Темы: компьютерная архитектура, сети, Linux, диагностика, Windows и enterprise fundamentals, сетевая безопасность, SOC, реагирование, Web/API Security, vulnerability management, pentest methodology и Digital Forensics Foundations, Cloud Security & DevSecOps.
+- Встроенный Mini Terminal во всех уроках: каталог команд, объяснения и безопасная симуляция синтетического вывода без запуска системного shell.
+- Визуальные process/architecture diagrams в новых Web/API, Vulnerability, DFIR и Cloud Security уроках.
 - Структурный quality gate банка вопросов в GitHub Actions.
 
 Текущая программа является техническим фундаментом, а не завершённой подготовкой к конкретной должности в кибербезопасности. Целевая аудитория расширяемой программы — уверенные пользователи ПК, переходящие к системному техническому пониманию IT и security.
