@@ -395,9 +395,9 @@ if (!learningOutcomesRendered || !renderLessonSource.includes("renderLearningOut
 const masteryRubricRendered = (learningOutcomeHtml.match(/class="mastery-criterion"/g) || []).length === 48 && (learningOutcomeHtml.match(/data-mastery-score=/g) || []).length === 192 && learningOutcomeHtml.includes("Это инструмент самооценки") && learningOutcomeHtml.includes("Точно и самостоятельно");
 lessonRenderContext.state.masteryScores = { "web-http-architecture::layer": 3, "web-http-architecture::evidence": 1 };
 const masteryScoredHtml = lessonRenderContext.renderLearningOutcomes({ id: "web-http-architecture" });
-const masteryScoreUpdates = masteryScoredHtml.includes("Оценено критериев: 2 из 4") && masteryScoredHtml.includes("набрать 4 из 6 возможных баллов") && masteryScoredHtml.includes('data-mastery-score="web-http-architecture|layer|3"') && masteryScoredHtml.includes('aria-pressed="true"');
+const masteryScoreUpdates = masteryScoredHtml.includes("Оценено критериев: 2 из 4") && masteryScoredHtml.includes("набрано 4 из 6 возможных баллов") && masteryScoredHtml.includes('data-mastery-score="web-http-architecture|layer|3"') && masteryScoredHtml.includes('aria-pressed="true"');
 const masteryRubricInteraction = app.includes("if(b.dataset.masteryScore)") && app.includes('state.masteryScores[lessonId+"::"+criterionId]=score') && app.includes("masteryScores:{}");
-if (!masteryRubricRendered || !masteryRubricInteraction || !masteryScoreUpdates) fail("Mastery rubric checks: rendered=" + masteryRubricRendered + ", interaction=" + masteryRubricInteraction + ", scoreSummary=" + masteryScoreUpdates + ", criteria=" + (learningOutcomeHtml.match(/class="mastery-criterion"/g) || []).length + ", choices=" + (learningOutcomeHtml.match(/data-mastery-score=/g) || []).length + ", fixture=" + masteryScoredHtml.slice(-1400));
+if (!masteryRubricRendered || !masteryRubricInteraction || !masteryScoreUpdates) fail("Mastery rubric rendering, scoring summary or self-assessment interaction is missing.");
 
 
 lessonRenderContext.renderStructuredPractice = vm.runInNewContext("(" + renderStructuredPracticeSource + ")", lessonRenderContext, { timeout: 1000 });
