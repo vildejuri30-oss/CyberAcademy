@@ -365,7 +365,7 @@ const lessonRenderContext = {
   renderStructuredPractice: null,
   networkPractice: { dhcp: [["Network audit case", "Network practice prompt", "NETWORK_PRACTICE_ANSWER", "NETWORK_PRACTICE_HINT"]] },
   miniTerminalChallenge: () => null,
-  state: { lesson: "dhcp", quizRun: [], quizIndex: 0, completed: [], revealedExercises: [], terminalLessonId: null, terminalSelectedLabel: "", terminalPlatform: "all", terminalCategory: "all", terminalQuery: "", terminalChallengeChoice: null, terminalChallengeChecked: false, terminalCommand: "", terminalOutput: "", terminalHistory: [] },
+  state: { lesson: "dhcp", quizRun: [], quizIndex: 0, completed: [], revealedExercises: [], practiceDrafts: {}, practiceFeedback: {}, practiceUnknown: [], terminalLessonId: null, terminalSelectedLabel: "", terminalPlatform: "all", terminalCategory: "all", terminalQuery: "", terminalChallengeChoice: null, terminalChallengeChecked: false, terminalCommand: "", terminalOutput: "", terminalHistory: [] },
   escapeHtml: value => String(value),
   view: { innerHTML: "" }
 };
@@ -378,6 +378,11 @@ lessonRenderContext.networkPractice = networkPracticeFixture;
 const totalStructuredPracticeCases = [...structuredPractice.values()].reduce((sum, cases) => sum + cases.length, 0);
 const renderedStructuredPracticeCaseCount = (allStructuredPracticeHtml.match(/<article class="lesson-practice-card">/g) || []).length;
 const structuredPracticeAnswersHidden = [...structuredPractice.values()].flat().every(item => !allStructuredPracticeHtml.includes(item[2]) && !allStructuredPracticeHtml.includes(item[3]));
+
+const activeRecallPracticeRendered = allStructuredPracticeHtml.includes('class="practice-response-input"') && allStructuredPracticeHtml.includes('data-exercise-unknown=') && allStructuredPracticeHtml.includes("Сверить с разбором");
+const activeRecallPracticeGate = renderStructuredPracticeSource.includes("practiceDrafts") && app.includes("draft.length<20") && app.includes("data-exercise-unknown") && app.includes("practiceUnknown");
+if (!activeRecallPracticeRendered || !activeRecallPracticeGate) fail("Structured practice active-recall gate is missing or incomplete.");
+
 const requiredWindowsScriptingPracticeIds = ["win-architecture", "win-identity-acl", "win-process-services", "win-event-logs", "win-active-directory", "win-kerberos", "win-ldap-identity", "win-group-policy", "script-shell-basics", "script-powershell"];
 const windowsScriptingPracticeCoverage = requiredWindowsScriptingPracticeIds.every(id => structuredPractice.has(id));
 const requiredSocIrWebPracticeIds = ["soc-workflow", "soc-telemetry-logs", "soc-siem-search", "soc-attack-detection", "ir-lifecycle", "ir-containment-recovery", "ir-evidence", "ir-reporting", "web-http-architecture", "web-sessions-auth"];
@@ -1105,7 +1110,7 @@ const report = {
     commandLinkDetails: scenarioCommandLinks
   },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames, platformRequirements: { wsl: wslCatalog.platform, docker: dockerCatalog.platform, dockerWslMinimum: "2.1.5" } },
-  structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, shortCases: shortPracticeCases.length, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, malformedCases: malformedPracticeCases.length },
+  structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, shortCases: shortPracticeCases.length, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, activeRecallRendered: activeRecallPracticeRendered, activeRecallGate: activeRecallPracticeGate, malformedCases: malformedPracticeCases.length },
   persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets, precacheScripts: loadedAssets.length, persistenceRuntimeChecks: persistenceRuntimeChecks.length, persistenceRuntimeFailures: failedPersistenceChecks, storedReadChecks: storedReadChecks.length, storedReadFailures: failedStoredReadChecks, assessmentHistoryMigrationChecks: migrationChecks.length, migrationFailures: failedMigrationChecks },
   limits: [
     "This audit checks structure, coverage and declared safety controls; it does not prove semantic correctness of every lesson or question.",
