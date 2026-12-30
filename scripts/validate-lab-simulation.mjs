@@ -75,7 +75,15 @@ const requiredFamilies = [
   ["storage inventory", /get-volume/],
   ["firewall network profile", /get-netconnectionprofile/],
   ["adapter counters", /get-netadapterstatistics/],
-  ["JSON policy examples", /convertto-json/]
+  ["JSON policy examples", /convertto-json/],
+  ["HTTP response inspection", /invoke-webrequest/],
+  ["Wi-Fi driver capabilities", /netsh wlan show drivers/],
+  ["Windows time service", /w32tm/],
+  ["process parent-child context", /win32_process/],
+  ["registry autorun review", /get-itemproperty/],
+  ["numeric base conversion", /toint32/],
+  ["Python training snippets", /python3 -c/],
+  ["incident record templates", /incident:/]
 ];
 const missingFamilies = requiredFamilies.filter(([, pattern]) => !pattern.test(output)).map(([name]) => name);
 if (missingFamilies.length) throw new Error("Missing command-specific synthetic output families: " + missingFamilies.join(", "));
