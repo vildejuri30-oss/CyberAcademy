@@ -14,8 +14,8 @@ const lessonIds = unique([...app.matchAll(/(?:\bid\s*:\s*|"id"\s*:\s*)"([^"]+)"\
 const registries = {
   "curated visual maps": unique([...visual.matchAll(/"([^"]+)":\s*\[\s*\[/g)].map(match => match[1])),
   "expanded theory": unique([
-    ...[...deep.matchAll(/^\s*"([^"]+)":\s*"/gm)].map(match => match[1]),
-    ...[...architecture.matchAll(/^\s*"([^"]+)":\s*[\x60]/gm)].map(match => match[1])
+    ...[...deep.matchAll(/"([a-z0-9-]+)":\s*"/g)].map(match => match[1]),
+    ...[...architecture.matchAll(/"([a-z0-9-]+)":\s*[\x60]/g)].map(match => match[1])
   ]),
   "question banks": unique([...questions.matchAll(/^\s{2}"([^"]+)":\s*\[/gm)].map(match => match[1])),
   "platform lab scenarios": unique([...platforms.matchAll(/^\s{2}"([^"]+)":\s*\[/gm)].map(match => match[1]))
