@@ -7859,7 +7859,7 @@ window.CA_QUESTION_EXPANSION = {
     },
     {
       "id": "win-architecture-q5",
-      "q": "В Windows `msinfo32` показывает BIOS Mode: UEFI и Secure Boot State: Off. На устройстве включён BitLocker. Какой безопасный следующий шаг?",
+      "q": "В Windows `msinfo32` показывает BIOS Mode: UEFI и Secure Boot State: Off. BitLocker включён, но доступность recovery key ещё не проверена. Какой безопасный следующий шаг?",
       "a": [
         "Зафиксировать состояние UEFI и проверить конфигурацию Secure Boot и recovery readiness по процедуре организации до изменения прошивки",
         "Немедленно очистить TPM и перезагрузить устройство",
