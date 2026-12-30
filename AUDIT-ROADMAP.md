@@ -82,3 +82,12 @@
 - Итог: 172/172 кейса, 100/100 уроков, 172 уникальных prompts, 0 generic, 0 malformed.
 - Question Bank Quality Gate **52773661298** — PASS; Pages build/deploy **52773659894** — PASS.
 - PWA: `app.js?v=137`, cache `cyber-academy-v202`.
+
+
+### Пакет 15 — уточнение POSIX ACL и финальная проверка
+
+- POSIX ACL mask теперь явно описана как ограничивающая эффективные права group class, включая owning group.
+- Добавлена отдельная semantic regression check.
+- Question Bank Quality Gate **52774243041** — PASS.
+- Итог практики: 172/172 rendered, 172 уникальных prompts, 0 duplicates, 0 generic cases, 0 malformed cases.
+- PWA: `app.js?v=138`, cache `cyber-academy-v203`.
