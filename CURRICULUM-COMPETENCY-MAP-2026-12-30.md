@@ -5,63 +5,64 @@
 
 ## 1. Назначение карты
 
-Карта показывает, что фактически представлено в существующих 64 уроках и какие области требуют отдельного развития. Она не является оценкой индивидуальных навыков учащегося и не приравнивает прочитанный урок к подтверждённой компетенции.
+Карта показывает текущее покрытие 16 курсов и 100 уроков, а также области, где наличие учебной темы ещё не означает подтверждённую практическую компетенцию. Она не является оценкой индивидуальных навыков учащегося и не приравнивает прочитанный урок к подтверждённой компетенции.
 
 Статусы:
 - **Есть** — область явно представлена отдельными уроками и/или практическими заданиями.
 - **Частично** — есть вводное понятие или отдельные элементы, но не хватает системной последовательности.
 - **Нет отдельного модуля** — в текущем каталоге нет полноценного тематического курса; отдельные упоминания не считаются покрытием.
 
-## 2. Существующее ядро: 8 курсов / 64 урока
+## 2. Текущая программа: 16 курсов / 100 уроков
 
-| Курс | Уроки | Основные компетенции | Оценка покрытия |
-|---|---:|---|---|
-| Основы кибербезопасности | 3 | базовые принципы, компьютерная среда, ОС | Частично: слишком короткий вводный курс, но базовую цифровую грамотность с нуля расширять не требуется |
-| Computer Networks | 15 | сетевые модели, Ethernet, ARP, IPv4, CIDR, DHCP, маршрутизация, TCP/UDP, HTTP/TLS, Wi-Fi, firewall | Есть: одна из наиболее сильных частей программы |
-| Linux Fundamentals | 5 | shell, файловая система, навигация, права, процессы | Есть на базовом уровне; нужна дальнейшая системная администрация |
-| Архитектура компьютера | 9 | аппаратная архитектура, данные, шины, DMA, память, загрузка, процессы, виртуализация | Частично/есть: важные темы представлены, но глубину и последовательность следует проверить |
-| Linux Networking & Diagnostics | 8 | интерфейсы, маршруты, DNS, доступность, сокеты, HTTP, диагностика | Есть на начальном диагностическом уровне |
-| Network Security Fundamentals | 8 | firewall, сегментация, Wireshark, TCP, DNS security, VPN, угрозы | Есть как основы; не заменяет SOC и detection engineering |
-| Linux Security Fundamentals | 8 | учётные записи, права, sudo, обновления, службы, журналы, SSH | Есть на базовом уровне; нужен более глубокий hardening и анализ событий |
-| Cybersecurity Core | 8 | риск, defence in depth, IAM, криптография, данные, уязвимости, облака, governance | Частично: обзорная база есть, но большинство тем требует отдельных модулей |
+| Курс | Уроки | Основные компетенции |
+|---|---:|---|
+| Основы кибербезопасности | 3 | базовые принципы, компьютерная среда, ОС |
+| Computer Networks | 15 | модели, Ethernet, ARP, IPv4/CIDR, DHCP, routing, TCP/UDP, HTTP/TLS, Wi-Fi, firewall, диагностика |
+| Linux Fundamentals | 5 | shell, файловая система, навигация, права, процессы |
+| Архитектура компьютера и основы вычислений | 9 | аппаратные компоненты, данные, шины, DMA, память, загрузка, процессы, виртуализация |
+| Linux Networking & Diagnostics | 8 | интерфейсы, маршруты, DNS, доступность, сокеты, HTTP, диагностика |
+| Network Security Fundamentals | 8 | firewall, сегментация, Wireshark, TCP, DNS security, VPN, угрозы |
+| Linux Security Fundamentals | 8 | идентичности, права, sudo, обновления, службы, журналы, SSH |
+| Cybersecurity Core | 8 | риск, защитные меры, IAM, криптография, данные, уязвимости, облака, governance |
+| Windows & Enterprise Fundamentals | 8 | Windows boot, ACL, процессы, службы, Event Logs, AD, Kerberos, LDAP, GPO |
+| Scripting & Security Automation | 4 | Bash, PowerShell, Python, Git, JSON, HTTP API |
+| Security Operations & Detection | 4 | SOC workflow, telemetry, SIEM, ATT&CK, IOC/IOA, Sigma, YARA |
+| Incident Response Fundamentals | 4 | incident lifecycle, containment, recovery, evidence, chain of custody, reporting |
+| Web & API Security | 4 | HTTP architecture, sessions, authentication, OWASP, API authorization |
+| Vulnerability Management & Pentest Methodology | 4 | CVE/CWE/CVSS, authorized reconnaissance, validation, reporting, retest |
+| Digital Forensics Foundations | 4 | filesystems, metadata, timelines, disk images, hashes, memory/network artifacts |
+| Cloud Security & DevSecOps | 4 | shared responsibility, IAM/secrets, cloud networks/logging, CI/CD and supply chain |
+| **Всего** | **100** | |
 
 ## 3. Карта профессиональных компетенций
 
-| Область | Текущий статус | Что уже есть | Что требуется добавить |
+| Область | Текущий статус | Что уже есть | Следующий уровень |
 |---|---|---|---|
-| Компьютерная архитектура и ОС | Есть / частично | аппаратные компоненты, память, загрузка, процессы, виртуализация | углубить Windows internals, системные вызовы, драйверы и границы доверия |
-| Сети и протоколы | Есть | полный базовый сетевой курс и диагностика | углубить анализ реального трафика, DNS/HTTP/TLS и troubleshooting |
-| Linux administration/security | Есть на базовом уровне | CLI, права, users, sudo, services, logs, SSH | systemd, процессы и сигналы, PAM, audit, hardening, конфигурационное управление |
-| Windows administration/security | Частично | Windows-команды для сетевой диагностики и отдельные PowerShell-примеры | полноценный Windows security и enterprise курс |
-| Active Directory / enterprise identity | Нет отдельного модуля | отдельные упоминания IAM/LDAP | AD DS, Kerberos, LDAP, GPO, NTLM legacy context, domain trusts, tiering, identity attack surface |
-| Scripting / automation | Частично | отдельные Bash/PowerShell команды | системные основы Python, PowerShell, Bash, JSON/API, обработка ошибок, Git и безопасная автоматизация |
-| SOC / detection engineering | Нет отдельного модуля | основы журналов и сетевой телеметрии | SIEM, EDR, Sysmon, ATT&CK, IOC/IOA, Sigma, YARA, triage, threat hunting |
-| Incident response | Частично | общие принципы защиты и риск | lifecycle, containment, eradication, recovery, evidence handling, коммуникация и post-incident |
-| DFIR | Нет отдельного модуля | отдельные упоминания evidence и хеширования | сбор артефактов, timeline, disk image, volatile data, chain of custody, базовая memory forensics |
-| Web / API security | Нет отдельного модуля | HTTP/TLS и отдельные web concepts | сессии, authz, OWASP Top 10, SQLi, XSS, CSRF, SSRF, CORS/CSP, API security |
-| Pentest methodology | Нет отдельного модуля | отдельные упоминания угроз/эксплуатации | scope, authorization, reconnaissance, enumeration, validation, reporting, retesting |
-| Vulnerability management | Частично | CVE/CVSS и обновления | lifecycle, asset inventory, prioritization, CWE, remediation verification, exception handling |
-| Cloud security | Частично | обзор IAM и shared responsibility | provider IAM, cloud networking, storage, logging, secrets, workload security |
-| Containers / DevSecOps | Нет отдельного модуля | отдельные упоминания контейнеров | image/container security, CI/CD, secrets, IaC, Kubernetes concepts |
-| Cryptography / PKI | Частично | hashing, encryption, signatures | certificates, PKI, TLS trust chain, key lifecycle, rotation, KMS/HSM concepts |
-| GRC / resilience | Частично | risk, policies, governance, NIST/ISO overview | risk register, control mapping, third-party risk, BCP/DR, backup strategy and exercises |
+| Компьютерная архитектура и ОС | Есть фундамент | аппаратные компоненты, память, загрузка, процессы, виртуализация | углубить Windows internals, системные вызовы и диагностику |
+| Сети и протоколы | Сильное базовое покрытие | сети, DNS, DHCP, ARP, routing, TCP/UDP, HTTP/TLS, диагностика | сложные сценарии troubleshooting и анализ трафика |
+| Linux administration/security | Есть фундамент | CLI, права, users, sudo, services, logs, SSH | hardening, PAM, audit, конфигурационное управление |
+| Windows / Enterprise identity | Есть отдельный курс | Windows, ACL, Event Logs, AD, Kerberos, LDAP, GPO | EDR/Defender, доменные расследования и hardening |
+| Scripting / automation | Есть отдельный курс | Bash, PowerShell, Python, Git, JSON, API | надёжные автоматизации, тестирование и безопасная обработка секретов |
+| SOC / detection engineering | Есть отдельный курс | workflow, telemetry, SIEM, ATT&CK, IOC/IOA, Sigma, YARA | корреляция событий, tuning detection и измерение coverage |
+| Incident response | Есть отдельный курс | lifecycle, containment, recovery, evidence, reporting | сквозные расследовательские сценарии и оценка решений |
+| DFIR | Есть вводный курс | файловые артефакты, образы, хеширование, память и сеть | контролируемое получение артефактов и воспроизводимый анализ |
+| Web / API security | Есть отдельный курс | HTTP, sessions, auth, OWASP, API authorization | secure coding, threat modeling и тестирование в учебном приложении |
+| Pentest methodology | Есть вводный курс | scope, authorization, reconnaissance, validation, reporting, retest | безопасная практика в изолированных лабораториях |
+| Vulnerability management | Есть отдельный курс | CVE/CWE/CVSS, asset inventory, prioritization, remediation | управление исключениями, проверка применимости и retest |
+| Cloud security / DevSecOps | Есть отдельный курс; расширенная теория обновлена | shared responsibility, IAM, secrets, cloud networking, logging, CI/CD, SBOM | предметные cloud policy labs и end-to-end secure pipeline |
+| Cryptography / PKI | Частично | hashing, encryption, signatures, TLS concepts | PKI, certificate lifecycle, key management и rotation |
+| GRC / resilience | Частично | risk, policies, governance, NIST/ISO overview | risk register, control testing, third-party risk, BCP/DR |
 
-## 4. Приоритеты разработки
+**Важно:** наличие урока, вопроса или команды подтверждает тематическое покрытие, но не доказывает способность самостоятельно выполнить профессиональную задачу. Для этого нужны практические артефакты, критерии и независимая проверка.
 
-### P0 — обязательное общее ядро
-1. Windows & Enterprise Fundamentals.
-2. Scripting & Security Automation.
-3. Security Operations & Detection.
-4. Incident Response Fundamentals.
+## 4. Приоритеты следующего этапа
 
-### P1 — ширина до специализации
-5. Web & API Security.
-6. Vulnerability Management & Pentest Methodology.
-7. Digital Forensics Foundations.
-
-### P2 — обзор и дальнейшие специализации
-8. Cloud & DevSecOps Foundations.
-9. Governance, Risk & Resilience.
+1. **Предметная редактура 100 уроков:** проверка механизмов, терминологии, примеров, источников, типичных ошибок и ограничений.
+2. **Практические сценарии:** заменить шаблонные команды на задачи с исходным состоянием, наблюдаемыми результатами и критериями выполнения.
+3. **Облачный курс:** завершить четыре предметные лаборатории для shared responsibility, IAM/secrets, cloud networking/logging и DevSecOps.
+4. **Практическая оценка:** связать компетенции с evidence-based rubrics в PC Lab Manager; не переносить лаборатории на мобильное приложение.
+5. **Адаптивное тестирование:** проверить поведение подбора вопросов и независимых проверок на всех 100 уроках.
+6. **Источники и актуальность:** добавить ссылки на официальную документацию и даты проверки там, где версии протоколов, ОС и стандартов могут меняться.
 
 ## 5. Принцип оценки учащегося
 
