@@ -146,6 +146,19 @@ const theoryWithoutCode = theoryBlocks.filter(item => !/<(?:pre|code)(?:\s|>)/.t
 const requiredCodeExampleLessonIds = ["win-architecture", "win-identity-acl", "win-process-services", "win-active-directory", "win-kerberos", "win-ldap-identity", "win-group-policy", "script-powershell", "script-python-security", "script-git-api", "soc-workflow", "soc-telemetry-logs", "soc-siem-search", "soc-attack-detection", "ir-lifecycle", "ir-containment-recovery", "ir-evidence", "ir-reporting", "web-api-security", "vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-analysis-report", "cloud-shared-responsibility", "cloud-iam-secrets", "cloud-network-logging", "cloud-devsecops", "arch-network-devices", "arch-ethernet-mac", "arch-ip-subnet", "arch-dhcp-dns-nat", "arch-tcp-udp-ports", "arch-http-tls", "arch-routing-wifi"];
 const missingRequiredCodeExamples = requiredCodeExampleLessonIds.filter(id => theoryWithoutCode.includes(id));
 if (missingRequiredCodeExamples.length) fail("Required Windows/SOC/IR theory examples missing: " + missingRequiredCodeExamples.join(", "));
+const requiredVisualMapDetails = [
+  ["dhcp", /DHCPDISCOVER/, /option 50\/54/, /DHCPACK/],
+  ["arp", /EtherType 0x0806/, /ff:ff:ff:ff:ff:ff/, /Neighbor cache/],
+  ["dns", /NXDOMAIN and NODATA/, /DNSSEC/, /SERVFAIL/],
+  ["nat-routing", /Conntrack state/, /SNAT\/PAT mapping/, /Reverse translation/],
+  ["tcp-udp-ports", /TCP · SYN/, /SYN-ACK \/ ACK/, /UDP datagram/, /FIN\/ACK/],
+  ["http-tls", /TLS ClientHello/, /SAN\/hostname/, /HTTP over TLS/]
+];
+const missingVisualMapDetails = requiredVisualMapDetails.filter(([id, ...patterns]) =>
+  !patterns.every(pattern => pattern.test(visualCore))
+).map(([id]) => id);
+if (missingVisualMapDetails.length) fail("Interactive network map details missing: " + missingVisualMapDetails.join(", "));
+
 const visualIds = [...visualCore.matchAll(/"([^"]+)":\s*\[\s*\[/g)].map(match => match[1]);
 const visualSandbox = { window: { CA_DEEP_THEORY: Object.fromEntries([...uniqueLessonIds].map(id => [id, '<section class="learning-map"></section>'])) } };
 vm.runInNewContext(visualCore, visualSandbox, { timeout: 1000 });
