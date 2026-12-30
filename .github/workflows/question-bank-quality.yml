@@ -16,6 +16,7 @@ on:
       - "sw.js"
       - "question-expansion.js"
       - "scripts/validate-question-bank.mjs"
+      - "scripts/validate-learning-coverage.mjs"
       - ".github/workflows/question-bank-quality.yml"
   pull_request:
     paths:
@@ -43,5 +44,7 @@ jobs:
             node --check "$file"
           done
           node --check scripts/validate-question-bank.mjs
+          node --check scripts/validate-learning-coverage.mjs
+          node scripts/validate-learning-coverage.mjs
       - name: Validate the complete merged question bank
         run: node scripts/validate-question-bank.mjs
