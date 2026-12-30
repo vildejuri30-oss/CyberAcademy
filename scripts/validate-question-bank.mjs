@@ -77,7 +77,8 @@ const positionCounts = { 0: 0, 1: 0, 2: 0, 3: 0 };
 const questions = [];
 for (const lessonId of lessonIds) {
   const pool = bank[lessonId];
-  if (pool.length !== 8) errors.push(`${lessonId}: expected 8 questions, found ${pool.length}`);
+  const expectedCount = ["vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report"].includes(lessonId) ? 10 : 8;
+  if (pool.length !== expectedCount) errors.push(`${lessonId}: expected ${expectedCount} questions, found ${pool.length}`);
   if (!competencies[lessonId]) errors.push(`${lessonId}: missing lesson competency`);
   for (const q of pool) {
     const label = lessonId + ":" + (q?.id || "unknown");
@@ -151,6 +152,8 @@ const webSecurityRegression = [
 for (const [id, stemPattern, answerPattern] of webSecurityRegression) {
   semanticChecks.push([id, question => stemPattern.test(question.q) && answerPattern.test(question.a[question.correct])]);
 }
+const vulnerabilityRegression = [["vuln-lifecycle-q1","Что именно идентифицирует CVE","Конкретную публично известную уязвимость"],["vuln-lifecycle-q2","Как правильно использовать CWE","категории первопричины"],["vuln-lifecycle-q3","CVSS v4\\.0","Base, Threat, Environmental и Supplemental"],["vuln-lifecycle-q4","Два finding имеют CVSS","приоритизировать с учётом KEV"],["vuln-lifecycle-q5","SBOM","runtime reachability"],["vuln-lifecycle-q6","upstream version","backport-ить исправление"],["vuln-lifecycle-q7","risk exception","Владелец риска"],["vuln-lifecycle-q8","finding обоснованно переводится в Fixed","проверки исходного условия"],["vuln-lifecycle-q9","результативность vulnerability management","подтверждённого устранения"],["vuln-lifecycle-q10","актив не обновлён","Open/awaiting remediation"],["vuln-recon-q1","до активной разведки","письменный scope"],["vuln-recon-q2","пассивной разведки","утверждённой CMDB"],["vuln-recon-q3","shared CDN","ownership"],["vuln-recon-q4","состояние open","TCP endpoint"],["vuln-recon-q5","состояние filtered","Фильтрация"],["vuln-recon-q6","отсутствие ответа UDP","потерян или отфильтрован"],["vuln-recon-q7","asset inventory","FQDN/IP"],["vuln-recon-q8","third-party SaaS","не включать в активную проверку"],["vuln-recon-q9","время наблюдения","адреса и ресурсы динамичны"],["vuln-recon-q10","несколько A и AAAA адресов","соответствие адресов разрешённому scope"],["vuln-validation-q1","unauthenticated scan","Внешне наблюдаемые сервисы"],["vuln-validation-q2","credentialed scan","минимальными правами"],["vuln-validation-q3","vendor backport","Точный package build"],["vuln-validation-q4","production finding","неразрушающую проверку"],["vuln-validation-q5","false positive","доказано"],["vuln-validation-q6","package metadata","Coverage неполный"],["vuln-validation-q7","affected/fixed package range","vendor security advisory"],["vuln-validation-q8","evidence finding","Asset, finding ID"],["vuln-validation-q9","needs validation","Данных пока недостаточно"],["vuln-validation-q10","scanner plugin","воспроизводимость"],["vuln-pentest-report-q1","Rules of Engagement","разрешённые методы"],["vuln-pentest-report-q2","finding доказательным","актива, предпосылок"],["vuln-pentest-report-q3","против BOLA","на сервере"],["vuln-pentest-report-q4","UI-only исправления","Not fixed"],["vuln-pentest-report-q5","unable to verify","нельзя надёжно проверить"],["vuln-pentest-report-q6","severity в отчёте","предпосылки, требуемые привилегии"],["vuln-pentest-report-q7","чувствительным данным","Остановить дальнейшее чтение"],["vuln-pentest-report-q8","third-party SaaS","не обязательно даёт право"],["vuln-pentest-report-q9","Limitations отчёта","Непроверенные активы"],["vuln-pentest-report-q10","retest должен повторять","устранена ли первопричина"]].map(([id, stem, answer]) => [id, question => new RegExp(stem, "i").test(question.q) && new RegExp(answer, "i").test(question.a[question.correct])]);
+semanticChecks.push(...vulnerabilityRegression);
 const semanticFailures = semanticChecks.filter(([id, check]) => !byQuestionId.has(id) || !check(byQuestionId.get(id))).map(([id]) => id);
 if (semanticFailures.length) errors.push("manual semantic regression checks failed: " + semanticFailures.join(", "));
 
@@ -187,7 +190,7 @@ console.log("QUESTION BANK QUALITY GATE: PASS");
 console.log(JSON.stringify({
   lessons: lessonIds.length,
   questions: questions.length,
-  perLesson: 8,
+  perLesson: { default: 8, expandedStage2Lessons: 10 },
   types: typeCounts,
   difficulty: difficultyCounts,
   correctAnswerPositions: positionCounts,
