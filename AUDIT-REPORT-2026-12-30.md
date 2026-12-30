@@ -544,3 +544,10 @@ Question Bank Quality Gate run **52769277315** — PASS. GitHub Pages build/depl
 Уточнены сетевые ответы: роль Access Point отделена от routing/NAT/DHCP; DNS troubleshooting стал многошаговым; пояснено, что ICMP timeout не доказывает недоступность узла. Добавлены проверки семантики для этих требований.
 
 Итог: **172/172 кейса отрисовываются**, 100/100 уроков имеют практику, 172 уникальных prompts, 0 дубликатов, 0 generic cases, 0 malformed cases, 0 коротких кейсов по минимальному порогу. Question Bank Quality Gate run **52773661298** — PASS; Pages build/deploy run **52773659894** — PASS. PWA: `app.js?v=137`, cache `cyber-academy-v202`.
+
+
+## Уточнение POSIX ACL и финальный quality gate (30 декабря 2026)
+
+В кейсе Linux Security уточнено действие ACL mask: оно ограничивает эффективные права всей group class, включая owning group, а не только named users и дополнительные group entries. Добавлена отдельная semantic regression check для этого правила.
+
+Question Bank Quality Gate run **52774243041** — PASS. Итоговый набор практики: 172/172 rendered, 172 уникальных prompts, 0 duplicates, 0 generic cases, 0 malformed cases. PWA: `app.js?v=138`, Service Worker `cyber-academy-v203`.
