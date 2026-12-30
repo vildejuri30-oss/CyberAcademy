@@ -1033,3 +1033,30 @@ Commits: 5ff2c0f4d1a348ffbfa931531681b91ea5ae3ba0, 9ff8c5df46f7c8ccc2184ae473ef5
 ### Ограничения
 
 CI не запускает реальные container escape tests и не доказывает фактическое enforcement seccomp/AppArmor/SELinux на конкретном kernel/runtime. Совместимость и event coverage eBPF/Falco, а также node recovery workflow требуют проверки на целевой платформе. Live worker-node testing не выполнялось.
+
+## Пакет 41 — Kubernetes workload isolation, sandboxed runtimes и недоверенный код
+
+### Предметная проверка
+
+1. **Isolation models.** Разведены обычный OCI container с shared host kernel, user-space kernel isolation (gVisor) и microVM/guest-kernel boundary (Kata Containers). Отдельно указано, что Firecracker не является автоматически доступным Kubernetes runtime handler без конкретной интеграции.
+2. **RuntimeClass.** Проверяются runtimeClassName, configured handler, наличие handler на worker nodes, nodeSelector/tolerations, overhead и fail-closed behavior. Сам RuntimeClass object не устанавливает runtime.
+3. **Threat model.** Выбор runtime привязан к уровню доверия workload и tenant: стандартный OCI, user-space kernel sandbox, microVM boundary, dedicated nodes или отдельный cluster.
+4. **Untrusted code execution.** Добавлено разделение control plane, execution plane и data plane; исключены автоматическое наследование production secrets, host credentials и широких ServiceAccount permissions.
+5. **Network/storage.** Подчёркнуто, что sandbox не заменяет CNI NetworkPolicy, metadata endpoint blocking, PVC/CSI access control, temporary storage limits и cross-tenant data cleanup.
+6. **Identity and side channels.** Рассмотрены projected ServiceAccount tokens, cloud identity, краткоживущие credentials, shared infrastructure side channels и ограничения resource limits.
+7. **Admission enforcement.** Проверяются runtimeClassName requirements, fail-closed mode, namespace exceptions, break-glass path, RBAC и все workload creation paths, включая Jobs, CronJobs и ephemeral containers.
+8. **Supply chain and lifecycle.** Добавлена проверка provenance/signatures и patch lifecycle node image, runtime handler, guest kernel, VMM/hypervisor packages и policy bundles.
+
+### Регрессионные проверки и результат
+
+Добавлены 12 theory accuracy contracts и 4 map contracts. Сохранены проверки предыдущих пакетов по cloud DevSecOps, Kubernetes workload identity/RBAC, supply chain, incident response, control plane и runtime security.
+
+**Question Bank Quality Gate 52844542032 — PASS.** JavaScript syntax, Learning coverage validation (100/100 theory, maps, question banks и lab scenarios), Lab Simulation Quality Gate и Current State Audit прошли успешно. Существующие 100 lesson IDs и coverage не изменялись.
+
+Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+
+Commits: 7399063983ec27330695fd67ca43ea703967d8ab, 9d607b089ad3e353307527673b47d82aab46f73d, d0389457765e866644d60365ae7e8bb9fd0f7c5e.
+
+### Ограничения
+
+CI не запускает реальные workloads на gVisor/Kata/других sandbox handlers и не доказывает фактическое fail-closed поведение при отсутствии runtime handler. Не выполнялись live container escape, cross-tenant network/storage isolation и resource exhaustion tests. Совместимость, latency и performance trade-offs требуют проверки на целевой платформе.
