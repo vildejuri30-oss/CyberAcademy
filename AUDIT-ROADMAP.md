@@ -217,3 +217,12 @@
 - Изменён только scripts/audit-current-state.mjs. Commit: 36518e6e0649b1297f1adfc0b4da9ffb9a412c1a.
 - Question Bank Quality Gate 52827637040 — PASS; JavaScript syntax и полный validation workflow завершились успешно.
 - Это выборочный контроль наиболее важных последовательностей, не полная ручная проверка каждой визуальной модели.
+
+
+### Пакет 28 — последовательности сетевых протоколов и системных механизмов (30 декабря 2026)
+
+- Добавлены ещё 10 ordered sequence contracts: DHCP DORA, NAT/PAT, TCP/TLS/HTTP, DNSSEC, Windows token/ACL, DMA/IOMMU, UEFI/Secure Boot, hypervisor/VM/container, Ethernet forwarding и HTTP request/response.
+- Общий набор последовательностных регрессионных проверок увеличен до 30: пакеты 26–28.
+- Изменён только scripts/audit-current-state.mjs. Commit: f456ef5b8ca814e3367c157244f25dfefa7e42f3.
+- Question Bank Quality Gate 52827769999 — PASS; JavaScript syntax и полный validation workflow успешны.
+- Проверки подтверждают заданный порядок labels в картах; они не являются полной экспертной проверкой каждой детали схем.
