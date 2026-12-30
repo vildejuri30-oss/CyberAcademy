@@ -4040,7 +4040,7 @@
 };
  /* Package 36 — Kubernetes workload security sequence. */
  maps["cloud-devsecops"] = [
-  ["Workload identity and RBAC", "Проверь ServiceAccount, projected token audience/срок действия и эффективные Role/ClusterRole bindings; identity не означает наличие прав. Недоверенный PR остаётся изолированным от production secrets и write permissions."],
+  ["Workload identity and RBAC", "Проверь ServiceAccount, projected token audience/срок действия и эффективные Role/ClusterRole bindings; identity не означает наличие прав. недоверенный PR остаётся изолированным от production secrets и write permissions."],
   ["Pod admission and hardening", "Примени Pod Security Standards и admission policy; проверь исключения, webhook failure policy, capabilities и host access. Security checks оценивают coverage и false positives."],
   ["Network and secret boundaries", "Подтверди поддержку NetworkPolicy со стороны CNI, ingress/egress isolation, encryption at rest и минимальный доступ к external secrets. Provenance должен связывать артефакт с builder identity и source revision."],
   ["Runtime and audit detection", "Ограничь runtime и node boundary; проверь Kubernetes audit events, защищённость log sink, coverage и detection. Продвигай тот же проверенный digest; контролируй IaC plan/state и configuration drift."]
