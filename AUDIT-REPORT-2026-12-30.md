@@ -697,3 +697,42 @@ Question Bank Quality Gate run **52786639549** — PASS. GitHub Pages build/depl
 Изменён только scripts/audit-current-state.mjs. Commit: **f456ef5b8ca814e3367c157244f25dfefa7e42f3**. **Question Bank Quality Gate 52827769999 — PASS**, включая JavaScript syntax и полный validation workflow.
 
 Ограничение: эти проверки контролируют порядок ключевых этапов, но не подтверждают полноту протокольных нюансов, корректность каждого объяснения или визуальную читаемость в реальном интерфейсе. Независимая техническая редактура всех 100 карт и ручное тестирование iPhone Safari/desktop/VoiceOver/NVDA остаются открытыми задачами.
+
+
+## Пакет 29 — техническая точность протокольных визуальных моделей (30 декабря 2026)
+
+### Найденная неточность и исправление
+
+В карте http-tls исходная последовательность представляла TCP как обязательный транспорт HTTPS: сначала TCP-соединение, затем TLS. Такое описание неполно, поскольку HTTP/3 использует QUIC поверх UDP, а TLS 1.3 интегрирован в QUIC. При этом expanded theory уже корректно различала HTTP/1.1 и HTTP/2 поверх TCP и HTTP/3 поверх QUIC/UDP.
+
+Карта исправлена:
+1. Transport setup — HTTP/1.1 и HTTP/2 обычно используют TCP; HTTP/3 использует QUIC/UDP.
+2. TLS handshake — согласование параметров и ключей.
+3. Certificate validation — проверка цепочки доверия, SAN/hostname, срока действия и назначения сертификата.
+4. HTTP exchange — обмен HTTP по выбранному защищённому транспорту.
+
+Это предметное исправление устраняет неоднозначность между общей моделью HTTPS и конкретным транспортом HTTP/3.
+
+### Регрессионные проверки
+
+Добавлены восемь technical accuracy contracts:
+- HTTP/TLS — различение TCP-based HTTP и HTTP/3 over QUIC/UDP;
+- DHCP — Offer не трактуется как уже выданная аренда, подтверждение связано с ACK;
+- NAT — stateful reverse translation через conntrack;
+- DNSSEC — валидация данных на resolver;
+- Windows — различение SID, access token, DACL и ACE;
+- DMA — роли DMA mapping, IOMMU и MSI/MSI-X;
+- Ethernet — MAC learning и forwarding/flooding;
+- согласованность HTTP/3/QUIC между картой и expanded theory.
+
+Существовавший regression assertion для http-tls также обновлён, чтобы требовать новую последовательность, а не старые TCP-only labels.
+
+Изменённые файлы: **visual-learning-core.js** и **scripts/audit-current-state.mjs**. Commits: **e9aef30fdd5b1313f7ee58b55555a98fa6e11be2**, **01c63299bf44d832cdfd6f1f4ac4af5a13595e69**, **3dc9c8c88de13ad97259979193c0ceae7d03fbc2**.
+
+### CI
+
+**Question Bank Quality Gate 52828508049 — PASS.** Подтверждены JavaScript syntax, Learning coverage validation, Lab simulation quality gate, Current State Audit и Question Bank Quality Gate.
+
+Первый запуск после изменения карты выявил устаревшее требование аудита к прежним labels TCP transport/TLS ClientHello/HTTP over TLS. Это требование было заменено контрактом новой последовательности. После согласования аудит прошёл.
+
+Ограничение: проверены восемь выбранных критических свойств. Это не является полной экспертной проверкой всех утверждений во всех 100 картах, а также не подтверждает реальную отрисовку на мобильном устройстве.
