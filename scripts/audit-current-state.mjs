@@ -417,6 +417,7 @@ const visualMapQualityChecks = [
   ["system and security diagrams cover their domain-specific mechanisms: " + JSON.stringify(missingDiagramTerms), systemDiagramContentCoverage],
   ["flow and decision diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /\.learning-decision-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles) && /@media\(max-width:480px\)/.test(styles)],
   ["learning map controls have visible keyboard focus and forced-colors support", /\.learning-map-curated \.learning-stage:focus-visible/.test(styles) && /\.learning-map-nav button:focus-visible/.test(styles) && /@media\(forced-colors:active\)/.test(styles)],
+  ["diagram labels and branch text use readable mobile font sizes", styles.includes(".learning-flow-actor{") && styles.includes("font-size:11px;line-height:1.35") && styles.includes(".learning-decision-node>strong{color:#274663;font-size:13px") && styles.includes(".learning-decision-branch>strong{color:#435b72;text-align:center;font-size:12px")],
   ["legacy duplicate visual source is no longer loaded or precached", !indexHtml.includes("visual-learning.js") && !serviceWorker.includes("visual-learning.js")],
   ["every curated map has a subject-specific diagram", visualDiagramData.length === 100 && visualMapsWithoutDiagram.length === 0]
 ];
