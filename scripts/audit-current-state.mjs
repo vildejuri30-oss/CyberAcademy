@@ -192,6 +192,18 @@ const labLessons = lessons.filter(lesson => lesson.lab);
 const lessonsWithCommands = lessons.filter(lesson => Array.isArray(lesson.lab?.commands));
 const linuxCommands = lessonsWithCommands.reduce((sum, lesson) => sum + lesson.lab.commands.length, 0);
 const lessonSectionCount = lessons.reduce((sum, lesson) => sum + (lesson.sections?.length || 0), 0);
+const sectionBodyGroups = new Map();
+for (const lesson of lessons) {
+  for (const section of lesson.sections || []) {
+    const body = String(section?.[1] || "").replace(/\s+/g, " ").trim();
+    if (!body) continue;
+    if (!sectionBodyGroups.has(body)) sectionBodyGroups.set(body, []);
+    sectionBodyGroups.get(body).push({ lessonId: lesson.id, heading: section?.[0] || "" });
+  }
+}
+const duplicateSectionBodies = [...sectionBodyGroups.entries()]
+  .filter(([, entries]) => entries.length > 1)
+  .map(([body, entries]) => ({ body, entries }));
 const legacyUnique = new Set(legacyVisualIds);
 const catalogNames = [...catalogSource.matchAll(/"name"\s*:\s*"([^"]+)"/g)].map(match => match[1]);
 const catalogSandbox = { window: {} };
@@ -277,7 +289,7 @@ const missingOutputFamilies = outputFamilies.filter(pattern => !pattern.test(out
 if (missingOutputFamilies) fail("Missing Mini Terminal output families: " + missingOutputFamilies);
 
 const report = {
-  lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
+  lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, exactDuplicateSectionBodyGroups: duplicateSectionBodies.length, duplicateSectionBodies, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
   assessments: { total: totalQuestions, perLesson: 8, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons, nearDuplicateQuestionPairs: nearDuplicateQuestionPairs.length, nearDuplicateQuestionPairDetails: nearDuplicateQuestionPairs },
   expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, withoutSummary: theoryWithoutSummary, withoutCodeExample: theoryWithoutCode },
   visualLearning: {
