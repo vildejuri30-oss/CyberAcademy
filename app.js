@@ -110,7 +110,475 @@ const courses = [
  {"id":"windows-enterprise","title":"Windows & Enterprise Fundamentals","subtitle":"Архитектура Windows, идентичность, процессы и журналы","icon":"▣","lessons":[{"id":"win-architecture","title":"Архитектура Windows и процесс загрузки","duration":"30 мин","level":"Средний","key":"Windows kernel · user mode · kernel mode · UEFI · Secure Boot · boot chain","sections":[["Архитектура Windows","Разделение пользовательского и привилегированного режима."],["Загрузка","От UEFI и Secure Boot к загрузчику и ядру."]],"lab":{"intro":"В Windows PowerShell изучи версию ОС, режим загрузки и состояние Secure Boot. Команды только читают конфигурацию.","commands":[["Контекст ОС","uname -a","В WSL это Linux kernel, а не ядро Windows. Windows-данные смотри в PowerShell."]]}},{"id":"win-identity-acl","title":"Учётные записи, группы и NTFS ACL","duration":"32 мин","level":"Средний","key":"SID · local users · groups · access token · NTFS ACL · inheritance · least privilege","sections":[["Идентичность Windows","SID и токены доступа."],["Разрешения","DACL, ACE, наследование и эффективный доступ."]],"lab":{"intro":"Проверь идентичность и группы в собственной Windows-среде. Не меняй права и членство групп.","commands":[["Контекст Linux","id","Команда показывает пользователя WSL, а не Windows SID. Windows-эквивалент доступен в PowerShell."]]}},{"id":"win-process-services","title":"Процессы, службы и реестр Windows","duration":"30 мин","level":"Средний","key":"Process · thread · service · SCM · registry hive · autorun · least privilege","sections":[["Процессы и службы","Различия процессов, потоков и служб."],["Реестр","Иерархическое хранилище конфигурации Windows."]],"lab":{"intro":"Сравни список процессов в WSL с процессами Windows. Ничего не останавливай и не меняй.","commands":[["Процессы WSL","ps -eo pid,ppid,user,comm --sort=pid | head -n 20","Это процессы Linux-среды WSL, а не полный список процессов Windows."]]}},{"id":"win-event-logs","title":"Журналы событий Windows и базовая диагностика","duration":"35 мин","level":"Средний","key":"Event Viewer · Windows Event Log · provider · event ID · timestamp · correlation","sections":[["Windows Event Log","Каналы, источники, уровни и идентификаторы событий."],["Диагностика","Время, контекст, корреляция и осторожная интерпретация."]],"lab":{"intro":"Для этого урока используй PowerShell. Сначала изучай только метаданные и последние события; не очищай журналы.","commands":[["Системные события WSL","journalctl -n 10 --no-pager","Это журнал Linux WSL; для Windows используй Get-WinEvent."]] }},{"id":"win-active-directory","title":"Active Directory: домены, леса и контроллеры","duration":"38 мин","level":"Средний","key":"AD DS · domain · forest · tree · domain controller · DNS · replication · OU","sections":[["Модель Active Directory","Домен, лес, дерево, контроллер домена и каталог."],["Организация и доверие","OU, сайты, репликация и границы административного управления."]],"lab":{"intro":"Изучи сведения о домене и контроллерах только в авторизованной доменной среде. На личном ПК без домена команды могут вернуть ошибку — это ожидаемо.","commands":[["Проверить домен компьютера","Get-CimInstance Win32_ComputerSystem | Select-Object Name,PartOfDomain,Domain","Read-only: показывает, присоединён ли компьютер к домену и его DNS-имя."],["Проверить обнаружение контроллера","nltest /dsgetdc:$env:USERDNSDOMAIN","Read-only запрос DC Locator; доступен в доменной среде."],["Посмотреть сведения домена","Get-ADDomain","Требует модуль ActiveDirectory и доменный контекст; только чтение."]]}},{"id":"win-kerberos","title":"Kerberos и аутентификация в домене","duration":"40 мин","level":"Продвинутый","key":"Kerberos · KDC · AS-REQ · TGT · TGS · service ticket · SPN · mutual authentication","sections":[["Компоненты Kerberos","KDC, Authentication Service, Ticket Granting Service и билеты."],["Поток аутентификации","Получение TGT, service ticket, SPN и временные ограничения."]],"lab":{"intro":"Команды ниже только читают кэш билетов и системное время. Не экспортируй билеты и не пытайся получать доступ к чужим ресурсам.","commands":[["Посмотреть кэш Kerberos","klist","Показывает билеты текущего сеанса; вывод может раскрывать имена домена и сервисов."],["Проверить синхронизацию времени","w32tm /query /status","Kerberos чувствителен к расхождению времени между клиентом и доменом."],["Проверить имя пользователя и домен","whoami /upn","Показывает UPN текущего пользователя, если он доступен."]]}},{"id":"win-ldap-identity","title":"LDAP, DNS и корпоративная идентификация","duration":"36 мин","level":"Средний","key":"LDAP · LDAPS · directory object · DN · OU · attribute · bind · TLS · DNS SRV","sections":[["Каталог и LDAP","Объекты, атрибуты, distinguished name и поиск."],["Безопасная интеграция","LDAP over TLS, bind, DNS SRV и разграничение протоколов."]],"lab":{"intro":"Проверь только публично документированные или собственные доменные настройки. Не выполняй анонимные переборы каталогов и не сохраняй учётные данные в командной строке.","commands":[["Проверить DNS SRV для LDAP","Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.$env:USERDNSDOMAIN","Read-only запрос DNS; в рабочей доменной сети помогает обнаружить сервисы каталога."],["Проверить доступность порта LDAPS на известном контроллере","Test-NetConnection -ComputerName [DC-FQDN] -Port 636","Замени placeholder на контроллер, который администратор разрешил проверять."],["Показать текущий UPN","whoami /upn","Показывает имя входа; не раскрывай его в публичных отчётах."]]}},{"id":"win-group-policy","title":"Group Policy и базовая защита домена","duration":"40 мин","level":"Продвинутый","key":"GPO · SYSVOL · Group Policy Client · gpresult · security baseline · OU link · precedence","sections":[["Механизм Group Policy","GPO, ссылки на OU, порядок применения и наследование."],["Проверка политики","gpresult, RSoP, SYSVOL и диагностика конфликтов."],["Безопасность домена","Минимальные привилегии, tiering, baseline и защита администраторов."]],"lab":{"intro":"Собери отчёт о применённых политиках текущего компьютера. Не меняй GPO и не выполняй принудительное обновление на корпоративном устройстве без согласования.","commands":[["Сводка применённых политик","gpresult /r","Read-only: показывает применённые компьютерные и пользовательские политики."],["Сохранить HTML-отчёт","gpresult /h \"$env:TEMP\\cyberacademy-gpresult.html\"","Создаёт локальный отчёт. Перед передачей проверь его на внутренние имена и сведения."],["Посмотреть доступность SYSVOL","Test-Path \"\\\\$env:USERDNSDOMAIN\\SYSVOL\"","Read-only проверка типового пути SYSVOL в доменной среде."]]}}]},
  {"id":"scripting-automation","title":"Scripting & Security Automation","subtitle":"Bash, PowerShell, Python, Git и HTTP API","icon":"⌘","lessons":[{"id":"script-shell-basics","title":"Основы Bash и безопасная работа в shell","duration":"35 мин","level":"Средний","key":"shell · quoting · variables · pipes · exit codes · stdin/stdout/stderr · globbing","sections":[["Командная оболочка","Переменные, кавычки, перенаправление и конвейеры."],["Надёжность сценариев","Коды возврата, обработка ошибок и безопасное quoting."]],"lab":{"intro":"Практика выполняет только чтение локальной информации и создание временных файлов в домашнем каталоге. Не запускай команды с sudo и не копируй неизвестные скрипты из сети.","commands":[["Проверить оболочку","printf 'SHELL=%s\\n' \"$SHELL\"; bash --version | head -n 1","Показывает текущую оболочку и версию Bash."],["Понять exit code","grep -q 'root' /etc/passwd; printf 'exit=%s\\n' \"$?\"","Команда показывает код завершения последней операции."],["Безопасный pipeline","printf '%s\\n' alpha beta gamma | sort | wc -l","Передаёт текст между процессами через стандартные потоки."]]}},{"id":"script-powershell","title":"PowerShell: объекты, pipeline и диагностика","duration":"38 мин","level":"Средний","key":"PowerShell · object pipeline · cmdlet · Get-Help · Where-Object · Select-Object · ErrorAction","sections":[["Объектная модель","Cmdlet возвращают объекты, а не только текстовые строки."],["Фильтрация и ошибки","Pipeline, свойства, фильтры и контролируемая обработка ошибок."]],"lab":{"intro":"Используй только команды чтения собственной системы. Не выполняй команды изменения конфигурации и не запускай скрипты с неизвестным происхождением.","commands":[["Версия PowerShell","$PSVersionTable | Select-Object PSVersion,PSEdition","Показывает версию и редакцию оболочки."],["Фильтрация процессов","Get-Process | Where-Object CPU -gt 1 | Select-Object -First 10 Name,Id,CPU","Фильтрует объекты процессов по свойству CPU."],["Изучить команду","Get-Help Get-Process -Examples","Показывает локальные примеры справки; подробность зависит от установленной документации."]]}},{"id":"script-python-security","title":"Python для безопасной автоматизации","duration":"42 мин","level":"Средний","key":"Python · types · functions · pathlib · json · subprocess · exceptions · logging","sections":[["Основы Python","Типы данных, функции, коллекции и чтение файлов."],["Автоматизация и безопасность","Проверка входных данных, subprocess без shell и обработка ошибок."]],"lab":{"intro":"Примеры запускаются локально и не обращаются к сети, не меняют системные настройки и не удаляют файлы.","commands":[["Версия Python","python3 --version","Показывает установленную версию Python."],["Проверить JSON","python3 -c 'import json; d={\"status\":\"ok\",\"count\":3}; print(json.dumps(d, indent=2))'","Создаёт и форматирует учебный объект JSON в памяти."],["Прочитать метаданные файла","python3 -c 'from pathlib import Path; p=Path(\"/etc/hosts\"); print(p.exists(), p.stat().st_size if p.exists() else None)'","Проверяет существование и размер системного текстового файла без его изменения."]]}},{"id":"script-git-api","title":"Git, JSON и основы HTTP API","duration":"40 мин","level":"Средний","key":"Git · commit · diff · branch · JSON · HTTP methods · status codes · API · secrets","sections":[["Версионирование Git","Репозиторий, commit, diff, branch и история."],["JSON и HTTP API","Структура данных, методы, статусы и безопасная работа с секретами."]],"lab":{"intro":"Команды используют локальную временную папку или публичный учебный URL. Не отправляй токены, пароли или внутренние данные в запросы и Git.","commands":[["Версия Git","git --version","Показывает установленную версию Git."],["Проверить JSON в Python","python3 -c 'import json; print(json.loads(\"{\\\\\"ok\\\\\":true,\\\\\"items\\\\\":[1,2]}\"))'","Проверяет синтаксис и преобразует JSON в структуру Python."],["HTTP-заголовки публичного учебного сайта","curl -I https://example.com","Демонстрирует HTTP-ответ без передачи учётных данных."]]}}]},
  {"id":"soc-detection","title":"Security Operations & Detection","subtitle":"SOC, телеметрия, SIEM и обнаружение угроз","icon":"◎","lessons":[{"id":"soc-workflow","title":"SOC: роли, процессы и жизненный цикл оповещения","duration":"38 мин","level":"Средний","key":"SOC · L1/L2/L3 · alert · case · triage · escalation · SLA · playbook","sections":[["Работа SOC","Роли аналитиков и потоки телеметрии."],["Оповещение и инцидент","Triage, case management, эскалация и закрытие."]],"lab":{"intro":"Разбери вымышленное оповещение и сформируй структуру заметки. Никаких действий на реальных системах не выполняется.","commands":[["Шаблон заметки","printf '%s\\n' 'Alert ID: LAB-001' 'Asset: [training-host]' 'Time: [UTC]' 'Evidence: [source]' 'Hypothesis: [testable statement]' 'Decision: [close/escalate]'","Создаёт текстовый шаблон учебной карточки инцидента."],["Текущее время UTC","date -u +%FT%TZ","Фиксирует время в UTC для учебной временной шкалы."]]}},{"id":"soc-telemetry-logs","title":"Источники телеметрии: Windows, Linux и Sysmon","duration":"42 мин","level":"Средний","key":"telemetry · Windows Event Log · Sysmon · auditd · journald · process · network · identity","sections":[["Системная телеметрия","Процессы, входы, службы, файлы и сетевые события."],["Источники и качество","Сбор, временные метки, нормализация и пробелы видимости."]],"lab":{"intro":"Читай локальные системные журналы и сведения о процессах. Не очищай журналы и не устанавливай дополнительные агенты.","commands":[["Последние события System","Get-WinEvent -LogName System -MaxEvents 10 | Select-Object TimeCreated,Id,ProviderName","Read-only просмотр системной телеметрии Windows."],["Linux journal","journalctl -n 10 --no-pager","Read-only просмотр последних событий Linux/WSL."],["Процессы Windows","Get-CimInstance Win32_Process | Select-Object -First 10 ProcessId,ParentProcessId,Name","Read-only метаданные процессов Windows."]]}},{"id":"soc-siem-search","title":"SIEM: поиск, корреляция и временные шкалы","duration":"40 мин","level":"Средний","key":"SIEM · ingestion · parsing · normalization · correlation · query · time window · false positive","sections":[["Путь данных в SIEM","Сбор, парсинг, нормализация и хранение событий."],["Поиск и корреляция","Поля, временные окна, базовые гипотезы и false positives."]],"lab":{"intro":"Отработай логику поиска на небольшом локальном наборе вымышленных событий. Это не подключается к SIEM и не отправляет данные в сеть.","commands":[["Создать набор событий в памяти","python3 -c 'events=[{\"user\":\"alex\",\"event\":\"login\",\"result\":\"fail\"},{\"user\":\"alex\",\"event\":\"login\",\"result\":\"fail\"},{\"user\":\"sam\",\"event\":\"login\",\"result\":\"success\"}]; print([e for e in events if e[\"result\"]==\"fail\"])'","Фильтрует синтетические записи без обращения к реальным журналам."],["Подсчитать события","python3 -c 'from collections import Counter; print(Counter([\"fail\",\"fail\",\"success\"]))'","Показывает простую агрегацию по полю результата."]]}},{"id":"soc-attack-detection","title":"MITRE ATT&CK, IOC/IOA и логика обнаружения","duration":"42 мин","level":"Продвинутый","key":"MITRE ATT&CK · tactic · technique · IOC · IOA · Sigma · YARA · detection rule · coverage","sections":[["Модель поведения противника","Тактики, техники и процедуры ATT&CK."],["Индикаторы и правила","IOC, IOA, Sigma, YARA и качество детектирования."]],"lab":{"intro":"Сопоставь вымышленное наблюдение с возможными категориями ATT&CK. Не выполняй payload и не запускай неизвестные файлы.","commands":[["Учебное событие","printf '%s\\n' 'Parent: winword.exe' 'Child: powershell.exe' 'CommandLine: [redacted training placeholder]' 'Network: none recorded'","Это синтетический артефакт для обсуждения гипотез, а не доказательство атаки."],["Сохранить хеш учебного текста","printf '%s\\n' 'SOC-TRAINING-EVENT-01' | sha256sum","Демонстрирует хеширование неизменённого учебного артефакта."]]}}]},
- {"id":"incident-response","title":"Incident Response Fundamentals","subtitle":"Реагирование, локализация, доказательства и отчётность","icon":"⚑","lessons":[{"id":"ir-lifecycle","title":"Incident Response: подготовка, обнаружение и анализ","duration":"40 мин","level":"Средний","key":"incident response · preparation · detection · analysis · severity · incident commander · playbook","sections":[["Подготовка к инциденту","Роли, полномочия, контакты, источники и playbooks."],["Обнаружение и анализ","Подтверждение инцидента, классификация и оценка влияния."]],"lab":{"intro":"Разбери синтетический сценарий и создай первичную карточку. Не предпринимай действий на реальной инфраструктуре.","commands":[["Шаблон первичного отчёта","printf '%s\\n' 'Incident: IR-TRAIN-01' 'Detected: [UTC]' 'Affected asset: [training asset]' 'Observed facts: [facts]' 'Unknowns: [unknowns]' 'Initial severity: [reason]'","Создаёт шаблон фиксации наблюдений и неизвестных."],["Зафиксировать время","date -u +%FT%TZ","Используй UTC для общей временной шкалы."]]}},{"id":"ir-containment-recovery","title":"Локализация, устранение и восстановление","duration":"42 мин","level":"Средний","key":"containment · eradication · recovery · isolation · rollback · business impact · validation","sections":[["Containment и eradication","Ограничение распространения и удаление причины."],["Recovery","Восстановление, проверка и наблюдение после инцидента."]],"lab":{"intro":"Сравни варианты решений в вымышленном сценарии. Не отключай реальные устройства и не меняй сетевые настройки.","commands":[["Матрица решений","printf '%s\\n' 'Option A: isolate training endpoint' 'Option B: disable all network access' 'Option C: preserve evidence and escalate'","Синтетические варианты для оценки влияния, полномочий и сохранения доказательств."],["Контрольная сумма учебного файла","printf '%s\\n' 'IR-RECOVERY-TRAINING' | sha256sum","Демонстрирует проверку целостности фиксированной учебной строки."]]}},{"id":"ir-evidence","title":"Цифровые доказательства и chain of custody","duration":"42 мин","level":"Средний","key":"evidence · chain of custody · integrity · hash · acquisition · volatile data · timestamps · privacy","sections":[["Сохранение доказательств","Источник, сбор, целостность и документирование."],["Обращение с артефактами","Летучие данные, копии, хеши и ограничения анализа."]],"lab":{"intro":"Работай только с созданным учебным файлом. Не собирай чужие данные и не копируй содержимое личных каталогов.","commands":[["Создать учебный артефакт","printf '%s\\n' 'Cyber Academy IR training artifact' > /tmp/ca-ir-evidence.txt","Создаёт временный текстовый файл в Linux-среде."],["Вычислить SHA-256","sha256sum /tmp/ca-ir-evidence.txt","Фиксирует контрольную сумму учебного файла."],["Зафиксировать метаданные","stat /tmp/ca-ir-evidence.txt","Показывает размер, права и временные метки файла."]]}},{"id":"ir-reporting","title":"Коммуникация, отчёт и post-incident review","duration":"38 мин","level":"Средний","key":"incident report · stakeholder communication · lessons learned · root cause · corrective action · tabletop","sections":[["Отчёт и коммуникация","Факты, влияние, решения и аудитория."],["Улучшение готовности","Root cause, corrective actions и tabletop exercise."]],"lab":{"intro":"Составь короткий отчёт по синтетическому случаю. Не используй реальные имена, адреса или сведения организации.","commands":[["Шаблон итогового отчёта","printf '%s\\n' 'Summary: [what happened]' 'Impact: [confirmed impact]' 'Timeline: [UTC events]' 'Root cause: [evidence-based]' 'Actions: [owner and due date]' 'Residual risk: [remaining risk]'","Формирует структуру отчёта с отделением подтверждённых фактов от гипотез."],["Хеш отчёта-шаблона","printf '%s\\n' 'IR-REPORT-TEMPLATE' | sha256sum","Демонстрация фиксации целостности артефакта."]]}}]}
+ {"id":"incident-response","title":"Incident Response Fundamentals","subtitle":"Реагирование, локализация, доказательства и отчётность","icon":"⚑","lessons":[{"id":"ir-lifecycle","title":"Incident Response: подготовка, обнаружение и анализ","duration":"40 мин","level":"Средний","key":"incident response · preparation · detection · analysis · severity · incident commander · playbook","sections":[["Подготовка к инциденту","Роли, полномочия, контакты, источники и playbooks."],["Обнаружение и анализ","Подтверждение инцидента, классификация и оценка влияния."]],"lab":{"intro":"Разбери синтетический сценарий и создай первичную карточку. Не предпринимай действий на реальной инфраструктуре.","commands":[["Шаблон первичного отчёта","printf '%s\\n' 'Incident: IR-TRAIN-01' 'Detected: [UTC]' 'Affected asset: [training asset]' 'Observed facts: [facts]' 'Unknowns: [unknowns]' 'Initial severity: [reason]'","Создаёт шаблон фиксации наблюдений и неизвестных."],["Зафиксировать время","date -u +%FT%TZ","Используй UTC для общей временной шкалы."]]}},{"id":"ir-containment-recovery","title":"Локализация, устранение и восстановление","duration":"42 мин","level":"Средний","key":"containment · eradication · recovery · isolation · rollback · business impact · validation","sections":[["Containment и eradication","Ограничение распространения и удаление причины."],["Recovery","Восстановление, проверка и наблюдение после инцидента."]],"lab":{"intro":"Сравни варианты решений в вымышленном сценарии. Не отключай реальные устройства и не меняй сетевые настройки.","commands":[["Матрица решений","printf '%s\\n' 'Option A: isolate training endpoint' 'Option B: disable all network access' 'Option C: preserve evidence and escalate'","Синтетические варианты для оценки влияния, полномочий и сохранения доказательств."],["Контрольная сумма учебного файла","printf '%s\\n' 'IR-RECOVERY-TRAINING' | sha256sum","Демонстрирует проверку целостности фиксированной учебной строки."]]}},{"id":"ir-evidence","title":"Цифровые доказательства и chain of custody","duration":"42 мин","level":"Средний","key":"evidence · chain of custody · integrity · hash · acquisition · volatile data · timestamps · privacy","sections":[["Сохранение доказательств","Источник, сбор, целостность и документирование."],["Обращение с артефактами","Летучие данные, копии, хеши и ограничения анализа."]],"lab":{"intro":"Работай только с созданным учебным файлом. Не собирай чужие данные и не копируй содержимое личных каталогов.","commands":[["Создать учебный артефакт","printf '%s\\n' 'Cyber Academy IR training artifact' > /tmp/ca-ir-evidence.txt","Создаёт временный текстовый файл в Linux-среде."],["Вычислить SHA-256","sha256sum /tmp/ca-ir-evidence.txt","Фиксирует контрольную сумму учебного файла."],["Зафиксировать метаданные","stat /tmp/ca-ir-evidence.txt","Показывает размер, права и временные метки файла."]]}},{"id":"ir-reporting","title":"Коммуникация, отчёт и post-incident review","duration":"38 мин","level":"Средний","key":"incident report · stakeholder communication · lessons learned · root cause · corrective action · tabletop","sections":[["Отчёт и коммуникация","Факты, влияние, решения и аудитория."],["Улучшение готовности","Root cause, corrective actions и tabletop exercise."]],"lab":{"intro":"Составь короткий отчёт по синтетическому случаю. Не используй реальные имена, адреса или сведения организации.","commands":[["Шаблон итогового отчёта","printf '%s\\n' 'Summary: [what happened]' 'Impact: [confirmed impact]' 'Timeline: [UTC events]' 'Root cause: [evidence-based]' 'Actions: [owner and due date]' 'Residual risk: [remaining risk]'","Формирует структуру отчёта с отделением подтверждённых фактов от гипотез."],["Хеш отчёта-шаблона","printf '%s\\n' 'IR-REPORT-TEMPLATE' | sha256sum","Демонстрация фиксации целостности артефакта."]]}}]},
+{
+ "id": "web-api-security",
+ "title": "Web & API Security",
+ "subtitle": "Архитектура веба, сессии, OWASP и защита API",
+ "icon": "◇",
+ "lessons": [
+  {
+   "id": "web-http-architecture",
+   "title": "Архитектура веба: HTTP, браузер и сервер",
+   "duration": "45 мин",
+   "level": "Средний",
+   "key": "HTTP · request/response · methods · headers · status codes · origin · browser · reverse proxy",
+   "sections": [
+    [
+     "Техническая модель",
+     " Архитектура веба: от браузера до приложения Веб-приложение — не одна программа, а цепочка компонентов: браузер, DNS, сеть, TLS, веб-сервер или reverse proxy, приложение, база данных и внешние сервисы. Ошибка на каждом участке проявляется по-разному. Поэтому специалист по безопасности должен понимать не только HTTP-команды, но и границы доверия между компонентами. HTTP-модель HTTP — прик"
+    ],
+    [
+     "Практическое применение",
+     "Разбор механизма, границ доверия, рисков и безопасной проверки по материалам расширенной теории."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "HTTP headers",
+      "curl -I https://example.com",
+      "Безопасный HEAD-запрос к публичному учебному домену."
+     ],
+     [
+      "Verbose connection",
+      "curl -vI https://example.com",
+      "Показывает DNS/TCP/TLS/HTTP этапы; не добавляй секретные заголовки."
+     ],
+     [
+      "PowerShell HTTP",
+      "Invoke-WebRequest -Method Head -Uri https://example.com",
+      "Безопасный HEAD-запрос без учётных данных."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "web-sessions-auth",
+   "title": "Сессии, cookies и аутентификация",
+   "duration": "45 мин",
+   "level": "Средний",
+   "key": "session · cookie · Secure · HttpOnly · SameSite · authentication · MFA · token · expiry · rotation",
+   "sections": [
+    [
+     "Техническая модель",
+     " Сессии, cookies и аутентификация Аутентификация отвечает на вопрос «кто ты?», авторизация — «что тебе разрешено?». Успешный вход не означает неограниченный доступ. Веб-приложение должно проверять полномочия при каждом чувствительном действии, а не полагаться на то, что пользователь уже прошёл форму входа. Серверная сессия После входа сервер создаёт случайный идентификатор сессии и храни"
+    ],
+    [
+     "Практическое применение",
+     "Разбор механизма, границ доверия, рисков и безопасной проверки по материалам расширенной теории."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "Cookie concepts",
+      "printf '%s\\n' 'Secure: HTTPS only' 'HttpOnly: no document.cookie access' 'SameSite: cross-site sending policy'",
+      "Синтетическая памятка без чтения реальных cookie."
+     ],
+     [
+      "Browser security docs",
+      "python3 -c 'print(\"Inspect only a local training app; never copy session tokens\")'",
+      "Напоминание о безопасных границах учебной проверки."
+     ],
+     [
+      "PowerShell note",
+      "'Review cookie attributes in a local training app only'",
+      "Текстовая памятка, не извлекает данные."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "web-owasp-injection",
+   "title": "OWASP Top 10: инъекции, XSS, CSRF и SSRF",
+   "duration": "50 мин",
+   "level": "Продвинутый",
+   "key": "OWASP Top 10 · injection · SQLi · XSS · CSRF · SSRF · output encoding · parameterized query",
+   "sections": [
+    [
+     "Техническая модель",
+     " OWASP Top 10: инъекции и ошибки доверия OWASP Top 10 — обзор значимых классов рисков веб-приложений, а не исчерпывающий стандарт тестирования. В редакции 2025 года категории отражают широкие проблемы архитектуры и реализации. Для разработчика и защитника важно понимать первопричину уязвимости и подходящий контроль, а не запоминать только название атаки. Инъекция и SQL injection Инъекция"
+    ],
+    [
+     "Практическое применение",
+     "Разбор механизма, границ доверия, рисков и безопасной проверки по материалам расширенной теории."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "Safe input/output example",
+      "python3 -c 'value=\"<training text>\"; print(value)'",
+      "Работает только с локальной строкой, не отправляет payload в сеть."
+     ],
+     [
+      "Parameterized query concept",
+      "python3 -c 'sql=\"SELECT * FROM users WHERE id = ?\"; params=(7,); print(sql, params)'",
+      "Демонстрирует отделение структуры SQL от данных."
+     ],
+     [
+      "PowerShell note",
+      "'Use parameterized commands and context-aware output encoding'",
+      "Памятка по защитным мерам."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "web-api-security",
+   "title": "API security: авторизация объектов и защита интерфейсов",
+   "duration": "50 мин",
+   "level": "Продвинутый",
+   "key": "API · BOLA · object authorization · rate limiting · schema validation · OAuth · scopes · pagination",
+   "sections": [
+    [
+     "Техническая модель",
+     " API security: защита интерфейсов и объектов API предоставляет программный интерфейс к данным и операциям приложения. REST-подобный API часто использует HTTP-методы и JSON, но само наличие HTTPS или токена не делает API безопасным. Основная задача — проверить, имеет ли конкретный субъект право выполнить конкретную операцию над конкретным объектом в данном контексте. Аутентификация не рав"
+    ],
+    [
+     "Практическое применение",
+     "Разбор механизма, границ доверия, рисков и безопасной проверки по материалам расширенной теории."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "API schema example",
+      "python3 -c 'request={\"userId\":7,\"action\":\"read\"}; print(sorted(request.keys()))'",
+      "Синтетическая структура запроса без обращения к API."
+     ],
+     [
+      "Rate limit example",
+      "python3 -c 'limit=60; window=60; print({\"requests\":limit,\"seconds\":window})'",
+      "Иллюстрация параметров лимита, не создаёт трафик."
+     ],
+     [
+      "PowerShell note",
+      "'Test object authorization only against an owned mock API'",
+      "Памятка о границах тестирования."
+     ]
+    ]
+   }
+  }
+ ]
+},
+{
+ "id": "vulnerability-pentest",
+ "title": "Vulnerability Management & Pentest Methodology",
+ "subtitle": "Управление уязвимостями, авторизованная разведка и методология тестирования",
+ "icon": "⌕",
+ "lessons": [
+  {
+   "id": "vuln-lifecycle",
+   "title": "Управление уязвимостями: CVE, CWE и CVSS",
+   "duration": "45 мин",
+   "level": "Средний",
+   "key": "CVE · CWE · CVSS · asset inventory · exposure · exploitability · remediation · exception",
+   "sections": [
+    [
+     "Техническая модель",
+     " Управление уязвимостями: от обнаружения до закрытия Управление уязвимостями — повторяющийся процесс, а не разовый запуск сканера. Он связывает инвентаризацию активов, обнаружение, оценку риска, приоритизацию, устранение, проверку и принятие остаточного риска. Без владельца актива и подтверждения исправления запись в трекере не означает, что риск закрыт. CVE, CWE и CVSS CVE — идентификат"
+    ],
+    [
+     "Практическое применение",
+     "Разбор механизма, границ доверия, рисков и безопасной проверки по материалам расширенной теории."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "OS version inventory",
+      "uname -a; cat /etc/os-release",
+      "Читает сведения о локальной учебной среде."
+     ],
+     [
+      "PowerShell inventory",
+      "Get-ComputerInfo | Select-Object WindowsProductName,WindowsVersion,OsBuildNumber",
+      "Read-only сведения о Windows."
+     ],
+     [
+      "Finding template",
+      "printf '%s\\n' 'Asset: [id]' 'CVE: [id]' 'Evidence: [source]' 'Owner: [team]' 'Retest: [date]'",
+      "Создаёт шаблон записи в stdout."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vuln-recon",
+   "title": "Авторизованная разведка и инвентаризация поверхности атаки",
+   "duration": "45 мин",
+   "level": "Средний",
+   "key": "scope · authorization · asset discovery · DNS · ports · service inventory · passive · active",
+   "sections": [
+    [
+     "Техническая модель",
+     " Авторизованная разведка и поверхность атаки Разведка в профессиональном тестировании начинается не с команды сканера, а с письменного определения полномочий. Scope должен указывать владельца, активы, домены, IP-диапазоны, временные окна, разрешённые методы, исключения, лимиты интенсивности, контакт для остановки и правила обработки данных. Наличие публичного адреса не означает разрешени"
+    ],
+    [
+     "Практическое применение",
+     "Разбор механизма, границ доверия, рисков и безопасной проверки по материалам расширенной теории."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "DNS lookup",
+      "getent ahosts example.com",
+      "Проверяет публичное DNS-имя; это не разрешение на сканирование."
+     ],
+     [
+      "PowerShell DNS",
+      "Resolve-DnsName example.com",
+      "Read-only DNS-запрос к публичному учебному домену."
+     ],
+     [
+      "Scope template",
+      "printf '%s\\n' 'In scope: [owned asset]' 'Excluded: [systems]' 'Window: [UTC]' 'Stop contact: [role]'",
+      "Формирует шаблон scope без сетевого сканирования."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vuln-validation",
+   "title": "Сканирование, валидация и безопасное подтверждение findings",
+   "duration": "45 мин",
+   "level": "Продвинутый",
+   "key": "scanner · authenticated scan · false positive · validation · evidence · safe proof · CVE applicability",
+   "sections": [
+    [
+     "Техническая модель",
+     " Сканирование, валидация и безопасное подтверждение Сканер генерирует гипотезы на основе версий, конфигураций, ответов сервисов и сигнатур. Его результат не равен доказанной уязвимости. Профессиональная работа состоит в проверке применимости, оценке неопределённости и минимальном подтверждении без ненужного воздействия. Типы сканирования Unauthenticated scan видит только то, что доступно"
+    ],
+    [
+     "Практическое применение",
+     "Разбор механизма, границ доверия, рисков и безопасной проверки по материалам расширенной теории."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "Package metadata",
+      "dpkg-query -W -f='${Package} ${Version}\\n' bash 2>/dev/null || true",
+      "Читает локальную версию пакета; применимость CVE требует проверки advisory."
+     ],
+     [
+      "PowerShell package note",
+      "Get-ComputerInfo | Select-Object OsName,OsVersion,OsBuildNumber",
+      "Read-only сведения ОС, не сканирует сеть."
+     ],
+     [
+      "Validation record",
+      "printf '%s\\n' 'Finding: [id]' 'Applicability: [confirmed/unknown]' 'Evidence: [source]' 'Limitations: [notes]'",
+      "Создаёт шаблон подтверждения."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vuln-pentest-report",
+   "title": "Методология пентеста, отчёт и повторная проверка",
+   "duration": "45 мин",
+   "level": "Продвинутый",
+   "key": "rules of engagement · methodology · finding · impact · evidence · remediation · retest",
+   "sections": [
+    [
+     "Техническая модель",
+     " Методология пентеста, отчёт и retest Пентест — согласованная оценка безопасности в определённом scope, с правилами взаимодействия и контролируемым риском. Это не бесконтрольная атака и не синоним сканирования. Цель — получить доказательства достижимого воздействия, объяснить риск и помочь владельцу системы устранить причину. Фазы работы Pre-engagement: цели, scope, исключения, правила, "
+    ],
+    [
+     "Практическое применение",
+     "Разбор механизма, границ доверия, рисков и безопасной проверки по материалам расширенной теории."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "Report structure",
+      "printf '%s\\n' 'Scope: [approved]' 'Finding: [title]' 'Impact: [evidence-based]' 'Fix: [root cause]' 'Retest: [result]'",
+      "Выводит шаблон отчёта."
+     ],
+     [
+      "UTC timestamp",
+      "date -u +%FT%TZ",
+      "Фиксирует время UTC."
+     ],
+     [
+      "PowerShell timestamp",
+      "(Get-Date).ToUniversalTime().ToString('o')",
+      "Фиксирует время UTC."
+     ]
+    ]
+   }
+  }
+ ]
+},
+{
+ "id": "digital-forensics",
+ "title": "Digital Forensics Foundations",
+ "subtitle": "Файловые системы, образы, память и анализ артефактов",
+ "icon": "◉",
+ "lessons": [
+  {
+   "id": "dfir-filesystems",
+   "title": "Файловые системы, метаданные и временные шкалы",
+   "duration": "45 мин",
+   "level": "Средний",
+   "key": "filesystem · metadata · timestamps · MFT · inode · journal · timeline · timezone",
+   "sections": [
+    [
+     "Техническая модель",
+     " Файловые системы, метаданные и временные шкалы Цифровой артефакт — это не только содержимое файла. Файловая система хранит структуру каталогов, ссылки на данные, метаданные, сведения о размещении и иногда журнал изменений. Аналитик должен понимать, какие именно сведения доступны и какие выводы они позволяют сделать. NTFS и Linux filesystem NTFS использует Master File Table (MFT) для зап"
+    ],
+    [
+     "Практическое применение",
+     "Разбор механизма, границ доверия, рисков и безопасной проверки по материалам расширенной теории."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "Linux metadata",
+      "stat /etc/hosts; file /etc/hosts",
+      "Read-only метаданные публичного системного файла."
+     ],
+     [
+      "Windows metadata",
+      "Get-Item $env:windir\\win.ini | Select-Object FullName,Length,CreationTimeUtc,LastWriteTimeUtc",
+      "Read-only метаданные системного учебного файла."
+     ],
+     [
+      "UTC time",
+      "date -u +%FT%TZ",
+      "Фиксирует текущее время UTC."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dfir-disk-images",
+   "title": "Образы дисков, хеширование и базовый анализ",
+   "duration": "45 мин",
+   "level": "Средний",
+   "key": "disk image · acquisition · write blocker · SHA-256 · bitstream · working copy · integrity",
+   "sections": [
+    [
+     "Техническая модель",
+     " Образы дисков, хеширование и базовый анализ Форензический образ — копия носителя или выбранного диапазона данных, полученная по документированной процедуре. Цель — сохранить состояние источника настолько точно, насколько это возможно, и проводить анализ на рабочей копии. Обычное копирование файлов не сохраняет все метаданные, нераспределённое пространство и структуру носителя. Получение"
+    ],
+    [
+     "Практическое применение",
+     "Разбор механизма, границ доверия, рисков и безопасной проверки по материалам расширенной теории."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "Training artifact",
+      "printf '%s\\n' 'Cyber Academy training image marker' > /tmp/ca-dfir-marker.txt",
+      "Создаёт небольшой временный учебный файл."
+     ],
+     [
+      "SHA-256",
+      "sha256sum /tmp/ca-dfir-marker.txt",
+      "Вычисляет хеш учебного файла, не создаёт образ диска."
+     ],
+     [
+      "PowerShell SHA-256",
+      "Get-FileHash $env:TEMP\\ca-dfir-marker.txt -Algorithm SHA256",
+      "Команда для файла, если он отдельно создан в Windows TEMP."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dfir-memory-network",
+   "title": "Артефакты памяти и сетевые следы",
+   "duration": "45 мин",
+   "level": "Продвинутый",
+   "key": "volatile memory · process · socket · DNS cache · connection metadata · packet capture · context",
+   "sections": [
+    [
+     "Техническая модель",
+     " Артефакты памяти и сетевые следы Оперативная память и сетевые источники могут содержать сведения, которые не сохраняются в обычных файлах: активные процессы, загруженные модули, сетевые соединения, DNS cache, временные credentials и состояние приложений. Эти данные изменяются быстро и требуют особой осторожности при сборе. Volatile data Volatile data может исчезнуть при выключении, пере"
+    ],
+    [
+     "Практическое применение",
+     "Разбор механизма, границ доверия, рисков и безопасной проверки по материалам расширенной теории."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "Process inventory",
+      "ps -eo pid,ppid,user,comm --sort=pid | head -n 12",
+      "Read-only краткий список локальных процессов."
+     ],
+     [
+      "Socket inventory",
+      "ss -tunap | head -n 15",
+      "Read-only локальные сокеты; не является forensic memory acquisition."
+     ],
+     [
+      "PowerShell sockets",
+      "Get-NetTCPConnection | Select-Object -First 12 LocalAddress,LocalPort,RemoteAddress,RemotePort,State",
+      "Read-only локальные TCP-соединения."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dfir-analysis-report",
+   "title": "Анализ артефактов и форензический вывод",
+   "duration": "45 мин",
+   "level": "Продвинутый",
+   "key": "artifact correlation · hypothesis · timeline · evidence · confidence · limitations · report",
+   "sections": [
+    [
+     "Техническая модель",
+     " Анализ артефактов и форензический вывод Цель анализа — ответить на конкретный вопрос, опираясь на воспроизводимые наблюдения. Наличие файла, процесса или сетевого события не равно доказательству компрометации. Аналитик формирует гипотезы, ищет подтверждающие и опровергающие сведения, оценивает качество источников и явно обозначает ограничения. От вопроса к гипотезе Начинай с чётко сформ"
+    ],
+    [
+     "Практическое применение",
+     "Разбор механизма, границ доверия, рисков и безопасной проверки по материалам расширенной теории."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "Timeline template",
+      "printf '%s\\n' 'UTC | Source | Observation | Confidence' '2026-01-01T10:00:00Z | [log] | [event] | [medium]'",
+      "Создаёт синтетический формат timeline."
+     ],
+     [
+      "Hash evidence marker",
+      "printf '%s\\n' 'DFIR-ANALYSIS-TRAINING' | sha256sum",
+      "Хеширует фиксированную учебную строку."
+     ],
+     [
+      "PowerShell UTC",
+      "(Get-Date).ToUniversalTime().ToString('o')",
+      "Фиксирует время UTC."
+     ]
+    ]
+   }
+  }
+ ]
+}
 ];
 
 const invalidCourseEntries=courses.filter(c=>!c||!Array.isArray(c.lessons));
@@ -399,7 +867,8 @@ intro:"CYB-FOUND-01",computer:"COMP-HW-01",os:"OS-FOUND-01",
 "lnet-interface":"NET-DIAG-02","lnet-route":"NET-DIAG-03","lnet-dns":"NET-DIAG-04","lnet-connectivity":"NET-DIAG-05","lnet-sockets":"NET-DIAG-06","lnet-path":"NET-DIAG-07","lnet-http":"NET-DIAG-08","lnet-troubleshoot":"NET-DIAG-09",
 "nsec-basics":"DEF-NET-01","nsec-firewall":"DEF-FW-01","nsec-segmentation":"DEF-SEG-01","nsec-wireshark":"DEF-TELEMETRY-01","nsec-tcp":"DEF-NET-02","nsec-dns":"DEF-DNS-01","nsec-vpn":"DEF-REMOTE-01","nsec-threats":"DEF-THREAT-01",
 "lsec-mindset":"LINUX-SEC-01","lsec-users":"LINUX-IAM-02","lsec-permissions":"LINUX-ACL-01","lsec-sudo":"LINUX-PRIV-01","lsec-updates":"VULN-MGMT-01","lsec-services":"LINUX-SVC-01","lsec-logs":"LOG-FOUND-01","lsec-ssh":"SEC-REMOTE-01"
-,"win-architecture":"WIN-ARCH-01","win-identity-acl":"WIN-IAM-01","win-process-services":"WIN-PROC-01","win-event-logs":"WIN-LOG-01","win-active-directory":"WIN-AD-01","win-kerberos":"WIN-AUTH-01","win-ldap-identity":"WIN-LDAP-01","win-group-policy":"WIN-GPO-01","script-shell-basics":"SCRIPT-SHELL-01","script-powershell":"SCRIPT-PS-01","script-python-security":"SCRIPT-PY-01","script-git-api":"SCRIPT-GIT-API-01","soc-workflow":"SOC-OPS-01","soc-telemetry-logs":"SOC-TELEM-01","soc-siem-search":"SOC-SIEM-01","soc-attack-detection":"SOC-DETECT-01","ir-lifecycle":"IR-LIFECYCLE-01","ir-containment-recovery":"IR-CONTAIN-01","ir-evidence":"IR-EVIDENCE-01","ir-reporting":"IR-REPORT-01","sec-risk":"RISK-FOUND-01","sec-controls":"DEF-ARCH-01","sec-iam":"IAM-FOUND-01","sec-crypto":"CRYPTO-FOUND-01","sec-data":"DATA-PROTECT-01","sec-vuln":"VULN-MGMT-02","sec-cloud":"CLOUD-SEC-01","sec-governance":"GRC-FOUND-01"
+,"win-architecture":"WIN-ARCH-01","win-identity-acl":"WIN-IAM-01","win-process-services":"WIN-PROC-01","win-event-logs":"WIN-LOG-01","win-active-directory":"WIN-AD-01","win-kerberos":"WIN-AUTH-01","win-ldap-identity":"WIN-LDAP-01","win-group-policy":"WIN-GPO-01","script-shell-basics":"SCRIPT-SHELL-01","script-powershell":"SCRIPT-PS-01","script-python-security":"SCRIPT-PY-01","script-git-api":"SCRIPT-GIT-API-01","soc-workflow":"SOC-OPS-01","soc-telemetry-logs":"SOC-TELEM-01","soc-siem-search":"SOC-SIEM-01","soc-attack-detection":"SOC-DETECT-01","ir-lifecycle":"IR-LIFECYCLE-01","ir-containment-recovery":"IR-CONTAIN-01","ir-evidence":"IR-EVIDENCE-01","ir-reporting":"IR-REPORT-01","sec-risk":"RISK-FOUND-01","sec-controls":"DEF-ARCH-01","sec-iam":"IAM-FOUND-01","sec-crypto":"CRYPTO-FOUND-01","sec-data":"DATA-PROTECT-01","sec-vuln":"VULN-MGMT-02","sec-cloud":"CLOUD-SEC-01","sec-governance":"GRC-FOUND-01",
+"web-http-architecture":"WEB-ARCH-01","web-sessions-auth":"WEB-AUTH-01","web-owasp-injection":"WEB-APPSEC-01","web-api-security":"WEB-API-01","vuln-lifecycle":"VULN-LIFECYCLE-01","vuln-recon":"VULN-RECON-01","vuln-validation":"VULN-VALIDATE-01","vuln-pentest-report":"PENTEST-METHOD-01","dfir-filesystems":"DFIR-FS-01","dfir-disk-images":"DFIR-IMAGE-01","dfir-memory-network":"DFIR-ARTIFACT-01","dfir-analysis-report":"DFIR-ANALYSIS-01"
 };
 const questionBank=Object.fromEntries([...new Set([...Object.keys(quizzes),...Object.keys(extraQuestionBank)])].map(id=>{
  const competency=lessonCompetencies[id]||null;
