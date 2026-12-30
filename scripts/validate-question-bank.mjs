@@ -38,6 +38,7 @@ function extractObject(source, declaration) {
 
 const app = read("app.js");
 const expansionSource = read("question-expansion.js");
+const courses = extractObject(app, "courses");
 const quizzes = extractObject(app, "quizzes");
 const extras = extractObject(app, "extraQuestionBank");
 const competencies = extractObject(app, "lessonCompetencies");
@@ -47,7 +48,9 @@ let expansion;
 try { expansion = JSON.parse(expansionMatch[1]); }
 catch (error) { fail("Expansion JSON is invalid: " + error.message); }
 
-const lessonIds = [...new Set([...Object.keys(quizzes), ...Object.keys(extras)])];
+const lessonIds = courses.flatMap(course => (course.lessons || []).map(lesson => lesson.id));
+const lessonIdSet = new Set(lessonIds);
+const orphanBankIds = [...new Set([...Object.keys(quizzes), ...Object.keys(extras), ...Object.keys(expansion)])].filter(id => !lessonIdSet.has(id));
 const bank = {};
 for (const lessonId of lessonIds) {
   const competency = competencies[lessonId] || null;
@@ -67,6 +70,7 @@ for (const lessonId of lessonIds) {
 
 const allowedTypes = new Set(["knowledge", "application", "reasoning", "diagnosis"]);
 const ids = new Set(), prompts = new Set(), errors = [];
+if (orphanBankIds.length) errors.push("question banks without matching lessons: " + orphanBankIds.join(", "));
 const typeCounts = {}, difficultyCounts = { 1: 0, 2: 0, 3: 0 };
 const positionCounts = { 0: 0, 1: 0, 2: 0, 3: 0 };
 const questions = [];
@@ -97,9 +101,14 @@ for (const lessonId of lessonIds) {
   }
 }
 
-// Reproduce the app's deterministic answer-key normalization.
+// Reproduce the app's deterministic answer-option normalization without changing answer meaning.
 questions.forEach((q, index) => {
   const target = index % 4;
+  if (!Array.isArray(q.a) || q.a.length !== 4 || !Number.isInteger(q.correct) || q.correct < 0 || q.correct > 3) return;
+  const options = [...q.a];
+  const correctOption = options.splice(q.correct, 1)[0];
+  options.splice(target, 0, correctOption);
+  q.a = options;
   q.correct = target;
   positionCounts[target]++;
 });
@@ -130,6 +139,8 @@ console.log(JSON.stringify({
   difficulty: difficultyCounts,
   correctAnswerPositions: positionCounts,
   competencyMappings: questions.length,
+  orphanBankIds,
+  answerTextPreservedDuringNormalization: true,
   exactDuplicatePrompts: 0,
   nearDuplicateThreshold: 0.78
 }, null, 2));
