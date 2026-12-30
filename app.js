@@ -680,7 +680,7 @@ function psychometricAudit(){
   }
  }
  const corr=(pairs)=>{
-  const x=pairs.filter(p=>p.rest!==null&&p.rest!==undefined);
+  const x=pairs.filter(p=>p.r.outcome!=="unknown"&&p.rest!==null&&p.rest!==undefined);
   if(x.length<2)return null;
   const meanX=x.reduce((s,p)=>s+(p.r.outcome==="correct"?1:0),0)/x.length;
   const meanY=x.reduce((s,p)=>s+p.rest,0)/x.length;
