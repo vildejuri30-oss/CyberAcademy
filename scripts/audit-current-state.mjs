@@ -510,6 +510,34 @@ const contrastRatio = (foreground, background) => {
   const a = hexLuminance(foreground), b = hexLuminance(background);
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 };
+const hasVisualStepContract = (id, labels, detailTerms) => {
+  const html = visualMapHtml(id);
+  return labels.every(label => html.includes('data-step-label="' + label + '"')) &&
+    detailTerms.every(term => html.includes(term));
+};
+const subjectSpecificStepContracts = [
+  ["network-basics", ["Устройство-источник", "Локальная сеть", "Маршрутизация", "Сервис назначения"], ["Коммутатор", "Шлюз", "Сервер"]],
+  ["lnet-route", ["Destination", "Longest prefix match", "Next hop", "Egress"], ["most specific route", "gateway", "selected interface"]],
+  ["lnet-dns", ["Resolver config", "Query", "Response", "Application"], ["search domains", "DNS-запрос", "TTL"]],
+  ["linux-filesystem", ["Path resolution", "Directory entry", "Metadata", "File content"], ["inode", "владелец", "Чтение/запись"]],
+  ["linux-permissions", ["Identity", "Mode bits", "Access decision", "Least privilege"], ["UID", "owner, group и others", "credentials"]],
+  ["win-active-directory", ["Identity objects", "Domain controller", "Kerberos", "Policy and audit"], ["directory objects", "directory services", "ticket", "GPO"]],
+  ["win-kerberos", ["AS exchange", "TGT", "TGS exchange", "Service access"], ["KDC", "ticket-granting ticket", "service ticket"]],
+  ["web-api-security", ["Authenticate principal", "Authorize function", "Authorize object", "Limit and audit"], ["token signature", "endpoint/action", "tenant", "redacted decision"]],
+  ["cloud-shared-responsibility", ["Service model", "Control plane", "Data plane", "Evidence and ownership"], ["IaaS, PaaS или SaaS", "tenant", "пользовательских данных", "журналами"]],
+  ["cloud-iam-secrets", ["Workload identity", "Token validation", "Policy evaluation", "Secret access"], ["доверенной платформы", "issuer, audience", "действием и ресурсом", "least privilege"]],
+  ["soc-workflow", ["Alert intake", "Triage", "Scope", "Escalation"], ["detection source", "приоритет", "identities, assets", "процедуре"]],
+  ["soc-attack-detection", ["Technique hypothesis", "Telemetry requirement", "Detection logic", "Validation"], ["ATT&CK technique", "logs", "behavior pattern", "false positives"]],
+  ["ir-lifecycle", ["Preparation", "Detection and analysis", "Contain and eradicate", "Recover and learn"], ["playbooks", "классифицируется", "локализуется", "восстанавливается"]],
+  ["ir-evidence", ["Identify source", "Preserve", "Integrity", "Analyze copy"], ["acquisition context", "original evidence", "cryptographic hashes", "verified copies"]],
+  ["dfir-analysis-report", ["Question", "Evidence", "Correlation", "Conclusion"], ["метаданные", "целостности", "timeline", "ограничения"]],
+  ["vuln-recon", ["Written scope", "Passive discovery", "Approved validation", "Evidence"], ["stop conditions", "без активного воздействия", "указанные в scope", "неопределённость"]]
+];
+const failedSubjectSpecificStepContracts = subjectSpecificStepContracts
+  .filter(([id, labels, terms]) => !hasVisualStepContract(id, labels, terms))
+  .map(([id]) => id);
+if (failedSubjectSpecificStepContracts.length) fail("Subject-specific interactive step contracts failed: " + failedSubjectSpecificStepContracts.join(", "));
+
 const visualMapQualityChecks = [
   ["all 400 visual steps have meaningful descriptions", visualStepDetails.length === 400 && visualStepDetails.every(step => step.detail.trim().length >= 20)],
   ["flow diagram supporting text meets WCAG AA normal-text contrast", styles.includes(".learning-flow-message{") && styles.includes("color:#5f748c") && contrastRatio("#5f748c", "#ffffff") >= 4.5],
