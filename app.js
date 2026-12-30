@@ -380,7 +380,7 @@ intro:"CYB-FOUND-01",computer:"COMP-HW-01",os:"OS-FOUND-01",
 "lnet-interface":"NET-DIAG-02","lnet-route":"NET-DIAG-03","lnet-dns":"NET-DIAG-04","lnet-connectivity":"NET-DIAG-05","lnet-sockets":"NET-DIAG-06","lnet-path":"NET-DIAG-07","lnet-http":"NET-DIAG-08","lnet-troubleshoot":"NET-DIAG-09",
 "nsec-basics":"DEF-NET-01","nsec-firewall":"DEF-FW-01","nsec-segmentation":"DEF-SEG-01","nsec-wireshark":"DEF-TELEMETRY-01","nsec-tcp":"DEF-NET-02","nsec-dns":"DEF-DNS-01","nsec-vpn":"DEF-REMOTE-01","nsec-threats":"DEF-THREAT-01",
 "lsec-mindset":"LINUX-SEC-01","lsec-users":"LINUX-IAM-02","lsec-permissions":"LINUX-ACL-01","lsec-sudo":"LINUX-PRIV-01","lsec-updates":"VULN-MGMT-01","lsec-services":"LINUX-SVC-01","lsec-logs":"LOG-FOUND-01","lsec-ssh":"SEC-REMOTE-01"
-,"sec-risk":"RISK-FOUND-01","sec-controls":"DEF-ARCH-01","sec-iam":"IAM-FOUND-01","sec-crypto":"CRYPTO-FOUND-01","sec-data":"DATA-PROTECT-01","sec-vuln":"VULN-MGMT-02","sec-cloud":"CLOUD-SEC-01","sec-governance":"GRC-FOUND-01"
+,"win-architecture":"WIN-ARCH-01","win-identity-acl":"WIN-IAM-01","win-process-services":"WIN-PROC-01","win-event-logs":"WIN-LOG-01","sec-risk":"RISK-FOUND-01","sec-controls":"DEF-ARCH-01","sec-iam":"IAM-FOUND-01","sec-crypto":"CRYPTO-FOUND-01","sec-data":"DATA-PROTECT-01","sec-vuln":"VULN-MGMT-02","sec-cloud":"CLOUD-SEC-01","sec-governance":"GRC-FOUND-01"
 };
 const questionBank=Object.fromEntries([...new Set([...Object.keys(quizzes),...Object.keys(extraQuestionBank)])].map(id=>{
  const competency=lessonCompetencies[id]||null;
