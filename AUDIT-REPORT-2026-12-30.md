@@ -644,3 +644,14 @@ Question Bank Quality Gate run **52786639549** — PASS. GitHub Pages build/depl
 **CI:** Question Bank Quality Gate run **52826475664** — PASS: JavaScript syntax, learning coverage, lab simulation validation, current-state audit и merged question bank. Pages deployment run 52826472766 был superseded/cancelled; в пакете не менялись runtime assets. Локальный Node.js запуск в этой сессии не выполнялся.
 
 **Ограничение:** semantic assertions проверяют наличие обязательных смысловых условий и формулировок, но не заменяют независимую экспертную редактуру каждой ветви и ручное тестирование iPhone Safari/VoiceOver.
+
+
+## Пакет 24 — точное соответствие ветвей decision maps (30 декабря 2026)
+
+Предыдущие semantic checks подтверждали наличие ключевых формулировок в исходнике, но не гарантировали, что вопрос, действие для ответа «ДА» и действие для ответа «НЕТ» остаются связанными в правильном порядке. Добавлена проверка точного контракта для каждого из 17 decision maps: lesson ID + question + yes branch + no branch. Проверка не пройдёт, если ветви поменяют местами, текст изменится или будет привязан к другому вопросу.
+
+В исходных определениях вручную сопоставлены все 17 контрактов; найдено **0 несоответствий**. Дополнительно прямой source comparison подтвердил 17/17 контрактов. Изменён только `scripts/audit-current-state.mjs`; учебные данные, визуальные схемы и PWA assets не изменялись.
+
+**CI:** Question Bank Quality Gate run **52826692023** — PASS, включая JavaScript syntax, learning coverage, lab simulation validation, current-state audit и merged question bank. Commit: `8cd236cb6d7bd586071f43ac944f2c6da3037b5c`.
+
+Реальное браузерное тестирование iPhone Safari/desktop, а также VoiceOver/NVDA этим пакетом не выполнялось и остаётся отдельной задачей.
