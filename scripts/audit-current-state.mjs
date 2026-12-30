@@ -766,18 +766,49 @@ const failedKubernetesSandboxIsolationContracts = kubernetesSandboxIsolationCont
 if (failedKubernetesSandboxIsolationContracts.length) fail("Kubernetes sandbox isolation contracts failed: " + failedKubernetesSandboxIsolationContracts.join("; "));
 const kubernetesSandboxMapSteps = visualStepData.find(item => item.id === "cloud-devsecops")?.steps || [];
 const kubernetesSandboxMapContracts = [
-  ["Select the isolation boundary", 0, ["Shared-kernel OCI", "user-space kernel", "microVM", "host kernel", "guest kernel", "VMM/hypervisor"]],
-  ["Bind RuntimeClass to prepared nodes", 1, ["runtimeClassName", "configured handler", "nodeSelector", "tolerations", "runtime overhead", "node drift"]],
-  ["Isolate tenant identity, network and storage", 2, ["ServiceAccount/token", "cloud credentials", "metadata access", "ingress/egress", "PVC/CSI", "CNI NetworkPolicy", "storage ACL", "cross-tenant access"]],
-  ["Enforce, verify and maintain the sandbox", 3, ["admission fail-closed", "exception paths", "RBAC", "Pod creation paths", "image provenance", "guest kernel/VMM/runtime patching", "negative/positive isolation tests", "recovery path"]]
-].map(([name, index, terms]) => [
+  ["Select the isolation boundary", ["Shared-kernel OCI", "user-space kernel", "microVM", "host kernel", "guest kernel", "VMM/hypervisor"]],
+  ["Bind RuntimeClass to prepared nodes", ["runtimeClassName", "configured handler", "nodeSelector", "tolerations", "runtime overhead", "node drift"]],
+  ["Isolate tenant identity, network and storage", ["ServiceAccount/token", "cloud credentials", "metadata access", "ingress/egress", "PVC/CSI", "CNI NetworkPolicy", "storage ACL", "cross-tenant access"]],
+  ["Enforce, verify and maintain the sandbox", ["admission fail-closed", "exception paths", "RBAC", "Pod creation paths", "image provenance", "guest kernel/VMM/runtime patching", "negative/positive isolation tests", "recovery path"]]
+].map(([name, terms]) => [
   name,
-  kubernetesSandboxMapSteps[index]?.label === name &&
-    terms.every(term => kubernetesSandboxMapSteps[index].detail.includes(term))
+  cloudDevsecopsMapHtml.includes(name) && terms.every(term => cloudDevsecopsMapHtml.includes(term))
 ]);
 const failedKubernetesSandboxMapContracts = kubernetesSandboxMapContracts.filter(([, passed]) => !passed).map(([name]) => name);
-if (kubernetesSandboxMapSteps.length !== 4 || failedKubernetesSandboxMapContracts.length) {
+if (failedKubernetesSandboxMapContracts.length) {
   fail("Kubernetes sandbox isolation map contracts failed: " + failedKubernetesSandboxMapContracts.join("; "));
+}
+
+const kubernetesMultiTenantTheoryContracts = [
+  ["Namespaces are not treated as complete security boundaries", ["Namespace не является полноценной security boundary", "cluster-scoped", "node-level compromise"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["ResourceQuota aggregate limits and admission behavior are covered", ["ResourceQuota", "aggregate consumption", "API server отклоняет", "не означает автоматическое завершение"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["LimitRange defaults and ResourceQuota are distinguished", ["LimitRange", "defaults", "ResourceQuota", "суммарное потребление"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["CPU throttling and memory OOM behavior are distinguished", ["CPU throttling", "memory limit", "OOM kill", "CPU request"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Noisy-neighbor resource dimensions extend beyond CPU and memory", ["disk and inode exhaustion", "PID exhaustion", "connection tracking pressure", "API request floods"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Shared ingress, DNS and service mesh authorization risks are covered", ["shared ingress controller", "DNS query policy", "mTLS", "Authorization"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["NetworkPolicy CNI dependency and selector semantics are covered", ["CNI/plugin реализует", "namespaceSelector и podSelector", "AND", "hostNetwork"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["PVC/PV/CSI and backup lifecycle cross-tenant risks are addressed", ["PersistentVolumeClaim namespaced", "PersistentVolume и StorageClass cluster-scoped", "CSI", "reclaimPolicy", "encryption key separation"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Node pool placement controls are protected from tenant modification", ["taints/tolerations", "NodeRestriction", "protected labels", "DaemonSets"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Shared controllers and cluster-scoped RBAC are included in tenant threat model", ["CoreDNS", "ClusterRoleBindings", "admission webhooks", "tenant-controlled configuration"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Tenant isolation validation includes negative tests and resource exhaustion", ["negative/positive test results", "resource-exhaustion scenarios", "effective RBAC", "storage audit"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Quota, scheduling, fairness and PDB semantics are not conflated", ["does not reserve physical capacity", "Priority/preemption", "PDB", "не предотвращает node failure"].every(term => cloudDevsecopsTheory.includes(term))]
+];
+const failedKubernetesMultiTenantTheoryContracts = kubernetesMultiTenantTheoryContracts.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedKubernetesMultiTenantTheoryContracts.length) {
+  fail("Kubernetes multi-tenant theory contracts failed: " + failedKubernetesMultiTenantTheoryContracts.join("; "));
+}
+const kubernetesMultiTenantMapContracts = [
+  ["Define tenant trust and cluster boundaries", ["Namespace is not a hard security boundary", "cluster-scoped resources", "node-level blast radius"]],
+  ["Enforce resource budgets and noisy-neighbor limits", ["ResourceQuota and LimitRange", "CPU/memory requests and limits", "ephemeral storage", "noisy-neighbor"]],
+  ["Verify network, DNS, gateway and storage separation", ["Default-deny ingress and egress", "CNI enforcement", "service mesh", "cross-tenant data access"]],
+  ["Separate nodes and secure shared control services", ["Node pool separation", "NodeRestriction", "shared CoreDNS", "negative/positive tests"]]
+].map(([name, terms]) => [
+  name,
+  kubernetesSandboxMapSteps.some(step => step.label === name && terms.every(term => step.detail.includes(term)))
+]);
+const failedKubernetesMultiTenantMapContracts = kubernetesMultiTenantMapContracts.filter(([, passed]) => !passed).map(([name]) => name);
+if (kubernetesSandboxMapSteps.length !== 4 || failedKubernetesMultiTenantMapContracts.length) {
+  fail("Kubernetes multi-tenant map contracts failed: " + failedKubernetesMultiTenantMapContracts.join("; "));
 }
 
 
