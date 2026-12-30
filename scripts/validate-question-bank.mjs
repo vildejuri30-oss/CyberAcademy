@@ -275,6 +275,7 @@ console.log(JSON.stringify({
   assessmentEngineRegressionChecks: assessmentEngineChecks.length,
   assessmentEngineRegressionFailures: failedAssessmentEngineChecks,
   manualSemanticRegressionFailures: semanticFailures,
+  implausibleDistractors: implausibleDistractors.length,
   exactDuplicatePrompts: 0,
   nearDuplicateThreshold: 0.78
 }, null, 2));
