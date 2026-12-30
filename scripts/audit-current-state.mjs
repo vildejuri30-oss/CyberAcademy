@@ -559,6 +559,30 @@ const failedVisualSequenceContracts = visualSequenceContracts.filter(function(co
 }).map(function(contract) { return contract[0]; });
 if (failedVisualSequenceContracts.length) fail("Visual step sequence contracts failed: " + failedVisualSequenceContracts.join(", "));
 
+const additionalVisualSequenceContracts = [
+  ["network-diagnostics", ["Link", "Address", "Name and route", "Service"]],
+  ["nsec-firewall", ["Packet arrival", "Rule evaluation", "State tracking", "Decision and logs"]],
+  ["win-active-directory", ["Identity objects", "Domain controller", "Kerberos", "Policy and audit"]],
+  ["ir-evidence", ["Identify source", "Preserve", "Integrity", "Analyze copy"]],
+  ["dfir-memory-network", ["Volatile state", "Artifact extraction", "Correlation", "Confidence"]],
+  ["cloud-network-logging", ["Network boundary", "Policy enforcement", "Telemetry", "Detection"]],
+  ["linux-permissions", ["Identity", "Mode bits", "Access decision", "Least privilege"]],
+  ["web-api-security", ["Authenticate principal", "Authorize function", "Authorize object", "Limit and audit"]],
+  ["tcp-udp-ports", ["Transport choice", "TCP connection path", "UDP datagram path", "Socket delivery and teardown"]],
+  ["wifi", ["Association", "Authentication", "Protected link", "Network access"]]
+];
+const failedAdditionalVisualSequenceContracts = additionalVisualSequenceContracts.filter(function(contract) {
+  const html = visualMapHtml(contract[0]);
+  let previous = -1;
+  for (const label of contract[1]) {
+    const position = html.indexOf('data-step-label="' + label + '"');
+    if (position <= previous) return true;
+    previous = position;
+  }
+  return false;
+}).map(function(contract) { return contract[0]; });
+if (failedAdditionalVisualSequenceContracts.length) fail("Additional visual step sequence contracts failed: " + failedAdditionalVisualSequenceContracts.join(", "));
+
 const visualMapQualityChecks = [
   ["all 400 visual steps have meaningful descriptions", visualStepDetails.length === 400 && visualStepDetails.every(step => step.detail.trim().length >= 20)],
   ["flow diagram supporting text meets WCAG AA normal-text contrast", styles.includes(".learning-flow-message{") && styles.includes("color:#5f748c") && contrastRatio("#5f748c", "#ffffff") >= 4.5],
