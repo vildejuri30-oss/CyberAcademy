@@ -259,3 +259,8 @@
 Добавлен курс из четырёх уроков: IR lifecycle, containment/eradication/recovery, evidence and chain of custody, reporting and post-incident review. Для каждого урока добавлены теория, 8 вопросов и безопасная практика на синтетических данных или временном учебном файле.
 
 Общий объём каталога: **84 урока / 672 вопроса / 8 вопросов на урок**. GitHub Actions quality gate должен подтвердить структуру и отсутствие дублей.
+
+
+## Проверка после расширения Web/API, Vulnerability Management и DFIR — 30 декабря 2026
+
+Добавлены три курса по четыре урока: Web & API Security (HTTP, сессии, OWASP, API authorization), Vulnerability Management & Pentest Methodology (CVE/CWE/CVSS, scope, validation, reporting/retest), Digital Forensics Foundations (файловые системы, disk images, volatile/network artifacts, evidence analysis). Для каждого урока добавлены расширенная теория, 8 вопросов и безопасная учебная практика. Новый общий объём: **15 курсов / 96 уроков / 768 вопросов**. Синтаксис и CI quality gate должны быть проверены после коммитов; это расширение не является подтверждением профессиональной готовности к самостоятельному пентесту или судебной экспертизе.
