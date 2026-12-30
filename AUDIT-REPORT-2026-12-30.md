@@ -482,3 +482,10 @@ Quality Gate на commit `69a838db073a1f9d8b1089f042533a7414f7763b`: PASS. 100/1
 ## Финальная контрольная точка этого пакета (30 декабря 2026)
 
 После объединения новых структурированных practice cases в рендерер `app.js?v=129` и Service Worker `cyber-academy-v191` повторно пройдены синтаксическая проверка, learning coverage, lab simulation и Current State Audit. Question Bank Quality Gate run **52760146045** — success. Визуальный раздел: 100/100 maps, 83 linear + 17 branching, 400 steps, 21 checks, 0 failures, 0 duplicate signatures, 0 malformed diagrams, 0 missing domain terms. GitHub Pages build/deploy run **52760143870** — success.
+
+
+## Дополнение — structured practice cases теперь отображаются в уроках (30 декабря 2026)
+
+Исправлен дефект отображения: ранее 46 структурированных кейсов хранились в данных, но не попадали в UI урока. Добавлен отдельный блок «Практические ситуации» с заголовком, условием, кнопкой раскрытия, ожидаемым разбором и подсказкой. Ответ и подсказка не помещаются в DOM до раскрытия; кнопка поддерживает открытие/скрытие и aria-expanded/aria-controls. Объединены оба источника кейсов: networkPractice и lesson.practice.
+
+Добавлены 10 новых кейсов для Windows & Enterprise (8 уроков) и Scripting & Security Automation (2 урока). Текущий результат: 56/56 структурированных кейсов отображаются, ответы скрыты до раскрытия, 0 malformed cases; 33 урока имеют кейсы. Lesson runtime integration — 13/13 checks PASS; Question Bank Quality Gate run **52760965904** — success. 67 уроков пока не имеют отдельного structured case; это следующий контентный приоритет, а не скрытые данные.
