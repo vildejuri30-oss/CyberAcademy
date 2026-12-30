@@ -147,6 +147,19 @@ const theoryWithoutCode = theoryBlocks.filter(item => !/<(?:pre|code)(?:\s|>)/.t
 const requiredCodeExampleLessonIds = ["win-architecture", "win-identity-acl", "win-process-services", "win-active-directory", "win-kerberos", "win-ldap-identity", "win-group-policy", "script-powershell", "script-python-security", "script-git-api", "soc-workflow", "soc-telemetry-logs", "soc-siem-search", "soc-attack-detection", "ir-lifecycle", "ir-containment-recovery", "ir-evidence", "ir-reporting", "web-api-security", "vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-analysis-report", "cloud-shared-responsibility", "cloud-iam-secrets", "cloud-network-logging", "cloud-devsecops", "arch-network-devices", "arch-ethernet-mac", "arch-ip-subnet", "arch-dhcp-dns-nat", "arch-tcp-udp-ports", "arch-http-tls", "arch-routing-wifi"];
 const missingRequiredCodeExamples = requiredCodeExampleLessonIds.filter(id => theoryWithoutCode.includes(id));
 if (missingRequiredCodeExamples.length) fail("Required Windows/SOC/IR theory examples missing: " + missingRequiredCodeExamples.join(", "));
+const miniTerminalInteractionChecks = [
+  ["command search input handler", /e\.target\.id===\"mini-terminal-search\"/.test(app)],
+  ["command selection handler", /b\.dataset\.terminalPick!==undefined/.test(app)],
+  ["allowlisted simulation handler", /b\.dataset\.terminalRun!==undefined/.test(app) && /miniTerminalOutput\(item\.command,item\.description\)/.test(app)],
+  ["platform filter handler", /b\.dataset\.terminalPlatform!==undefined/.test(app)],
+  ["category filter handler", /b\.dataset\.terminalCategory!==undefined/.test(app)],
+  ["challenge answer and check handlers", /b\.dataset\.terminalChallengeAnswer!==undefined/.test(app) && /b\.dataset\.terminalChallengeCheck!==undefined/.test(app)],
+  ["history replay and output clear handlers", /b\.dataset\.terminalHistory!==undefined/.test(app) && /b\.dataset\.terminalClear!==undefined/.test(app)],
+  ["invalid command is rejected", /Произвольное выполнение отключено/.test(app)]
+];
+const failedMiniTerminalInteractions = miniTerminalInteractionChecks.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedMiniTerminalInteractions.length) fail("Mini Terminal interaction checks failed: " + failedMiniTerminalInteractions.join(", "));
+
 const mobileTouchTargetChecks = [
   ["command search is at least 44px", /\.terminal-search\{[^}]*min-height:44px/.test(styles)],
   ["platform/category filters are at least 44px", /\.terminal-filter,\.terminal-category\{[^}]*min-height:44px/.test(styles)],
@@ -448,6 +461,7 @@ const report = {
   expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, withoutSummary: theoryWithoutSummary, withoutCodeExample: theoryWithoutCode },
   lessonRuntimeIntegration: { checks: lessonIntegrationChecks.length, failures: failedLessonIntegrationChecks },
   mobileTouchTargets: { checks: mobileTouchTargetChecks.length, failures: failedMobileTouchTargets },
+  miniTerminalInteractions: { checks: miniTerminalInteractionChecks.length, failures: failedMiniTerminalInteractions },
   visualLearning: {
     curatedMaps: visualUnique.size,
     renderedCuratedMaps: renderedVisualMaps.length,
