@@ -96,3 +96,15 @@
 - Журналы событий Windows и базовая диагностика.
 
 Для каждого урока добавлены расширенная теория, read-only PowerShell-команды и 8 вопросов. Текущий банк: 68 уроков / 544 вопроса. GitHub Actions quality gate прошёл успешно: 0 повторяющихся формулировок, 544 competency mappings, сбалансированные позиции правильных ответов.
+
+
+## 9. Добавленные компетенции Windows Enterprise — 30 декабря 2026
+
+| Урок | Компетенция | Проверяемый результат |
+|---|---|---|
+| Active Directory: домены, леса и контроллеры | WIN-AD-01 | Различать домен, дерево, лес, OU, DC, DNS discovery и репликацию |
+| Kerberos и аутентификация в домене | WIN-AUTH-01 | Объяснять KDC, TGT, TGS, SPN, service ticket и разницу authentication/authorization |
+| LDAP, DNS и корпоративная идентификация | WIN-LDAP-01 | Различать LDAP/LDAPS, DN, bind, DNS SRV и Kerberos |
+| Group Policy и базовая защита домена | WIN-GPO-01 | Объяснять GPO scope, LSDOU, SYSVOL, gpresult и tiered administration |
+
+Курс Windows & Enterprise Fundamentals теперь состоит из 8 уроков. Его завершение даёт фундаментальное понимание доменной среды, но не означает готовность самостоятельно администрировать production Active Directory или проводить аудит домена.
