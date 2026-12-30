@@ -629,6 +629,23 @@ const wifiAccuracyContracts = [
 const failedWifiAccuracyContracts = wifiAccuracyContracts.filter(contract => !contract[1]).map(contract => contract[0]);
 if (failedWifiAccuracyContracts.length) fail("Wi-Fi accuracy contracts failed: " + failedWifiAccuracyContracts.join(", "));
 
+const securityArchitectureAccuracyContracts = [
+  ["Kerberos distinguishes TGT use at TGS from service-ticket presentation to the service", ["TGT — Ticket Granting Service", "service ticket", "authenticator", "authorization"].every(term => visualMapHtml("win-kerberos").toLowerCase().includes(term.toLowerCase()))],
+  ["Kerberos theory describes service-ticket encryption and optional mutual authentication", ["зашифрованный ключом учётной записи службы", "authenticator", "AP-REP", "авторизации"].every(term => theoryBlocks.find(item => item.id === "win-kerberos")?.body.includes(term))],
+  ["Federated workload IAM validates claims before issuing temporary credentials", ["issuer", "audience", "subject", "STS", "краткоживущие credentials"].every(term => visualMapHtml("cloud-iam-secrets").includes(term))],
+  ["Federated IAM theory separates identity assertion validation from authorization", ["облачный STS", "краткоживущие credentials", "trust policy"].every(term => theoryBlocks.find(item => item.id === "cloud-iam-secrets")?.body.includes(term))],
+  ["SOC detection treats ATT&CK mapping as a hypothesis and validates telemetry against baseline", ["hypothesis", "baseline", "false positives", "false negatives"].every(term => visualMapHtml("soc-attack-detection").includes(term))],
+  ["SOC theory says ATT&CK mapping is not proof of compromise", ["не доказывает компрометацию", "baseline", "независимые источники телеметрии"].every(term => theoryBlocks.find(item => item.id === "soc-attack-detection")?.body.includes(term))],
+  ["IR lifecycle preserves volatile evidence where safe before destructive eradication", ["volatile evidence", "пропорциональная локализация", "root cause"].every(term => visualMapHtml("ir-lifecycle").includes(term))],
+  ["IR theory balances volatile evidence collection against urgent containment", ["volatile data", "не откладывай срочную локализацию", "полномочий и процедуры"].every(term => theoryBlocks.find(item => item.id === "ir-lifecycle")?.body.includes(term))],
+  ["DFIR process includes chain of custody, verified copies and explicit uncertainty", ["chain of custody", "verified copy", "альтернативные объяснения", "уровень уверенности"].every(term => visualMapHtml("dfir-analysis-report").includes(term))],
+  ["DFIR theory preserves original timestamps and evidence handling provenance", ["исходные метки времени", "chain of custody", "проверенной копией"].every(term => theoryBlocks.find(item => item.id === "dfir-analysis-report")?.body.includes(term))],
+  ["DNSSEC map includes DS/DNSKEY/RRSIG validation and authenticated denial", ["DS/DNSKEY", "RRSIG", "NSEC/NSEC3", "bogus"].every(term => visualMapHtml("nsec-dns").includes(term))],
+  ["DNSSEC theory explains DS delegation, signatures and denial-of-existence proofs", ["DS связывает делегирование", "RRSIG содержит подпись", "доказательство отсутствия", "не должны считаться secure"].every(term => theoryBlocks.find(item => item.id === "nsec-dns")?.body.includes(term))]
+];
+const failedSecurityArchitectureAccuracyContracts = securityArchitectureAccuracyContracts.filter(contract => !contract[1]).map(contract => contract[0]);
+if (failedSecurityArchitectureAccuracyContracts.length) fail("Security architecture accuracy contracts failed: " + failedSecurityArchitectureAccuracyContracts.join(", "));
+
 const visualMapQualityChecks = [
   ["all 400 visual steps have meaningful descriptions", visualStepDetails.length === 400 && visualStepDetails.every(step => step.detail.trim().length >= 20)],
   ["flow diagram supporting text meets WCAG AA normal-text contrast", styles.includes(".learning-flow-message{") && styles.includes("color:#5f748c") && contrastRatio("#5f748c", "#ffffff") >= 4.5],
