@@ -764,3 +764,34 @@ Expanded theory дополнена явным различением:
 **CI:** Question Bank Quality Gate **52828724956 — PASS**. Подтверждены JavaScript syntax, Learning coverage validation, Lab simulation quality gate, Current State Audit и Question Bank Quality Gate.
 
 Ограничение: модель фиксирует базовую последовательность для распространённых режимов WLAN, но не расписывает все варианты обменов каждого 802.11 amendment и особенности vendor-specific roaming.
+
+
+## Пакет 31 — точность security architecture (30 декабря 2026)
+
+### Исправленные модели
+
+**Kerberos.** Визуальная модель и теория теперь явно различают TGT, который клиент предъявляет TGS, и service ticket, который предъявляется целевой службе. Уточнены SPN, authenticator, шифрование service ticket ключом сервисной учётной записи, опциональное подтверждение mutual authentication через AP-REP и отдельная авторизация после аутентификации.
+
+**Federated Cloud IAM.** Последовательность теперь показывает workload identity assertion → проверку issuer/audience/subject/signature/expiry и trust policy → возможный обмен через STS на временные credentials → отдельную IAM policy evaluation → доступ к секрету. Уточнено, что наличие токена само по себе не означает разрешение на любой ресурс.
+
+**SOC detection.** ATT&CK mapping не считается доказательством атаки: это гипотеза о наблюдаемом поведении. Добавлены требования к контексту и baseline, покрытию источников, корреляции, тестированию на benign/synthetic cases, false positives и false negatives.
+
+**Incident Response.** Уточнено соотношение containment и evidence preservation: volatile data следует сохранять до разрушительных действий, когда это безопасно и предусмотрено полномочиями/процедурой, но нельзя откладывать срочную локализацию активного ущерба ради сбора данных.
+
+**DFIR.** Усилена цепочка question/scope → acquire and preserve → correlate and test → conclusion and limits. Добавлены chain of custody, SHA-256, verified copy, исходные временные метки, альтернативные объяснения и явное описание уровня уверенности.
+
+**DNSSEC.** Уточнена роль recursive resolver и цепочка проверки: DS связывает делегирование с ключом дочерней зоны, DNSKEY публикует ключи, RRSIG подписывает наборы DNS-данных, NSEC/NSEC3 могут обеспечивать подписанное доказательство отсутствия имени/типа записи. Статус bogus не считается secure.
+
+### Регрессионные проверки и CI
+
+Добавлено 12 semantic accuracy contracts для перечисленных тем. Обновлены существовавшие sequence и quality assertions, которые ссылались на прежние подписи этапов и старые формулировки.
+
+Изменённые файлы: **visual-learning-core.js**, **deep-theory.js**, **scripts/audit-current-state.mjs**.
+
+Основные commits: **cdcda0da2586675e956a8e620e78775494e9d2e5**, **d943c4f39bd387caeeb647df7157fa4c6139d114**, **6e9c5a51c20754dfe833dedc4f7afdc7087b8bf9**, **166672549fb30466694285a1d9ebafa8279fabde**, **27816355dc861392afb0042b879f44daca879fbc**, **6c18566d9b65eded5295fea505c98d639d0c2d91**, **0e2185a2d9bf513138dcc43ac461e9838e14756a**, **8091beb675dd70ae2c6945113a54fdb22eadcf0a**, **6518a40dc3a933e1dd0d4087ed397aefbb61690a**.
+
+**Question Bank Quality Gate 52829577589 — PASS.** JavaScript syntax, Learning coverage validation, Lab simulation quality gate, Current State Audit и Question Bank Quality Gate прошли.
+
+### Ограничения
+
+Проверены выбранные критические свойства и последовательности, а не все варианты Kerberos, реализации облачных STS, ATT&CK техники и возможные IR/DFIR сценарии. Автоматический semantic audit не заменяет экспертную проверку каждой реализации и ручное тестирование UI.
