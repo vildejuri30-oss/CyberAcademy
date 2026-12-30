@@ -236,6 +236,8 @@ const diagramSignatures = visualDiagramData.map(item => item.signature);
 const duplicateDiagramSignatures = diagramSignatures.filter((signature, index) => diagramSignatures.indexOf(signature) !== index);
 const malformedFlowDiagramIds = flowDiagramData.filter(item => item.rows !== 4 || item.actorCount !== 8 || item.messageCount !== 4).map(item => item.id);
 const malformedDecisionDiagramIds = decisionDiagramData.filter(item => item.rows !== 4 || !item.hasYes || !item.hasNo || !item.hasQuestion || !item.hasOutcome).map(item => item.id);
+const requiredDecisionDiagramIds = ["network-diagnostics","vuln-validation","web-api-security","nsec-dns","ir-containment-recovery","lnet-troubleshoot","vuln-recon","soc-attack-detection","win-identity-acl","sec-iam","sec-crypto","nsec-firewall","cloud-shared-responsibility","dfir-disk-images","web-sessions-auth","arch-routing-wifi","lsec-sudo"];
+const missingDecisionDiagramIds = requiredDecisionDiagramIds.filter(id => !decisionDiagramData.some(item => item.id === id));
 const malformedDiagramIds = [...malformedFlowDiagramIds, ...malformedDecisionDiagramIds];
 const visualDiagramIdSet = new Set(visualDiagramData.map(item => item.id));
 const visualMapsWithoutDiagram = visualIds.filter(id => !visualDiagramIdSet.has(id));
@@ -392,8 +394,9 @@ const visualMapQualityChecks = [
   ["100 lessons render four-row subject-specific diagrams", visualDiagramData.length === 100 && visualDiagramData.every(item => item.rows === 4)],
   ["process diagram highlight follows the selected lesson step", /data-diagram-step/.test(visualCore) && /classList.toggle\("active",Number\(node.dataset.diagramStep\)===index\)/.test(app)],
   ["process diagrams show domain-specific evidence and consistent arrow direction", ["DHCPDISCOVER", "ARP Request", "RRset lookup", "Conntrack table", "SYN-ACK", "ClientHello"].every(term => visualCore.includes(term)) && !visualCore.includes(',"←",')],
-  ["95 flow diagrams contain source/destination/message rows and 5 decision diagrams contain yes/no branches", flowDiagramData.length === 95 && decisionDiagramData.length === 5 && malformedDiagramIds.length === 0],
+  ["83 flow diagrams contain source/destination/message rows and 17 decision diagrams contain yes/no branches", flowDiagramData.length === 83 && decisionDiagramData.length === 17 && malformedDiagramIds.length === 0],
   ["all 100 diagrams have distinct row content", duplicateDiagramSignatures.length === 0],
+  ["all 17 branching maps are present and render four decision states", missingDecisionDiagramIds.length === 0 && malformedDecisionDiagramIds.length === 0],
   ["system and security diagrams cover their domain-specific mechanisms: " + JSON.stringify(missingDiagramTerms), systemDiagramContentCoverage],
   ["flow and decision diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /\.learning-decision-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles) && /@media\(max-width:480px\)/.test(styles)],
   ["legacy duplicate visual source is no longer loaded or precached", !indexHtml.includes("visual-learning.js") && !serviceWorker.includes("visual-learning.js")],
@@ -641,7 +644,8 @@ const report = {
     missingDiagramTerms,
     duplicateDiagramSignatures: duplicateDiagramSignatures.length,
     malformedDiagramIds,
-    format: "95 flow diagrams and 5 branching decision diagrams cover all 100 lessons",
+    missingDecisionDiagramIds,
+    format: "83 flow diagrams and 17 branching decision diagrams cover all 100 lessons",
     legacyMapSourceLoaded: indexHtml.includes("visual-learning.js") || serviceWorker.includes("visual-learning.js")
   },
   commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
