@@ -247,6 +247,20 @@ for (const step of visualStepDetails) {
   visualDetailCounts.set(step.detail, (visualDetailCounts.get(step.detail) || 0) + 1);
 }
 const visualDetailLengths = visualStepDetails.map(step => step.detail.length);
+const cloudMapText = id => (visualStepData.find(item => item.id === id)?.steps || []).map(step => step.label + " " + step.detail).join(" ");
+const visualMapQualityChecks = [
+  ["all 400 visual steps have meaningful descriptions", visualStepDetails.length === 400 && visualStepDetails.every(step => step.detail.trim().length >= 20)],
+  ["visual steps contain no generic placeholder language", !/Практика с безопасными|Cloud control checklist|JSON policy inspection|Печатает синтетический checklist|Показывает локальный пример policy JSON/i.test(visualStepDetails.map(step => step.detail).join(" "))],
+  ["cloud shared-responsibility map covers service/control/data planes", ["IaaS", "Control plane", "Data plane", "владельца"].every(term => cloudMapText("cloud-shared-responsibility").includes(term))],
+  ["cloud IAM map covers workload identity and token/policy validation", ["Workload identity", "issuer", "Policy evaluation", "least privilege"].every(term => cloudMapText("cloud-iam-secrets").includes(term))],
+  ["cloud network map covers segmentation and telemetry", ["VPC/VNet", "Security groups", "Flow logs", "Correlate"].every(term => cloudMapText("cloud-network-logging").includes(term))],
+  ["cloud DevSecOps map covers checks and artifact provenance", ["SAST", "SBOM", "provenance", "runtime"].every(term => cloudMapText("cloud-devsecops").includes(term))],
+  ["visual map steps expose current state accessibly", /aria-current=/.test(visualCore) && /aria-pressed=/.test(visualCore)],
+  ["visual map progress exposes accessible values", /role="progressbar"/.test(visualCore) && /aria-valuenow=/.test(visualCore) && /setAttribute\("aria-valuenow"/.test(app)]
+];
+const failedVisualMapQualityChecks = visualMapQualityChecks.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedVisualMapQualityChecks.length) fail("Visual map quality checks failed: " + failedVisualMapQualityChecks.join(", "));
+
 const reusedVisualLabels = [...visualLabelCounts.entries()].filter(([, count]) => count >= 3).sort((a, b) => b[1] - a[1]).map(([label, count]) => ({ label, count }));
 const repeatedVisualDetails = [...visualDetailCounts.entries()].filter(([, count]) => count > 1).length;
 const visualUnique = new Set(visualIds);
@@ -471,6 +485,8 @@ const report = {
     stepDetailChars: visualDetailLengths.length ? { min: Math.min(...visualDetailLengths), max: Math.max(...visualDetailLengths), average: Math.round(visualDetailLengths.reduce((sum, value) => sum + value, 0) / visualDetailLengths.length) } : null,
     labelsUsedInThreeOrMoreSteps: reusedVisualLabels,
     repeatedStepDetails: repeatedVisualDetails,
+    qualityChecks: visualMapQualityChecks.length,
+    qualityFailures: failedVisualMapQualityChecks,
     format: "four-stage text process maps; semantic depth and suitability require manual review",
     legacyMapUniqueKeys: legacyUnique.size,
     duplicateLegacyMapSource: legacyUnique.size === visualUnique.size
