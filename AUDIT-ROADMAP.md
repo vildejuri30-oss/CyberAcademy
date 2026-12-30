@@ -410,14 +410,16 @@
 
 ### Пакет 41 — Kubernetes workload isolation, sandboxed runtimes и недоверенный код (30 декабря 2026)
 
-- Углублена теория cloud-devsecops: shared-kernel OCI containers, user-space kernel isolation (gVisor), microVM/guest-kernel isolation (Kata Containers), VMM/hypervisor и virtual devices.
+- Углублена теория cloud-devsecops: shared-kernel OCI containers, user-space kernel isolation (gVisor/Sentry), microVM/guest-kernel isolation (Kata Containers), VMM/hypervisor и virtual devices.
 - Уточнено, что Firecracker — технология microVM, но не универсальный Kubernetes runtime handler; проверять конкретную интеграцию и orchestration stack.
 - Разобран RuntimeClass: runtimeClassName, configured handler, nodeSelector, tolerations, node availability, runtime overhead и fail-closed behavior.
-- Добавлена модель исполнения недоверенного кода: разделение control plane/execution plane/data plane, ограничение ServiceAccount, secrets, host credentials и результатов выполнения.
+- Добавлена модель исполнения недоверенного кода: разделение control plane/execution plane/data plane, ограничение ServiceAccount, secrets, host credentials и валидация недоверенных результатов.
 - Разведены sandbox runtime и network/storage isolation: CNI NetworkPolicy, metadata endpoints, PVC/CSI, temporary storage, cross-tenant access и cleanup.
 - Добавлены admission enforcement, workload creation paths, exceptions/break-glass, RBAC и supply chain для node image, runtime handler, guest kernel, VMM и policy bundles.
-- Добавлено 12 theory accuracy contracts и 4 map contracts. Сохранены предыдущие Kubernetes и cloud-devsecops map regression labels.
-- Question Bank Quality Gate run **52844542032 — PASS**. Подтверждены JavaScript syntax, Learning coverage validation (100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios), Lab Simulation Quality Gate и Current State Audit.
-- Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
-- Commits: theory 7399063983ec27330695fd67ca43ea703967d8ab; map 9d607b089ad3e353307527673b47d82aab46f73d; audit d0389457765e866644d60365ae7e8bb9fd0f7c5e.
-- Ограничения: CI проверяет теорию, структурную полноту карты и regression contracts. Реальная изоляция gVisor/Kata/других handlers, compatibility и fail-closed behavior не проверялись на живых Kubernetes nodes. Runtime escape и cross-tenant isolation tests не выполнялись.
+- Усилен regression audit: 15 theory accuracy contracts; 4 map contracts теперь проверяют содержимое каждого конкретного этапа, а не только заголовки. Дополнительные проверки охватывают Sentry/syscall mediation, обработку недоверенных outputs и side-channel limitations.
+- Первый quality gate после подключения runtime assets обнаружил устаревший Service Worker precache (deep-theory.js?v=51, visual-learning-core.js?v=35); precache обновлён, cache version — cyber-academy-v228.
+- Question Bank Quality Gate run **52844758504 — PASS**. JavaScript syntax, Learning coverage validation (100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios), Lab Simulation Quality Gate и Current State Audit прошли успешно.
+- GitHub Pages build/deploy run **52844756457 — SUCCESS**.
+- Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs, index.html, sw.js.
+- Commits: theory 7399063983ec27330695fd67ca43ea703967d8ab; map 9d607b089ad3e353307527673b47d82aab46f73d; initial audit d0389457765e866644d60365ae7e8bb9fd0f7c5e; strengthened audit 20c7baf3f7924c0ca92837d1b1a55c974b14330f; runtime asset loading 4d760e6481830bb9f11a6f0403d7222d5e7c818c; Service Worker refresh 58fa6465a20abdf0a56d8927a8d6065e566c9aa5.
+- Ограничения: CI проверяет содержательные контракты и согласованность runtime assets, но не запускает реальные workloads на gVisor/Kata/других sandbox handlers. Реальная изоляция, compatibility, fail-closed behavior, runtime escape, cross-tenant network/storage isolation и resource exhaustion tests требуют отдельной проверки на целевых Kubernetes nodes.
