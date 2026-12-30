@@ -421,9 +421,9 @@ const cloudMapText = id => (visualStepData.find(item => item.id === id)?.steps |
 const mapRegistrySource = visualCore.slice(visualCore.indexOf("const maps={"), visualCore.indexOf("const escapeHTML"));
 const flowDiagramSource = visualCore.slice(visualCore.indexOf("const diagrams={"), visualCore.indexOf("for(const [lessonId,steps]"));
 const decisionDiagramSource = visualCore.slice(visualCore.indexOf("const decisionDiagrams"), visualCore.indexOf("const diagrams"));
-const mapRegistryIds = [...mapRegistrySource.matchAll(/"([^"]+)":\\[/g)].map(match => match[1]);
-const flowDiagramSourceIds = [...flowDiagramSource.matchAll(/"([^"]+)":\\[\\[/g)].map(match => match[1]);
-const decisionDiagramSourceIds = [...decisionDiagramSource.matchAll(/"([^"]+)":\\{/g)].map(match => match[1]);
+const mapRegistryIds = [...mapRegistrySource.matchAll(/"([^"]+)":/g)].map(match => match[1]);
+const flowDiagramSourceIds = [...flowDiagramSource.matchAll(/"([^"]+)":/g)].map(match => match[1]);
+const decisionDiagramSourceIds = [...decisionDiagramSource.matchAll(/"([^"]+)":/g)].map(match => match[1]);
 const duplicateSourceIds = ids => [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 const visualMapQualityChecks = [
   ["all 400 visual steps have meaningful descriptions", visualStepDetails.length === 400 && visualStepDetails.every(step => step.detail.trim().length >= 20)],
