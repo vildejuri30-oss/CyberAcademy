@@ -273,3 +273,14 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .learning-step-detail strong{font-size:12px}
 .learning-step-detail p{margin:5px 0 0;font-size:11px;line-height:1.55}
 @media(max-width:520px){.learning-stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-stage{min-height:68px}.learning-stage strong{font-size:11px}}
+
+/* Curated interactive process maps */
+.learning-map-curated{background:linear-gradient(180deg,#f6faff 0%,#fff 100%);border-color:#cbdced}
+.learning-map-curated .learning-stage-list{position:relative;gap:8px}
+.learning-map-curated .learning-stage{position:relative;min-height:132px;padding:11px 10px 10px;border-radius:12px;box-shadow:0 2px 8px rgba(34,76,120,.04)}
+.learning-map-curated .learning-stage:not(:last-child)::after{content:"›";position:absolute;right:-8px;top:17px;z-index:2;display:grid;place-items:center;width:16px;height:20px;border-radius:50%;background:#dce9f7;color:#356d9e;font-size:17px;font-weight:800}
+.learning-map-curated .learning-stage strong{font-size:11px;line-height:1.35}
+.learning-map-curated .learning-stage small{font-size:10px;line-height:1.45;color:#657b93}
+.learning-map-curated .learning-stage.active{background:#eaf3ff;border-color:#4e87c3}
+.learning-map-curated .learning-step-detail{background:#eaf2fb}
+@media(max-width:520px){.learning-map-curated .learning-stage{min-height:130px}.learning-map-curated .learning-stage:not(:last-child)::after{display:none}.learning-map-curated .learning-stage small{font-size:10px}}
