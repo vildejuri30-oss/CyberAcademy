@@ -118,3 +118,15 @@
 - Latest Question Bank Quality Gate run **52759201260** — PASS.
 
 Ручной тест клавиатуры и VoiceOver/NVDA в браузерах остаётся обязательным следующим этапом; статический аудит не подтверждает реальную работу экранного диктора.
+
+
+### Этап 3 — пакет 9: мобильная читаемость и touch targets (30 декабря 2026)
+
+- Кнопки навигации интерактивных карт увеличены до 44 px; touch-target проверка включена в аудит.
+- Повышена читаемость текста диаграмм: 11 px для участников/сообщений, 13 px для вопроса decision map, 12 px для ветвей.
+- Visual quality gate расширен до 21 checks; 21/21 PASS.
+- Удалённый legacy visual asset больше не присутствует ни в HTML, ни в Service Worker precache, ни в fetch routing.
+- Service Worker cache: `cyber-academy-v190`.
+- Latest Question Bank Quality Gate: PASS; Pages build/deploy: PASS.
+
+Следующий этап — ручной визуальный прогон на iPhone/Safari и desktop, включая keyboard navigation и VoiceOver/NVDA. Пока он не выполнен, не считаем CI подтверждением реальной доступности в браузере.
