@@ -512,7 +512,7 @@ const contrastRatio = (foreground, background) => {
 };
 const subjectSpecificStepContracts = [
   ["network-basics", ["Устройство-источник", "Локальная сеть", "Маршрутизация", "Сервис назначения"], ["Коммутатор", "Шлюз", "Сервер"]],
-  ["lnet-route", ["Destination", "Longest prefix match", "Next hop", "Egress"], ["most specific route", "gateway", "selected interface"]],
+  ["lnet-route", ["Destination", "Longest prefix match", "Next hop", "Egress"], ["наиболее специфичный маршрут", "gateway", "выбранный интерфейс"]],
   ["lnet-dns", ["Resolver config", "Query", "Response", "Application"], ["search domains", "DNS-запрос", "TTL"]],
   ["linux-filesystem", ["Path resolution", "Directory entry", "Metadata", "File content"], ["inode", "владелец", "Чтение/запись"]],
   ["linux-permissions", ["Identity", "Mode bits", "Access decision", "Least privilege"], ["UID", "owner, group и others", "credentials"]],
@@ -522,7 +522,7 @@ const subjectSpecificStepContracts = [
   ["cloud-shared-responsibility", ["Service model", "Control plane", "Data plane", "Evidence and ownership"], ["IaaS, PaaS или SaaS", "tenant", "пользовательских данных", "журналами"]],
   ["cloud-iam-secrets", ["Workload identity", "Token validation", "Policy evaluation", "Secret access"], ["доверенной платформы", "issuer, audience", "действием и ресурсом", "least privilege"]],
   ["soc-workflow", ["Alert intake", "Triage", "Scope", "Escalation"], ["detection source", "приоритет", "identities, assets", "процедуре"]],
-  ["soc-attack-detection", ["Technique hypothesis", "Telemetry requirement", "Detection logic", "Validation"], ["ATT&CK technique", "logs", "behavior pattern", "false positives"]],
+  ["soc-attack-detection", ["Technique hypothesis", "Telemetry requirement", "Detection logic", "Validation"], ["ATT&amp;CK technique", "logs", "behavior pattern", "false positives"]],
   ["ir-lifecycle", ["Preparation", "Detection and analysis", "Contain and eradicate", "Recover and learn"], ["playbooks", "классифицируется", "локализуется", "восстанавливается"]],
   ["ir-evidence", ["Identify source", "Preserve", "Integrity", "Analyze copy"], ["acquisition context", "original evidence", "cryptographic hashes", "verified copies"]],
   ["dfir-analysis-report", ["Question", "Evidence", "Correlation", "Conclusion"], ["метаданные", "целостности", "timeline", "ограничения"]],
