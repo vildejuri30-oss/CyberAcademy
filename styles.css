@@ -441,3 +441,18 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .lesson-practice-answer p{margin:0 0 7px}
 .lesson-practice-answer p:last-child{margin-bottom:0}
 @media(max-width:620px){.lesson-practice-grid{grid-template-columns:1fr}.lesson-practice-cases{padding:12px}}
+
+
+/* Mobile structured practice self-assessment */
+.practice-self-check{margin-top:16px;padding:14px;border:1px solid var(--border,#d8dee8);border-radius:12px;background:var(--surface-soft,#f7f9fc)}
+.practice-self-check h4{margin:0 0 6px;font-size:1rem}
+.practice-self-check>p{font-size:.88rem;color:var(--muted,#5d6878);margin:0 0 12px}
+.practice-score-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border,#d8dee8)}
+.practice-score-row>div:first-child{min-width:0}
+.practice-score-row strong,.practice-score-row small{display:block}
+.practice-score-row small{margin-top:3px;color:var(--muted,#5d6878);font-size:.8rem}
+.practice-score-options{display:flex;gap:6px;flex-shrink:0}
+.practice-score-button{width:38px;height:38px;border:1px solid var(--border,#cbd3df);border-radius:9px;background:var(--surface,#fff);color:var(--text,#182230);font-weight:700}
+.practice-score-button.selected{background:var(--accent,#2459a6);border-color:var(--accent,#2459a6);color:#fff}
+.practice-score-summary{margin:12px 0 0!important;font-weight:650;color:var(--text,#182230)!important}
+@media(max-width:520px){.practice-score-row{align-items:flex-start;flex-direction:column}.practice-score-options{width:100%}.practice-score-button{flex:1;min-height:44px}}
