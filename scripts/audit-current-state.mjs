@@ -73,6 +73,8 @@ for (const [lessonId, cases] of Object.entries(networkPractice || {})) {
   if (structuredPractice.has(lessonId)) fail("Duplicate structured practice source for lesson: " + lessonId);
   structuredPractice.set(lessonId, cases);
 }
+const lessonsWithoutStructuredPractice = lessons.filter(lesson => !structuredPractice.has(lesson.id));
+const structuredPracticeCoverageByCourse = courses.map(course => ({ course: course.title, withCases: (course.lessons || []).filter(lesson => structuredPractice.has(lesson.id)).length, withoutCases: (course.lessons || []).filter(lesson => !structuredPractice.has(lesson.id)).length }));
 const malformedPracticeCases = [...structuredPractice.entries()].flatMap(([lessonId, cases]) =>
   (!Array.isArray(cases) ? [{ lessonId, issue: "practice is not an array" }] : cases.flatMap((item, index) =>
     (!Array.isArray(item) || item.length !== 4 || item.some(value => typeof value !== "string" || !value.trim())
@@ -663,7 +665,7 @@ const report = {
     commandLinkDetails: scenarioCommandLinks
   },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames, platformRequirements: { wsl: wslCatalog.platform, docker: dockerCatalog.platform, dockerWslMinimum: "2.1.5" } },
-  structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessons.length - structuredPractice.size, totalCases: [...structuredPractice.values()].reduce((sum, cases) => sum + cases.length, 0), malformedCases: malformedPracticeCases.length },
+  structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: [...structuredPractice.values()].reduce((sum, cases) => sum + cases.length, 0), malformedCases: malformedPracticeCases.length },
   persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets, precacheScripts: loadedAssets.length, persistenceRuntimeChecks: persistenceRuntimeChecks.length, persistenceRuntimeFailures: failedPersistenceChecks, storedReadChecks: storedReadChecks.length, storedReadFailures: failedStoredReadChecks, assessmentHistoryMigrationChecks: migrationChecks.length, migrationFailures: failedMigrationChecks },
   limits: [
     "This audit checks structure, coverage and declared safety controls; it does not prove semantic correctness of every lesson or question.",
