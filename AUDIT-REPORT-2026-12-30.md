@@ -512,3 +512,12 @@ Quality Gate на commit `69a838db073a1f9d8b1089f042533a7414f7763b`: PASS. 100/1
 Дополнительно исправлены две содержательные неточности: TCP handshake и UDP datagram больше не выглядят как последовательные шаги одного соединения; DNS схема не утверждает, что любой ответ обязательно прошёл DNSSEC validation. В карте криптографии явно разделены hash для проверки целостности и MAC/цифровая подпись для аутентичности; hash сам по себе не подтверждает источник данных.
 
 Итоговый визуальный аудит: **25/25 checks PASS**, 100/100 уникальных карт, 100/100 уникальных flow diagrams, 17/17 уникальных decision maps, 0 duplicate keys, 0 duplicate rendered signatures, 0 malformed diagrams, 0 missing domain terms. Question Bank Quality Gate run **52766185939** — success; GitHub Pages build/deploy run **52766184311** — success. Service Worker cache — `cyber-academy-v197`, visual core — `visual-learning-core.js?v=22`.
+
+
+## Дополнение — полное покрытие structured practice (30 декабря 2026)
+
+Завершено добавление практических кейсов во все 100 теоретических уроков. В пакет вошли Linux Fundamentals, Architecture, Linux Security, Linux Networking & Diagnostics, Network Security Fundamentals, вводные уроки, Scripting, Web/API и Cloud Security. Для 47 ранее не имевших отдельного structured case уроков добавлено по два сценария; кейсы проверяют анализ ситуации, выбор корректного действия и понимание ограничений.
+
+Итог: **100/100 уроков имеют structured practice; 170/170 кейсов рендерятся; 0 уроков без кейсов; 0 malformed cases**. Ответы и подсказки скрыты до раскрытия. Проверены сценарии про PID reuse, ACL mask, sudo wildcard, SSH host-key changes, route selection, ICMP limitations, DNSSEC vs DoT/DoH, VLAN enforcement, packet capture/display filters, SQLi/XSS, BOLA, SSRF, flow logs и SBOM provenance.
+
+Question Bank Quality Gate run **52768059276** — success. Визуальный аудит — 25/25 PASS, 100 уникальных карт, 100 уникальных flow diagrams, 17 уникальных decision maps. Публикация Pages проверяется отдельно по run **52768057146**.
