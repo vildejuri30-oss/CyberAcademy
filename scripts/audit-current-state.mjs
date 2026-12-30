@@ -103,6 +103,26 @@ const normalizedPracticePrompts = practiceCaseRecords.map(item => normalizePract
 const duplicatePracticePrompts = [...new Set(normalizedPracticePrompts.filter((prompt, index) => normalizedPracticePrompts.indexOf(prompt) !== index))];
 const genericPracticeCases = practiceCaseRecords.filter(item => /в учебном сценарии обнаружен|какой принцип наиболее точно описывает|что нужно сделать в такой ситуации без дополнительного контекста/i.test(item.prompt));
 const shortPracticeCases = practiceCaseRecords.filter(item => item.prompt.trim().length < 25 || item.answer.trim().length < 35 || item.hint.trim().length < 12);
+const cloudPracticeContracts = [
+  ["cloud-shared-responsibility", "SaaS: публичная ссылка на внутренний документ", ["tenant", "audit logs", "sharing defaults", "поставщик"]],
+  ["cloud-shared-responsibility", "PaaS: сбой доступа из-за customer-managed key", ["customer-managed encryption key", "key policy", "CMK", "доступность данных"]],
+  ["cloud-iam-secrets", "OIDC federation: token audience не совпадает", ["issuer", "audience", "subject claims", "trust policy"]],
+  ["cloud-iam-secrets", "Эффективные IAM-права шире identity policy", ["resource-based policy", "session policy", "permissions boundary", "positive/negative authorization tests"]],
+  ["cloud-network-logging", "Egress к metadata endpoint", ["metadata endpoint", "link-local", "CNI", "workload credentials"]],
+  ["cloud-network-logging", "Flow log: ACCEPT, но приложение недоступно", ["asymmetric routing", "listener/target health", "TLS handshake", "application logs"]],
+  ["cloud-devsecops", "Fork pull request запускает privileged workflow", ["fork pull request", "read-only token", "production secrets", "ephemeral runners"]],
+  ["cloud-devsecops", "Проверенный image digest не совпадает с deployed digest", ["immutable digest", "provenance", "runtime imageID", "admission/deployment gate"]],
+  ["cloud-devsecops", "IaC plan открывает публичный ingress", ["IaC plan", "state drift", "private test path", "policy gate"]]
+].map(([lessonId, title, terms]) => {
+  const item = practiceCaseRecords.find(record => record.lessonId === lessonId && record.title === title);
+  const text = item ? [item.prompt, item.answer, item.hint].join(" ") : "";
+  return [lessonId + ": " + title, Boolean(item) && terms.every(term => text.toLowerCase().includes(term.toLowerCase()))];
+});
+const failedCloudPracticeContracts = cloudPracticeContracts.filter(([, passed]) => !passed).map(([name]) => name);
+if (cloudPracticeContracts.length !== 9 || failedCloudPracticeContracts.length) {
+  fail("Cloud Security structured practice contracts failed: " + failedCloudPracticeContracts.join("; "));
+}
+
 
 const questionPools = {};
 for (const lessonId of uniqueLessonIds) {
@@ -1259,7 +1279,7 @@ const report = {
     commandLinkDetails: scenarioCommandLinks
   },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames, platformRequirements: { wsl: wslCatalog.platform, docker: dockerCatalog.platform, dockerWslMinimum: "2.1.5" } },
-  structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, shortCases: shortPracticeCases.length, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, activeRecallRendered: activeRecallPracticeRendered, activeRecallGate: activeRecallPracticeGate, malformedCases: malformedPracticeCases.length },
+  structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, shortCases: shortPracticeCases.length, cloudSecurityFocusedContracts: cloudPracticeContracts.length, failedCloudSecurityContracts: failedCloudPracticeContracts, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, activeRecallRendered: activeRecallPracticeRendered, activeRecallGate: activeRecallPracticeGate, malformedCases: malformedPracticeCases.length },
   learningOutcomes: { lessons: learningOutcomeIds.length, outcomes: learningOutcomeIds.reduce((sum,id)=>sum+learningOutcomes[id].outcomes.length,0), rendered: learningOutcomesRendered, invalidLessonIds: invalidLearningOutcomes },
   masteryAssessment: { lessons: learningOutcomeIds.length, rubricCriteria: learningOutcomeIds.reduce((sum,id)=>sum+learningOutcomes[id].mastery.length,0), scoreChoices: 4, rendered: masteryRubricRendered, interactive: masteryRubricInteraction, scoreSummaryUpdates: masteryScoreUpdates, storedInLocalStorage: persistenceKeys.includes("ca_mastery_scores") },
   persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets, precacheScripts: loadedAssets.length, persistenceRuntimeChecks: persistenceRuntimeChecks.length, persistenceRuntimeFailures: failedPersistenceChecks, storedReadChecks: storedReadChecks.length, storedReadFailures: failedStoredReadChecks, assessmentHistoryMigrationChecks: migrationChecks.length, migrationFailures: failedMigrationChecks },
