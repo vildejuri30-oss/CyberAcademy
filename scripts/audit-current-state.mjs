@@ -517,7 +517,7 @@ const subjectSpecificStepContracts = [
   ["linux-filesystem", ["Path resolution", "Directory entry", "Metadata", "File content"], ["inode", "владелец", "Чтение/запись"]],
   ["linux-permissions", ["Identity", "Mode bits", "Access decision", "Least privilege"], ["UID", "owner, group и others", "credentials"]],
   ["win-active-directory", ["Identity objects", "Domain controller", "Kerberos", "Policy and audit"], ["directory objects", "directory services", "ticket", "GPO"]],
-  ["win-kerberos", ["AS exchange", "TGT", "TGS exchange", "Service authentication"], ["TGS", "SPN", "authenticator", "authorization"]],
+  ["win-kerberos", ["AS exchange", "TGT", "TGS exchange", "Service authentication"], ["TGS", "SPN", "authenticator", "Authorization"]],
   ["web-api-security", ["Authenticate principal", "Authorize function", "Authorize object", "Limit and audit"], ["token signature", "endpoint/action", "tenant", "redacted decision"]],
   ["cloud-shared-responsibility", ["Service model", "Control plane", "Data plane", "Evidence and ownership"], ["IaaS, PaaS или SaaS", "tenant", "пользовательских данных", "журналами"]],
   ["cloud-iam-secrets", ["Workload identity", "Trust and token validation", "Authorization policy", "Secret retrieval"], ["issuer", "audience", "STS", "краткоживущие credentials"]],
