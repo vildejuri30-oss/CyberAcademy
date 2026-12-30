@@ -471,6 +471,7 @@ const hasSpecificOutput = command => outputPatterns.some(pattern => { pattern.la
 const unmatchedLinuxCommandsByLesson = lessons.flatMap(lesson => (lesson.lab?.commands || [])
   .filter(entry => !hasSpecificOutput(entry[1]))
   .map(entry => ({ lessonId: lesson.id, label: entry[0], command: entry[1] })));
+if (unmatchedLinuxCommands.length) fail("Mini Terminal commands without command-specific simulated output: " + unmatchedLinuxCommands.slice(0, 30).join("; "));
 
 const outputFamilies = [
   /get-netipconfiguration/, /get-netroute/, /resolve-dnsname/, /get-netneighbor/,
