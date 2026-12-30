@@ -280,7 +280,7 @@ const requiredDiagramTerms = {
   "sec-vuln": ["Asset inventory", "CVE", "Risk triage", "Retest"],
   "sec-cloud": ["Responsibility boundary", "IAM", "Protected data", "Audit logs"],
   "cloud-shared-responsibility": ["selected service model", "provider assurance", "tenant-side configuration", "service model"],
-  "cloud-network-logging": ["VPC / VNet", "Security groups", "Flow logs", "Detection logic"],
+  "cloud-network-logging": ["VPC/VNet", "Route and connectivity", "Traffic enforcement", "Telemetry and detection"],
   "vuln-lifecycle": ["Asset context", "CVE / CWE", "Risk engine", "Retest evidence"],
   "vuln-recon": ["explicitly in scope", "approved discovery", "written authorization", "approved scope"],
   "vuln-validation": ["exact build affected?", "backport and applicability", "Record method", "Confirmed"],
