@@ -195,7 +195,7 @@ const semanticFailures = semanticChecks.filter(([id, check]) => !byQuestionId.ha
 if (semanticFailures.length) errors.push("manual semantic regression checks failed: " + semanticFailures.join(", "));
 
 const assessmentEngineChecks = [
-  ["spaced review intervals", /return \[1, 3, 7, 14, 30, 60\]/.test(app)],
+  ["spaced review intervals", /return \[1,3,7,14,30,60\]/.test(app)],
   ["wrong/unknown answers scheduled for quick review", /if\(outcome!==\"correct\"\)return 1/.test(app)],
   ["review mode selects only wrong/unknown questions", /mode===\"review\"\?ranked\.filter\(item=>item\.needsReview\)/.test(app)],
   ["due mode selects only due questions", /mode===\"due\"\?ranked\.filter\(item=>item\.due\)/.test(app)],
