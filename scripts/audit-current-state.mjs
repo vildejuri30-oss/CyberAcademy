@@ -74,12 +74,15 @@ catch (error) { fail("Learning outcomes data is invalid: " + error.message); }
 const learningOutcomes = learningOutcomesSandbox.window.CA_LEARNING_OUTCOMES || {};
 const learningOutcomeIds = Object.keys(learningOutcomes);
 const invalidLearningOutcomes = learningOutcomeIds.filter(id => !uniqueLessonIds.has(id) || !Array.isArray(learningOutcomes[id].outcomes) || learningOutcomes[id].outcomes.length < 3 || typeof learningOutcomes[id].evidence !== "string" || learningOutcomes[id].evidence.length < 40);
-if (learningOutcomeIds.length !== 36 || invalidLearningOutcomes.length) fail("Learning outcomes coverage/quality mismatch: count=" + learningOutcomeIds.length + ", invalid=" + invalidLearningOutcomes.join(","));
+if (learningOutcomeIds.length !== 44 || invalidLearningOutcomes.length) fail("Learning outcomes coverage/quality mismatch: count=" + learningOutcomeIds.length + ", invalid=" + invalidLearningOutcomes.join(","));
 const invalidMasteryRubrics = learningOutcomeIds.filter(id => {
  const criteria = learningOutcomes[id].mastery;
  return !Array.isArray(criteria) || criteria.length !== 4 || criteria.some(item => !item || typeof item.id !== "string" || !item.id || typeof item.title !== "string" || item.title.length < 3 || typeof item.lookFor !== "string" || item.lookFor.length < 35) || new Set(criteria.map(item => item.id)).size !== 4;
 });
 if (invalidMasteryRubrics.length) fail("Mastery rubric coverage/quality mismatch: " + invalidMasteryRubrics.join(","));
+const requiredSocIrOutcomes = ["soc-workflow","soc-telemetry-logs","soc-siem-search","soc-attack-detection","ir-lifecycle","ir-containment-recovery","ir-evidence","ir-reporting"];
+const socIrOutcomeContracts = requiredSocIrOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 3 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
+if (!socIrOutcomeContracts) fail("SOC/IR competency outcomes and mastery rubric coverage is incomplete.");
 
 
 
@@ -410,9 +413,9 @@ lessonRenderContext.renderMiniTerminal = vm.runInNewContext("(" + renderMiniTerm
 
 lessonRenderContext.renderLearningOutcomes = vm.runInNewContext("(" + renderLearningOutcomesSource + ")", lessonRenderContext, { timeout: 1000 });
 const learningOutcomeHtml = learningOutcomeIds.map(id => lessonRenderContext.renderLearningOutcomes({ id })).join("");
-const learningOutcomesRendered = (learningOutcomeHtml.match(/<section class="lesson-learning-outcomes"/g) || [] ).length === 36 && (learningOutcomeHtml.match(/<li>/g) || []).length === 108 && learningOutcomeHtml.includes("Как проверить результат");
+const learningOutcomesRendered = (learningOutcomeHtml.match(/<section class="lesson-learning-outcomes"/g) || [] ).length === 44 && (learningOutcomeHtml.match(/<li>/g) || []).length === 132 && learningOutcomeHtml.includes("Как проверить результат");
 if (!learningOutcomesRendered || !renderLessonSource.includes("renderLearningOutcomes(l)")) fail("Measurable learning outcomes are not rendered in lesson pages.");
-const masteryRubricRendered = (learningOutcomeHtml.match(/class="mastery-criterion"/g) || []).length === 144 && (learningOutcomeHtml.match(/data-mastery-score=/g) || []).length === 576 && learningOutcomeHtml.includes("Это инструмент самооценки") && learningOutcomeHtml.includes("Точно и самостоятельно");
+const masteryRubricRendered = (learningOutcomeHtml.match(/class="mastery-criterion"/g) || []).length === 176 && (learningOutcomeHtml.match(/data-mastery-score=/g) || []).length === 704 && learningOutcomeHtml.includes("Это инструмент самооценки") && learningOutcomeHtml.includes("Точно и самостоятельно");
 lessonRenderContext.state.masteryScores = { "web-http-architecture::layer": 3, "web-http-architecture::evidence": 1 };
 const masteryScoredHtml = lessonRenderContext.renderLearningOutcomes({ id: "web-http-architecture" });
 const masteryScoreUpdates = masteryScoredHtml.includes("Оценено критериев: 2 из 4") && masteryScoredHtml.includes("набрано 4 из 6 возможных баллов") && masteryScoredHtml.includes('data-mastery-score="web-http-architecture|layer|3"') && masteryScoredHtml.includes('aria-pressed="true"');
