@@ -107,7 +107,7 @@ const questionIssues = [];
 for (const lesson of lessons) {
   if (!Array.isArray(lesson.sections) || lesson.sections.length < 2) questionIssues.push(lesson.id + ": fewer than two base theory sections");
   const pool = questionPools[lesson.id] || [];
-  const expectedCount = ["vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report"].includes(lesson.id) ? 10 : 8;
+  const expectedCount = ["vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-filesystems", "dfir-disk-images", "dfir-memory-network", "dfir-analysis-report"].includes(lesson.id) ? 10 : 8;
   if (pool.length !== expectedCount) questionIssues.push(lesson.id + ": " + pool.length + " questions instead of " + expectedCount);
   if (!competencies[lesson.id]) questionIssues.push(lesson.id + ": missing competency mapping");
 }
