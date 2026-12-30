@@ -100,5 +100,8 @@
 - Уточнены KRB_AP_ERR_SKEW (Kerberos clock skew), GPT vs GPC (SYSVOL vs Active Directory) и Linux file-access diagnostics (ACL + SELinux/AppArmor).
 - Quality gate: 126 semantic checks, 11 assessment-engine checks, 0 implausible off-topic distractors.
 - Вопросный банк: 816 вопросов / 100 уроков; баланс правильных позиций — 204/204/204/204.
-- Question Bank Quality Gate **52776423053** — PASS.
-- `question-expansion.js?v=34`, cache `cyber-academy-v205`.
+- Question Bank Quality Gate **52776741414** — PASS.
+- `question-expansion.js?v=35`, cache `cyber-academy-v206`.
+
+- Финальный запуск после обновления версий: Quality Gate **52776741414** — PASS; Pages build/deploy **52776738590** — PASS.
+- Итоговые версии: `question-expansion.js?v=35`, cache `cyber-academy-v206`.
