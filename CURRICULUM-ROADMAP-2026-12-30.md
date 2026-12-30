@@ -225,3 +225,8 @@ P0 — обязательная часть общего ядра. P1 — нео�
 ### Реализация Incident Response Fundamentals — 30 декабря 2026
 
 Добавлен четвёртый P0 курс — **Incident Response Fundamentals** (4 урока): подготовка/обнаружение/анализ, containment/eradication/recovery, цифровые доказательства и chain of custody, отчётность и post-incident review. Теория опирается на NIST SP 800-61 Rev. 3, NIST SP 800-86 и материалы CISA. Практика использует синтетические сценарии и временные учебные файлы. Все четыре курса P0 теперь представлены в каталоге, но глубина и качество должны продолжать проверяться по мере расширения.
+
+
+### Реализация Web/API, Vulnerability Management и Digital Forensics — 30 декабря 2026
+
+Добавлены три P1 курса по четыре урока (12 уроков): Web & API Security; Vulnerability Management & Pentest Methodology; Digital Forensics Foundations. Темы включают HTTP и сессии, OWASP-инъекции и API authorization, CVE/CWE/CVSS, авторизованную разведку и безопасную валидацию, NTFS/inode, образы, volatile artifacts и доказательный анализ. Общий каталог расширен до 15 курсов, 96 уроков и 768 вопросов. Практика ограничена собственными/учебными системами, синтетическими данными и read-only диагностикой. Курсы дают фундамент, а не профессиональную квалификацию.
