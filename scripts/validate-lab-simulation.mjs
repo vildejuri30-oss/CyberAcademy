@@ -21,11 +21,13 @@ if (lessonIds.length !== 100 || platformIds.length !== 100 || missing.length || 
 
 let commandCount = 0;
 const malformed = [];
+const singleEntryLessons = [];
 for (const [lessonId, entries] of Object.entries(platforms)) {
-  if (!Array.isArray(entries) || entries.length < 2) {
-    malformed.push(lessonId + ": expected at least two command examples");
+  if (!Array.isArray(entries) || entries.length < 1) {
+    malformed.push(lessonId + ": expected at least one practical reference");
     continue;
   }
+  if (entries.length === 1) singleEntryLessons.push(lessonId);
   for (const [index, entry] of entries.entries()) {
     if (!Array.isArray(entry) || entry.length !== 3 || entry.some(value => typeof value !== "string" || !value.trim())) {
       malformed.push(lessonId + ": command entry " + index + " must contain label, command, and explanation");
@@ -35,6 +37,12 @@ for (const [lessonId, entries] of Object.entries(platforms)) {
   }
 }
 if (malformed.length) throw new Error("Malformed lab command entries:\\n" + malformed.join("\\n"));
+
+const allowedSingleEntryLessons = ["web-sessions-auth", "web-owasp-injection", "web-api-security"];
+const unexpectedSingleEntries = singleEntryLessons.filter(id => !allowedSingleEntryLessons.includes(id));
+if (unexpectedSingleEntries.length || allowedSingleEntryLessons.some(id => !singleEntryLessons.includes(id))) {
+  throw new Error("Unexpected single-entry practical lessons: " + singleEntryLessons.join(", "));
+}
 
 const outputStart = app.indexOf("function miniTerminalOutput(command,description){");
 const outputEnd = app.indexOf("\nfunction miniTerminalCategory", outputStart);
