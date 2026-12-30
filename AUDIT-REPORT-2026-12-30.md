@@ -34,8 +34,8 @@
 
 Текущий quality gate подтверждает:
 - 816 вопросов: 92 урока по 8 и 8 расширенных уроков Vulnerability Management/DFIR по 10;
-- четыре типа: knowledge — 197, application — 192, reasoning — 254, diagnosis — 173;
-- уровни сложности: 1 — 201, 2 — 398, 3 — 217;
+- четыре типа: knowledge — 197, application — 191, reasoning — 253, diagnosis — 175;
+- уровни сложности: 1 — 200, 2 — 397, 3 — 219;
 - отсутствие точных дубликатов формулировок;
 - отсутствие найденных близких дубликатов по порогу сходства 0,78;
 - четыре варианта ответа и корректный индекс ответа;
@@ -323,7 +323,7 @@
 Последующие изменения после первоначального среза:
 
 - Восемь уроков Vulnerability Management и DFIR расширены до 10 вопросов; текущий объединённый банк — 816 вопросов.
-- Все 32 шаблонных вопроса DFIR q1–q8 переписаны в предметные сценарии; в validator добавлены 32 DFIR semantic regression checks. Всего quality gate содержит 114 semantic checks.
+- Все 32 шаблонных вопроса DFIR q1–q8 переписаны в предметные сценарии; в validator добавлены 32 DFIR semantic regression checks. Всего quality gate содержит 118 semantic checks.
 - Для четырёх DFIR-уроков заменены одинаковые практические заглушки на отдельные задания по MFT/USN/timeline, image acquisition, volatile memory и forensic reporting.
 - Четыре практических задания Vulnerability Management, ранее дублировавшие Web/API кейсы, заменены на предметные сценарии CVE risk prioritization, scope/asset ownership, package applicability/backport и reporting/retest.
 - У всех 100 блоков расширенной теории теперь есть итоговый учебный summary. scripts/audit-current-state.mjs проверяет это требование и останавливает аудит при пропуске.
@@ -336,3 +336,5 @@
 Общий аудит теперь требует наличие примеров в этих 18 конкретных уроках; отсутствие такого примера блокирует quality gate. В остальных 28 уроках необходимость code/pre определяется предметной целью, а не формальным требованием.
 
 - Дополнительно устранены два близких повтора в общем банке: вопрос о байте заменён на преобразование двоичного числа 1111 0000₂ в F0₁₆, а дублирующий вопрос о shell pipe — на разбор перенаправления stderr через 2>. Порог near-duplicate проверки снижен по минимальной длине токенов, чтобы короткие повторы не обходили контроль. Последний quality gate: 114 semantic checks, 0 failures.
+
+- Для assessment engine добавлены 11 regression checks: интервалы повторения 1/3/7/14/30/60 дней, отдельная обработка wrong/unknown, фильтрация review/due, лимиты 5/20 вопросов и 3 вопроса на урок, а также отложенный разбор cumulative exam до завершения. Последний quality gate: 118 semantic checks + 11 engine checks, 0 failures, 0 near-duplicate prompts при пороге 0.78.
