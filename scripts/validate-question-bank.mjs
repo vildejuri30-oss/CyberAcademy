@@ -154,6 +154,41 @@ for (const [id, stemPattern, answerPattern] of webSecurityRegression) {
 }
 const vulnerabilityRegression = [["vuln-lifecycle-q1","Что именно идентифицирует CVE","Конкретную публично известную уязвимость"],["vuln-lifecycle-q2","Как правильно использовать CWE","категори.*первопричины"],["vuln-lifecycle-q3","CVSS v4\\.0","Base, Threat, Environmental и Supplemental"],["vuln-lifecycle-q4","Два finding имеют CVSS","приоритизировать с учётом KEV"],["vuln-lifecycle-q5","SBOM","runtime reachability"],["vuln-lifecycle-q6","upstream version","backport-ить исправление"],["vuln-lifecycle-q7","risk exception","Владелец риска"],["vuln-lifecycle-q8","finding обоснованно переводится в Fixed","проверки исходного условия"],["vuln-lifecycle-q9","результативность vulnerability management","подтверждённого устранения"],["vuln-lifecycle-q10","актив не обновлён","Open/awaiting remediation"],["vuln-recon-q1","до активной разведки","письменный scope"],["vuln-recon-q2","пассивной разведке","утверждённой CMDB"],["vuln-recon-q3","shared CDN","ownership"],["vuln-recon-q4","состояние open","TCP endpoint"],["vuln-recon-q5","состояние filtered","Фильтрация"],["vuln-recon-q6","отсутствие ответа UDP","потерян или отфильтрован"],["vuln-recon-q7","asset inventory","FQDN/IP"],["vuln-recon-q8","third-party SaaS","не включать в активную проверку"],["vuln-recon-q9","время наблюдения","адреса и ресурсы динамичны"],["vuln-recon-q10","несколько A и AAAA адресов","соответствие адресов разрешённому scope"],["vuln-validation-q1","unauthenticated scan","Внешне наблюдаемые сервисы"],["vuln-validation-q2","credentialed scan","минимальными правами"],["vuln-validation-q3","vendor backport","Точный package build"],["vuln-validation-q4","production finding","неразрушающую проверку"],["vuln-validation-q5","false positive","доказано"],["vuln-validation-q6","package metadata","Coverage неполный"],["vuln-validation-q7","affected/fixed package range","vendor security advisory"],["vuln-validation-q8","evidence finding","Asset, finding ID"],["vuln-validation-q9","needs validation","Данных пока недостаточно"],["vuln-validation-q10","scanner plugin","воспроизводимость"],["vuln-pentest-report-q1","Rules of Engagement","разрешённые методы"],["vuln-pentest-report-q2","finding доказательным","актива, предпосылок"],["vuln-pentest-report-q3","против BOLA","на сервере"],["vuln-pentest-report-q4","UI-only исправления","Not fixed"],["vuln-pentest-report-q5","unable to verify","нельзя надёжно проверить"],["vuln-pentest-report-q6","severity в отчёте","предпосылки, требуемые привилегии"],["vuln-pentest-report-q7","чувствительным данным","Остановить дальнейшее чтение"],["vuln-pentest-report-q8","third-party SaaS","не обязательно даёт право"],["vuln-pentest-report-q9","Limitations отчёта","Непроверенные активы"],["vuln-pentest-report-q10","retest должен повторять","устранена ли первопричина"]].map(([id, stem, answer]) => [id, question => new RegExp(stem, "i").test(question.q) && new RegExp(answer, "i").test(question.a[question.correct])]);
 semanticChecks.push(...vulnerabilityRegression);
+const dfirRegression = [
+  ["dfir-filesystems-q1", /MFT reference/i, /sequence number/i],
+  ["dfir-filesystems-q2", /timestamp/i, /timezone/i],
+  ["dfir-filesystems-q3", /Linux ctime/i, /метаданных inode/i],
+  ["dfir-filesystems-q4", /90 секунд/i, /неопределённостью/i],
+  ["dfir-filesystems-q5", /удалённой/i, /не доказывает/i],
+  ["dfir-filesystems-q6", /USN Journal/i, /обрезку/i],
+  ["dfir-filesystems-q7", /UTC timestamp/i, /исходное значение/i],
+  ["dfir-filesystems-q8", /STANDARD_INFORMATION/i, /действию пользователя/i],
+  ["dfir-disk-images-q1", /SHA-256/i, /не обязательно/i],
+  ["dfir-disk-images-q2", /нечитаемых секторов/i, /ошибки чтения/i],
+  ["dfir-disk-images-q3", /мастер-образ/i, /неизменяемым источником/i],
+  ["dfir-disk-images-q4", /sparse regions/i, /логический размер/i],
+  ["dfir-disk-images-q5", /цепочке хранения/i, /непрерывность custody/i],
+  ["dfir-disk-images-q6", /хеш/i, /изменение хеша требует расследования/i],
+  ["dfir-disk-images-q7", /acquisition log/i, /ограничения/i],
+  ["dfir-disk-images-q8", /логический экспорт/i, /посекторному образу/i],
+  ["dfir-memory-network-q1", /подозрительным именем/i, /PID/i],
+  ["dfir-memory-network-q2", /volatile memory/i, /уничтожает/i],
+  ["dfir-memory-network-q3", /IP-адрес/i, /socket structures/i],
+  ["dfir-memory-network-q4", /один и тот же удалённый IP/i, /локальный порт/i],
+  ["dfir-memory-network-q5", /live response/i, /побочные эффекты/i],
+  ["dfir-memory-network-q6", /спустя час/i, /момент сбора/i],
+  ["dfir-memory-network-q7", /различаются/i, /PID reuse/i],
+  ["dfir-memory-network-q8", /credentials-like strings/i, /использование не установлено/i],
+  ["dfir-analysis-report-q1", /Sysmon и EDR/i, /идентификаторы событий/i],
+  ["dfir-analysis-report-q2", /два объяснения/i, /альтернатив/i],
+  ["dfir-analysis-report-q3", /учётной записи/i, /конкретным субъектом/i],
+  ["dfir-analysis-report-q4", /разные времена/i, /clock offset/i],
+  ["dfir-analysis-report-q5", /Findings/i, /наблюдаемый артефакт/i],
+  ["dfir-analysis-report-q6", /хеш одного экспортированного файла/i, /ретроспективную целостность/i],
+  ["dfir-analysis-report-q7", /confidence/i, /независимые/i],
+  ["dfir-analysis-report-q8", /Limitations/i, /пробелы телеметрии/i]
+].map(([id, stem, answer]) => [id, question => new RegExp(stem, "i").test(question.q) && new RegExp(answer, "i").test(question.a[question.correct])]);
+semanticChecks.push(...dfirRegression);
 const semanticFailures = semanticChecks.filter(([id, check]) => !byQuestionId.has(id) || !check(byQuestionId.get(id))).map(([id]) => id);
 if (semanticFailures.length) errors.push("manual semantic regression checks failed: " + semanticFailures.join(", "));
 
