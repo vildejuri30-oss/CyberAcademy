@@ -85,6 +85,7 @@ const normalizePracticePrompt = value => String(value).toLowerCase().replace(/[^
 const normalizedPracticePrompts = practiceCaseRecords.map(item => normalizePracticePrompt(item.prompt));
 const duplicatePracticePrompts = [...new Set(normalizedPracticePrompts.filter((prompt, index) => normalizedPracticePrompts.indexOf(prompt) !== index))];
 const genericPracticeCases = practiceCaseRecords.filter(item => /в учебном сценарии обнаружен|какой принцип наиболее точно описывает|что нужно сделать в такой ситуации без дополнительного контекста/i.test(item.prompt));
+const shortPracticeCases = practiceCaseRecords.filter(item => item.prompt.trim().length < 25 || item.answer.trim().length < 35 || item.hint.trim().length < 12);
 
 const questionPools = {};
 for (const lessonId of uniqueLessonIds) {
@@ -427,6 +428,7 @@ const lessonIntegrationChecks = [
   ["all stored practice answers stay hidden before reveal", structuredPracticeAnswersHidden],
   ["all 170 structured practice prompts are unique", practiceCaseRecords.length === 170 && duplicatePracticePrompts.length === 0],
   ["structured practice prompts contain no generic template wording", genericPracticeCases.length === 0],
+  ["all structured practice cases have sufficient prompt, answer and hint detail", shortPracticeCases.length === 0],
   ["Windows and scripting P0 lessons have structured practice cases", windowsScriptingPracticeCoverage],
   ["SOC, Incident Response and Web lessons have structured practice cases", socIrWebPracticeCoverage],
   ["Vulnerability, DFIR and Cloud lessons have structured practice cases", vulnDfirCloudPracticeCoverage],
@@ -758,7 +760,7 @@ const report = {
     commandLinkDetails: scenarioCommandLinks
   },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames, platformRequirements: { wsl: wslCatalog.platform, docker: dockerCatalog.platform, dockerWslMinimum: "2.1.5" } },
-  structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, malformedCases: malformedPracticeCases.length },
+  structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, shortCases: shortPracticeCases.length, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, malformedCases: malformedPracticeCases.length },
   persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets, precacheScripts: loadedAssets.length, persistenceRuntimeChecks: persistenceRuntimeChecks.length, persistenceRuntimeFailures: failedPersistenceChecks, storedReadChecks: storedReadChecks.length, storedReadFailures: failedStoredReadChecks, assessmentHistoryMigrationChecks: migrationChecks.length, migrationFailures: failedMigrationChecks },
   limits: [
     "This audit checks structure, coverage and declared safety controls; it does not prove semantic correctness of every lesson or question.",
