@@ -23,9 +23,10 @@
 
 ### Проверка банка вопросов
 
-GitHub Actions `Question bank quality gate`, run **#45** (30 декабря 2026), завершился **PASS**. Проверка включает синтаксис JavaScript и полный объединённый банк вопросов. Последняя зафиксированная сводка assessment engine для 100 уроков / 800 вопросов:
+GitHub Actions `Question bank quality gate`, run **#55** (30 декабря 2026), завершился **PASS**. Проверка включает синтаксис всех основных JavaScript-файлов, автоматическую сверку покрытия 100 уроков и полный объединённый банк вопросов. Последняя зафиксированная сводка assessment engine для 100 уроков / 800 вопросов:
 
 - 800 competency mappings;
+- coverage validator: 100/100 theory blocks, 100/100 curated maps, 100/100 question banks and 100/100 platform lab scenarios.
 - 0 точных дублей;
 - типы: knowledge — 198, application — 182, reasoning — 247, diagnosis — 173;
 - сложность: level 1 — 215, level 2 — 364, level 3 — 221;
