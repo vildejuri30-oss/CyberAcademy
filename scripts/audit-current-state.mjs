@@ -586,7 +586,7 @@ if (failedAdditionalVisualSequenceContracts.length) fail("Additional visual step
 const protocolSequenceContracts = [
   ["dhcp", ["Discover · UDP 68→67", "Offer · yiaddr + options", "Request · option 50/54", "ACK · lease active"]],
   ["nat-routing", ["Route lookup", "Conntrack state", "SNAT/PAT mapping", "Reverse translation"]],
-  ["http-tls", ["TCP transport", "TLS ClientHello", "Certificate validation", "HTTP over TLS"]],
+  ["http-tls", ["Transport setup", "TLS handshake", "Certificate validation", "HTTP exchange"]],
   ["nsec-dns", ["Client query", "Resolver policy", "Validation", "Monitoring"]],
   ["win-identity-acl", ["Security principal", "Access token", "ACL evaluation", "Access decision"]],
   ["arch-ethernet-mac", ["Device controller", "DMA mapping", "IOMMU and interrupt", "Driver completion"]],
@@ -606,6 +606,19 @@ const failedProtocolSequenceContracts = protocolSequenceContracts.filter(functio
   return false;
 }).map(function(contract) { return contract[0]; });
 if (failedProtocolSequenceContracts.length) fail("Protocol sequence contracts failed: " + failedProtocolSequenceContracts.join(", "));
+
+const protocolAccuracyContracts = [
+  ["HTTP/TLS map distinguishes TCP-based HTTP from HTTP/3 over QUIC/UDP", ["HTTP/1.1", "HTTP/2", "TCP", "HTTP/3", "QUIC", "UDP", "TLS 1.3"].every(term => visualMapHtml("http-tls").includes(term))],
+  ["DHCP DORA map distinguishes an offer from a committed lease", ["клиент ещё не обязан использовать предложение", "DHCPACK подтверждает параметры", "срок аренды"].every(term => visualMapHtml("dhcp").includes(term))],
+  ["NAT map describes stateful reverse translation rather than treating NAT as a firewall", ["conntrack entry", "внутреннему адресу", "timeout"].every(term => visualMapHtml("nat-routing").includes(term))],
+  ["DNS security map assigns DNSSEC validation to the resolver", ["resolver", "DNSSEC", "подлинность данных зоны"].every(term => visualMapHtml("nsec-dns").toLowerCase().includes(term.toLowerCase()))],
+  ["Windows access map distinguishes SID identity, access token and DACL/ACE evaluation", ["SID", "token", "DACL", "ACE"].every(term => visualMapHtml("win-identity-acl").includes(term))],
+  ["DMA map distinguishes DMA mapping, IOMMU restriction and completion interrupt", ["DMA", "IOMMU", "MSI/MSI-X", "softirq"].every(term => visualMapHtml("arch-ethernet-mac").includes(term))],
+  ["Ethernet switching map distinguishes MAC learning, known unicast and unknown-unicast flooding", ["source MAC", "destination MAC", "known unicast", "неизвестный"].every(term => visualMapHtml("ethernet-mac").includes(term))],
+  ["HTTP theory documents HTTP/3 over QUIC/UDP", ["HTTP/3", "QUIC поверх UDP"].every(term => theoryBlocks.find(item => item.id === "http-tls")?.body.includes(term))]
+];
+const failedProtocolAccuracyContracts = protocolAccuracyContracts.filter(contract => !contract[1]).map(contract => contract[0]);
+if (failedProtocolAccuracyContracts.length) fail("Protocol accuracy contracts failed: " + failedProtocolAccuracyContracts.join(", "));
 
 const visualMapQualityChecks = [
   ["all 400 visual steps have meaningful descriptions", visualStepDetails.length === 400 && visualStepDetails.every(step => step.detail.trim().length >= 20)],
