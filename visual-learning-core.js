@@ -4076,6 +4076,14 @@
   ["Kernel and mandatory access controls", "Network and secret boundaries; Tenant and shared-service isolation; Enforce admission policy; false positives и coverage. Применяй AppArmor profile или SELinux type enforcement в зависимости от host LSM; проверь фактический enforcing mode и audit denials. Ограничь hostPID/hostNetwork/hostIPC, writable hostPath, devices, ptrace и /proc-/sys exposure. IaC plan/state и configuration drift должны оставаться под контролем."],
   ["Runtime telemetry and node recovery", "Runtime and audit detection; Detect and respond at runtime; Verify effective boundaries. Оцени eBPF/Falco sensor privileges, kernel/runtime compatibility, dropped events, downtime и workloads вне охвата. Коррелируй Pod UID, container ID, node, image digest и audit events and audit evidence. При node compromise сохрани evidence, оцени cordon/drain timing, отзови credentials и восстанови node из trusted immutable image; проверь recovery через positive/negative tests."]
  ];
+
+ /* Package 41 — final Kubernetes workload isolation map. */
+ maps["cloud-devsecops"] = [
+  ["Select the isolation boundary", "Runtime stack and node boundary; Kubernetes Workload Isolation; Shared-kernel OCI, user-space kernel and microVM approaches. Определи threat model и trust boundary: host kernel, sandbox supervisor, guest kernel, VMM/hypervisor и virtual devices. Сравни совместимость, attack surface и остаточный риск, не приравнивая sandbox к полной безопасности."],
+  ["Bind RuntimeClass to prepared nodes", "Least privilege and syscall restrictions; RuntimeClass and node placement; Проверь runtimeClassName, configured handler, nodeSelector, tolerations и runtime overhead. Handler должен реально существовать на выбранном node; sandbox-required workload не должен незаметно переходить на обычный runtime при ошибке. Проверяй runtime configuration и node drift."],
+  ["Isolate tenant identity, network and storage", "Kernel and mandatory access controls; Tenant identity and data boundaries; Ограничь ServiceAccount/token, cloud credentials, secrets, metadata access, ingress/egress, PVC/CSI и temporary storage. Sandbox не заменяет CNI NetworkPolicy, storage ACL или credential scoping. Проверь cross-tenant access, cleanup и resource exhaustion."],
+  ["Enforce, verify and maintain the sandbox", "Runtime telemetry and node recovery; Admission and sandbox assurance; Проверяй admission fail-closed, exception paths, RBAC и все Pod creation paths. Подтверди runtime handler, image provenance, guest kernel/VMM/runtime patching, telemetry и negative/positive isolation tests. Зафиксируй остаточные риски и recovery path."]
+ ];
  for(const [lessonId,steps] of Object.entries(maps)){
   const original=window.CA_DEEP_THEORY&&window.CA_DEEP_THEORY[lessonId]; if(!original||!Array.isArray(steps)||steps.length!==4)continue;
   const diagram=diagrams[lessonId];
