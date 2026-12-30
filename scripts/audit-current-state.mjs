@@ -60,6 +60,13 @@ try { expansion = JSON.parse(expansionMatch[1]); }
 catch (error) { fail("Question expansion JSON is invalid: " + error.message); }
 
 const lessons = courses.flatMap(course => (course.lessons || []).map(lesson => ({ ...lesson, courseId: course.id, courseTitle: course.title })));
+const lessonIds = lessons.map(lesson => lesson.id);
+const uniqueLessonIds = new Set(lessonIds);
+const duplicateLessonIds = lessonIds.filter((id, index) => lessonIds.indexOf(id) !== index);
+if (lessons.length !== 100 || uniqueLessonIds.size !== 100 || duplicateLessonIds.length) {
+  fail("Lesson structure mismatch: total=" + lessons.length + ", unique=" + uniqueLessonIds.size + ", duplicate IDs=" + duplicateLessonIds.join(","));
+}
+
 const structuredPractice = new Map(lessons.filter(lesson => Array.isArray(lesson.practice)).map(lesson => [lesson.id, lesson.practice]));
 for (const [lessonId, cases] of Object.entries(networkPractice || {})) {
   if (!uniqueLessonIds.has(lessonId)) fail("Practice references unknown lesson: " + lessonId);
@@ -71,12 +78,6 @@ const malformedPracticeCases = [...structuredPractice.entries()].flatMap(([lesso
     (!Array.isArray(item) || item.length !== 4 || item.some(value => typeof value !== "string" || !value.trim())
       ? [{ lessonId, index, issue: "expected four non-empty string fields" }] : []))));
 if (malformedPracticeCases.length) fail("Malformed structured practice: " + JSON.stringify(malformedPracticeCases.slice(0, 10)));
-const lessonIds = lessons.map(lesson => lesson.id);
-const uniqueLessonIds = new Set(lessonIds);
-const duplicateLessonIds = lessonIds.filter((id, index) => lessonIds.indexOf(id) !== index);
-if (lessons.length !== 100 || uniqueLessonIds.size !== 100 || duplicateLessonIds.length) {
-  fail("Lesson structure mismatch: total=" + lessons.length + ", unique=" + uniqueLessonIds.size + ", duplicate IDs=" + duplicateLessonIds.join(","));
-}
 
 const questionPools = {};
 for (const lessonId of uniqueLessonIds) {
@@ -193,6 +194,14 @@ const linuxCommands = lessonsWithCommands.reduce((sum, lesson) => sum + lesson.l
 const lessonSectionCount = lessons.reduce((sum, lesson) => sum + (lesson.sections?.length || 0), 0);
 const legacyUnique = new Set(legacyVisualIds);
 const catalogNames = [...catalogSource.matchAll(/"name"\s*:\s*"([^"]+)"/g)].map(match => match[1]);
+const catalogSandbox = { window: {} };
+vm.runInNewContext(catalogSource, catalogSandbox, { timeout: 1000 });
+const catalogEntries = catalogSandbox.window.CA_LAB_CATALOG || [];
+const wslCatalog = catalogEntries.find(item => item.id === "wsl");
+const dockerCatalog = catalogEntries.find(item => item.id === "docker");
+if (!wslCatalog?.platform?.includes("build 19041") || !dockerCatalog?.platform?.includes("build 19045") || !dockerCatalog?.steps?.some(step => step.includes("2.1.5"))) {
+  fail("WSL/Docker catalog requirements are missing or outdated");
+}
 const persistenceKeys = [...new Set([
   ...[...app.matchAll(/localStorage\.(?:getItem|setItem)\("([^"]+)"/g)].map(match => match[1]),
   ...[...app.matchAll(/\["(ca_[a-z0-9_]+)",/g)].map(match => match[1])
