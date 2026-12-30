@@ -572,10 +572,10 @@ const additionalVisualSequenceContracts = [
   ["wifi", ["Discovery", "802.11 authentication", "Association and 802.1X/EAP", "Key establishment and access"]]
 ];
 const failedAdditionalVisualSequenceContracts = additionalVisualSequenceContracts.filter(function(contract) {
-  const html = visualMapHtml(contract[0]);
+  const steps = visualStepData.find(item => item.id === contract[0])?.steps || [];
   let previous = -1;
   for (const label of contract[1]) {
-    const position = html.indexOf('data-step-label="' + label + '"');
+    const position = steps.findIndex(step => step.label === label);
     if (position <= previous) return true;
     previous = position;
   }
