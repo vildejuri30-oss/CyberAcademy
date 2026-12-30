@@ -114,6 +114,43 @@ const semanticChecks = [
   ["http-tls-diagnosis-06", question => /срок действия TLS-сертификата истёк/i.test(question.q) && /системное время/i.test(question.a[question.correct])],
   ["wifi-diagnosis-06", question => /корпоративного Wi-Fi/i.test(question.q) && /VLAN.*ACL.*маршрут/i.test(question.a[question.correct])]
 ];
+const webSecurityRegression = [
+  ["web-http-architecture-q1", /стартовую строку HTTP\/1\.1/i, /Метод, request-target и версия HTTP/i],
+  ["web-http-architecture-q2", /403 Forbidden/i, /отказывает в доступе/i],
+  ["web-http-architecture-q3", /CORS не заменяет авторизацию/i, /браузерная политика cross-origin/i],
+  ["web-http-architecture-q4", /X-Forwarded-For/i, /доверенного proxy/i],
+  ["web-http-architecture-q5", /shared cache/i, /Cache-Control: private/i],
+  ["web-http-architecture-q6", /request smuggling/i, /Content-Length и Transfer-Encoding/i],
+  ["web-http-architecture-q7", /идемпотентности HTTP/i, /GET и PUT/i],
+  ["web-http-architecture-q8", /TLS handshake/i, /Источник 503/i],
+  ["web-sessions-auth-q1", /session fixation/i, /Ротация session ID/i],
+  ["web-sessions-auth-q2", /cookie-атрибутах/i, /Secure ограничивает отправку HTTPS/i],
+  ["web-sessions-auth-q3", /SameSite не всегда заменяет/i, /anti-CSRF/i],
+  ["web-sessions-auth-q4", /валидации JWT/i, /Подпись, разрешённый алгоритм/i],
+  ["web-sessions-auth-q5", /Logout/i, /Серверная сессия не была аннулирована/i],
+  ["web-sessions-auth-q6", /хранить пароли/i, /Argon2id/i],
+  ["web-sessions-auth-q7", /refresh-token rotation/i, /новый refresh token/i],
+  ["web-sessions-auth-q8", /MFA-подход лучше против phishing/i, /FIDO2\/WebAuthn/i],
+  ["web-owasp-injection-q1", /параметризованный SQL-запрос/i, /передаёт SQL-структуру и значения отдельно/i],
+  ["web-owasp-injection-q2", /output encoding/i, /разные правила интерпретации/i],
+  ["web-owasp-injection-q3", /недоверенную строку как обычный текст/i, /textContent/i],
+  ["web-owasp-injection-q4", /контроль непосредственно снижает риск CSRF/i, /anti-CSRF token/i],
+  ["web-owasp-injection-q5", /защите от SSRF/i, /DNS resolution/i],
+  ["web-owasp-injection-q6", /command injection/i, /без shell-интерпретатора/i],
+  ["web-owasp-injection-q7", /path traversal/i, /Нормализовать итоговый путь/i],
+  ["web-owasp-injection-q8", /валидация входа не заменяет/i, /границе интерпретации/i],
+  ["web-api-security-q1", /orderId в URL/i, /Broken Object Level Authorization/i],
+  ["web-api-security-q2", /административный export endpoint/i, /Broken Function Level Authorization/i],
+  ["web-api-security-q3", /mass assignment/i, /allowlist изменяемых полей/i],
+  ["web-api-security-q4", /OAuth scope не заменяет/i, /не доказывает владение конкретным объектом/i],
+  ["web-api-security-q5", /OAuth 2\.0 и OpenID Connect/i, /делегированная авторизация/i],
+  ["web-api-security-q6", /rate limiting для API/i, /субъект\/токен, endpoint/i],
+  ["web-api-security-q7", /multi-tenant API/i, /принадлежность субъекта к tenant/i],
+  ["web-api-security-q8", /OpenAPI\/JSON Schema/i, /runtime validation/i]
+];
+for (const [id, stemPattern, answerPattern] of webSecurityRegression) {
+  semanticChecks.push([id, question => stemPattern.test(question.q) && answerPattern.test(question.a[question.correct])]);
+}
 const semanticFailures = semanticChecks.filter(([id, check]) => !byQuestionId.has(id) || !check(byQuestionId.get(id))).map(([id]) => id);
 if (semanticFailures.length) errors.push("manual semantic regression checks failed: " + semanticFailures.join(", "));
 
