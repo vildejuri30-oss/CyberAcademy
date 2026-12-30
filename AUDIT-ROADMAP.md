@@ -105,3 +105,15 @@
 
 - Финальный запуск после обновления версий: Quality Gate **52776741414** — PASS; Pages build/deploy **52776738590** — PASS.
 - Итоговые версии: `question-expansion.js?v=35`, cache `cyber-academy-v206`.
+
+
+### Пакет 17 — когнитивная сложность и сценарии уровня 3
+
+- Переработаны 40 вопросов уровня 3: добавлены наблюдаемые данные, ограничения, контекст эксплуатации и необходимость выбирать следующий безопасный шаг.
+- Переведены 5 вопросов из `knowledge` в `application`; уровень 3 теперь содержит 0 вопросов простого воспроизведения знаний.
+- Распределение difficulty: L1 200, L2 397, L3 219. Типы банка: knowledge 193, application 196, reasoning 253, diagnosis 174.
+- Баланс позиций правильных ответов: 204/204/204/204.
+- Добавлены 40 semantic regression checks. Всего 166 semantic checks и 11 assessment-engine checks.
+- 0 level-three knowledge questions, 0 implausible distractors, 0 exact duplicate prompts.
+- Quality Gate **52779700168** — PASS; Pages build/deploy **52779698794** — PASS.
+- PWA: `question-expansion.js?v=39`, cache `cyber-academy-v210`.
