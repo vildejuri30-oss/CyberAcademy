@@ -99,6 +99,25 @@ for (const lesson of lessons) {
 }
 if (totalQuestions !== 800 || questionIssues.length) fail("Question/lesson structure: " + totalQuestions + " questions; " + questionIssues.slice(0, 20).join("; "));
 
+const normalizeQuestionText = value => String(value || "").toLowerCase().replace(/[^a-zа-яё0-9 ]/gi, " ").replace(/\\s+/g, " ").trim();
+const questionTokenSet = value => new Set(normalizeQuestionText(value).split(" ").filter(token => token.length > 2));
+const questionSimilarity = (left, right) => {
+  const a = questionTokenSet(left), b = questionTokenSet(right);
+  let intersection = 0;
+  for (const token of a) if (b.has(token)) intersection++;
+  return intersection / (a.size + b.size - intersection || 1);
+};
+const nearDuplicateQuestionPairs = Object.entries(questionPools).flatMap(([lessonId, pool]) => {
+  const pairs = [];
+  for (let i = 0; i < pool.length; i++) {
+    for (let j = i + 1; j < pool.length; j++) {
+      const similarity = questionSimilarity(pool[i].q, pool[j].q);
+      if (similarity >= 0.48) pairs.push({ lessonId, similarity: Number(similarity.toFixed(2)), questionA: pool[i].q, questionB: pool[j].q });
+    }
+  }
+  return pairs;
+}).sort((a, b) => b.similarity - a.similarity);
+
 const deepIds = [...deep.matchAll(/"([a-z0-9-]+)"\s*:\s*"/g)].map(match => match[1]);
 const architectureIds = [...architecture.matchAll(/"([a-z0-9-]+)"\s*:\s*\x60/g)].map(match => match[1]);
 const theoryIds = new Set([...deepIds, ...architectureIds]);
@@ -237,7 +256,7 @@ if (missingOutputFamilies) fail("Missing Mini Terminal output families: " + miss
 
 const report = {
   lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
-  assessments: { total: totalQuestions, perLesson: 8, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons },
+  assessments: { total: totalQuestions, perLesson: 8, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons, nearDuplicateQuestionPairs: nearDuplicateQuestionPairs.length, nearDuplicateQuestionPairDetails: nearDuplicateQuestionPairs },
   expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, withoutSummary: theoryWithoutSummary, withoutCodeExample: theoryWithoutCode },
   visualLearning: {
     curatedMaps: visualUnique.size,
