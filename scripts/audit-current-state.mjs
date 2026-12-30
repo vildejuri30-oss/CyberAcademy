@@ -1,0 +1,169 @@
+#!/usr/bin/env node
+import fs from "node:fs";
+import vm from "node:vm";
+
+const read = path => fs.readFileSync(path, "utf8");
+const fail = message => { console.error("CURRENT STATE AUDIT: FAIL"); console.error(message); process.exit(1); };
+
+function extractObject(source, declaration) {
+  const marker = \`const \${declaration}=\`;
+  const start = source.indexOf(marker);
+  if (start < 0) fail("Missing declaration: " + declaration);
+  let depth = 0, quote = null, escaped = false, lineComment = false, blockComment = false, begun = false;
+  const from = start + marker.length;
+  for (let i = from; i < source.length; i++) {
+    const ch = source[i], next = source[i + 1];
+    if (lineComment) { if (ch === "\n") lineComment = false; continue; }
+    if (blockComment) { if (ch === "*" && next === "/") { blockComment = false; i++; } continue; }
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === "/" && next === "/") { lineComment = true; i++; continue; }
+    if (ch === "/" && next === "*") { blockComment = true; i++; continue; }
+    if (ch === "'" || ch === '"' || ch === "\x60") { quote = ch; continue; }
+    if (ch === "{" || ch === "[") { depth++; begun = true; }
+    else if (ch === "}" || ch === "]") {
+      depth--;
+      if (begun && depth === 0) {
+        try { return vm.runInNewContext("(" + source.slice(from, i + 1) + ")"); }
+        catch (error) { fail("Cannot parse " + declaration + ": " + error.message); }
+      }
+    }
+  }
+  fail("Unclosed declaration: " + declaration);
+}
+
+const app = read("app.js");
+const expansionSource = read("question-expansion.js");
+const deep = read("deep-theory.js");
+const architecture = read("architecture-theory.js");
+const visualCore = read("visual-learning-core.js");
+const visualLegacy = read("visual-learning.js");
+const platformSource = read("lab-platforms.js");
+const catalogSource = read("lab-catalog.js");
+
+const courses = extractObject(app, "courses");
+const quizzes = extractObject(app, "quizzes");
+const extras = extractObject(app, "extraQuestionBank");
+const competencies = extractObject(app, "lessonCompetencies");
+const expansionMatch = expansionSource.match(/window\.CA_QUESTION_EXPANSION\s*=\s*([\s\S]*?)\s*;?\s*$/);
+if (!expansionMatch) fail("Missing CA_QUESTION_EXPANSION");
+let expansion;
+try { expansion = JSON.parse(expansionMatch[1]); }
+catch (error) { fail("Question expansion JSON is invalid: " + error.message); }
+
+const lessons = courses.flatMap(course => (course.lessons || []).map(lesson => ({ ...lesson, courseId: course.id, courseTitle: course.title })));
+const lessonIds = lessons.map(lesson => lesson.id);
+const uniqueLessonIds = new Set(lessonIds);
+const duplicateLessonIds = lessonIds.filter((id, index) => lessonIds.indexOf(id) !== index);
+if (lessons.length !== 100 || uniqueLessonIds.size !== 100 || duplicateLessonIds.length) {
+  fail("Lesson structure mismatch: total=" + lessons.length + ", unique=" + uniqueLessonIds.size + ", duplicate IDs=" + duplicateLessonIds.join(","));
+}
+
+const questionPools = {};
+for (const lessonId of uniqueLessonIds) {
+  const base = quizzes[lessonId];
+  questionPools[lessonId] = [
+    ...(base ? [{ ...base, id: lessonId + "-base" }] : []),
+    ...(extras[lessonId] || []),
+    ...(expansion[lessonId] || [])
+  ];
+}
+const questionCounts = Object.values(questionPools).map(pool => pool.length);
+const totalQuestions = questionCounts.reduce((sum, count) => sum + count, 0);
+const questionIssues = [];
+for (const lesson of lessons) {
+  if (!Array.isArray(lesson.sections) || lesson.sections.length < 2) questionIssues.push(lesson.id + ": fewer than two base theory sections");
+  const pool = questionPools[lesson.id] || [];
+  if (pool.length !== 8) questionIssues.push(lesson.id + ": " + pool.length + " questions instead of 8");
+  if (!competencies[lesson.id]) questionIssues.push(lesson.id + ": missing competency mapping");
+}
+if (totalQuestions !== 800 || questionIssues.length) fail("Question/lesson structure: " + totalQuestions + " questions; " + questionIssues.slice(0, 20).join("; "));
+
+const deepIds = [...deep.matchAll(/"([a-z0-9-]+)"\s*:\s*"/g)].map(match => match[1]);
+const architectureIds = [...architecture.matchAll(/"([a-z0-9-]+)"\s*:\s*\x60/g)].map(match => match[1]);
+const theoryIds = new Set([...deepIds, ...architectureIds]);
+const visualIds = [...visualCore.matchAll(/"([^"]+)":\s*\[\s*\[/g)].map(match => match[1]);
+const visualUnique = new Set(visualIds);
+const legacyVisualIds = [...visualLegacy.matchAll(/window\.CA_DEEP_THEORY\["([^"]+)"\]/g)].map(match => match[1]);
+const platformSandbox = { window: {} };
+vm.runInNewContext(platformSource, platformSandbox, { timeout: 1000 });
+const platforms = platformSandbox.window.CA_LAB_WINDOWS;
+if (!platforms || typeof platforms !== "object") fail("Windows platform registry not initialized");
+const platformIds = Object.keys(platforms);
+const missing = (ids, expected) => [...expected].filter(id => !ids.includes(id));
+const extra = ids => ids.filter(id => !uniqueLessonIds.has(id));
+const coverageIssues = [
+  "theory missing: " + missing([...theoryIds], uniqueLessonIds).join(", "),
+  "visual missing: " + missing([...visualUnique], uniqueLessonIds).join(", "),
+  "platform missing: " + missing(platformIds, uniqueLessonIds).join(", "),
+  "theory extra: " + extra([...theoryIds]).join(", "),
+  "visual extra: " + extra([...visualUnique]).join(", "),
+  "platform extra: " + extra(platformIds).join(", ")
+].filter(value => !value.endsWith(": "));
+if (theoryIds.size !== 100 || visualUnique.size !== 100 || platformIds.length !== 100 || coverageIssues.length) {
+  fail("Coverage mismatch: theory=" + theoryIds.size + ", visual=" + visualUnique.size + ", platform=" + platformIds.length + "; " + coverageIssues.join("; "));
+}
+
+let windowsCommands = 0, malformedPlatformEntries = 0;
+for (const entries of Object.values(platforms)) {
+  if (!Array.isArray(entries)) { malformedPlatformEntries++; continue; }
+  for (const entry of entries) {
+    if (!Array.isArray(entry) || entry.length !== 3 || entry.some(value => typeof value !== "string" || !value.trim())) malformedPlatformEntries++;
+    else windowsCommands++;
+  }
+}
+if (malformedPlatformEntries) fail("Malformed Windows platform entries: " + malformedPlatformEntries);
+
+const labLessons = lessons.filter(lesson => lesson.lab);
+const lessonsWithCommands = lessons.filter(lesson => Array.isArray(lesson.lab?.commands));
+const linuxCommands = lessonsWithCommands.reduce((sum, lesson) => sum + lesson.lab.commands.length, 0);
+const lessonSectionCount = lessons.reduce((sum, lesson) => sum + (lesson.sections?.length || 0), 0);
+const legacyUnique = new Set(legacyVisualIds);
+const catalogNames = [...catalogSource.matchAll(/"name"\s*:\s*"([^"]+)"/g)].map(match => match[1]);
+
+const scenarioStart = app.indexOf("function diagnosticScenarioFor(l){");
+const scenarioEnd = app.indexOf("\nfunction ", scenarioStart + 20);
+if (scenarioStart < 0 || scenarioEnd < 0) fail("Diagnostic scenario function not found");
+const scenarioSource = app.slice(scenarioStart, scenarioEnd);
+const scenarioIds = [...scenarioSource.matchAll(/^\s*"([^"]+)":\{title:/gm)].map(match => match[1]);
+const scenarioSteps = [...scenarioSource.matchAll(/\{goal:/g)].length;
+
+const outputStart = app.indexOf("function miniTerminalOutput(command,description){");
+const outputEnd = app.indexOf("\nfunction miniTerminalCategory", outputStart);
+if (outputStart < 0 || outputEnd < 0) fail("Mini Terminal output function not found");
+const outputSource = app.slice(outputStart, outputEnd);
+const outputFamilies = [
+  /get-netipconfiguration/, /get-netroute/, /resolve-dnsname/, /get-netneighbor/,
+  /get-nettcpconnection/, /get-winevent/, /get-service/, /get-process/,
+  /get-netfirewallprofile/, /get-acl/, /get-filehash/, /get-addomain/, /klist/,
+  /gpresult/, /test-connection/, /tracert/, /get-dnsclientcache/, /get-nettcpstatistics/,
+  /get-netnat/, /get-tlsciphersuite/, /get-pnpdevice/, /get-tpm/, /psversiontable/,
+  /get-volume/, /get-netconnectionprofile/, /get-netadapterstatistics/, /convertto-json/,
+  /invoke-webrequest/, /netsh wlan show drivers/, /w32tm/, /win32_process/,
+  /get-itemproperty/, /toint32/, /python3 -c/, /incident:/, /pscustomobject/,
+  /foreach-object/, /printf/, /grep/, /curl/
+];
+const missingOutputFamilies = outputFamilies.filter(pattern => !pattern.test(outputSource)).length;
+if (missingOutputFamilies) fail("Missing Mini Terminal output families: " + missingOutputFamilies);
+
+const report = {
+  lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
+  assessments: { total: totalQuestions, perLesson: 8, competencyMappings: Object.keys(competencies).length },
+  expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size },
+  visualLearning: { curatedMaps: visualUnique.size, stepsPerMap: "mostly four; verify content semantics separately", legacyMapUniqueKeys: legacyUnique.size, duplicateLegacyMapSource: legacyUnique.size === visualUnique.size },
+  commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
+  miniTerminal: { requiredCommandSpecificOutputFamilies: outputFamilies.length, missingFamilies: missingOutputFamilies, commandsAreSynthetic: /SAFE MODE/.test(outputSource) && /команда не запускалась/.test(outputSource) },
+  diagnostics: { scenarios: scenarioIds.length, steps: scenarioSteps, coverageOfLessons: scenarioIds.length + "/100" },
+  softwareCatalog: { entries: catalogNames.length, names: catalogNames },
+  limits: [
+    "This audit checks structure, coverage and declared safety controls; it does not prove semantic correctness of every lesson or question.",
+    "Visual-map coverage does not prove that every map is a sufficiently expressive technical diagram.",
+    "No iPhone runtime, PC Lab Manager runtime, or live GitHub Pages browser session is exercised by this script."
+  ]
+};
+console.log("CURRENT STATE AUDIT: PASS");
+console.log(JSON.stringify(report, null, 2));
