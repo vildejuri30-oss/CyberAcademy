@@ -332,3 +332,7 @@ GitHub Actions run #30: **PASS**. Проверено 100 уроков и 800 в�
 **Граница достоверности:** это learner self-assessment, не автоматическая оценка свободного ответа и не сертификация компетенции. Самооценка не меняет quiz score, интервальное повторение, completion state или историю экзамена. Значения хранятся только в оперативном состоянии текущего сеанса и не попадают в localStorage/remote sync. Для подтверждённого mastery потребуется независимая проверка ответа/артефакта по той же рубрике и, где уместно, практическое выполнение в Lab Manager.
 
 CI проверяет 12 lesson mappings, 48 валидных rubric criteria, четыре score choices на критерий, рендеринг всех 192 вариантов и session-only interaction.
+
+### Final CI verification update — Mastery Assessment 1.0
+
+The final implementation and runtime-render fixture are validated by Question Bank Quality Gate run 52840567477 — PASS, head d13db7b119eef2462014d92d1c57aac3f2635305. Current State Audit confirms: 12 lesson rubrics, 48 criteria, four score choices per criterion, all rubric controls rendered, interaction present, live summary updates verified, and no localStorage persistence. The audit fixture explicitly selects scores 3 and 1 and verifies the displayed 2/4 assessed criteria and 4/6 points summary. This validates the client-side rendering and state calculation, not human scoring reliability or actual browser/device usability.
