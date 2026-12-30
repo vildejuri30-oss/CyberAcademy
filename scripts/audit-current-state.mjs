@@ -267,7 +267,7 @@ const requiredDiagramTerms = {
   "arch-dhcp-dns-nat": ["UEFI firmware", "Secure Boot", "OS Loader", "OS startup"],
   "arch-tcp-udp-ports": ["Process", "System call", "Scheduler", "Calling thread"],
   "arch-http-tls": ["Hypervisor", "Guest VM", "namespaces and cgroups", "host kernel"],
-  "arch-routing-wifi": ["Virtual NIC", "Virtual switch", "Isolation boundary", "NAT, bridged"],
+  "arch-routing-wifi": ["virtual NIC", "virtual switch", "isolation boundary", "NAT, bridged"],
   "lnet-interface": ["Link state", "IP configuration", "Routing table", "Next hop"],
   "lnet-route": ["Best route", "longest prefix", "Next hop", "Egress interface"],
   "lnet-dns": ["Stub resolver", "Recursive resolver", "record type", "Application"],
