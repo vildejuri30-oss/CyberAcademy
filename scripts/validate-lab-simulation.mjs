@@ -1,0 +1,72 @@
+import fs from "node:fs";
+import vm from "node:vm";
+
+const app = fs.readFileSync("app.js", "utf8");
+const platformsSource = fs.readFileSync("lab-platforms.js", "utf8");
+const sandbox = { window: {} };
+vm.runInNewContext(platformsSource, sandbox, { timeout: 1000 });
+const platforms = sandbox.window.CA_LAB_WINDOWS;
+
+if (!platforms || typeof platforms !== "object") {
+  throw new Error("CA_LAB_WINDOWS registry was not initialized");
+}
+
+const lessonIds = [...new Set([...app.matchAll(/(?:\\bid\\s*:\\s*|"id"\\s*:\\s*)"([^"]+)"\\s*,\\s*(?:title\\s*:\\s*|"title"\\s*:\\s*)"([^"]+)"\\s*,\\s*(?:duration\\s*:\\s*|"duration"\\s*:\\s*)"[^"]+"/g)].map(match => match[1]))];
+const platformIds = Object.keys(platforms);
+const missing = lessonIds.filter(id => !platformIds.includes(id));
+const extra = platformIds.filter(id => !lessonIds.includes(id));
+if (lessonIds.length !== 100 || platformIds.length !== 100 || missing.length || extra.length) {
+  throw new Error("Platform lab coverage mismatch: lessons=" + lessonIds.length + ", platform entries=" + platformIds.length + ", missing=" + missing.join(",") + ", extra=" + extra.join(","));
+}
+
+let commandCount = 0;
+const malformed = [];
+for (const [lessonId, entries] of Object.entries(platforms)) {
+  if (!Array.isArray(entries) || entries.length < 2) {
+    malformed.push(lessonId + ": expected at least two command examples");
+    continue;
+  }
+  for (const [index, entry] of entries.entries()) {
+    if (!Array.isArray(entry) || entry.length !== 3 || entry.some(value => typeof value !== "string" || !value.trim())) {
+      malformed.push(lessonId + ": command entry " + index + " must contain label, command, and explanation");
+      continue;
+    }
+    commandCount++;
+  }
+}
+if (malformed.length) throw new Error("Malformed lab command entries:\\n" + malformed.join("\\n"));
+
+const outputStart = app.indexOf("function miniTerminalOutput(command,description){");
+const outputEnd = app.indexOf("\\nfunction miniTerminalCategory", outputStart);
+if (outputStart < 0 || outputEnd < 0) throw new Error("Could not locate mini terminal simulation output function");
+const output = app.slice(outputStart, outputEnd);
+const requiredFamilies = [
+  ["Windows IP configuration", /get-netipconfiguration/],
+  ["routes", /get-netroute/],
+  ["DNS resolution", /resolve-dnsname/],
+  ["neighbor cache", /get-netneighbor/],
+  ["TCP connections", /get-nettcpconnection/],
+  ["Windows event logs", /get-winevent/],
+  ["Windows services", /get-service/],
+  ["process inventory", /get-process/],
+  ["firewall policy", /get-netfirewallprofile/],
+  ["file permissions", /get-acl/],
+  ["file integrity", /get-filehash/],
+  ["Active Directory", /get-addomain/],
+  ["Kerberos", /klist/],
+  ["Group Policy", /gpresult/]
+];
+const missingFamilies = requiredFamilies.filter(([, pattern]) => !pattern.test(output)).map(([name]) => name);
+if (missingFamilies.length) throw new Error("Missing command-specific synthetic output families: " + missingFamilies.join(", "));
+if (!/SAFE MODE/.test(output) || !/команда не запускалась/.test(output)) {
+  throw new Error("Simulation output must explicitly state that commands are not executed");
+}
+
+console.log("LAB SIMULATION QUALITY GATE: PASS");
+console.log(JSON.stringify({
+  lessons: lessonIds.length,
+  platformEntries: platformIds.length,
+  windowsCommandExamples: commandCount,
+  commandSpecificOutputFamilies: requiredFamilies.length,
+  malformedEntries: 0
+}, null, 2));
