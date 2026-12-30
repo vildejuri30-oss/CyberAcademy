@@ -535,6 +535,30 @@ const failedSubjectSpecificStepContracts = subjectSpecificStepContracts.filter(f
 }).map(function(contract) { return contract[0]; });
 if (failedSubjectSpecificStepContracts.length) fail("Subject-specific interactive step contracts failed: " + failedSubjectSpecificStepContracts.join(", "));
 
+const visualSequenceContracts = [
+  ["osi", ["Данные приложения", "Транспорт", "Сетевой уровень", "Канальный уровень"]],
+  ["subnet-cidr", ["CIDR prefix", "Subnet mask", "Network boundary", "Host capacity"]],
+  ["lnet-route", ["Destination", "Longest prefix match", "Next hop", "Egress"]],
+  ["win-kerberos", ["AS exchange", "TGT", "TGS exchange", "Service access"]],
+  ["web-owasp-injection", ["Untrusted source", "Interpreter sink", "Contextual control", "Regression evidence"]],
+  ["web-sessions-auth", ["Authenticate", "Rotate session", "Cookie controls", "Revoke and authorize"]],
+  ["cloud-iam-secrets", ["Workload identity", "Token validation", "Policy evaluation", "Secret access"]],
+  ["soc-attack-detection", ["Technique hypothesis", "Telemetry requirement", "Detection logic", "Validation"]],
+  ["ir-lifecycle", ["Preparation", "Detection and analysis", "Contain and eradicate", "Recover and learn"]],
+  ["dfir-disk-images", ["Acquisition", "Integrity check", "Read-only analysis", "Findings"]]
+];
+const failedVisualSequenceContracts = visualSequenceContracts.filter(function(contract) {
+  const html = visualMapHtml(contract[0]);
+  let previous = -1;
+  for (const label of contract[1]) {
+    const position = html.indexOf('data-step-label="' + label + '"');
+    if (position <= previous) return true;
+    previous = position;
+  }
+  return false;
+}).map(function(contract) { return contract[0]; });
+if (failedVisualSequenceContracts.length) fail("Visual step sequence contracts failed: " + failedVisualSequenceContracts.join(", "));
+
 const visualMapQualityChecks = [
   ["all 400 visual steps have meaningful descriptions", visualStepDetails.length === 400 && visualStepDetails.every(step => step.detail.trim().length >= 20)],
   ["flow diagram supporting text meets WCAG AA normal-text contrast", styles.includes(".learning-flow-message{") && styles.includes("color:#5f748c") && contrastRatio("#5f748c", "#ffffff") >= 4.5],
