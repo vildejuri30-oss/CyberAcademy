@@ -510,11 +510,6 @@ const contrastRatio = (foreground, background) => {
   const a = hexLuminance(foreground), b = hexLuminance(background);
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 };
-const hasVisualStepContract = (id, labels, detailTerms) => {
-  const html = visualMapHtml(id);
-  return labels.every(label => html.includes('data-step-label="' + label + '"')) &&
-    detailTerms.every(term => html.includes(term));
-};
 const subjectSpecificStepContracts = [
   ["network-basics", ["Устройство-источник", "Локальная сеть", "Маршрутизация", "Сервис назначения"], ["Коммутатор", "Шлюз", "Сервер"]],
   ["lnet-route", ["Destination", "Longest prefix match", "Next hop", "Egress"], ["most specific route", "gateway", "selected interface"]],
@@ -533,9 +528,11 @@ const subjectSpecificStepContracts = [
   ["dfir-analysis-report", ["Question", "Evidence", "Correlation", "Conclusion"], ["метаданные", "целостности", "timeline", "ограничения"]],
   ["vuln-recon", ["Written scope", "Passive discovery", "Approved validation", "Evidence"], ["stop conditions", "без активного воздействия", "указанные в scope", "неопределённость"]]
 ];
-const failedSubjectSpecificStepContracts = subjectSpecificStepContracts
-  .filter(([id, labels, terms]) => !hasVisualStepContract(id, labels, terms))
-  .map(([id]) => id);
+const failedSubjectSpecificStepContracts = subjectSpecificStepContracts.filter(function(contract) {
+  const html = visualMapHtml(contract[0]);
+  return !contract[1].every(function(label) { return html.includes('data-step-label="' + label + '"'); }) ||
+    !contract[2].every(function(term) { return html.includes(term); });
+}).map(function(contract) { return contract[0]; });
 if (failedSubjectSpecificStepContracts.length) fail("Subject-specific interactive step contracts failed: " + failedSubjectSpecificStepContracts.join(", "));
 
 const visualMapQualityChecks = [
