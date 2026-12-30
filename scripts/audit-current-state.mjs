@@ -127,7 +127,10 @@ const linuxCommands = lessonsWithCommands.reduce((sum, lesson) => sum + lesson.l
 const lessonSectionCount = lessons.reduce((sum, lesson) => sum + (lesson.sections?.length || 0), 0);
 const legacyUnique = new Set(legacyVisualIds);
 const catalogNames = [...catalogSource.matchAll(/"name"\s*:\s*"([^"]+)"/g)].map(match => match[1]);
-const persistenceKeys = [...new Set([...app.matchAll(/localStorage\.(?:getItem|setItem)\("([^"]+)"/g)].map(match => match[1]))];
+const persistenceKeys = [...new Set([
+  ...[...app.matchAll(/localStorage\.(?:getItem|setItem)\("([^"]+)"/g)].map(match => match[1]),
+  ...[...app.matchAll(/\["(ca_[a-z0-9_]+)",/g)].map(match => match[1])
+])];
 const syncMechanisms = { fetch: /\bfetch\s*\(/.test(app), xhr: /XMLHttpRequest/.test(app), indexedDB: /indexedDB/.test(app), broadcastChannel: /BroadcastChannel/.test(app), sendBeacon: /sendBeacon/.test(app) };
 const cacheName = serviceWorker.match(/const CACHE="([^"]+)"/)?.[1] || null;
 const loadedAssets = [...indexHtml.matchAll(/<script src="([^"]+)"/g)].map(match => match[1]);
