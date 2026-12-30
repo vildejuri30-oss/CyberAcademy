@@ -305,6 +305,40 @@ function extractFunction(source, signature) {
   }
   fail("Unclosed function: " + signature);
 }
+const readStoredJSONSource = extractFunction(app, "function readStoredJSON(key,fallback,validator){");
+const readStoredJSON = vm.runInNewContext("(" + readStoredJSONSource + ")", {
+  localStorage: { getItem: key => key === "valid" ? '[1,2]' : key === "invalid" ? "{broken" : null },
+  console: { warn() {} }, JSON
+}, { timeout: 1000 });
+const storedReadChecks = [
+  ["valid stored JSON is restored", JSON.stringify(readStoredJSON("valid", [], Array.isArray)) === "[1,2]"],
+  ["missing storage returns fallback", JSON.stringify(readStoredJSON("missing", [], Array.isArray)) === "[]"],
+  ["corrupt JSON safely returns fallback", JSON.stringify(readStoredJSON("invalid", ["safe"], Array.isArray)) === '["safe"]'],
+  ["validator rejects wrong stored shape", JSON.stringify(readStoredJSON("valid", ["safe"], value => value && !Array.isArray(value))) === '["safe"]']
+];
+const migrationStart = app.indexOf("for(const [lessonId,result] of Object.entries(state.assessmentResults)){");
+const migrationEnd = app.indexOf("const view=document.getElementById", migrationStart);
+if (migrationStart < 0 || migrationEnd < 0) fail("Assessment history migration block not found");
+const migrationSource = app.slice(migrationStart, migrationEnd);
+const migrationState = {
+  assessmentResults: {
+    "legacy-lesson": { score: 3, total: 5, passed: false, at: "2026-12-29T10:00:00Z" },
+    "new-lesson": { attemptId: "attempt-2", score: 4, total: 5, passed: true, at: "2026-12-30T10:00:00Z" }
+  },
+  assessmentHistory: [
+    { lessonId: "new-lesson", attemptId: "attempt-2", score: 4, total: 5, passed: true }
+  ]
+};
+vm.runInNewContext(migrationSource, { state: migrationState }, { timeout: 1000 });
+const migrationChecks = [
+  ["legacy result migrates to history", migrationState.assessmentHistory.some(entry => entry.lessonId === "legacy-lesson" && entry.legacy === true)],
+  ["existing attempt is not duplicated", migrationState.assessmentHistory.filter(entry => entry.attemptId === "attempt-2").length === 1],
+  ["history is bounded to 500 records", (() => { const bounded={assessmentResults:{},assessmentHistory:Array.from({length:505},(_,index)=>({attemptId:String(index)}))};vm.runInNewContext(migrationSource,{state:bounded},{timeout:1000});return bounded.assessmentHistory.length===500&&bounded.assessmentHistory[0].attemptId==="5"; })()]
+];
+const failedStoredReadChecks = storedReadChecks.filter(([, passed]) => !passed).map(([name]) => name);
+const failedMigrationChecks = migrationChecks.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedStoredReadChecks.length || failedMigrationChecks.length) fail("Storage read/migration checks failed: " + [...failedStoredReadChecks, ...failedMigrationChecks].join(", "));
+
 const saveSource = extractFunction(app, "function save(){");
 const persistenceRuntimeChecks = [];
 function runSaveScenario(storageFailureKey = null) {
@@ -425,7 +459,7 @@ const report = {
   },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames, platformRequirements: { wsl: wslCatalog.platform, docker: dockerCatalog.platform, dockerWslMinimum: "2.1.5" } },
   structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessons.length - structuredPractice.size, totalCases: [...structuredPractice.values()].reduce((sum, cases) => sum + cases.length, 0), malformedCases: malformedPracticeCases.length },
-  persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets, precacheScripts: loadedAssets.length, persistenceRuntimeChecks: persistenceRuntimeChecks.length, persistenceRuntimeFailures: failedPersistenceChecks },
+  persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets, precacheScripts: loadedAssets.length, persistenceRuntimeChecks: persistenceRuntimeChecks.length, persistenceRuntimeFailures: failedPersistenceChecks, storedReadChecks: storedReadChecks.length, storedReadFailures: failedStoredReadChecks, assessmentHistoryMigrationChecks: migrationChecks.length, migrationFailures: failedMigrationChecks },
   limits: [
     "This audit checks structure, coverage and declared safety controls; it does not prove semantic correctness of every lesson or question.",
     "Visual-map coverage does not prove that every map is a sufficiently expressive technical diagram.",
