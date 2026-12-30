@@ -489,3 +489,10 @@ Quality Gate на commit `69a838db073a1f9d8b1089f042533a7414f7763b`: PASS. 100/1
 Исправлен дефект отображения: ранее 46 структурированных кейсов хранились в данных, но не попадали в UI урока. Добавлен отдельный блок «Практические ситуации» с заголовком, условием, кнопкой раскрытия, ожидаемым разбором и подсказкой. Ответ и подсказка не помещаются в DOM до раскрытия; кнопка поддерживает открытие/скрытие и aria-expanded/aria-controls. Объединены оба источника кейсов: networkPractice и lesson.practice.
 
 Добавлены 10 новых кейсов для Windows & Enterprise (8 уроков) и Scripting & Security Automation (2 урока). Текущий результат: 56/56 структурированных кейсов отображаются, ответы скрыты до раскрытия, 0 malformed cases; 33 урока имеют кейсы. Lesson runtime integration — 13/13 checks PASS; Question Bank Quality Gate run **52760965904** — success. 67 уроков пока не имеют отдельного structured case; это следующий контентный приоритет, а не скрытые данные.
+
+
+## Дополнение — SOC, Incident Response и Web/API practice cases (30 декабря 2026)
+
+Добавлены ещё 10 сценариев: четыре для SOC (alert triage, telemetry gap, SIEM correlation, detection tuning), четыре для Incident Response (initial assessment, containment decision, chain of custody, reporting) и два для Web/API (redirect loop/session cookies, session fixation). Кейсы проверяют анализ контекста, ограничения доказательств, выбор безопасного действия и обоснование решения.
+
+Текущий результат: 66/66 structured practice cases отображаются, 43 урока имеют кейсы, 57 пока без отдельного structured case; ответы скрыты до раскрытия, 0 malformed cases. Question Bank Quality Gate run **52761501243** — PASS; lesson runtime integration 13/13 checks.
