@@ -75,6 +75,19 @@ for (const lessonId of uniqueLessonIds) {
     ...(expansion[lessonId] || [])
   ];
 }
+const genericQuestionPatterns = [
+  /Какой принцип наиболее точно описывает ключевую задачу темы/i,
+  /В учебном сценарии обнаружен признак, связанный с темой/i,
+  /Какое утверждение о теме .* наиболее точное/i,
+  /В отчёте по теме .* чего нельзя утверждать без дополнительных доказательств/i,
+  /Какой контроль следует считать основным для снижения риска в теме/i,
+  /Что необходимо проверить до того, как считать проблему устранённой в теме/i,
+  /Какой вывод является методологически корректным при анализе ситуации по теме/i,
+  /Почему предложенный защитный подход важен для темы/i
+];
+const expandedQuestions = Object.values(expansion).flat();
+const genericQuestionIds = expandedQuestions.filter(question => genericQuestionPatterns.some(pattern => pattern.test(question.q || ""))).map(question => question.id);
+const repeatedCorrectAnswerLessons = Object.entries(expansion).filter(([, pool]) => pool.length >= 6 && new Set(pool.map(question => question.a?.[question.correct])).size === 1).map(([id]) => id);
 const questionCounts = Object.values(questionPools).map(pool => pool.length);
 const totalQuestions = questionCounts.reduce((sum, count) => sum + count, 0);
 const questionIssues = [];
@@ -189,7 +202,7 @@ if (missingOutputFamilies) fail("Missing Mini Terminal output families: " + miss
 
 const report = {
   lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
-  assessments: { total: totalQuestions, perLesson: 8, competencyMappings: Object.keys(competencies).length },
+  assessments: { total: totalQuestions, perLesson: 8, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons },
   expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, withoutSummary: theoryWithoutSummary, withoutCodeExample: theoryWithoutCode },
   visualLearning: { curatedMaps: visualUnique.size, format: "four-stage process maps; semantic depth requires manual review", legacyMapUniqueKeys: legacyUnique.size, duplicateLegacyMapSource: legacyUnique.size === visualUnique.size },
   commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
