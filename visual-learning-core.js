@@ -2323,28 +2323,28 @@
   ],
   "cloud-network-logging": [
     [
-      "VPC / VNet",
-      "Subnet and route",
+      "Network boundary",
+      "VPC/VNet · CIDR · subnet",
       "→",
-      "Define address and routing boundaries"
+      "Define non-overlapping address ranges and subnet boundaries"
     ],
     [
-      "Security groups",
-      "Traffic policy",
+      "Route and connectivity",
+      "Route table · gateway · peering",
       "→",
-      "Restrict allowed source, destination and port"
+      "Trace the selected path, next hop and return route"
     ],
     [
-      "Flow logs",
-      "Audit pipeline",
+      "Traffic enforcement",
+      "Security group · network ACL",
       "→",
-      "Capture network and control-plane activity"
+      "Check stateful or stateless rules at the provider-specific boundary"
     ],
     [
-      "Detection logic",
-      "Incident queue",
+      "Telemetry and detection",
+      "Flow · control-plane · workload logs",
       "→",
-      "Correlate denied flows and configuration changes"
+      "Correlate traffic with identity and configuration changes; verify coverage"
     ]
   ],
   "vuln-lifecycle": [
