@@ -59,6 +59,60 @@ if (prohibitedFound.length) throw new Error("Unsafe state-changing commands foun
 const controlledWrites = commandStringsForSafety.filter(command => /new-item -itemtype directory|set-content -path \$env:temp/i.test(command));
 if (controlledWrites.length !== 2) throw new Error("Expected exactly two documented non-destructive training artifact writes; found " + controlledWrites.length);
 
+function extractFunction(source, signature) {
+  const start = source.indexOf(signature);
+  if (start < 0) throw new Error("Missing function: " + signature);
+  let depth = 0, quote = null, escaped = false;
+  for (let index = start; index < source.length; index++) {
+    const character = source[index];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (character === "\\") escaped = true;
+      else if (character === quote) quote = null;
+      continue;
+    }
+    if (character === '"' || character === "'" || character === "\`") quote = character;
+    else if (character === "{") depth++;
+    else if (character === "}" && --depth === 0) return source.slice(start, index + 1);
+  }
+  throw new Error("Unclosed function: " + signature);
+}
+const scenarioFactory = vm.runInNewContext("(" + extractFunction(app, "function diagnosticScenarioFor(l){") + ")", {}, { timeout: 1000 });
+const choiceOrder = vm.runInNewContext("(" + extractFunction(app, "function diagnosticChoiceOrder(lessonId,step,count){") + ")", {}, { timeout: 1000 });
+const scenarioIds = [...app.matchAll(/^\s*"([^"]+)":\{title:/gm)].map(match => match[1]);
+const scenarioIssues = [];
+const visibleCorrectPositions = [0, 0, 0];
+let diagnosticStepCount = 0;
+for (const lessonId of scenarioIds) {
+  const scenario = scenarioFactory({ id: lessonId });
+  if (!scenario || !Array.isArray(scenario.steps) || scenario.steps.length < 5) {
+    scenarioIssues.push(lessonId + ": expected at least five diagnostic steps");
+    continue;
+  }
+  scenario.steps.forEach((step, index) => {
+    diagnosticStepCount++;
+    if (!step.goal || !step.cmd || !step.evidence || !step.label) scenarioIssues.push(lessonId + " step " + (index + 1) + ": missing goal, command, label or evidence");
+    if (!Array.isArray(step.choices) || step.choices.length !== 3) scenarioIssues.push(lessonId + " step " + (index + 1) + ": expected exactly three choices");
+    else {
+      if (new Set(step.choices).size !== step.choices.length) scenarioIssues.push(lessonId + " step " + (index + 1) + ": duplicate choices");
+      if (!step.choices.includes(step.cmd)) scenarioIssues.push(lessonId + " step " + (index + 1) + ": displayed command is not an exact answer choice");
+      if (!Number.isInteger(step.correct) || step.correct < 0 || step.correct >= step.choices.length || step.choices[step.correct] !== step.cmd) scenarioIssues.push(lessonId + " step " + (index + 1) + ": correct index does not match displayed command");
+      const visibleOrder = choiceOrder(lessonId, index, step.choices.length);
+      const visibleIndex = visibleOrder.indexOf(step.correct);
+      if (visibleIndex < 0 || choiceOrder(lessonId, index, step.choices.length).join(",") !== visibleOrder.join(",")) scenarioIssues.push(lessonId + " step " + (index + 1) + ": answer order is not stable");
+      else visibleCorrectPositions[visibleIndex]++;
+      const unsafe = step.choices.filter(choice => /\b(rm\s+-|chmod\s+777|timedatectl\s+set|date\s+-s|cat\s+\/etc\/shadow|mv\s+.*\.exe|touch\s+|clear-eventlog|wevtutil\s+cl|remove-item|set-content|stop-service|restart-service|disable-netadapter|disable-netfirewallprofile|auditpol\s+\/(clear|set))\b/i.test(choice));
+      if (unsafe.length) scenarioIssues.push(lessonId + " step " + (index + 1) + ": state-changing distractor " + unsafe.join("; "));
+    }
+  });
+}
+if (scenarioIds.length !== 23 || diagnosticStepCount !== 117) scenarioIssues.push("Scenario inventory changed unexpectedly: " + scenarioIds.length + " scenarios, " + diagnosticStepCount + " steps");
+const visibleTotal = visibleCorrectPositions.reduce((sum, count) => sum + count, 0);
+if (visibleTotal !== diagnosticStepCount || visibleCorrectPositions.some(count => count / visibleTotal < 0.2 || count / visibleTotal > 0.45)) {
+  scenarioIssues.push("Deterministic visible answer positions are not sufficiently balanced: " + visibleCorrectPositions.join("/"));
+}
+if (scenarioIssues.length) throw new Error("Diagnostic scenario quality failures:\n" + scenarioIssues.join("\n"));
+
 const outputStart = app.indexOf("function miniTerminalOutput(command,description){");
 const outputEnd = app.indexOf("\nfunction miniTerminalCategory", outputStart);
 if (outputStart < 0 || outputEnd < 0) throw new Error("Could not locate mini terminal simulation output function");
@@ -130,5 +184,8 @@ console.log(JSON.stringify({
   commandSpecificOutputFamilies: requiredFamilies.length,
   malformedEntries: 0,
   prohibitedStateChangingCommands: prohibitedFound.length,
-  controlledTrainingWrites: controlledWrites.length
+  controlledTrainingWrites: controlledWrites.length,
+  diagnosticScenarios: scenarioIds.length,
+  diagnosticSteps: diagnosticStepCount,
+  visibleCorrectPositions: visibleCorrectPositions
 }, null, 2));
