@@ -1261,7 +1261,28 @@ function miniTerminalOutput(command,description){
   {re:/get-date|date -u|timedatectl/i,rows:["UTC timestamp : 2026-12-30T09:30:00Z","Time source   : training clock","// При корреляции учитывай timezone, clock skew и задержку доставки событий."]},
   {re:/tshark|tcp\.flags|^dns$|^tls$/i,rows:["Capture interface : training0","Packets analyzed  : 24","DNS queries       : 3","TCP SYN           : 4","TLS ClientHello   : 2","// Это условная сводка; display filter сам по себе не запускает захват."]},
   {re:/docker version|wsl --status|python3 --version|git --version|ssh -v/i,rows:["Tool              Version","Runtime           Available in training model","Status            Example output only","// Фактическое наличие и версия инструмента проверяются в собственной лаборатории."]}
- ];
+ ,
+  {re:/test-connection|ping /i,rows:["Destination : 1.1.1.1","Status      : Success","RoundTrip   : 18 ms","Address     : 1.1.1.1","// ICMP reachability does not prove that a particular TCP service is available."]},
+  {re:/tracert|traceroute/i,rows:["Tracing route to example.com","1  192.168.10.1   2 ms","2  10.20.0.1      8 ms","3  * * *","// A timeout at one hop may reflect filtering; it does not prove the route ends there."]},
+  {re:/get-content/i,rows:["# Sample hosts file","127.0.0.1 localhost","192.0.2.10 training.example.test","// Hosts-file entries can override DNS for matching names."]},
+  {re:/get-nettcpstatistics/i,rows:["ActiveOpens  : 128","PassiveOpens: 42","AttemptFails : 3","Established  : 7","// Counters are cumulative; compare deltas over a known interval, not a single snapshot."]},
+  {re:/get-dnsclientcache/i,rows:["Entry        RecordName       Type  Data","example.com  example.com      A     93.184.216.34","training.test training.test  AAAA  2001:db8::10","// Cache entries have TTL and may be stale or absent; inspect resolver response separately."]},
+  {re:/new-item/i,rows:["Directory: C:\\Users\\analyst\\cyber-academy-lab","Mode     LastWriteTime       Name","d-----   2026-12-30 09:00    cyber-academy-lab","// This is an example of a local folder-creation result. The simulator did not create it."]},
+  {re:/get-windowscapability/i,rows:["Name                         State","OpenSSH.Server~~~~0.0.1.0    NotPresent","// Capability state is not the same as service state or firewall reachability."]},
+  {re:/psversiontable/i,rows:["Name       Value","PSVersion  7.5.4","PSEdition  Core","Platform   Win32NT","// Version and edition can affect available cmdlets and parameter behavior."]},
+  {re:/get-netnat/i,rows:["Name          : WslNat","InternalIPInterfaceAddressPrefix : 172.28.0.0/20","Active        : True","// NAT object inventory does not by itself prove a working forwarding path."]},
+  {re:/get-tlsciphersuite/i,rows:["Name","TLS_AES_256_GCM_SHA384","TLS_AES_128_GCM_SHA256","TLS_CHACHA20_POLY1305_SHA256","// Cipher suite inventory is not proof of what a remote endpoint negotiated."]},
+  {re:/get-location|get-psdrive|get-volume/i,rows:["Name  Used(GB) Free(GB) Provider","C     118.4    357.6    FileSystem","Current location: C:\\Users\\analyst","// Storage and current-path values are illustrative only."]},
+  {re:/get-netconnectionprofile/i,rows:["InterfaceAlias  NetworkCategory  IPv4Connectivity","Ethernet        Private          Internet","Wi-Fi           Public           LocalNetwork","// Network category influences firewall profile selection; it is not the same as reachability."]},
+  {re:/get-ciminstance win32_physicalmemory|win32_baseboard|win32_bios/i,rows:["Manufacturer : Training Vendor","Model        : Virtual Platform","Capacity     : 17179869184 bytes","Version      : 1.0","// CIM fields vary by hardware, firmware and virtualization provider."]},
+  {re:/get-pnpdevice/i,rows:["Status  Class  FriendlyName","OK      Net    Intel(R) Ethernet Controller","OK      Net    Wireless Adapter","// PnP status is device-manager state, not a full network connectivity test."]},
+  {re:/confirm-securebootuefi|get-tpm/i,rows:["SecureBootEnabled : True","TpmPresent        : True","TpmReady          : True","ManagedAuthLevel  : Full","// Firmware and TPM checks can be unavailable in virtualized or unsupported environments."]},
+  {re:/systempagesize/i,rows:["System page size: 4096 bytes","// Page size is a memory-management property, not total physical RAM."]},
+  {re:/convert\]::|padleft|toint32/i,rows:["Input : 1010 (base 2)","Decimal: 10","Hex    : FF (255 decimal)","Binary : 11111111","// Confirm the source base and target base; string formatting is not arithmetic validation."]},
+  {re:/convertto-json|effect='allow'|action=@/i,rows:["{","  \"Effect\": \"Allow\",","  \"Action\": [\"storage:GetObject\"],","  \"Resource\": [\"example-bucket/training/*\"]","}","// Review wildcard scope and resource boundaries; this is a policy example, not an applied permission."]},
+  {re:/get-current|isInRole|windowsprincipal/i,rows:["Identity : CA-TRAINING\\analyst","IsAdministrator : False","// Check effective elevation in the current process; group membership alone may not imply an elevated token."]},
+  {re:/measure-object/i,rows:["Count : 3","Average:","Sum   :","// Measure-Object summarizes objects in the pipeline; the fields depend on the requested calculation."]},
+  {re:/get-netadapterstatistics/i,rows:["Name     ReceivedBytes SentBytes ReceivedErrors SentErrors","Ethernet 84512000      19320000  0              0","Wi-Fi    12034000      4567000   2              0","// Compare counter deltas and correlate with link state and observed time window."]} ];
  const matched=samples.find(sample=>sample.re.test(c));
  if(matched)lines.push(...matched.rows);
  else if(/printf|echo /.test(c))lines.push("Training note template rendered.","// Текстовый пример: проверь поля, источник, время UTC и ограничения.");
