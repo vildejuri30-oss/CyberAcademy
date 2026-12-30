@@ -496,8 +496,10 @@ const decisionBranchContracts = [
   ["arch-routing-wifi", "Is the workload attached to the intended virtual switch and segment?", "Check NAT, bridged or host-only mode and permitted routes", "Check virtual NIC attachment, bridge or port group state"],
   ["lsec-sudo", "Is this exact command allowed by sudo policy?", "Run only the scoped privileged operation", "Stop and request an approved role or rule"]
 ];
-const escapeRegExp = value => value.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\const decisionDiagramSourceIds = [...decisionDiagramSource.matchAll(/"([^"]+)":/g)].map(match => match[1]);");
 const decisionBranchContractFailures = decisionBranchContracts.filter(([id, question, yes, no]) => {
+  const expected = '"' + id + '":{question:"' + question + '",yes:"' + yes + '",no:"' + no + '"';
+  return !decisionDiagramSource.includes(expected);
+}).map(([id]) => id);
   const pattern = new RegExp('"' + escapeRegExp(id) + '":\\{question:"' + escapeRegExp(question) + '",yes:"' + escapeRegExp(yes) + '",no:"' + escapeRegExp(no) + '"');
   return !pattern.test(decisionDiagramSource);
 }).map(([id]) => id);
