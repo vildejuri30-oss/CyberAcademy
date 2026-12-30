@@ -252,3 +252,10 @@
 Добавлен курс из четырёх уроков: SOC workflow, Windows/Linux telemetry and Sysmon, SIEM search/correlation, MITRE ATT&CK and detection logic. Для каждого урока добавлены теория, 8 вопросов и безопасная практика на синтетических данных или read-only локальной телеметрии.
 
 Общий объём каталога: **80 уроков / 640 вопросов / 8 вопросов на урок**. GitHub Actions quality gate должен подтвердить структуру и отсутствие дублей.
+
+
+## Проверка после добавления Incident Response Fundamentals — 30 декабря 2026
+
+Добавлен курс из четырёх уроков: IR lifecycle, containment/eradication/recovery, evidence and chain of custody, reporting and post-incident review. Для каждого урока добавлены теория, 8 вопросов и безопасная практика на синтетических данных или временном учебном файле.
+
+Общий объём каталога: **84 урока / 672 вопроса / 8 вопросов на урок**. GitHub Actions quality gate должен подтвердить структуру и отсутствие дублей.
