@@ -76,3 +76,13 @@
 - Активный шаг карты подсвечивает соответствующую строку схемы; навигация обновляет состояние и прогресс.
 - Current State Audit: 15/15 visual quality checks PASS, 0 пропусков схем, 0 missing domain terms.
 - Осталось провести ручную проверку визуального рендеринга на iPhone/Safari и desktop browsers; CI подтверждает структуру, содержание и JS-поведение, но не заменяет ручную проверку интерфейса.
+
+
+### Этап 3 — пакет 8: branching decision diagrams (30 декабря 2026)
+
+- Для пяти диагностических уроков добавлен отдельный тип схемы с условием и ветвями ДА/НЕТ: Network Diagnostics, Vulnerability Validation, Web/API Authorization, DNSSEC validation, Incident Response containment.
+- Теперь библиотека состоит из 95 линейных process flows и 5 branching decision flows; все 100 уроков покрыты.
+- Проверяются четыре этапа, наличие обеих ветвей, условие, итог, уникальность содержимого и адаптивная CSS-компоновка.
+- Quality gate: 17/17 visual checks PASS; 0 malformed diagrams, 0 duplicates, 0 missing terms.
+
+Следующий этап — предметная проверка не только наличия диаграмм, но и их фактической читабельности/точности на экране. Нужен ручной осмотр Safari/Chrome на мобильной и desktop ширине; CI не доказывает визуальное качество рендеринга.
