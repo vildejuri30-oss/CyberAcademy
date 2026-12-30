@@ -196,3 +196,7 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .lesson-page,.course-detail-page,.dashboard-page{scroll-margin-top:84px}
 @media(max-width:390px){.quiz-option{font-size:14px;padding:13px 12px;min-height:50px}.tab{min-width:56px}.tab small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+/* Persistent warning must remain readable on small screens */
+.callout[role="alert"]{overflow-wrap:anywhere}
