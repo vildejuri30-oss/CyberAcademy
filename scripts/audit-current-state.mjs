@@ -204,6 +204,7 @@ vm.runInNewContext(visualCore, visualSandbox, { timeout: 1000 });
 const renderedVisualMaps = Object.entries(visualSandbox.window.CA_DEEP_THEORY || {}).filter(([, html]) => String(html).includes("learning-map-curated"));
 const visualStepData = renderedVisualMaps.map(([id, html]) => ({ id, steps: [...String(html).matchAll(/data-step-label="([^"]*)" data-step-detail="([^"]*)"/g)].map(match => ({ label: match[1], detail: match[2] })) }));
 const visualStepCounts = visualStepData.map(item => item.steps.length);
+const visualDiagramData = renderedVisualMaps.filter(([, html]) => String(html).includes("learning-flow-diagram")).map(([id, html]) => ({ id, rows: [...String(html).matchAll(/data-diagram-step="(\\d+)"/g)].length }));
 if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
 
 const renderLessonSource = extractFunction(app, "function renderLesson(){");
@@ -256,7 +257,10 @@ const visualMapQualityChecks = [
   ["cloud network map covers segmentation and telemetry", ["VPC/VNet", "Security groups", "Flow logs", "Correlate"].every(term => cloudMapText("cloud-network-logging").includes(term))],
   ["cloud DevSecOps map covers checks and artifact provenance", ["SAST", "SBOM", "provenance", "runtime"].every(term => cloudMapText("cloud-devsecops").includes(term))],
   ["visual map steps expose current state accessibly", /aria-current=/.test(visualCore) && /aria-pressed=/.test(visualCore)],
-  ["visual map progress exposes accessible values", /role="progressbar"/.test(visualCore) && /aria-valuenow=/.test(visualCore) && /setAttribute\("aria-valuenow"/.test(app)]
+  ["visual map progress exposes accessible values", /role="progressbar"/.test(visualCore) && /aria-valuenow=/.test(visualCore) && /setAttribute\("aria-valuenow"/.test(app)],
+  ["six protocol lessons render four-row exchange diagrams", visualDiagramData.length === 6 && visualDiagramData.every(item => item.rows === 4)],
+  ["protocol diagram highlight follows the selected lesson step", /data-diagram-step/.test(visualCore) && /classList.toggle\("active",Number\(node.dataset.diagramStep\)===index\)/.test(app)],
+  ["protocol diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles)]
 ];
 const failedVisualMapQualityChecks = visualMapQualityChecks.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedVisualMapQualityChecks.length) fail("Visual map quality checks failed: " + failedVisualMapQualityChecks.join(", "));
@@ -485,6 +489,8 @@ const report = {
     stepDetailChars: visualDetailLengths.length ? { min: Math.min(...visualDetailLengths), max: Math.max(...visualDetailLengths), average: Math.round(visualDetailLengths.reduce((sum, value) => sum + value, 0) / visualDetailLengths.length) } : null,
     labelsUsedInThreeOrMoreSteps: reusedVisualLabels,
     repeatedStepDetails: repeatedVisualDetails,
+    protocolDiagramMaps: visualDiagramData.length,
+    protocolDiagramRows: visualDiagramData.reduce((sum, item) => sum + item.rows, 0),
     qualityChecks: visualMapQualityChecks.length,
     qualityFailures: failedVisualMapQualityChecks,
     format: "four-stage text process maps; semantic depth and suitability require manual review",
