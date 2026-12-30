@@ -276,7 +276,7 @@ CI #52737766746: PASS; 40/40 semantic regression checks, 0 failures, 800 воп�
 
 - Четыре урока DFIR расширены до 10 вопросов каждый; суммарный банк программы теперь составляет 816 вопросов.
 - 32 общих шаблонных задания q1–q8 заменены предметными вопросами по NTFS/MFT/USN/timeline, disk acquisition и image integrity, volatile memory/process/socket correlation, evidence/reporting/attribution.
-- Для всех 32 новых заданий добавлены semantic regression checks; в общем quality gate — 112 предметных semantic checks.
+- Для всех 32 новых заданий добавлены semantic regression checks; в общем quality gate — 114 предметных semantic checks.
 - Для DFIR-уроков заменены четыре одинаковых заглушки «Практическое применение» на отдельные прикладные задания.
 - Позиции правильных ответов сбалансированы; quality gate воспроизводит детерминированную нормализацию и проверяет равномерность.
 - Уточнена формулировка вопроса о SHA-256: хеш подтверждает совпадение сравниваемых данных, но не полноту acquisition. Добавлен отдельный кейс о сегментированном E01-образе.
@@ -291,4 +291,6 @@ CI #52737766746: PASS; 40/40 semantic regression checks, 0 failures, 800 воп�
 - В четырёх уроках Vulnerability Management обнаружены практические кейсы, скопированные из Web/API Security. Они заменены предметными кейсами по CVE risk prioritization, scope/asset ownership, package applicability/backport и reporting/retest.
 - Аудит практических разделов усилен: точные дубли текста практики теперь блокируют quality gate. Последний подтверждённый результат — 0 дублирующихся практических разделов.
 - В 28 блоках расширенной теории пока не найден встроенный code/pre-пример. Это не автоматически ошибка: часть тем концептуальная. Для 18 уроков Windows/SOC/IR и scripting добавлены read-only команды, SIEM query, evidence templates и диагностические примеры; audit gate требует их наличия. Остальные 28 блоков нужно оценивать по предметной цели, не добавляя код ради счётчика.
-- Последний подтверждённый Question Bank Quality Gate после изменений: PASS; 816 вопросов, 112 semantic checks, 0 failures. Последний общий аудит также подтвердил 100/100 summary blocks и 0 exact duplicate practice sections.
+- Последний подтверждённый Question Bank Quality Gate после изменений: PASS; 816 вопросов, 114 semantic checks, 0 failures. Последний общий аудит также подтвердил 100/100 summary blocks и 0 exact duplicate practice sections.
+
+- В общем банке устранены два близких повтора: вопрос о количестве бит в байте заменён на преобразование binary → hex, а повтор pipe-вопроса — на перенаправление stderr. Near-duplicate validator теперь рассматривает короткие формулировки от четырёх значимых токенов. Последний quality gate: 816 вопросов, 114 semantic checks, PASS.
