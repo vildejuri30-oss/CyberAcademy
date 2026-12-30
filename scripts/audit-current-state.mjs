@@ -75,6 +75,12 @@ const learningOutcomes = learningOutcomesSandbox.window.CA_LEARNING_OUTCOMES || 
 const learningOutcomeIds = Object.keys(learningOutcomes);
 const invalidLearningOutcomes = learningOutcomeIds.filter(id => !uniqueLessonIds.has(id) || !Array.isArray(learningOutcomes[id].outcomes) || learningOutcomes[id].outcomes.length < 3 || typeof learningOutcomes[id].evidence !== "string" || learningOutcomes[id].evidence.length < 40);
 if (learningOutcomeIds.length !== 12 || invalidLearningOutcomes.length) fail("Learning outcomes coverage/quality mismatch: count=" + learningOutcomeIds.length + ", invalid=" + invalidLearningOutcomes.join(","));
+const invalidMasteryRubrics = learningOutcomeIds.filter(id => {
+ const criteria = learningOutcomes[id].mastery;
+ return !Array.isArray(criteria) || criteria.length !== 4 || criteria.some(item => !item || typeof item.id !== "string" || !item.id || typeof item.title !== "string" || item.title.length < 3 || typeof item.lookFor !== "string" || item.lookFor.length < 35) || new Set(criteria.map(item => item.id)).size !== 4;
+});
+if (invalidMasteryRubrics.length) fail("Mastery rubric coverage/quality mismatch: " + invalidMasteryRubrics.join(","));
+
 
 
 const structuredPractice = new Map(lessons.filter(lesson => Array.isArray(lesson.practice)).map(lesson => [lesson.id, lesson.practice]));
@@ -376,7 +382,7 @@ const lessonRenderContext = {
   renderStructuredPractice: null,
   networkPractice: { dhcp: [["Network audit case", "Network practice prompt", "NETWORK_PRACTICE_ANSWER", "NETWORK_PRACTICE_HINT"]] },
   miniTerminalChallenge: () => null,
-  state: { lesson: "dhcp", quizRun: [], quizIndex: 0, completed: [], revealedExercises: [], practiceDrafts: {}, practiceFeedback: {}, practiceUnknown: [], terminalLessonId: null, terminalSelectedLabel: "", terminalPlatform: "all", terminalCategory: "all", terminalQuery: "", terminalChallengeChoice: null, terminalChallengeChecked: false, terminalCommand: "", terminalOutput: "", terminalHistory: [] },
+  state: { lesson: "dhcp", quizRun: [], quizIndex: 0, completed: [], revealedExercises: [], practiceDrafts: {}, practiceFeedback: {}, practiceUnknown: [], masteryScores: {}, terminalLessonId: null, terminalSelectedLabel: "", terminalPlatform: "all", terminalCategory: "all", terminalQuery: "", terminalChallengeChoice: null, terminalChallengeChecked: false, terminalCommand: "", terminalOutput: "", terminalHistory: [] },
   escapeHtml: value => String(value),
   view: { innerHTML: "" }
 };
@@ -386,6 +392,10 @@ lessonRenderContext.renderLearningOutcomes = vm.runInNewContext("(" + renderLear
 const learningOutcomeHtml = learningOutcomeIds.map(id => lessonRenderContext.renderLearningOutcomes({ id })).join("");
 const learningOutcomesRendered = (learningOutcomeHtml.match(/<section class="lesson-learning-outcomes"/g) || []).length === 12 && (learningOutcomeHtml.match(/<li>/g) || []).length === 36 && learningOutcomeHtml.includes("Как проверить результат");
 if (!learningOutcomesRendered || !renderLessonSource.includes("renderLearningOutcomes(l)")) fail("Measurable learning outcomes are not rendered in lesson pages.");
+const masteryRubricRendered = (learningOutcomeHtml.match(/class="mastery-criterion"/g) || []).length === 48 && (learningOutcomeHtml.match(/data-mastery-score=/g) || []).length === 192 && learningOutcomeHtml.includes("Это инструмент самооценки") && learningOutcomeHtml.includes("Точно и самостоятельно");
+const masteryRubricInteraction = app.includes("if(b.dataset.masteryScore)") && app.includes('state.masteryScores[lessonId+"::"+criterionId]=score') && app.includes("masteryScores:{}");
+if (!masteryRubricRendered || !masteryRubricInteraction) fail("Mastery rubric rendering or self-assessment interaction is missing.");
+
 
 lessonRenderContext.renderStructuredPractice = vm.runInNewContext("(" + renderStructuredPracticeSource + ")", lessonRenderContext, { timeout: 1000 });
 const networkPracticeFixture = lessonRenderContext.networkPractice;
@@ -1129,6 +1139,7 @@ const report = {
   softwareCatalog: { entries: catalogNames.length, names: catalogNames, platformRequirements: { wsl: wslCatalog.platform, docker: dockerCatalog.platform, dockerWslMinimum: "2.1.5" } },
   structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, shortCases: shortPracticeCases.length, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, activeRecallRendered: activeRecallPracticeRendered, activeRecallGate: activeRecallPracticeGate, malformedCases: malformedPracticeCases.length },
   learningOutcomes: { lessons: learningOutcomeIds.length, outcomes: learningOutcomeIds.reduce((sum,id)=>sum+learningOutcomes[id].outcomes.length,0), rendered: learningOutcomesRendered, invalidLessonIds: invalidLearningOutcomes },
+  masteryAssessment: { lessons: learningOutcomeIds.length, rubricCriteria: learningOutcomeIds.reduce((sum,id)=>sum+learningOutcomes[id].mastery.length,0), scoreChoices: 4, rendered: masteryRubricRendered, interactive: masteryRubricInteraction, storedInLocalStorage: persistenceKeys.includes("ca_mastery_scores") },
   persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets, precacheScripts: loadedAssets.length, persistenceRuntimeChecks: persistenceRuntimeChecks.length, persistenceRuntimeFailures: failedPersistenceChecks, storedReadChecks: storedReadChecks.length, storedReadFailures: failedStoredReadChecks, assessmentHistoryMigrationChecks: migrationChecks.length, migrationFailures: failedMigrationChecks },
   limits: [
     "This audit checks structure, coverage and declared safety controls; it does not prove semantic correctness of every lesson or question.",
