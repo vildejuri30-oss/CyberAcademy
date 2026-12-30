@@ -147,3 +147,14 @@
 - Добавлена semantic regression check, обновлён связанный assertion.
 - Question Bank Quality Gate **52786639549** — PASS; Pages build/deploy **52786637269** — PASS.
 - PWA: `visual-learning-core.js?v=28`, cache `cyber-academy-v216`.
+
+
+### Пакет 21 — decision map semantic checks и WCAG contrast
+
+- Уточнена branching logic cloud shared responsibility с явной привязкой к IaaS/PaaS/SaaS и shared duties.
+- Добавлены предметные regression checks для DFIR acquisition integrity, authorization scope, API authN/authZ, IR containment, DNSSEC, firewall default deny и Windows token/DACL.
+- Цвет supporting text линейных схем изменён с `#657b93` (4.37:1) на `#5f748c` (4.81:1); добавлен расчёт contrast ratio в audit gate.
+- Visual quality gate: **48 checks, 0 failures**, 100/100 maps rendered, 400 steps, 0 duplicate IDs/signatures.
+- Quality Gate **52787903866** — PASS; Pages build/deploy **52787902222** — PASS.
+- PWA cache `cyber-academy-v218`; visual core `visual-learning-core.js?v=29`.
+- Ручная проверка iPhone Safari/desktop/VoiceOver/NVDA остаётся отдельной незавершённой задачей.
