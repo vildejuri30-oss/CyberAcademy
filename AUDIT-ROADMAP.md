@@ -407,3 +407,17 @@
 - Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
 - Commits: theory 5ff2c0f4d1a348ffbfa931531681b91ea5ae3ba0; map 9ff8c5df46f7c8ccc2184ae473ef5951f2783979; audit 30d25667493bf7be69fb8181b5ecb419e8dfacec.
 - Ограничения: CI проверяет теорию, структурную полноту карты и regression contracts. Реальный escape resistance, kernel/runtime compatibility, LSM enforcement и eBPF/Falco event coverage на живых worker nodes не тестировались.
+
+### Пакет 41 — Kubernetes workload isolation, sandboxed runtimes и недоверенный код (30 декабря 2026)
+
+- Углублена теория cloud-devsecops: shared-kernel OCI containers, user-space kernel isolation (gVisor), microVM/guest-kernel isolation (Kata Containers), VMM/hypervisor и virtual devices.
+- Уточнено, что Firecracker — технология microVM, но не универсальный Kubernetes runtime handler; проверять конкретную интеграцию и orchestration stack.
+- Разобран RuntimeClass: runtimeClassName, configured handler, nodeSelector, tolerations, node availability, runtime overhead и fail-closed behavior.
+- Добавлена модель исполнения недоверенного кода: разделение control plane/execution plane/data plane, ограничение ServiceAccount, secrets, host credentials и результатов выполнения.
+- Разведены sandbox runtime и network/storage isolation: CNI NetworkPolicy, metadata endpoints, PVC/CSI, temporary storage, cross-tenant access и cleanup.
+- Добавлены admission enforcement, workload creation paths, exceptions/break-glass, RBAC и supply chain для node image, runtime handler, guest kernel, VMM и policy bundles.
+- Добавлено 12 theory accuracy contracts и 4 map contracts. Сохранены предыдущие Kubernetes и cloud-devsecops map regression labels.
+- Question Bank Quality Gate run **52844542032 — PASS**. Подтверждены JavaScript syntax, Learning coverage validation (100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios), Lab Simulation Quality Gate и Current State Audit.
+- Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+- Commits: theory 7399063983ec27330695fd67ca43ea703967d8ab; map 9d607b089ad3e353307527673b47d82aab46f73d; audit d0389457765e866644d60365ae7e8bb9fd0f7c5e.
+- Ограничения: CI проверяет теорию, структурную полноту карты и regression contracts. Реальная изоляция gVisor/Kata/других handlers, compatibility и fail-closed behavior не проверялись на живых Kubernetes nodes. Runtime escape и cross-tenant isolation tests не выполнялись.
