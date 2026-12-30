@@ -4045,6 +4045,15 @@
   ["Network and secret boundaries", "Подтверди поддержку NetworkPolicy со стороны CNI, ingress/egress isolation, encryption at rest и минимальный доступ к external secrets. Provenance должен связывать артефакт с builder identity и source revision."],
   ["Runtime and audit detection", "Ограничь runtime и node boundary; проверь Kubernetes audit events, защищённость log sink, coverage и detection. Продвигай тот же проверенный digest; контролируй IaC plan/state и configuration drift."]
  ];
+
+ /* Package 39 — Kubernetes control-plane security and multi-tenancy boundaries. */
+ maps["cloud-devsecops"] = [
+  ["API server and etcd boundary", "Проверь API endpoint exposure, trusted network paths, authentication и authorizer configuration; защити etcd TLS/mTLS, encryption at rest и backup/restore. Сохрани workload identity and RBAC controls; pin image identity и digest не заменяют защиту control plane."],
+  ["Kubelet, identity and node access", "Проверь kubelet authentication/authorization, anonymous/read-only access, node management plane и чувствительные API verbs. Ограничь impersonation и node proxy. Verify signature and provenance, а также Pod UID, ServiceAccount и audit evidence при корреляции инцидентов."],
+  ["Tenant and shared-service isolation", "Namespace не является самостоятельной security boundary: проверь RBAC, quotas/limits, Pod Security, default-deny NetworkPolicy с CNI enforcement, secrets, storage и cross-namespace paths. Enforce admission policy для workload и образов; оцени shared ingress, DNS, CNI/CSI и monitoring agents."],
+  ["Verify effective boundaries", "Проведи positive/negative tests для API authorization, tenant isolation, resource limits, storage и node access; проверь runtime/audit telemetry и trusted baseline. Detect and respond at runtime: сопоставь network flows, audit evidence и image digest; containment подтверждай CNI enforcement, а recovery — trusted baseline."]
+ ];
+
  /* Package 37 — Kubernetes image supply-chain and runtime assurance. */
  maps["cloud-devsecops"] = [
   ["Pin image identity", "Workload identity and RBAC: зафиксируй immutable image digest и platform manifest; tag может измениться. Digest идентифицирует содержимое, но не доказывает происхождение. Проверь registry origin и разделение push/pull permissions. недоверенный PR не получает production secrets или write permissions."],
