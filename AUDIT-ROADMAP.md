@@ -138,3 +138,12 @@
 - Question Bank Quality Gate **52785947355** — PASS; Pages build/deploy **52785943082** — PASS.
 - PWA: `visual-learning-core.js?v=27`, cache `cyber-academy-v215`.
 - Этап 2 продолжается: дальнейший semantic review decision branches и ручная браузерная/assistive-technology проверка.
+
+
+### Пакет 20 — логика разветвлённой карты криптографии
+
+- Проверены 17 decision maps; в карте криптографии вопрос «какое свойство требуется?» не соответствовал бинарным ветвям yes/no.
+- Условие уточнено: требуется ли конфиденциальность вместе с целостностью; AEAD отделён от hash/MAC/signature.
+- Добавлена semantic regression check, обновлён связанный assertion.
+- Question Bank Quality Gate **52786639549** — PASS; Pages build/deploy **52786637269** — PASS.
+- PWA: `visual-learning-core.js?v=28`, cache `cyber-academy-v216`.
