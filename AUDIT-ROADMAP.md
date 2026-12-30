@@ -21,7 +21,7 @@
 - Визуальный quality gate: 25/25 PASS.
 
 ### Этап 3 — предметные structured practice cases
-- Добавлены и проверены 170/170 structured practice cases.
+- Добавлены и проверены 172/172 structured practice cases.
 - Кейсы охватывают Windows, scripting, SOC, Incident Response, Web/API, Vulnerability Management, DFIR и Cloud Security.
 - Кейсы рендерятся, ответы скрыты до раскрытия; 0 malformed cases.
 - Все 100 уроков имеют structured practice; 0 уроков без кейсов. В 47 ранее не охваченных уроках добавлено по два сценария.
@@ -46,7 +46,7 @@
 ### Этап 3 — пакет 13: structured practice для всех оставшихся уроков (30 декабря 2026)
 
 - Добавлено 94 кейса в 47 ранее не охваченных уроков: 5 Linux Fundamentals, 9 Architecture, 8 Linux Security, 8 Linux Networking, 8 Network Security, 3 вводных, 2 Scripting, 2 Web/API и 2 Cloud.
-- Итоговое покрытие: 100/100 уроков, 170/170 кейсов отрисовываются, 0 malformed cases.
+- Итоговое покрытие: 100/100 уроков, 172/172 кейсов отрисовываются, 0 malformed cases.
 - Ответы и подсказки скрыты до раскрытия.
 - Добавлены предметные проверки безопасности и технической точности: PID reuse, ACL mask, sudo wildcard, SSH host key, routing, ICMP, DNSSEC/DoT/DoH, VLAN, capture/display filters, SQLi/XSS, BOLA, SSRF, flow logs и SBOM/provenance.
 - Question Bank Quality Gate run **52768059276** — PASS.
@@ -56,18 +56,29 @@
 
 ### Пакет 13 — дополнительный quality gate для практических кейсов
 
-- 170/170 prompts уникальны; 0 повторяющихся формулировок.
+- 172/172 prompts уникальны; 0 повторяющихся формулировок.
 - 0 generic template cases и 0 malformed cases.
-- 170/170 карточек отрисованы; ответы и подсказки скрыты до раскрытия.
+- 172/172 карточек отрисованы; ответы и подсказки скрыты до раскрытия.
 - Question Bank Quality Gate run **52768379771** — PASS.
 - GitHub Pages build/deploy run **52768376364** — PASS.
 
 
 ### Пакет 13 — проверка полноты объяснений
 
-- 170/170 practice cases проходят минимальные требования к длине prompt, answer и hint.
+- 172/172 practice cases проходят минимальные требования к длине prompt, answer и hint.
 - 0 коротких/недостаточно объяснённых кейсов.
-- 170 уникальных prompts, 0 generic templates, 0 malformed cases.
+- 172 уникальных prompts, 0 generic templates, 0 malformed cases.
 - Question Bank Quality Gate **52769277315** — PASS.
 - GitHub Pages build/deploy **52769275207** — PASS.
 - `app.js?v=136`, cache `cyber-academy-v201`.
+
+
+### Пакет 14 — содержательный аудит практических кейсов
+
+- Углублены ответы по risk prioritization, password exposure, tested backup recovery (RPO/RTO), access review при смене роли, patch verification, SaaS shared responsibility и phishing response.
+- Уточнены ограничения и последовательность действий для публичного cloud storage и тестирования внешних активов: письменный scope обязателен до активного сканирования.
+- Криптография расширена кейсами по цифровой подписи, password hashing (Argon2id/scrypt/bcrypt) и AEAD (AES-GCM/ChaCha20-Poly1305).
+- Сетевые кейсы уточняют роль Access Point, DHCP lease, DNS diagnostics и различие между ICMP и доступностью сервиса.
+- Итог: 172/172 кейса, 100/100 уроков, 172 уникальных prompts, 0 generic, 0 malformed.
+- Question Bank Quality Gate **52773661298** — PASS; Pages build/deploy **52773659894** — PASS.
+- PWA: `app.js?v=137`, cache `cyber-academy-v202`.
