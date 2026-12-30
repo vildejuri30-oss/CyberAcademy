@@ -4,12 +4,12 @@ window.CA_LAB_CATALOG = [
     "id": "wsl",
     "group": "Базовая среда",
     "name": "WSL 2 + Ubuntu",
-    "platform": "Windows 11 + Linux",
+    "platform": "Windows 10 version 2004+ (build 19041+) / Windows 11 + Linux",
     "role": "Основная Linux-среда для терминала, сетевых утилит, Python и Linux security.",
     "stage": "Обязательно · этап 1",
     "url": "https://learn.microsoft.com/en-us/windows/wsl/install",
     "steps": [
-      "Проверить поддержку виртуализации и версию Windows.",
+      "Проверить версию Windows: для команды wsl --install требуется Windows 10 version 2004+ (build 19041+) или Windows 11; также нужна аппаратная виртуализация.",
       "Открыть PowerShell от имени администратора и выполнить wsl --install.",
       "Перезагрузить компьютер, завершить первичную настройку Ubuntu.",
       "Проверить wsl --status и wsl -l -v; дистрибутив должен работать в WSL 2."
@@ -47,11 +47,12 @@ window.CA_LAB_CATALOG = [
     "id": "docker",
     "group": "Контейнеры и приложения",
     "name": "Docker Desktop (WSL 2 backend)",
-    "platform": "Windows + WSL 2",
+    "platform": "Windows 10 Pro/Enterprise/Education 22H2 (build 19045) / Windows 11 23H2+ + WSL 2",
     "role": "Запуск локальных учебных сервисов и изолированных контейнеров, включая OWASP Juice Shop.",
     "stage": "Обязательно · этап 2",
     "url": "https://docs.docker.com/desktop/setup/install/windows-install/",
     "steps": [
+      "Проверить системные требования: актуальный Docker Desktop требует Windows 10 22H2 (build 19045) или Windows 11 23H2+; для WSL 2 backend нужна WSL 2.1.5+ и включённая аппаратная виртуализация.",
       "Установить Docker Desktop для Windows.",
       "В настройках включить Use WSL 2 based engine.",
       "В Resources → WSL Integration включить Ubuntu.",
