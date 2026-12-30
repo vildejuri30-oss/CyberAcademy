@@ -160,11 +160,12 @@ const missingVisualMapDetails = requiredVisualMapDetails.filter(([id, ...pattern
 if (missingVisualMapDetails.length) fail("Interactive network map details missing: " + missingVisualMapDetails.join(", "));
 
 const visualIds = [...visualCore.matchAll(/"([^"]+)":\s*\[\s*\[/g)].map(match => match[1]);
-const visualSandbox = { window: { CA_DEEP_THEORY: Object.fromEntries([...uniqueLessonIds].map(id => [id, '<section class="learning-map"></section>'])) } };
+const visualSandbox = { window: { CA_DEEP_THEORY: theorySandbox.window.CA_DEEP_THEORY } };
 vm.runInNewContext(visualCore, visualSandbox, { timeout: 1000 });
 const renderedVisualMaps = Object.entries(visualSandbox.window.CA_DEEP_THEORY || {}).filter(([, html]) => String(html).includes("learning-map-curated"));
 const visualStepData = renderedVisualMaps.map(([id, html]) => ({ id, steps: [...String(html).matchAll(/data-step-label="([^"]*)" data-step-detail="([^"]*)"/g)].map(match => ({ label: match[1], detail: match[2] })) }));
 const visualStepCounts = visualStepData.map(item => item.steps.length);
+if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
 const visualStepDetails = visualStepData.flatMap(item => item.steps.map(step => ({ lessonId: item.id, label: step.label, detail: step.detail })));
 const visualLabelCounts = new Map();
 const visualDetailCounts = new Map();
