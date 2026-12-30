@@ -61,3 +61,13 @@
 - 170/170 карточек отрисованы; ответы и подсказки скрыты до раскрытия.
 - Question Bank Quality Gate run **52768379771** — PASS.
 - GitHub Pages build/deploy run **52768376364** — PASS.
+
+
+### Пакет 13 — проверка полноты объяснений
+
+- 170/170 practice cases проходят минимальные требования к длине prompt, answer и hint.
+- 0 коротких/недостаточно объяснённых кейсов.
+- 170 уникальных prompts, 0 generic templates, 0 malformed cases.
+- Question Bank Quality Gate **52769277315** — PASS.
+- GitHub Pages build/deploy **52769275207** — PASS.
+- `app.js?v=136`, cache `cyber-academy-v201`.
