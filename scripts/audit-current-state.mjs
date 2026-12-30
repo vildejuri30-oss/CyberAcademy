@@ -181,7 +181,6 @@ if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visu
 const renderLessonSource = extractFunction(app, "function renderLesson(){");
 const renderMiniTerminalSource = extractFunction(app, "function renderMiniTerminal(l){");
 const lessonRenderContext = {
-  state: { lesson: "dhcp", quizRun: [], quizIndex: 0, completed: [] },
   allLessons: () => [{ id: "dhcp", title: "DHCP и выдача адресов", duration: "12 мин", level: "Средний", course: { title: "Computer Networks" }, sections: [["DHCP", "Основы DHCP"]], key: "DORA" }],
   window: { CA_DEEP_THEORY: visualSandbox.window.CA_DEEP_THEORY },
   questionBank: { dhcp: questionPools.dhcp },
