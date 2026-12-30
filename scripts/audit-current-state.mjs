@@ -384,6 +384,11 @@ const hasTwoPracticeCases = id => (structuredPractice.get(id) || []).length >= 2
 const linuxFundamentalsPracticeCoverage = requiredLinuxFundamentalsPracticeIds.every(hasTwoPracticeCases);
 const architecturePracticeCoverage = requiredArchitecturePracticeIds.every(hasTwoPracticeCases);
 const linuxSecurityPracticeCoverage = requiredLinuxSecurityPracticeIds.every(hasTwoPracticeCases);
+const requiredLinuxNetworkingPracticeIds = ["lnet-interface", "lnet-route", "lnet-dns", "lnet-connectivity", "lnet-sockets", "lnet-path", "lnet-http", "lnet-troubleshoot"];
+const requiredNetworkSecurityPracticeIds = ["nsec-basics", "nsec-firewall", "nsec-segmentation", "nsec-wireshark", "nsec-tcp", "nsec-dns", "nsec-vpn", "nsec-threats"];
+const linuxNetworkingPracticeCoverage = requiredLinuxNetworkingPracticeIds.every(hasTwoPracticeCases);
+const networkSecurityPracticeCoverage = requiredNetworkSecurityPracticeIds.every(hasTwoPracticeCases);
+const networkSecurityContent = requiredNetworkSecurityPracticeIds.map(id => (structuredPractice.get(id) || []).flat().join(" ")).join(" ");
 const linuxSecurityContent = requiredLinuxSecurityPracticeIds.map(id => (structuredPractice.get(id) || []).flat().join(" ")).join(" ");
 const linuxArchitectureContent = [...requiredLinuxFundamentalsPracticeIds, ...requiredArchitecturePracticeIds].map(id => (structuredPractice.get(id) || []).flat().join(" ")).join(" ");
 
@@ -409,7 +414,7 @@ const lessonIntegrationChecks = [
   ["practice answer and hint stay hidden before reveal", practiceAnswerInitiallyHidden && practiceRevealControlPresent],
   ["practice answer and hint appear after reveal", practiceAnswerRevealed],
   ["practice reveal control supports hide/show toggle", /if\(b\.dataset\.exercise\)\{if\(state\.revealedExercises\.includes/.test(app)],
-  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 120],
+  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 152],
   ["all stored practice answers stay hidden before reveal", structuredPracticeAnswersHidden],
   ["Windows and scripting P0 lessons have structured practice cases", windowsScriptingPracticeCoverage],
   ["SOC, Incident Response and Web lessons have structured practice cases", socIrWebPracticeCoverage],
@@ -419,7 +424,12 @@ const lessonIntegrationChecks = [
   ["all Linux Security lessons have two structured practice cases", linuxSecurityPracticeCoverage],
   ["Linux process practice distinguishes PID reuse and avoids SIGKILL as first response", linuxArchitectureContent.includes("PID повторно используются") && linuxArchitectureContent.includes("SIGKILL — крайний вариант")],
   ["Linux security practice verifies SSH host keys and revokes exposed credentials", linuxSecurityContent.includes("доверенный независимый канал") && linuxSecurityContent.includes("Считать ключ скомпрометированным")],
-  ["Architecture practice distinguishes TLB miss, page fault, VM and container boundaries", linuxArchitectureContent.includes("TLB miss означает только отсутствие записи в кэше трансляций") && linuxArchitectureContent.includes("Контейнеры обычно разделяют ядро хоста") ]
+  ["Architecture practice distinguishes TLB miss, page fault, VM and container boundaries", linuxArchitectureContent.includes("TLB miss означает только отсутствие записи в кэше трансляций") && linuxArchitectureContent.includes("Контейнеры обычно разделяют ядро хоста") ],
+  ["all Linux Networking lessons have two structured practice cases", linuxNetworkingPracticeCoverage],
+  ["all Network Security lessons have two structured practice cases", networkSecurityPracticeCoverage],
+  ["network security practice distinguishes DNSSEC from encrypted DNS", networkSecurityContent.includes("DNSSEC обеспечивает проверку подлинности и целостности") && networkSecurityContent.includes("не шифрует запрос")],
+  ["network practice distinguishes VLAN segmentation from enforced isolation", networkSecurityContent.includes("между VLAN может маршрутизировать") && networkSecurityContent.includes("ACL, firewall policy")],
+  ["Wireshark practice distinguishes capture and display filters", networkSecurityContent.includes("Display filter скрывает пакеты") && networkSecurityContent.includes("Capture filter ограничивает") ]
 ];
 const failedLessonIntegrationChecks = lessonIntegrationChecks.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedLessonIntegrationChecks.length) fail("Lesson runtime integration failed: " + failedLessonIntegrationChecks.join(", "));
