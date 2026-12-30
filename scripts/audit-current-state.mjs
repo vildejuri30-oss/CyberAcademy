@@ -223,7 +223,12 @@ const decisionDiagramData = renderedVisualMaps.filter(([, html]) => String(html)
     signature: markup.replace(/\\s+/g, " ").trim()
   };
 });
-const visualDiagramData = [...flowDiagramData, ...decisionDiagramData];
+const visualDiagramData = renderedVisualMaps.filter(([, html]) => String(html).includes("learning-flow-diagram")).map(([id, html]) => {
+  const rowMarkup = [...String(html).matchAll(/<div class="learning-flow-row[^"]*" data-diagram-step="(\d+)">([\s\S]*?)<\/div>/g)].map(match => ({ index: Number(match[1]), html: match[2] }));
+  const actors = rowMarkup.map(row => [...row.html.matchAll(/<span class="learning-flow-actor">([^<]*)<\/span>/g)].map(match => match[1]));
+  const messages = rowMarkup.map(row => /<strong class="learning-flow-message">[^<]+<\/strong>/.test(row.html));
+  return { id, rows: rowMarkup.length, rowMarkup, actors, messages, signature: rowMarkup.map(row => row.html.replace(/\s+/g, " ").trim()).join("|") };
+});
 const diagramSignatures = visualDiagramData.map(item => item.signature);
 const duplicateDiagramSignatures = diagramSignatures.filter((signature, index) => diagramSignatures.indexOf(signature) !== index);
 const malformedFlowDiagramIds = flowDiagramData.filter(item => item.rows !== 4 || item.actors.some(pair => pair.length !== 2 || !pair[0] || !pair[1] || pair[0] === pair[1]) || item.messages.some(present => !present)).map(item => item.id);
