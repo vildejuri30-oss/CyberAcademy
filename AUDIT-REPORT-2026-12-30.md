@@ -871,3 +871,29 @@ Commits: f7133d359ffbf705aa9b5c2c1bb4685d14f235ef, 9a63cd23fd7d5954d33f7a4c31aea
 ### Ограничения
 
 Проверены общие IAM/OIDC/federation patterns. Конкретная семантика claims, STS session, role chaining, policy evaluation и deny precedence зависит от провайдера и конфигурации. Не заявляется проверка конкретной production policy или ручной тест всех облачных платформ.
+
+
+## Пакет 35 — CI/CD supply chain и доверие к артефактам
+
+### Предметная проверка
+
+1. **Untrusted pull requests.** Код из fork/недоверенного PR рассматривается как исполняемый код. Он не должен выполняться в job с production secrets или write permissions. Отдельно проверена опасная комбинация привилегированного workflow trigger и checkout недоверенного PR.
+2. **Runner isolation.** Self-hosted runners могут сохранять файлы, credentials, Docker layers и процессы между jobs. Для недоверенного кода предпочтительны одноразовые/ephemeral runners без сетевого доступа к production control plane. Очистка workspace не равна очистке хоста.
+3. **Dependency integrity.** Добавлены lockfiles, checksum/signature verification и проверка registry namespace. Рассмотрены dependency confusion и typosquatting; имя/версия пакета не являются достаточным доказательством происхождения.
+4. **SBOM and provenance.** SBOM связывается с конкретным immutable artifact digest и реально собранным продуктом. Provenance должен позволять проверить builder/workflow identity, source revision и параметры сборки.
+5. **Artifact verification and promotion.** Digest подтверждает совпадение байтов, но не доверенное происхождение. Перед deployment проверяются подпись и provenance по ожидаемому signer/builder; один и тот же digest продвигается между test и production без повторной сборки.
+6. **IaC state and drift.** State может содержать чувствительные outputs и идентификаторы; требуются защищённый backend, access control, encryption, locking и versioning. Plan и apply разделены; drift проверяется с учётом риска автоматического изменения ресурсов.
+
+### Регрессионные проверки и результат
+
+Добавлены десять theory accuracy contracts и пять map contracts. Также обновлён существовавший визуальный assertion, который продолжал требовать прежние labels после изменения этапов карты. После исправления всех точных несовпадений полный Quality Gate прошёл.
+
+Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+
+Commits: bcefe61746299b532ee5648b8f4c4790ab3391e8, c3ac92b3e5f930e8649aa08956f60af7d9b62249, 10941b71fd0729557a22ec704dd0f39e567b1bb5, 4f2e97b4c030677b0523b87c215b7b1c4c7b9b32.
+
+**Question Bank Quality Gate 52833803916 — PASS.** JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно.
+
+### Ограничения
+
+Проверены общие CI/CD и software supply-chain controls. Реальная защита зависит от конкретных workflow triggers, runner isolation, permissions, signing keys, registry и deployment platform. Production pipeline и его настройки вручную не проверялись.
