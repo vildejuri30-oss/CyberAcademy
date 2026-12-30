@@ -87,8 +87,10 @@ if (totalQuestions !== 800 || questionIssues.length) fail("Question/lesson struc
 const deepIds = [...deep.matchAll(/"([a-z0-9-]+)"\s*:\s*"/g)].map(match => match[1]);
 const architectureIds = [...architecture.matchAll(/"([a-z0-9-]+)"\s*:\s*\x60/g)].map(match => match[1]);
 const theoryIds = new Set([...deepIds, ...architectureIds]);
-const visualIds = [...visualCore.matchAll(/"([^"]+)":\s*\[\s*\[/g)].map(match => match[1]);
+const visualMaps = extractObject(visualCore, "maps");
+const visualIds = Object.keys(visualMaps);
 const visualUnique = new Set(visualIds);
+const visualStepCounts = Object.values(visualMaps).map(steps => Array.isArray(steps) ? steps.length : 0);
 const legacyVisualIds = [...visualLegacy.matchAll(/window\.CA_DEEP_THEORY\["([^"]+)"\]/g)].map(match => match[1]);
 const platformSandbox = { window: {} };
 vm.runInNewContext(platformSource, platformSandbox, { timeout: 1000 });
@@ -126,17 +128,37 @@ const lessonSectionCount = lessons.reduce((sum, lesson) => sum + (lesson.section
 const legacyUnique = new Set(legacyVisualIds);
 const catalogNames = [...catalogSource.matchAll(/"name"\s*:\s*"([^"]+)"/g)].map(match => match[1]);
 
-const scenarioStart = app.indexOf("function diagnosticScenarioFor(l){");
-const scenarioEnd = app.indexOf("\nfunction ", scenarioStart + 20);
-if (scenarioStart < 0 || scenarioEnd < 0) fail("Diagnostic scenario function not found");
-const scenarioSource = app.slice(scenarioStart, scenarioEnd);
+function extractFunction(source, signature) {
+  const start = source.indexOf(signature);
+  if (start < 0) fail("Missing function: " + signature);
+  let depth = 0, quote = null, escaped = false;
+  for (let index = start; index < source.length; index++) {
+    const character = source[index];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (character === "\\") escaped = true;
+      else if (character === quote) quote = null;
+      continue;
+    }
+    if (character === '"' || character === "\'" || character === "\x60") quote = character;
+    else if (character === "{") depth++;
+    else if (character === "}" && --depth === 0) return source.slice(start, index + 1);
+  }
+  fail("Unclosed function: " + signature);
+}
+const scenarioSource = extractFunction(app, "function diagnosticScenarioFor(l){");
+const scenarioFactory = vm.runInNewContext("(" + scenarioSource + ")", {}, { timeout: 1000 });
 const scenarioIds = [...scenarioSource.matchAll(/^\s*"([^"]+)":\{title:/gm)].map(match => match[1]);
-const scenarioSteps = [...scenarioSource.matchAll(/\{goal:/g)].length;
+const scenarioSteps = scenarioIds.reduce((sum, id) => sum + (scenarioFactory({ id })?.steps?.length || 0), 0);
 
 const outputStart = app.indexOf("function miniTerminalOutput(command,description){");
 const outputEnd = app.indexOf("\nfunction miniTerminalCategory", outputStart);
 if (outputStart < 0 || outputEnd < 0) fail("Mini Terminal output function not found");
 const outputSource = app.slice(outputStart, outputEnd);
+const linuxCommandStrings = lessons.flatMap(lesson => (lesson.lab?.commands || []).map(entry => entry[1]));
+const outputPatterns = [...outputSource.matchAll(/re:\/((?:\\.|[^/])*)\/([gimsuy]*)/g)].map(match => new RegExp(match[1], match[2]));
+const unmatchedLinuxCommands = linuxCommandStrings.filter(command => !outputPatterns.some(pattern => { pattern.lastIndex = 0; return pattern.test(command); }));
+
 const outputFamilies = [
   /get-netipconfiguration/, /get-netroute/, /resolve-dnsname/, /get-netneighbor/,
   /get-nettcpconnection/, /get-winevent/, /get-service/, /get-process/,
@@ -155,9 +177,9 @@ const report = {
   lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
   assessments: { total: totalQuestions, perLesson: 8, competencyMappings: Object.keys(competencies).length },
   expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size },
-  visualLearning: { curatedMaps: visualUnique.size, stepsPerMap: "mostly four; verify content semantics separately", legacyMapUniqueKeys: legacyUnique.size, duplicateLegacyMapSource: legacyUnique.size === visualUnique.size },
+  visualLearning: { curatedMaps: visualUnique.size, stepCountDistribution: Object.fromEntries([...new Set(visualStepCounts)].sort((a,b)=>a-b).map(count => [count, visualStepCounts.filter(value => value === count).length])), legacyMapUniqueKeys: legacyUnique.size, duplicateLegacyMapSource: legacyUnique.size === visualUnique.size },
   commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
-  miniTerminal: { requiredCommandSpecificOutputFamilies: outputFamilies.length, missingFamilies: missingOutputFamilies, commandsAreSynthetic: /SAFE MODE/.test(outputSource) && /команда не запускалась/.test(outputSource) },
+  miniTerminal: { requiredCommandSpecificOutputFamilies: outputFamilies.length, missingFamilies: missingOutputFamilies, linuxCommandsWithoutSpecificHandler: unmatchedLinuxCommands.length, unmatchedLinuxCommandSamples: unmatchedLinuxCommands.slice(0, 20), commandsAreSynthetic: /SAFE MODE/.test(outputSource) && /команда не запускалась/.test(outputSource) },
   diagnostics: { scenarios: scenarioIds.length, steps: scenarioSteps, coverageOfLessons: scenarioIds.length + "/100" },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames },
   limits: [
