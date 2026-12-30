@@ -2,8 +2,8 @@
 
 ### Этап 3 — пакет 2: схемы протоколов и системных потоков (30 декабря 2026)
 
-- Добавлены 42 предметных схем: 6 сетевых протокольных потоков и 8 системных/security-процессов.
-- Всего в диаграммах 168 строк обмена/взаимодействия; каждая привязана к одному из четырёх этапов соответствующей карты.
+- Добавлены 58 предметных схем: 6 сетевых протокольных потоков и 8 системных/security-процессов.
+- Всего в диаграммах 232 строки обмена/взаимодействия; каждая привязана к одному из четырёх этапов соответствующей карты.
 - Исправлено направление стрелок: source → destination; семантика строк сверена с порядком этапов.
 - Активный этап подсвечивает соответствующую строку диаграммы.
 - Добавлена responsive CSS-компоновка.
@@ -35,3 +35,15 @@
 - Audit gate проверяет 42 диаграммы и ключевые термины/механизмы каждого нового домена; 14/14 visual quality checks PASS.
 
 Следующий приоритет — оставшиеся 58 карт: определить, где линейный поток недостаточен и требуется разветвлённая схема, trust boundary, state machine или причинно-следственная диаграмма. Не превращать каждый урок в одинаковую линейную картинку.
+
+
+### Этап 3 — пакет 5: Windows, scripting, SOC и Incident Response (30 декабря 2026)
+
+- Визуальная библиотека расширена до 58 схем и 232 строк обмена.
+- Windows/Enterprise: процессы и службы, Event Log, Active Directory, Kerberos, LDAP/LDAPS, Group Policy.
+- Scripting: shell parsing/expansion, PowerShell object pipeline, Python safe automation, Git/API lifecycle.
+- SOC: telemetry collection/normalization, SIEM correlation, ATT&CK detection validation.
+- Incident Response: containment/recovery, evidence preservation/hash verification, reporting and actions.
+- Введена предметная проверка ключевых терминов для каждой схемы: 58/58 покрыты, 0 missing terms; 14/14 quality checks PASS.
+
+Оставшиеся 42 карты требуют анализа по типу визуальной модели. Приоритет — state machines, branching decision flows, trust boundaries и причинно-следственные связи, а не механическое добавление ещё одной линейной схемы.
