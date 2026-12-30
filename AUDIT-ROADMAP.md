@@ -309,3 +309,11 @@ CI #52737766746: PASS; 40/40 semantic regression checks, 0 failures, 800 воп�
 - TCP/UDP разделяет SYN, SYN-ACK/ACK, UDP datagrams, socket delivery и FIN/ACK/RST.
 - HTTP/TLS показывает TCP до TLS, ClientHello/SNI, проверку certificate chain/SAN/hostname и HTTP status внутри защищённого канала.
 - В audit gate добавлены регрессионные проверки наличия этих деталей. Все карты сохраняют четыре управляемых шага; команды и сетевые обращения не выполняются.
+
+## Visual-map integration defect — найден и устранён (30 декабря 2026)
+
+- Проверка реального порядка исполнения обнаружила дефект: visual-learning-core.js заменял только заранее существующий learning-map placeholder, которого в фактических CA_DEEP_THEORY уроках не было. Поэтому 100 карт проходили прежний тест на искусственных placeholder-элементах, но не попадали в lesson content.
+- Исправлен renderer: если placeholder существует — он заменяется; если отсутствует — интерактивная карта добавляется внутрь финальной секции теории.
+- Audit перестал создавать фиктивные placeholder blocks и теперь запускает visual-learning-core.js на фактическом объекте теории после загрузки deep-theory.js и architecture-theory.js.
+- Проверка в изолированном JavaScript runtime: 100 theory blocks, 100 curated map IDs, 100 rendered maps, 400 управляемых шагов, 0 missing maps.
+- Это source-level runtime simulation, а не ручная проверка браузера/iPhone. UI interaction и визуальную вёрстку на реальном устройстве ещё нужно проверить отдельно.
