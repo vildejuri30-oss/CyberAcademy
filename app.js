@@ -578,6 +578,162 @@ const courses = [
    }
   }
  ]
+},
+{
+ "id": "cloud-devsecops",
+ "title": "Cloud Security & DevSecOps",
+ "subtitle": "Облачная модель ответственности, IAM, сети и безопасная поставка ПО",
+ "icon": "☁",
+ "lessons": [
+  {
+   "id": "cloud-shared-responsibility",
+   "title": "Облачная безопасность и shared responsibility",
+   "duration": "50 мин",
+   "level": "Средний",
+   "key": "IaaS · PaaS · SaaS · shared responsibility · tenant · control plane · data residency",
+   "sections": [
+    [
+     "Архитектурная модель",
+     "Облачная безопасность и shared responsibility"
+    ],
+    [
+     "Защитные контроли",
+     "Практика с безопасными, read-only и синтетическими сценариями."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется на локальных синтетических примерах или в собственной учебной среде. Не изменяй production cloud, IAM или CI/CD без отдельного согласованного задания.",
+    "commands": [
+     [
+      "Cloud control checklist",
+      "printf '%s\\n' 'MFA: review' 'IAM: least privilege' 'Logging: enabled' 'Storage: private' 'Backup: tested'",
+      "Печатает синтетический checklist, не обращаясь к облаку."
+     ],
+     [
+      "JSON policy inspection",
+      "python3 -c 'import json; p={\"Effect\":\"Allow\",\"Action\":[\"read\"],\"Resource\":\"training\"}; print(json.dumps(p,indent=2))'",
+      "Показывает локальный пример policy JSON."
+     ],
+     [
+      "IaC review marker",
+      "printf '%s\\n' 'Review: public exposure' 'Review: wildcard IAM' 'Review: encryption' 'Review: logging'",
+      "Формирует список проверок конфигурации."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cloud-iam-secrets",
+   "title": "Cloud IAM: идентичности, роли и секреты",
+   "duration": "50 мин",
+   "level": "Продвинутый",
+   "key": "IAM · RBAC · ABAC · least privilege · workload identity · federation · secrets · rotation",
+   "sections": [
+    [
+     "Архитектурная модель",
+     "Cloud IAM: идентичности, роли и секреты"
+    ],
+    [
+     "Защитные контроли",
+     "Практика с безопасными, read-only и синтетическими сценариями."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется на локальных синтетических примерах или в собственной учебной среде. Не изменяй production cloud, IAM или CI/CD без отдельного согласованного задания.",
+    "commands": [
+     [
+      "Cloud control checklist",
+      "printf '%s\\n' 'MFA: review' 'IAM: least privilege' 'Logging: enabled' 'Storage: private' 'Backup: tested'",
+      "Печатает синтетический checklist, не обращаясь к облаку."
+     ],
+     [
+      "JSON policy inspection",
+      "python3 -c 'import json; p={\"Effect\":\"Allow\",\"Action\":[\"read\"],\"Resource\":\"training\"}; print(json.dumps(p,indent=2))'",
+      "Показывает локальный пример policy JSON."
+     ],
+     [
+      "IaC review marker",
+      "printf '%s\\n' 'Review: public exposure' 'Review: wildcard IAM' 'Review: encryption' 'Review: logging'",
+      "Формирует список проверок конфигурации."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cloud-network-logging",
+   "title": "Облачные сети, сегментация и логирование",
+   "duration": "50 мин",
+   "level": "Продвинутый",
+   "key": "VPC/VNet · subnet · security group · route table · private endpoint · flow logs · cloud audit",
+   "sections": [
+    [
+     "Архитектурная модель",
+     "Облачные сети, сегментация и логирование"
+    ],
+    [
+     "Защитные контроли",
+     "Практика с безопасными, read-only и синтетическими сценариями."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется на локальных синтетических примерах или в собственной учебной среде. Не изменяй production cloud, IAM или CI/CD без отдельного согласованного задания.",
+    "commands": [
+     [
+      "Cloud control checklist",
+      "printf '%s\\n' 'MFA: review' 'IAM: least privilege' 'Logging: enabled' 'Storage: private' 'Backup: tested'",
+      "Печатает синтетический checklist, не обращаясь к облаку."
+     ],
+     [
+      "JSON policy inspection",
+      "python3 -c 'import json; p={\"Effect\":\"Allow\",\"Action\":[\"read\"],\"Resource\":\"training\"}; print(json.dumps(p,indent=2))'",
+      "Показывает локальный пример policy JSON."
+     ],
+     [
+      "IaC review marker",
+      "printf '%s\\n' 'Review: public exposure' 'Review: wildcard IAM' 'Review: encryption' 'Review: logging'",
+      "Формирует список проверок конфигурации."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cloud-devsecops",
+   "title": "DevSecOps: безопасность CI/CD, контейнеров и IaC",
+   "duration": "55 мин",
+   "level": "Продвинутый",
+   "key": "CI/CD · SAST · SCA · image scanning · SBOM · IaC · policy as code · artifact provenance",
+   "sections": [
+    [
+     "Архитектурная модель",
+     "DevSecOps: безопасность CI/CD, контейнеров и IaC"
+    ],
+    [
+     "Защитные контроли",
+     "Практика с безопасными, read-only и синтетическими сценариями."
+    ]
+   ],
+   "lab": {
+    "intro": "Практика выполняется на локальных синтетических примерах или в собственной учебной среде. Не изменяй production cloud, IAM или CI/CD без отдельного согласованного задания.",
+    "commands": [
+     [
+      "Cloud control checklist",
+      "printf '%s\\n' 'MFA: review' 'IAM: least privilege' 'Logging: enabled' 'Storage: private' 'Backup: tested'",
+      "Печатает синтетический checklist, не обращаясь к облаку."
+     ],
+     [
+      "JSON policy inspection",
+      "python3 -c 'import json; p={\"Effect\":\"Allow\",\"Action\":[\"read\"],\"Resource\":\"training\"}; print(json.dumps(p,indent=2))'",
+      "Показывает локальный пример policy JSON."
+     ],
+     [
+      "IaC review marker",
+      "printf '%s\\n' 'Review: public exposure' 'Review: wildcard IAM' 'Review: encryption' 'Review: logging'",
+      "Формирует список проверок конфигурации."
+     ]
+    ]
+   }
+  }
+ ]
 }
 ];
 
@@ -807,7 +963,11 @@ dns:[{"q":"Какая DNS-запись обычно содержит IPv6-адр
 "dfir-filesystems": [],
 "dfir-disk-images": [],
 "dfir-memory-network": [],
-"dfir-analysis-report": []};
+"dfir-analysis-report": [],
+"cloud-shared-responsibility": [],
+"cloud-iam-secrets": [],
+"cloud-network-logging": [],
+"cloud-devsecops": []};
 
 Object.assign(extraQuestionBank,{
 "network-hardware":[{"q":"Какое устройство соединяет разные IP-сети?","a":["Switch","Router","Access Point","Repeater"],"correct":1,"why":"Router — маршрутизатор, который пересылает IP-пакеты между сетями."},{"q":"Какую задачу выполняет Access Point?","a":["Подключает Wi-Fi-клиентов к локальной сети","Назначает доменные имена","Хранит файлы сайта","Заменяет IP-маршрутизатор во всех случаях"],"correct":0,"why":"Точка доступа обеспечивает беспроводное подключение клиентов к локальной сети."},{"q":"Какую функцию обычно выполняет сетевая карта (NIC)?","a":["Предоставляет компьютеру сетевой интерфейс и аппаратную передачу/приём кадров","Преобразует доменные имена в IP","Хранит файлы операционной системы","Управляет учётными записями"],"correct":0,"why":"NIC обеспечивает подключение узла к сети; драйвер ОС управляет интерфейсом и его функциями.","type":"knowledge","difficulty":2,"tags":["networking","hardware","nic"]},{"q":"Чем модем отличается от точки доступа Wi-Fi?","a":["Модем обеспечивает связь с технологией линии провайдера, точка доступа подключает беспроводных клиентов к LAN","Модем всегда выполняет роль DNS, а точка доступа — DHCP","Точка доступа соединяет разные IP-сети, модем только хранит MAC","Это одно и то же устройство по определению"],"correct":0,"why":"Функции различны, хотя домашнее устройство может объединять модем, маршрутизатор, коммутатор и точку доступа.","type":"reasoning","difficulty":2,"tags":["networking","hardware","modem-ap"]}],
@@ -880,7 +1040,8 @@ intro:"CYB-FOUND-01",computer:"COMP-HW-01",os:"OS-FOUND-01",
 "nsec-basics":"DEF-NET-01","nsec-firewall":"DEF-FW-01","nsec-segmentation":"DEF-SEG-01","nsec-wireshark":"DEF-TELEMETRY-01","nsec-tcp":"DEF-NET-02","nsec-dns":"DEF-DNS-01","nsec-vpn":"DEF-REMOTE-01","nsec-threats":"DEF-THREAT-01",
 "lsec-mindset":"LINUX-SEC-01","lsec-users":"LINUX-IAM-02","lsec-permissions":"LINUX-ACL-01","lsec-sudo":"LINUX-PRIV-01","lsec-updates":"VULN-MGMT-01","lsec-services":"LINUX-SVC-01","lsec-logs":"LOG-FOUND-01","lsec-ssh":"SEC-REMOTE-01"
 ,"win-architecture":"WIN-ARCH-01","win-identity-acl":"WIN-IAM-01","win-process-services":"WIN-PROC-01","win-event-logs":"WIN-LOG-01","win-active-directory":"WIN-AD-01","win-kerberos":"WIN-AUTH-01","win-ldap-identity":"WIN-LDAP-01","win-group-policy":"WIN-GPO-01","script-shell-basics":"SCRIPT-SHELL-01","script-powershell":"SCRIPT-PS-01","script-python-security":"SCRIPT-PY-01","script-git-api":"SCRIPT-GIT-API-01","soc-workflow":"SOC-OPS-01","soc-telemetry-logs":"SOC-TELEM-01","soc-siem-search":"SOC-SIEM-01","soc-attack-detection":"SOC-DETECT-01","ir-lifecycle":"IR-LIFECYCLE-01","ir-containment-recovery":"IR-CONTAIN-01","ir-evidence":"IR-EVIDENCE-01","ir-reporting":"IR-REPORT-01","sec-risk":"RISK-FOUND-01","sec-controls":"DEF-ARCH-01","sec-iam":"IAM-FOUND-01","sec-crypto":"CRYPTO-FOUND-01","sec-data":"DATA-PROTECT-01","sec-vuln":"VULN-MGMT-02","sec-cloud":"CLOUD-SEC-01","sec-governance":"GRC-FOUND-01",
-"web-http-architecture":"WEB-ARCH-01","web-sessions-auth":"WEB-AUTH-01","web-owasp-injection":"WEB-APPSEC-01","web-api-security":"WEB-API-01","vuln-lifecycle":"VULN-LIFECYCLE-01","vuln-recon":"VULN-RECON-01","vuln-validation":"VULN-VALIDATE-01","vuln-pentest-report":"PENTEST-METHOD-01","dfir-filesystems":"DFIR-FS-01","dfir-disk-images":"DFIR-IMAGE-01","dfir-memory-network":"DFIR-ARTIFACT-01","dfir-analysis-report":"DFIR-ANALYSIS-01"
+"web-http-architecture":"WEB-ARCH-01","web-sessions-auth":"WEB-AUTH-01","web-owasp-injection":"WEB-APPSEC-01","web-api-security":"WEB-API-01","vuln-lifecycle":"VULN-LIFECYCLE-01","vuln-recon":"VULN-RECON-01","vuln-validation":"VULN-VALIDATE-01","vuln-pentest-report":"PENTEST-METHOD-01","dfir-filesystems":"DFIR-FS-01","dfir-disk-images":"DFIR-IMAGE-01","dfir-memory-network":"DFIR-ARTIFACT-01","dfir-analysis-report":"DFIR-ANALYSIS-01",
+"cloud-shared-responsibility":"CLOUD-FOUND-01","cloud-iam-secrets":"CLOUD-IAM-01","cloud-network-logging":"CLOUD-NET-01","cloud-devsecops":"CLOUD-DEVSECOPS-01"
 };
 const questionBank=Object.fromEntries([...new Set([...Object.keys(quizzes),...Object.keys(extraQuestionBank)])].map(id=>{
  const competency=lessonCompetencies[id]||null;
