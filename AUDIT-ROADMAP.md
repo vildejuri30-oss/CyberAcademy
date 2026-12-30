@@ -81,9 +81,9 @@
 ### Этап 3 — пакет 8: branching decision diagrams (30 декабря 2026)
 
 - Для пяти диагностических уроков добавлен отдельный тип схемы с условием и ветвями ДА/НЕТ: Network Diagnostics, Vulnerability Validation, Web/API Authorization, DNSSEC validation, Incident Response containment.
-- Теперь библиотека состоит из 95 линейных process flows и 5 branching decision flows; все 100 уроков покрыты.
+- Теперь библиотека состоит из 83 линейных process flows и 17 branching decision flows; все 100 уроков покрыты.
 - Проверяются четыре этапа, наличие обеих ветвей, условие, итог, уникальность содержимого и адаптивная CSS-компоновка.
-- Quality gate: 17/17 visual checks PASS; 0 malformed diagrams, 0 duplicates, 0 missing terms.
+- Quality gate: 19/19 visual checks PASS; 0 malformed diagrams, 0 duplicates, 0 missing terms.
 
 Следующий этап — предметная проверка не только наличия диаграмм, но и их фактической читабельности/точности на экране. Нужен ручной осмотр Safari/Chrome на мобильной и desktop ширине; CI не доказывает визуальное качество рендеринга.
 
@@ -97,3 +97,13 @@
 - Quality Gate PASS: 19/19 visual checks, 100/100 карт, 400 шагов/состояний, 0 дублей, 0 malformed, 0 missing domain terms.
 
 Следующий аудит: accessibility (контраст, focus/keyboard, screen-reader semantics), мобильная ширина и фактическое поведение на браузерах. Не подменять реальную ручную проверку выводами CI.
+
+
+### Этап 3 — пакет 9: расширение decision flows и клавиатурная доступность (30 декабря 2026)
+
+- Визуальный слой: 83 линейные схемы и 17 branching decision diagrams; все 100 уроков покрыты.
+- В decision flows добавлены условия и обе ветви для troubleshooting, vulnerability recon/validation, SOC detection, IAM/crypto, firewall, cloud responsibility, DFIR, Windows ACL, session lifecycle, Wi-Fi/routing и sudo.
+- Клавиатурное управление: стрелки переключают шаги, Home/End — начало/конец; фокус следует за активным этапом.
+- 19/19 visual quality checks PASS; 0 malformed diagrams, 0 duplicates, 0 missing decision IDs/terms.
+
+Остаётся ручная проверка в реальном браузере на разных размерах экрана и оценка визуальной читабельности. Автоматический рендер и DOM-проверки не заменяют пользовательский осмотр.
