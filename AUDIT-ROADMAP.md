@@ -311,3 +311,19 @@
 - Commits: theory f7133d359ffbf705aa9b5c2c1bb4685d14f235ef; map 9a63cd23fd7d5954d33f7a4c31aead2c26d8f567; audit 41fee0133eded36f925ee5717cb19cd9b80b6ddc.
 - Question Bank Quality Gate run 52832899180 — PASS. JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно.
 - Ограничение: детали STS, claim mapping, session limits, permission boundaries и precedence правил зависят от облачного провайдера. Проверены общие принципы; это не сертификация конкретной AWS/Azure/GCP policy и не полный аудит tenant configuration.
+
+
+### Пакет 35 — CI/CD supply chain и доверие к артефактам (30 декабря 2026)
+
+- Углублена теория cloud-devsecops: недоверенный pull request рассматривается как исполняемый код; fork PR не должен получать production secrets или write permissions.
+- Добавлены риски привилегированных workflow triggers в сочетании с checkout недоверенного PR; привилегированные действия отделяются от непривилегированных проверок.
+- Уточнена изоляция self-hosted runners: persistence между jobs, ephemeral runners, остаточные credentials/processes и ограничение сетевого доступа; очистка workspace не считается очисткой хоста.
+- Добавлены dependency lockfiles, checksum/signature verification, registry namespace и риски dependency confusion/typosquatting.
+- Уточнена связь SBOM с immutable artifact digest и provenance с trusted builder identity, source revision и параметрами сборки.
+- Отделены проверка digest и доказательство происхождения; между test и production продвигается тот же проверенный digest без повторной сборки.
+- Добавлены риски IaC state, защищённый backend, locking/versioning, разделение plan/apply и обнаружение configuration drift.
+- Обновлена карта cloud-devsecops и добавлены 10 theory accuracy contracts плюс пять map contracts; исправлен ранее существовавший map assertion под новую последовательность.
+- Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+- Commits: theory bcefe61746299b532ee5648b8f4c4790ab3391e8; map c3ac92b3e5f930e8649aa08956f60af7d9b62249; audit 10941b71fd0729557a22ec704dd0f39e567b1bb5 и assertion correction 4f2e97b4c030677b0523b87c215b7b1c4c7b9b32.
+- Question Bank Quality Gate run 52833803916 — PASS. JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно.
+- Ограничение: проверены общие модели GitHub-style CI/CD, artifact provenance и IaC. Конкретные security guarantees зависят от CI provider, runner executor, registry, signing infrastructure и deployment platform; проверка конкретной production configuration не проводилась.
