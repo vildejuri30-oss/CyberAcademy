@@ -1441,7 +1441,7 @@ window.CA_LAB_WINDOWS = {
       "Безопасный HEAD-запрос к публичному учебному домену."
     ],
     [
-      "TLS certificate summary",
+      "HTTP status code",
       "(Invoke-WebRequest -Method Head -Uri https://example.com -TimeoutSec 10).BaseResponse.StatusCode",
       "Проверяет HTTP status; не делает выводов о безопасности приложения."
     ]
