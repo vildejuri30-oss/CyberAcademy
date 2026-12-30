@@ -179,6 +179,7 @@ const visualStepCounts = visualStepData.map(item => item.steps.length);
 if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
 
 const renderLessonSource = extractFunction(app, "function renderLesson(){");
+const renderMiniTerminalSource = extractFunction(app, "function renderMiniTerminal(l){");
 const lessonRenderContext = {
   state: { lesson: "dhcp", quizRun: [], quizIndex: 0, completed: [] },
   allLessons: () => [{ id: "dhcp", title: "DHCP и выдача адресов", duration: "12 мин", level: "Средний", course: { title: "Computer Networks" }, sections: [["DHCP", "Основы DHCP"]], key: "DORA" }],
@@ -186,16 +187,25 @@ const lessonRenderContext = {
   questionBank: { dhcp: questionPools.dhcp },
   countReviewQuestions: () => 0,
   countDueQuestions: () => 0,
-  renderMiniTerminal: () => '<section class="mini-terminal-panel">COMMAND WORKBENCH</section>',
+  miniTerminalCommands: () => [{ label: "Проверить IP", command: "ip addr show", description: "Показать адреса интерфейсов", platform: "Ubuntu WSL" }],
+  miniTerminalExplain: () => ({ summary: "Показывает адреса интерфейсов.", pieces: [], pitfalls: [] }),
+  miniTerminalCategory: () => "Сети",
+  renderDiagnosticScenario: () => "",
+  miniTerminalChallenge: () => null,
+  state: { lesson: "dhcp", quizRun: [], quizIndex: 0, completed: [], terminalLessonId: null, terminalSelectedLabel: "", terminalPlatform: "all", terminalCategory: "all", terminalQuery: "", terminalChallengeChoice: null, terminalChallengeChecked: false, terminalCommand: "", terminalOutput: "", terminalHistory: [] },
   escapeHtml: value => String(value),
   view: { innerHTML: "" }
 };
+lessonRenderContext.renderMiniTerminal = vm.runInNewContext("(" + renderMiniTerminalSource + ")", lessonRenderContext, { timeout: 1000 });
 const renderLessonRuntime = vm.runInNewContext("(" + renderLessonSource + ")", lessonRenderContext, { timeout: 1000 });
 renderLessonRuntime();
 const renderedLessonHtml = lessonRenderContext.view.innerHTML;
 const lessonIntegrationChecks = [
   ["lesson renders actual curated visual map", renderedLessonHtml.includes("learning-map-curated")],
   ["lesson renders Mini Terminal", renderedLessonHtml.includes("mini-terminal-panel")],
+  ["Mini Terminal renders searchable command catalogue", renderedLessonHtml.includes("mini-terminal-search") && renderedLessonHtml.includes("ip addr show")],
+  ["Mini Terminal renders platform/category filters", renderedLessonHtml.includes("data-terminal-platform") && renderedLessonHtml.includes("data-terminal-category")],
+  ["Mini Terminal declares simulation-only safety boundary", renderedLessonHtml.includes("Команды не исполняются на устройстве")],
   ["lesson renders assessment entry point", renderedLessonHtml.includes("data-action=\"start-quiz\"")],
   ["lesson renders completion control", renderedLessonHtml.includes("data-action=\"complete\"")]
 ];
