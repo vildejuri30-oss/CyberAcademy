@@ -559,6 +559,8 @@ Question Bank Quality Gate run **52774243041** — PASS. Итоговый наб
 
 В 31 вопросе заменены 50 явно не относящихся к теме дистракторов на содержательные варианты из соответствующей предметной области. Дополнительно уточнены два вопроса Windows: KRB_AP_ERR_SKEW теперь проверяет понимание clock skew в Kerberos, а вопрос по Group Policy различает файловые компоненты GPT в SYSVOL и метаданные GPC в Active Directory. В Linux logging добавлена проверка SELinux/AppArmor denials в контексте отказа доступа к файлу.
 
-В quality gate добавлены регрессии для новых диагностических сценариев, Kerberos/GPO и Linux ACL/logging, а также автоматическая проверка явно бессмысленных distractors. Результат: **126 semantic regression checks**, **11 assessment-engine checks**, **0 implausible off-topic distractors**. Question Bank Quality Gate run **52776423053** — PASS. Итоговый банк остаётся 816 вопросов на 100 уроков; правильные варианты равномерно распределены — 204 на каждую из четырёх позиций.
+В quality gate добавлены регрессии для новых диагностических сценариев, Kerberos/GPO и Linux ACL/logging, а также автоматическая проверка явно бессмысленных distractors. Результат: **126 semantic regression checks**, **11 assessment-engine checks**, **0 implausible off-topic distractors**. Question Bank Quality Gate run **52776741414** — PASS. Итоговый банк остаётся 816 вопросов на 100 уроков; правильные варианты равномерно распределены — 204 на каждую из четырёх позиций.
 
-Текущая версия в этом пакете: `question-expansion.js?v=34`, cache `cyber-academy-v205`.
+Текущая версия в этом пакете: `question-expansion.js?v=35`, cache `cyber-academy-v206`.
+
+Финальная проверка после обновления PWA-версий: Quality Gate run **52776741414** — PASS, 126 semantic checks, 11 engine checks, 0 implausible distractors. GitHub Pages build/deploy run **52776738590** — PASS. Итоговые версии: `question-expansion.js?v=35`, cache `cyber-academy-v206`.
