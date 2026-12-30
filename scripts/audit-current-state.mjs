@@ -168,6 +168,7 @@ const mobileTouchTargetChecks = [
   ["command history rows are at least 44px", /\.terminal-history-item\{[^}]*min-height:44px/.test(styles)],
   ["map navigation buttons are at least 44px", /\.learning-map-nav button\{[^}]*min-height:44px/.test(styles)],
   ["map step buttons retain larger touch area", /\.learning-stage\{[^}]*min-height:75px/.test(styles)],
+  ["long map labels wrap in narrow columns", /\.learning-stage strong\{[^}]*overflow-wrap:anywhere/.test(styles)],
   ["diagnostic choices retain 48px touch area", /\.diagnostic-choice\{[^}]*min-height:48px/.test(styles)]
 ];
 const failedMobileTouchTargets = mobileTouchTargetChecks.filter(([, passed]) => !passed).map(([name]) => name);
