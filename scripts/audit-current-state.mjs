@@ -199,7 +199,7 @@ const requiredVisualMapDetails = [
   ["dns", /NXDOMAIN.*NODATA/, /DNSSEC/, /SERVFAIL/],
   ["nat-routing", /Conntrack state/, /SNAT\/PAT mapping/, /Reverse translation/],
   ["tcp-udp-ports", /TCP connection path/, /SYN-ACK/, /UDP datagram path/, /FIN\/ACK/],
-  ["http-tls", /TLS ClientHello/, /SAN\/hostname/, /HTTP over TLS/]
+  ["http-tls", /Transport setup/, /HTTP\/3/, /QUIC/, /TLS handshake/, /SAN\/hostname/, /HTTP exchange/]
 ];
 const missingVisualMapDetails = requiredVisualMapDetails.filter(([id, ...patterns]) =>
   !patterns.every(pattern => pattern.test(visualCore))
