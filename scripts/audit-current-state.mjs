@@ -228,7 +228,20 @@ const requiredDiagramTerms = {
   "lnet-connectivity": ["Default gateway", "Remote network", "DNS resolver", "Service port"],
   "nsec-firewall": ["Firewall engine", "Rule set", "Connection tracker", "allow or deny"],
   "nsec-segmentation": ["Security zones", "Policy boundary", "Allowed flow", "Telemetry"],
-  "nsec-wireshark": ["Capture buffer", "Display filter", "Packet decoder", "Incident context"]
+  "nsec-wireshark": ["Capture buffer", "Display filter", "Packet decoder", "Incident context"],
+  "sec-iam": ["Identity provider", "Authentication result", "Policy engine", "Audit log"],
+  "sec-crypto": ["Crypto operation", "Key manager", "Protected key", "signature"],
+  "sec-vuln": ["Asset inventory", "CVE", "Risk triage", "Retest"],
+  "sec-cloud": ["Responsibility boundary", "IAM", "Protected data", "Audit logs"],
+  "cloud-shared-responsibility": ["IaaS / PaaS / SaaS", "Provider control plane", "Customer data plane", "Control owner"],
+  "cloud-network-logging": ["VPC / VNet", "Security groups", "Flow logs", "Detection logic"],
+  "vuln-lifecycle": ["Asset context", "CVE / CWE", "Risk engine", "Retest evidence"],
+  "vuln-recon": ["Written authorization", "Scope manifest", "Passive sources", "Evidence record"],
+  "vuln-validation": ["Candidate finding", "Applicability check", "Validation result", "Disposition"],
+  "vuln-pentest-report": ["Rules of Engagement", "Approved assets", "Minimal proof", "Retest"],
+  "dfir-filesystems": ["Metadata", "User / process context", "Normalized timeline", "Corroborated sequence"],
+  "dfir-disk-images": ["Acquisition process", "Hash verification", "Read-only analysis", "Forensic finding"],
+  "dfir-memory-network": ["Volatile state", "Artifact extraction", "Correlation", "Confidence statement"]
 };
 const systemDiagramContentCoverage = Object.entries(requiredDiagramTerms).every(([id, terms]) => terms.every(term => visualMapHtml(id).includes(term)));
 if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
@@ -284,7 +297,7 @@ const visualMapQualityChecks = [
   ["cloud DevSecOps map covers checks and artifact provenance", ["SAST", "SBOM", "provenance", "runtime"].every(term => cloudMapText("cloud-devsecops").includes(term))],
   ["visual map steps expose current state accessibly", /aria-current=/.test(visualCore) && /aria-pressed=/.test(visualCore)],
   ["visual map progress exposes accessible values", /role="progressbar"/.test(visualCore) && /aria-valuenow=/.test(visualCore) && /setAttribute\("aria-valuenow"/.test(app)],
-  ["29 selected lessons render four-row process diagrams", visualDiagramData.length === 29 && visualDiagramData.every(item => item.rows === 4)],
+  ["42 selected lessons render four-row process diagrams", visualDiagramData.length === 42 && visualDiagramData.every(item => item.rows === 4)],
   ["process diagram highlight follows the selected lesson step", /data-diagram-step/.test(visualCore) && /classList.toggle\("active",Number\(node.dataset.diagramStep\)===index\)/.test(app)],
   ["process diagrams show domain-specific evidence and consistent arrow direction", ["DHCPDISCOVER", "ARP Request", "RRset lookup", "Conntrack table", "SYN-ACK", "ClientHello"].every(term => visualCore.includes(term)) && !visualCore.includes(',"←",')],
   ["system and security diagrams cover their domain-specific mechanisms", systemDiagramContentCoverage],
@@ -525,7 +538,7 @@ const report = {
     flowDiagramRows: visualDiagramData.reduce((sum, item) => sum + item.rows, 0),
     qualityChecks: visualMapQualityChecks.length,
     qualityFailures: failedVisualMapQualityChecks,
-    format: "29 maps include protocol/system exchange diagrams; remaining maps use four-stage interactive flows",
+    format: "42 maps include protocol/system exchange diagrams; remaining maps use four-stage interactive flows",
     legacyMapSourceLoaded: indexHtml.includes("visual-learning.js") || serviceWorker.includes("visual-learning.js")
   },
   commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
