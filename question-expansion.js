@@ -1,4 +1,4 @@
-/* CI rerun after syntax correction: Web/API, vulnerability and DFIR question banks. */
+/* CI rerun: registered all 96 lesson banks, including Web/API, vulnerability and DFIR. */
 window.CA_QUESTION_EXPANSION = {
   "intro": [
     {
