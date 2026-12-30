@@ -52,6 +52,7 @@ const courses = extractObject(app, "courses");
 const quizzes = extractObject(app, "quizzes");
 const extras = extractObject(app, "extraQuestionBank");
 const competencies = extractObject(app, "lessonCompetencies");
+const networkPractice = extractObject(app, "networkPractice");
 const expansionMatch = expansionSource.match(/window\.CA_QUESTION_EXPANSION\s*=\s*([\s\S]*?)\s*;?\s*$/);
 if (!expansionMatch) fail("Missing CA_QUESTION_EXPANSION");
 let expansion;
@@ -59,6 +60,17 @@ try { expansion = JSON.parse(expansionMatch[1]); }
 catch (error) { fail("Question expansion JSON is invalid: " + error.message); }
 
 const lessons = courses.flatMap(course => (course.lessons || []).map(lesson => ({ ...lesson, courseId: course.id, courseTitle: course.title })));
+const structuredPractice = new Map(lessons.filter(lesson => Array.isArray(lesson.practice)).map(lesson => [lesson.id, lesson.practice]));
+for (const [lessonId, cases] of Object.entries(networkPractice || {})) {
+  if (!uniqueLessonIds.has(lessonId)) fail("Practice references unknown lesson: " + lessonId);
+  if (structuredPractice.has(lessonId)) fail("Duplicate structured practice source for lesson: " + lessonId);
+  structuredPractice.set(lessonId, cases);
+}
+const malformedPracticeCases = [...structuredPractice.entries()].flatMap(([lessonId, cases]) =>
+  (!Array.isArray(cases) ? [{ lessonId, issue: "practice is not an array" }] : cases.flatMap((item, index) =>
+    (!Array.isArray(item) || item.length !== 4 || item.some(value => typeof value !== "string" || !value.trim())
+      ? [{ lessonId, index, issue: "expected four non-empty string fields" }] : []))));
+if (malformedPracticeCases.length) fail("Malformed structured practice: " + JSON.stringify(malformedPracticeCases.slice(0, 10)));
 const lessonIds = lessons.map(lesson => lesson.id);
 const uniqueLessonIds = new Set(lessonIds);
 const duplicateLessonIds = lessonIds.filter((id, index) => lessonIds.indexOf(id) !== index);
@@ -280,7 +292,8 @@ const report = {
     scenariosWithoutExactLessonLabCommandLinks: scenariosWithoutExactCommandLinks.length,
     commandLinkDetails: scenarioCommandLinks
   },
-  softwareCatalog: { entries: catalogNames.length, names: catalogNames },
+  softwareCatalog: { entries: catalogNames.length, names: catalogNames, platformRequirements: { wsl: wslCatalog.platform, docker: dockerCatalog.platform, dockerWslMinimum: "2.1.5" } },
+  structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessons.length - structuredPractice.size, totalCases: [...structuredPractice.values()].reduce((sum, cases) => sum + cases.length, 0), malformedCases: malformedPracticeCases.length },
   persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets },
   limits: [
     "This audit checks structure, coverage and declared safety controls; it does not prove semantic correctness of every lesson or question.",
