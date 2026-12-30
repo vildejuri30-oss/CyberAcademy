@@ -391,6 +391,10 @@ const networkSecurityPracticeCoverage = requiredNetworkSecurityPracticeIds.every
 const networkSecurityContent = requiredNetworkSecurityPracticeIds.map(id => (structuredPractice.get(id) || []).flat().join(" ")).join(" ");
 const linuxSecurityContent = requiredLinuxSecurityPracticeIds.map(id => (structuredPractice.get(id) || []).flat().join(" ")).join(" ");
 const linuxArchitectureContent = [...requiredLinuxFundamentalsPracticeIds, ...requiredArchitecturePracticeIds].map(id => (structuredPractice.get(id) || []).flat().join(" ")).join(" ");
+const requiredCorePracticeIds = ["intro", "computer", "os", "script-python-security", "script-git-api", "web-owasp-injection", "web-api-security", "cloud-network-logging", "cloud-devsecops"];
+const corePracticeCoverage = requiredCorePracticeIds.every(hasTwoPracticeCases);
+const corePracticeContent = requiredCorePracticeIds.map(id => (structuredPractice.get(id) || []).flat().join(" ")).join(" ");
+const allLessonPracticeCoverage = structuredPractice.size === 100 && lessonsWithoutStructuredPractice.length === 0 && lessons.every(lesson => hasTwoPracticeCases(lesson.id));
 
 const renderLessonRuntime = vm.runInNewContext("(" + renderLessonSource + ")", lessonRenderContext, { timeout: 1000 });
 renderLessonRuntime();
@@ -414,7 +418,7 @@ const lessonIntegrationChecks = [
   ["practice answer and hint stay hidden before reveal", practiceAnswerInitiallyHidden && practiceRevealControlPresent],
   ["practice answer and hint appear after reveal", practiceAnswerRevealed],
   ["practice reveal control supports hide/show toggle", /if\(b\.dataset\.exercise\)\{if\(state\.revealedExercises\.includes/.test(app)],
-  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 152],
+  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 200],
   ["all stored practice answers stay hidden before reveal", structuredPracticeAnswersHidden],
   ["Windows and scripting P0 lessons have structured practice cases", windowsScriptingPracticeCoverage],
   ["SOC, Incident Response and Web lessons have structured practice cases", socIrWebPracticeCoverage],
@@ -429,7 +433,12 @@ const lessonIntegrationChecks = [
   ["all Network Security lessons have two structured practice cases", networkSecurityPracticeCoverage],
   ["network security practice distinguishes DNSSEC from encrypted DNS", networkSecurityContent.includes("DNSSEC обеспечивает проверку подлинности и целостности") && networkSecurityContent.includes("не шифрует запрос")],
   ["network practice distinguishes VLAN segmentation from enforced isolation", networkSecurityContent.includes("между VLAN может маршрутизировать") && networkSecurityContent.includes("ACL, firewall policy")],
-  ["Wireshark practice distinguishes capture and display filters", networkSecurityContent.includes("Display filter скрывает пакеты") && networkSecurityContent.includes("Capture filter ограничивает") ]
+  ["Wireshark practice distinguishes capture and display filters", networkSecurityContent.includes("Display filter скрывает пакеты") && networkSecurityContent.includes("Capture filter ограничивает") ],
+  ["all remaining foundational, scripting, web and cloud lessons have two cases", corePracticeCoverage],
+  ["all 100 lessons have two rendered structured practice cases", allLessonPracticeCoverage],
+  ["web practice separates SQL injection, XSS, BOLA and SSRF controls", corePracticeContent.includes("параметризованными запросами") && corePracticeContent.includes("Object-level authorization") && corePracticeContent.includes("SSRF-риск")],
+  ["cloud practice separates flow-log metadata from SBOM provenance", corePracticeContent.includes("Flow logs обычно описывают метаданные потока") && corePracticeContent.includes("SBOM описывает состав компонентов, но не доказывает происхождение сборки")],
+  ["Python practice constrains subprocess and canonical file paths", corePracticeContent.includes("shell=False") && corePracticeContent.includes("итоговый путь остаётся внутри разрешённого каталога") ]
 ];
 const failedLessonIntegrationChecks = lessonIntegrationChecks.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedLessonIntegrationChecks.length) fail("Lesson runtime integration failed: " + failedLessonIntegrationChecks.join(", "));
