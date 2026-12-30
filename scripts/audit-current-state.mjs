@@ -630,6 +630,32 @@ const kubernetesSupplyChainMapContracts = [
 const failedKubernetesSupplyChainMapContracts = kubernetesSupplyChainMapContracts.filter(([, label]) => !cloudDevsecopsMapHtml.includes(label)).map(([name]) => name);
 if (failedKubernetesSupplyChainMapContracts.length) fail("Kubernetes supply-chain map contracts failed: " + failedKubernetesSupplyChainMapContracts.join("; "));
 
+const kubernetesIncidentResponseContracts = [
+  ["Incident triage records stable workload identifiers and UTC timeline", ["Pod UID", "image digest", "ServiceAccount", "UTC timestamps"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Evidence collection includes hashes and chain of custody", ["cryptographic hashes", "collector", "custodian", "transfer history"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Containment is validated against actual CNI enforcement", ["CNI/network controls", "CNI enforcement", "фактические network flows"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Projected token response does not overclaim immediate revocation", ["projected bound tokens", "не считай это универсальной немедленной отменой", "downstream trust relationships"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Credential response covers cloud federation and external secret systems", ["cloud IAM federation", "vault roles", "registry credentials"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["RBAC persistence review includes high-risk Kubernetes permissions", ["bind/escalate/impersonate", "ClusterRoleBinding", "admission configuration"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Lateral movement analysis includes node and cloud identity paths", ["lateral movement", "hostPath", "container runtime socket", "cloud metadata access"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["NetworkPolicy limitations are explicitly addressed", ["не является универсальной защитой", "host networking", "control-plane abuse"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Eradication restores from trusted source rather than suspicious live state", ["trusted Git/IaC baseline", "подозрительного live state", "root cause"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Recovery validation tests both allowed and denied behavior", ["positive и negative validation", "unauthorized workloads", "legitimate workloads"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Post-recovery monitoring checks persistence and API abuse", ["повторное создание подозрительных bindings", "exec/attach/port-forward", "runtime telemetry"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Pod recreation and token expiry are not treated as complete eradication", ["Pod recreation не равен eradication", "token expiry не равен полной credential revocation"].every(term => cloudDevsecopsTheory.includes(term))]
+];
+const failedKubernetesIncidentResponseContracts = kubernetesIncidentResponseContracts.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedKubernetesIncidentResponseContracts.length) fail("Kubernetes incident-response contracts failed: " + failedKubernetesIncidentResponseContracts.join("; "));
+const kubernetesIncidentMapContracts = [
+  ["triage captures workload identity and incident timeline", "Pod UID"],
+  ["evidence and RBAC persistence are preserved", "audit evidence"],
+  ["containment validates CNI and lateral movement", "CNI enforcement"],
+  ["eradication and recovery use trusted baseline", "trusted baseline"]
+];
+const failedKubernetesIncidentMapContracts = kubernetesIncidentMapContracts.filter(([, term]) => !cloudDevsecopsMapHtml.includes(term)).map(([name]) => name);
+if (failedKubernetesIncidentMapContracts.length) fail("Kubernetes incident-response map contracts failed: " + failedKubernetesIncidentMapContracts.join("; "));
+
+
 
 
 
