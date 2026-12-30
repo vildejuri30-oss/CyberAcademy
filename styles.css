@@ -200,3 +200,24 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 
 /* Persistent warning must remain readable on small screens */
 .callout[role="alert"]{overflow-wrap:anywhere}
+
+/* Interactive safe command trainer */
+.mini-terminal-panel{margin:18px 0;padding:18px;border:1px solid #cbd9e9;border-radius:16px;background:#f8fbff;color:#142c4c}
+.mini-terminal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mini-terminal-heading h3{margin:2px 0 8px;font-size:20px}
+.mini-terminal-command-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.mini-command-chip{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:10px;border:1px solid #d6e1ef;border-radius:10px;background:#fff;color:#183452;min-width:0}
+.mini-command-chip code{font-size:11px;line-height:1.45;overflow-wrap:anywhere;color:#175aa2}
+.mini-command-chip small{font-size:10px;color:#62758e}
+.mini-command-chip:focus-visible,.mini-command-chip:hover{border-color:#1769d2;background:#f1f7ff}
+.mini-terminal-label{display:block;font-size:12px;font-weight:700;margin:12px 0 6px}
+.mini-terminal-input-row{display:flex;align-items:center;gap:8px;padding:8px;background:#102238;border-radius:10px;color:#9be0b4}
+.mini-terminal-input-row input{flex:1;min-width:0;border:0;background:transparent;color:#fff;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;outline:none}
+.mini-terminal-input-row .btn{min-height:38px;white-space:nowrap}
+.mini-terminal-description{min-height:34px;margin:8px 0;color:#526b86;font-size:12px}
+.mini-terminal-output-wrap{overflow:hidden;border-radius:10px;background:#0d1b2b}
+.mini-terminal-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;color:#9db4ca;font-size:10px;letter-spacing:.1em;border-bottom:1px solid #284059}
+.mini-terminal-bar .text-link{color:#b7d4f1}
+.mini-terminal-output{min-height:70px;max-height:230px;overflow:auto;margin:0;padding:13px;color:#b8e4c6;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.mini-terminal-safety{font-size:11px;color:#637890;margin:10px 0 0}
+@media(max-width:520px){.mini-terminal-panel{padding:13px}.mini-terminal-command-list{grid-template-columns:1fr}.mini-terminal-heading{align-items:flex-start;flex-direction:column}.mini-terminal-input-row{flex-wrap:wrap}.mini-terminal-input-row input{flex-basis:calc(100% - 24px)}.mini-terminal-input-row .btn{width:100%}}
