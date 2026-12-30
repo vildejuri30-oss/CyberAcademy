@@ -271,6 +271,47 @@ function extractFunction(source, signature) {
   }
   fail("Unclosed function: " + signature);
 }
+const saveSource = extractFunction(app, "function save(){");
+const persistenceRuntimeChecks = [];
+function runSaveScenario(storageFailureKey = null) {
+  const values = new Map();
+  const storage = {
+    setItem(key, value) {
+      if (key === storageFailureKey) throw new Error("simulated quota/security failure");
+      values.set(key, String(value));
+    }
+  };
+  const state = {
+    completed: ["intro"], notes: "test note",
+    assessmentResults: { intro: { score: 4, total: 5 } },
+    assessmentHistory: [{ lessonId: "intro", score: 4, total: 5 }],
+    questionHistory: [{ lessonId: "intro", questionId: "q1", outcome: "wrong", questionText: "private prompt", correctAnswer: "private answer", selectedAnswer: "B" }],
+    diagnosticProgress: { intro: { step: 2 } }, persistenceWarning: false
+  };
+  const save = vm.runInNewContext("(" + saveSource + ")", {
+    state, localStorage: storage, console: { warn() {} }, JSON
+  }, { timeout: 1000 });
+  return { ok: save(), state, values };
+}
+const successfulSave = runSaveScenario();
+const expectedStorageKeys = ["ca_completed", "ca_notes", "ca_assessments", "ca_assessment_history", "ca_question_history", "ca_diagnostic_progress"];
+persistenceRuntimeChecks.push(["all six progress stores saved", expectedStorageKeys.every(key => successfulSave.values.has(key))]);
+persistenceRuntimeChecks.push(["save succeeds without warning", successfulSave.ok && !successfulSave.state.persistenceWarning]);
+const storedQuestionHistory = JSON.parse(successfulSave.values.get("ca_question_history") || "[]");
+persistenceRuntimeChecks.push(["question history retains response outcome", storedQuestionHistory[0]?.outcome === "wrong" && storedQuestionHistory[0]?.selectedAnswer === "B"]);
+persistenceRuntimeChecks.push(["question history omits prompt and correct answer", !("questionText" in (storedQuestionHistory[0] || {})) && !("correctAnswer" in (storedQuestionHistory[0] || {}))]);
+const failedSave = runSaveScenario("ca_assessments");
+persistenceRuntimeChecks.push(["storage failure is surfaced", !failedSave.ok && failedSave.state.persistenceWarning]);
+persistenceRuntimeChecks.push(["other stores continue after one storage failure", expectedStorageKeys.filter(key => key !== "ca_assessments").every(key => failedSave.values.has(key))]);
+const failedPersistenceChecks = persistenceRuntimeChecks.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedPersistenceChecks.length) fail("Progress persistence regression checks failed: " + failedPersistenceChecks.join(", "));
+
+const assetsMatch = serviceWorker.match(/const ASSETS=\\[([\\s\\S]*?)\\];/);
+if (!assetsMatch) fail("Service Worker precache list not found");
+const precacheAssets = vm.runInNewContext("([" + assetsMatch[1] + "])");
+const missingPrecacheScripts = loadedAssets.filter(asset => !precacheAssets.includes("./" + asset));
+if (missingPrecacheScripts.length) fail("Loaded scripts missing from Service Worker precache: " + missingPrecacheScripts.join(", "));
+
 const scenarioSource = extractFunction(app, "function diagnosticScenarioFor(l){");
 const scenarioFactory = vm.runInNewContext("(" + scenarioSource + ")", {}, { timeout: 1000 });
 const scenarioIds = [...scenarioSource.matchAll(/^\s*"([^"]+)":\{title:/gm)].map(match => match[1]);
@@ -349,7 +390,7 @@ const report = {
   },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames, platformRequirements: { wsl: wslCatalog.platform, docker: dockerCatalog.platform, dockerWslMinimum: "2.1.5" } },
   structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessons.length - structuredPractice.size, totalCases: [...structuredPractice.values()].reduce((sum, cases) => sum + cases.length, 0), malformedCases: malformedPracticeCases.length },
-  persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets },
+  persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets, precacheScripts: loadedAssets.length, persistenceRuntimeChecks: persistenceRuntimeChecks.length, persistenceRuntimeFailures: failedPersistenceChecks },
   limits: [
     "This audit checks structure, coverage and declared safety controls; it does not prove semantic correctness of every lesson or question.",
     "Visual-map coverage does not prove that every map is a sufficiently expressive technical diagram.",
