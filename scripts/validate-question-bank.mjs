@@ -128,7 +128,7 @@ const semanticChecks = [
   ["win-kerb-q5", question => /KRB_AP_ERR_SKEW/i.test(question.q) && /Синхронизацию времени клиента.*контроллера домена.*clock skew/i.test(question.a[question.correct]) && /расхождени.*времени/i.test(question.why)],
   ["win-gpo-q2", question => /Group Policy Template \(GPT\)/i.test(question.q) && /SYSVOL/i.test(question.a[question.correct]) && /GPC.*Active Directory/i.test(question.why)],
   ["lsec-logs-log6", question => /ошибки доступа к файлу/i.test(question.q) && /SELinux\/AppArmor denials/i.test(question.a[question.correct])],
-  ["dns-reasoning-02", question => question.difficulty === 3 && /DS.*DNSKEY/i.test(question.q) && /RRSIG/i.test(question.a[question.correct])],
+  ["dns-reasoning-02", question => question.difficulty === 3 && /DS.*цепочку доверия/i.test(question.q) && /RRSIG/i.test(question.a[question.correct])],
   ["ethernet-mac-reasoning-02", question => question.difficulty === 3 && /MAC randomization.*NAC/i.test(question.q) && /802\.1X.*DHCP.*порт коммутатора/i.test(question.a[question.correct])],
   ["nat-routing-reasoning-05", question => question.difficulty === 3 && /10\.0\.0\.8:51514.*198\.51\.100\.10:62001/i.test(question.q) && /SNAT.*адрес источника.*DNAT.*адрес назначения/i.test(question.a[question.correct])],
   ["tcp-udp-ports-reasoning-05", question => question.difficulty === 3 && /TC=1/i.test(question.q) && /TCP\/53/i.test(question.a[question.correct])],
