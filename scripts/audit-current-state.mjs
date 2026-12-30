@@ -694,6 +694,31 @@ if (failedKubernetesIncidentMapContracts.length) fail("Kubernetes incident-respo
 
 
 
+const kubernetesControlPlaneContracts = [
+  ["API server exposure and trusted network paths are reviewed", ["API server", "public endpoint", "private endpoint", "rate limiting"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Authentication and authorization are distinct and authorizer configuration is version-aware", ["identity mapping", "authorization", "authorizer modes", "конфигурации конкретной версии"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Impersonation permissions are treated as privileged and audited", ["impersonation", "строго ограничены и аудированы"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["etcd access uses protected network and TLS controls", ["etcd", "TLS/mTLS", "control-plane components"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["etcd backup is protected and restoration is tested", ["Backup etcd", "изолированной среде", "происхождения и целостности"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Kubelet API authentication and authorization are hardened", ["Kubelet API", "anonymous authentication", "webhook authentication/authorization"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Namespace is not treated as a complete tenant security boundary", ["Namespace — scope", "не универсальная граница безопасности", "отдельные clusters"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Tenant isolation covers resource, storage and network controls", ["ResourceQuota", "LimitRange", "PersistentVolumes", "cross-namespace"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Shared cluster services and node pools are treated as privileged trust boundaries", ["Ingress controllers", "CSI drivers", "CNI agents", "node pools"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Taints and tolerations are not misrepresented as standalone security controls", ["не самостоятельные security controls", "node labels"].every(term => cloudDevsecopsTheory.includes(term))]
+];
+const failedKubernetesControlPlaneContracts = kubernetesControlPlaneContracts.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedKubernetesControlPlaneContracts.length) fail("Kubernetes control-plane contracts failed: " + failedKubernetesControlPlaneContracts.join("; "));
+const kubernetesControlPlaneMapContracts = [
+  ["API server and etcd boundary", "API server and etcd boundary"],
+  ["Kubelet and node access", "Kubelet, identity and node access"],
+  ["Tenant and shared-service isolation", "Tenant and shared-service isolation"],
+  ["Effective boundary validation", "Verify effective boundaries"]
+];
+const failedKubernetesControlPlaneMapContracts = kubernetesControlPlaneMapContracts.filter(([, label]) => !cloudDevsecopsMapHtml.includes(label)).map(([name]) => name);
+if (failedKubernetesControlPlaneMapContracts.length) fail("Kubernetes control-plane map contracts failed: " + failedKubernetesControlPlaneMapContracts.join("; "));
+
+
+
 
 const visualSequenceContracts = [
   ["osi", ["Данные приложения", "Транспорт", "Сетевой уровень", "Канальный уровень"]],
