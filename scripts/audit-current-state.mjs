@@ -832,6 +832,33 @@ if (kubernetesSandboxMapSteps.length !== 4 || failedKubernetesMultiTenantMapCont
 }
 
 
+const kubernetesMultiTenantQuestions = (expansion["cloud-devsecops"] || []).filter(question =>
+  /^cloud-devsecops-q(?:9|10|11|12|13|14)$/.test(question.id)
+);
+const expectedMultiTenantQuestionIds = [
+  "cloud-devsecops-q9",
+  "cloud-devsecops-q10",
+  "cloud-devsecops-q11",
+  "cloud-devsecops-q12",
+  "cloud-devsecops-q13",
+  "cloud-devsecops-q14"
+];
+const actualMultiTenantQuestionIds = kubernetesMultiTenantQuestions.map(question => question.id);
+if (
+  expectedMultiTenantQuestionIds.some(id => !actualMultiTenantQuestionIds.includes(id)) ||
+  kubernetesMultiTenantQuestions.length !== expectedMultiTenantQuestionIds.length ||
+  kubernetesMultiTenantQuestions.some(question =>
+    !Array.isArray(question.a) || question.a.length !== 4 ||
+    !Number.isInteger(question.correct) || question.correct < 0 || question.correct > 3 ||
+    !question.why || !Array.isArray(question.tags) ||
+    !question.tags.includes("kubernetes-multitenancy")
+  )
+) {
+  fail("Kubernetes multi-tenant question contracts failed: expected six valid scenario questions q9-q14");
+}
+
+
+
 
 
 const visualSequenceContracts = [
