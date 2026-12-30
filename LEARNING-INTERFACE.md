@@ -115,3 +115,7 @@ CI проверяет 12 валидных lesson mappings, 36 learning outcomes,
 В 12 продвинутых уроках под блоком Learning Outcomes отображается предметная рубрика из четырёх критериев. Для каждого критерия учащийся выбирает 0–3 по шкале от отсутствия evidence до точного самостоятельного выполнения. Критерии предметные: например, session lifecycle и cookie controls; scope/Rules of Engagement; проверка целостности forensic image; evidence chain и confidence.
 
 Результат показывает только ход самооценки: количество оценённых критериев и сумму выбранных баллов. Он не выставляет оценку автоматически, не меняет прогресс и не сохраняется после текущего сеанса. Для реального подтверждения навыка нужна проверка evidence преподавателем/проверяющим или валидированная практическая задача Lab Manager.
+
+### Final CI verification update — Mastery Assessment 1.0
+
+The final implementation and runtime-render fixture are validated by Question Bank Quality Gate run 52840567477 — PASS, head d13db7b119eef2462014d92d1c57aac3f2635305. Current State Audit confirms: 12 lesson rubrics, 48 criteria, four score choices per criterion, all rubric controls rendered, interaction present, live summary updates verified, and no localStorage persistence. The audit fixture explicitly selects scores 3 and 1 and verifies the displayed 2/4 assessed criteria and 4/6 points summary. This validates the client-side rendering and state calculation, not human scoring reliability or actual browser/device usability.
