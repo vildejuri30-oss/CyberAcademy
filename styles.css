@@ -356,3 +356,16 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 /* Mobile narrow-column text wrapping */
 .learning-stage{min-width:0}
 .learning-stage strong{overflow-wrap:anywhere;word-break:normal}
+
+
+/* Protocol exchange diagrams inside Visual Learning Maps */
+.learning-flow-diagram{display:grid;gap:6px;margin:12px 0;padding:9px;border:1px solid #d8e5f2;border-radius:12px;background:#f3f7fc}
+.learning-flow-row{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:4px;padding:7px;border:1px solid transparent;border-radius:9px;background:#fff}
+.learning-flow-actor{min-width:0;padding:7px 5px;border:1px solid #dce6f1;border-radius:7px;background:#f8fafc;color:#35516f;text-align:center;font-size:10px;font-weight:750;overflow-wrap:anywhere}
+.learning-flow-arrow{color:#3976b1;text-align:center;font-size:17px;font-weight:850}
+.learning-flow-message{grid-column:1/-1;padding:3px 4px 1px;color:#657b93;text-align:center;font-size:10px;line-height:1.4;font-weight:650;overflow-wrap:anywhere}
+.learning-flow-row.active{border-color:#6b9bca;background:#e8f2fd;box-shadow:0 2px 7px rgba(34,76,120,.08)}
+.learning-flow-row.active .learning-flow-actor{border-color:#a9c5e1;background:#fff;color:#174e87}
+.learning-flow-row.active .learning-flow-message{color:#245b91}
+@media(min-width:700px){.learning-flow-diagram{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.learning-flow-row{min-height:84px}}
+@media(prefers-reduced-motion:reduce){.learning-flow-row{transition:none}}
