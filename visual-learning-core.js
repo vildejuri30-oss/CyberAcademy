@@ -4060,14 +4060,13 @@
   ["Verify signature and provenance", "Pod admission and hardening: проверь signature, signer identity, issuer и provenance attestation: trusted builder, source revision и параметры сборки. Свяжи SBOM с тем же digest. Provenance должен связывать артефакт с builder identity и source revision. Containment подтверждай фактическими network flows и CNI enforcement; оцени lateral movement, shared credentials и node-level bypass."],
   ["Enforce admission policy", "Network and secret boundaries: проверяй digest, signature и trusted provenance до запуска workload; проверь coverage контроллеров, fail-closed mode, исключения и bypass paths. Security checks оценивают coverage и false positives. Сохрани workload metadata и audit evidence до disruptive actions; проверь RBAC persistence и несанкционированные admission changes."],
   ["Detect and respond at runtime", "Runtime and audit detection: коррелируй runtime events с Pod UID, node, ServiceAccount и image digest; оцени sensor coverage, dropped events и response evidence. Продвигай тот же проверенный digest; контролируй IaC plan/state и configuration drift. Eradicate root cause, rotate downstream credentials, restore from trusted baseline и проверь recovery через negative/positive tests."]
-
+ ];
  /* Package 39 — final effective Kubernetes control-plane and multi-tenancy map. */
  maps["cloud-devsecops"] = [
   ["API server and etcd boundary", "Проверь API endpoint exposure, trusted network paths, authentication и authorizer configuration; защити etcd TLS/mTLS, encryption at rest и backup/restore. Сохрани workload identity and RBAC controls; pin image identity и digest не заменяют защиту control plane."],
   ["Kubelet, identity and node access", "Проверь kubelet authentication/authorization, anonymous/read-only access, node management plane и чувствительные API verbs. Ограничь impersonation и node proxy. Verify signature and provenance, а также Pod UID, ServiceAccount и audit evidence при корреляции инцидентов."],
   ["Tenant and shared-service isolation", "Namespace не является самостоятельной security boundary: проверь RBAC, quotas/limits, Pod Security, default-deny NetworkPolicy с CNI enforcement, secrets, storage и cross-namespace paths. Enforce admission policy для workload и образов; оцени shared ingress, DNS, CNI/CSI и monitoring agents."],
   ["Verify effective boundaries", "Проведи positive/negative tests для API authorization, tenant isolation, resource limits, storage и node access; проверь runtime/audit telemetry и trusted baseline. Detect and respond at runtime: сопоставь network flows, audit evidence и image digest; containment подтверждай CNI enforcement, а recovery — trusted baseline."]
- ];
  ];
  for(const [lessonId,steps] of Object.entries(maps)){
   const original=window.CA_DEEP_THEORY&&window.CA_DEEP_THEORY[lessonId]; if(!original||!Array.isArray(steps)||steps.length!==4)continue;
