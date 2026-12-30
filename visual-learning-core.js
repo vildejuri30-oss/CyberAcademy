@@ -1288,19 +1288,19 @@
   "cloud-devsecops": [
     [
       "Protect source and pipeline",
-      "Ограничить изменение workflow, требовать review, изолировать runners и использовать минимальные временные credentials."
+      "Защитить workflow review и branch rules; недоверенный PR запускать без secrets/write token на изолированном ephemeral runner."
     ],
     [
       "Run security checks",
-      "Сопоставить SAST, SCA, secret scanning, container scanning и IaC policy checks с рисками и пределами каждого метода."
+      "Проверить код, зависимости, secrets, container и IaC; отдельно оценить false positives, coverage и риск недоверенного build input."
     ],
     [
       "Build trusted artifacts",
-      "Зафиксировать входы, сформировать SBOM и provenance, подтвердить digest и происхождение артефакта."
+      "Связать SBOM и provenance с immutable digest; проверить signer, builder identity, source revision и параметры сборки."
     ],
     [
       "Gate deployment and monitor",
-      "Проверить артефакт перед выпуском, контролировать runtime, журналы и исключения с владельцем и сроком."
+      "Продвигать тот же проверенный digest в production; проверить approval, IaC plan/state, runtime telemetry и drift."
     ]
   ]
 });
