@@ -356,12 +356,13 @@ const visualMapQualityChecks = [
   ["cloud DevSecOps map covers checks and artifact provenance", ["SAST", "SBOM", "provenance", "runtime"].every(term => cloudMapText("cloud-devsecops").includes(term))],
   ["visual map steps expose current state accessibly", /aria-current=/.test(visualCore) && /aria-pressed=/.test(visualCore)],
   ["visual map progress exposes accessible values", /role="progressbar"/.test(visualCore) && /aria-valuenow=/.test(visualCore) && /setAttribute\("aria-valuenow"/.test(app)],
-  ["72 selected lessons render four-row process diagrams", visualDiagramData.length === 72 && visualDiagramData.every(item => item.rows === 4)],
+  ["100 lessons render four-row subject-specific diagrams", visualDiagramData.length === 100 && visualDiagramData.every(item => item.rows === 4)],
   ["process diagram highlight follows the selected lesson step", /data-diagram-step/.test(visualCore) && /classList.toggle\("active",Number\(node.dataset.diagramStep\)===index\)/.test(app)],
   ["process diagrams show domain-specific evidence and consistent arrow direction", ["DHCPDISCOVER", "ARP Request", "RRset lookup", "Conntrack table", "SYN-ACK", "ClientHello"].every(term => visualCore.includes(term)) && !visualCore.includes(',"←",')],
   ["system and security diagrams cover their domain-specific mechanisms: " + JSON.stringify(missingDiagramTerms), systemDiagramContentCoverage],
   ["process diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles)],
-  ["legacy duplicate visual source is no longer loaded or precached", !indexHtml.includes("visual-learning.js") && !serviceWorker.includes("visual-learning.js")]
+  ["legacy duplicate visual source is no longer loaded or precached", !indexHtml.includes("visual-learning.js") && !serviceWorker.includes("visual-learning.js")],
+  ["every curated map has a subject-specific diagram", visualDiagramData.length === 100 && visualMapsWithoutDiagram.length === 0]
 ];
 const failedVisualMapQualityChecks = visualMapQualityChecks.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedVisualMapQualityChecks.length) fail("Visual map quality checks failed: " + failedVisualMapQualityChecks.join(", "));
@@ -600,7 +601,7 @@ const report = {
     qualityChecks: visualMapQualityChecks.length,
     qualityFailures: failedVisualMapQualityChecks,
     missingDiagramTerms,
-    format: "72 maps include protocol/system exchange diagrams; remaining maps use four-stage interactive flows",
+    format: "100/100 maps include subject-specific four-stage exchange diagrams",
     legacyMapSourceLoaded: indexHtml.includes("visual-learning.js") || serviceWorker.includes("visual-learning.js")
   },
   commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
