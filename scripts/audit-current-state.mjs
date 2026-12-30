@@ -607,6 +607,30 @@ const kubernetesWorkloadMapContracts = [
 const failedKubernetesWorkloadMapContracts = kubernetesWorkloadMapContracts.filter(([, label]) => !cloudDevsecopsMapHtml.includes(label)).map(([name]) => name);
 if (failedKubernetesWorkloadMapContracts.length) fail("Kubernetes workload map contracts failed: " + failedKubernetesWorkloadMapContracts.join("; "));
 
+const kubernetesSupplyChainContracts = [
+  ["Images are pinned by immutable digest and distinguished from mutable tags", ["image digest", "latest или stable", "Digest идентифицирует содержимое", "не доказывает"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Image signature verification constrains signer identity and issuer", ["Sigstore/Cosign", "signer identity", "OIDC issuer", "ожидаемый digest"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Provenance validation covers builder and source revision", ["Provenance attestation", "доверенную builder identity", "source revision", "параметрами сборки"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["SBOM is bound to the same immutable artifact digest", ["SBOM описывает компоненты", "запущенному digest", "attestation"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Admission policy verifies images before workload execution", ["Admission policy", "до принятия Pod", "fail-closed", "bypass"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Admission coverage includes multiple workload controller paths", ["Deployments, StatefulSets, DaemonSets, Jobs", "direct Pod creation", "альтернативный workload controller"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Registry and build identities are separated", ["push/pull permissions раздельно", "production cluster не должен иметь права публикации", "production credentials"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Runtime detection is treated as evidence requiring triage", ["eBPF-based sensors", "Falco", "сигнал для triage", "dropped events"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Runtime telemetry is correlated with Kubernetes workload identity and digest", ["Pod UID", "image digest", "ServiceAccount", "Kubernetes audit logs"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Incident response preserves evidence and blocks compromised images", ["сохрани digest", "runtime evidence", "старый digest больше не развёртывается", "admission policy"].every(term => cloudDevsecopsTheory.includes(term))]
+];
+const failedKubernetesSupplyChainContracts = kubernetesSupplyChainContracts.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedKubernetesSupplyChainContracts.length) fail("Kubernetes supply-chain contracts failed: " + failedKubernetesSupplyChainContracts.join("; "));
+const kubernetesSupplyChainMapContracts = [
+  ["immutable image identity", "Pin image identity"],
+  ["signature and provenance verification", "Verify signature and provenance"],
+  ["admission enforcement", "Enforce admission policy"],
+  ["runtime detection and response", "Detect and respond at runtime"]
+];
+const failedKubernetesSupplyChainMapContracts = kubernetesSupplyChainMapContracts.filter(([, label]) => !cloudDevsecopsMapHtml.includes(label)).map(([name]) => name);
+if (failedKubernetesSupplyChainMapContracts.length) fail("Kubernetes supply-chain map contracts failed: " + failedKubernetesSupplyChainMapContracts.join("; "));
+
+
 
 
 
