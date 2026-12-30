@@ -378,3 +378,16 @@
 - Commits: theory c2b8ce309bd4f487a8c990074d6c7b78fd9513db; map d7976c8c10ba13df0403c5ca2746f0a0d6e78966; audit 8dc99a98abf1132c5f3ae3f0a16f901786dd67a5, eac4b88fcd5cf4cf23515358de6535f6c30e2b33.
 - Question Bank Quality Gate run 52836660205 — PASS. JavaScript syntax, Learning coverage validation (100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios), Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно. Question bank semantic regression: 166 checks, 0 failures.
 - Ограничения: теоретические controls и regression contracts не доказывают фактическое containment в конкретном CNI/cluster; Kubernetes cluster, node forensic acquisition и внешние credential providers в live environment не тестировались.
+
+### Пакет 39 — Kubernetes control plane и multi-tenancy boundaries (30 декабря 2026)
+
+- Углублена теория cloud-devsecops по API server exposure, authentication/authorization и authorizer modes, impersonation, etcd TLS/mTLS, encryption at rest и защищённым backup/restore.
+- Добавлена отдельная проверка kubelet API и node management interfaces: anonymous/read-only access, webhook authentication/authorization, чувствительные API verbs и риск node-level bypass.
+- Уточнено, что Namespace — scope для API objects и RBAC, но не полноценная security boundary. Для multi-tenancy проверяются RBAC, ResourceQuota/LimitRange, Pod Security Admission, CNI-enforced NetworkPolicy, secrets, storage и cross-namespace paths.
+- Добавлены риски shared services (Ingress, DNS, CNI, CSI, monitoring/admission agents), node pools и ограничения taints/tolerations как самостоятельного security control.
+- Переработана эффективная карта cloud-devsecops в четыре этапа: API server/etcd → kubelet/identity/node access → tenant/shared-service isolation → effective boundary validation. Сохранены regression labels пакетов 36–38.
+- Добавлено 10 theory accuracy contracts и 4 map contracts.
+- Question Bank Quality Gate run 52842054166 — PASS. Подтверждены JavaScript syntax, Learning coverage validation (100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios), Lab Simulation Quality Gate и Current State Audit.
+- Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+- Commits: theory ad781b211265b291def91300f10bd2083a7409b2; map 100f44ace157f438ea6db43542544db5bd2974cd; audit df00e4eaa261034f35d3db3f7f061bfed5250603. Последний map commit включает сохранение регрессионных условий предыдущих пакетов.
+- Ограничения: CI проверяет содержательную полноту выбранных contracts и согласованность карты, но не проверяет конфигурацию реального Kubernetes control plane, etcd, kubelet или CNI. Фактическая multi-tenant isolation зависит от дистрибутива, cloud provider и выбранных plugins; live cluster validation не выполнялась.
