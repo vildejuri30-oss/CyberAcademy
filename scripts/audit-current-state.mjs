@@ -418,8 +418,18 @@ for (const step of visualStepDetails) {
 }
 const visualDetailLengths = visualStepDetails.map(step => step.detail.length);
 const cloudMapText = id => (visualStepData.find(item => item.id === id)?.steps || []).map(step => step.label + " " + step.detail).join(" ");
+const mapRegistrySource = visualCore.slice(visualCore.indexOf("const maps={"), visualCore.indexOf("const escapeHTML"));
+const flowDiagramSource = visualCore.slice(visualCore.indexOf("const diagrams={"), visualCore.indexOf("for(const [lessonId,steps]"));
+const decisionDiagramSource = visualCore.slice(visualCore.indexOf("const decisionDiagrams"), visualCore.indexOf("const diagrams"));
+const mapRegistryIds = [...mapRegistrySource.matchAll(/"([^"]+)":\\[/g)].map(match => match[1]);
+const flowDiagramSourceIds = [...flowDiagramSource.matchAll(/"([^"]+)":\\[\\[/g)].map(match => match[1]);
+const decisionDiagramSourceIds = [...decisionDiagramSource.matchAll(/"([^"]+)":\\{/g)].map(match => match[1]);
+const duplicateSourceIds = ids => [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 const visualMapQualityChecks = [
   ["all 400 visual steps have meaningful descriptions", visualStepDetails.length === 400 && visualStepDetails.every(step => step.detail.trim().length >= 20)],
+  ["100 lesson map definitions are unique in source", mapRegistryIds.length === 100 && duplicateSourceIds(mapRegistryIds).length === 0],
+  ["100 process diagram definitions and 17 decision definitions are unique in source", flowDiagramSourceIds.length === 100 && duplicateSourceIds(flowDiagramSourceIds).length === 0 && decisionDiagramSourceIds.length === 17 && duplicateSourceIds(decisionDiagramSourceIds).length === 0],
+  ["TCP and UDP are shown as separate transport paths", visualCore.includes("UDP path (separate)") && visualCore.includes("no handshake or delivery guarantee") && visualCore.includes("TCP stream vs UDP datagram")],
   ["visual steps contain no generic placeholder language", !/Практика с безопасными|Cloud control checklist|JSON policy inspection|Печатает синтетический checklist|Показывает локальный пример policy JSON/i.test(visualStepDetails.map(step => step.detail).join(" "))],
   ["cloud shared-responsibility map covers service/control/data planes", ["IaaS", "Control plane", "Data plane", "владельца"].every(term => cloudMapText("cloud-shared-responsibility").includes(term))],
   ["cloud IAM map covers workload identity and token/policy validation", ["Workload identity", "issuer", "Policy evaluation", "least privilege"].every(term => cloudMapText("cloud-iam-secrets").includes(term))],
@@ -684,6 +694,12 @@ const report = {
     duplicateDiagramSignatures: duplicateDiagramSignatures.length,
     malformedDiagramIds,
     missingDecisionDiagramIds,
+    mapRegistryDefinitions: mapRegistryIds.length,
+    duplicateMapRegistryIds: duplicateSourceIds(mapRegistryIds),
+    flowDiagramDefinitions: flowDiagramSourceIds.length,
+    duplicateFlowDiagramIds: duplicateSourceIds(flowDiagramSourceIds),
+    decisionDiagramDefinitions: decisionDiagramSourceIds.length,
+    duplicateDecisionDiagramIds: duplicateSourceIds(decisionDiagramSourceIds),
     format: "83 flow diagrams and 17 branching decision diagrams cover all 100 lessons",
     legacyMapSourceLoaded: indexHtml.includes("visual-learning.js") || serviceWorker.includes("visual-learning.js")
   },
