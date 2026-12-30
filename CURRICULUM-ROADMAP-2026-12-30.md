@@ -304,3 +304,14 @@ Commits: app.js f301936ee76a08e311767ab6bb8d8bb4c5fe7a02; styles.css c84b05d35d0
 Question Bank Quality Gate run 52838352668 — PASS. Current State Audit: 100/100 lessons with structured practice, 172 cases rendered, 172 unique prompts, 0 duplicates, 0 generic template cases, 0 short cases, 0 malformed cases; activeRecallRendered=true and activeRecallGate=true. Learning coverage validation: 100 lessons, 100 theory blocks, 100 curated maps, 100 question banks and 100 lab scenarios.
 
 Следующий этап — добавить к ключевым практическим ситуациям явные критерии самооценки (что должно быть в ответе: корректный вывод, подтверждающее evidence, ограничения/альтернативы и безопасный следующий шаг), а затем использовать реальные результаты прохождения для проверки сложности и качества заданий. Не считать ввод текста доказательством освоения компетенции.
+
+
+## Measurable Learning Outcomes 1.0 — Web/API, Vulnerability и DFIR
+
+Для 12 продвинутых уроков добавлены три конкретных learning outcomes и критерий evidence для каждого урока. Это первый шаг к переходу от структуры «урок → тест» к модели «компетенция → наблюдаемое действие → доказательство».
+
+Покрытые уроки: web-http-architecture, web-sessions-auth, web-owasp-injection, web-api-security, vuln-lifecycle, vuln-recon, vuln-validation, vuln-pentest-report, dfir-filesystems, dfir-disk-images, dfir-memory-network, dfir-analysis-report.
+
+Области результатов: диагностика HTTP и trust boundaries; session lifecycle и cookie controls; различение веб-уязвимостей и выбор контролей; object/function authorization; CVE/CWE/CVSS и risk prioritization; scope/ROE; validation и backport; evidence-based pentest reporting; filesystem timeline; image integrity/completeness; volatile memory/network correlation; forensic conclusions and confidence.
+
+CI проверяет, что все 12 mappings ссылаются на реальные lesson IDs, каждый содержит минимум три результата и evidence criterion, а все 12 блоков действительно рендерятся в интерфейсе. Эти критерии пока не выставляют оценку и не заменяют rubric-based assessment или практическую аттестацию.
