@@ -604,3 +604,10 @@ Question Bank Quality Gate run **52774243041** — PASS. Итоговый наб
 В audit gate добавлены шесть отдельных проверок `data-step-label` для соответствия этапов содержанию уроков. Runtime: 100/100 уникальных карт, 100/100 отрисованных карт, по 4 шага на карту, 400 описаний. Визуальный раздел — **38 quality checks, 0 failures**; отсутствуют duplicate map IDs и duplicate diagram signatures. Question Bank Quality Gate run **52785947355** — PASS. GitHub Pages build/deploy run **52785943082** — PASS. PWA: `visual-learning-core.js?v=27`, cache `cyber-academy-v215`.
 
 Этап 2 остаётся в работе: следующая проверка — предметная точность оставшихся карт и decision branches, затем ручная проверка поведения/доступности в поддерживаемых браузерах и screen readers. Это не заявление о завершении всего этапа.
+
+
+## Проверка логики decision maps — пакет 20 (30 декабря 2026)
+
+Проверены все 17 разветвлённых decision maps. Найдена логическая ошибка в карте криптографии: вопрос не задавал бинарного условия, но ветви «да/нет» предлагали разные операции. Условие изменено на «Требуется ли конфиденциальность вместе с защитой целостности?»: при ответе «да» предлагается authenticated encryption/AEAD; при «нет» отдельно различаются hash для целостности и MAC/подпись для аутентичности. Добавлена semantic regression check, а устаревшая проверка обновлена под новую формулировку.
+
+Question Bank Quality Gate run **52786639549** — PASS. GitHub Pages build/deploy run **52786637269** — PASS. PWA: `visual-learning-core.js?v=28`, cache `cyber-academy-v216`. Проверка decision maps продолжится по мере дальнейшего предметного аудита; весь этап 2 пока не закрывается.
