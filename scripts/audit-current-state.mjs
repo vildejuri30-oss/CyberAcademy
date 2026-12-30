@@ -476,6 +476,32 @@ const decisionDiagramSource = visualCore.slice(visualCore.indexOf("const decisio
 const mapRegistryIds = [...mapRegistrySource.matchAll(/"([^"]+)":/g)].map(match => match[1]);
 const flowDiagramSourceIds = [...flowDiagramSource.matchAll(/"([^"]+)":/g)].map(match => match[1]);
 const decisionDiagramSourceIds = [...decisionDiagramSource.matchAll(/"([^"]+)":/g)].map(match => match[1]);
+
+const decisionBranchContracts = [
+  ["network-diagnostics", "Link is UP?", "Check address, prefix and gateway", "Check cable, radio and AP association"],
+  ["vuln-validation", "Is the exact build affected?", "Check safe validation path", "Check backport and applicability evidence"],
+  ["web-api-security", "Is the token valid?", "Check function-level permission", "Reject authentication with 401"],
+  ["nsec-dns", "Is the answer DNSSEC signed?", "Validate chain of trust and signatures", "Apply resolver policy; do not claim DNSSEC validation"],
+  ["ir-containment-recovery", "Is active harm continuing?", "Contain proportionately and preserve evidence", "Preserve volatile data and scope first"],
+  ["lnet-troubleshoot", "Does the host have a valid IP and route?", "Test gateway and destination path", "Check DHCP, interface and prefix"],
+  ["vuln-recon", "Is the target explicitly in scope?", "Use only approved discovery methods", "Stop and obtain written authorization"],
+  ["soc-attack-detection", "Do independent telemetry sources support the alert?", "Correlate identity, host and network events", "Collect context and compare with baseline"],
+  ["win-identity-acl", "Does the access token contain the required SID?", "Evaluate requested access against the DACL", "Check group membership and token refresh"],
+  ["sec-iam", "Is the workload identity trusted?", "Validate audience, issuer and expiry", "Reject the token and investigate trust config"],
+  ["sec-crypto", "Is confidentiality required together with integrity protection?", "Choose authenticated encryption such as an approved AEAD mode", "For integrity alone use a hash; for keyed authenticity use a MAC or signature"],
+  ["nsec-firewall", "Does an explicit rule match the flow?", "Evaluate state and zone policy", "Apply the default policy and inspect logs"],
+  ["cloud-shared-responsibility", "Is this control inherited from the provider under the selected service model?", "Verify provider assurance and inherited control", "Assign tenant-side configuration and operation"],
+  ["dfir-disk-images", "Do acquisition hashes match?", "Preserve the verified image and analyze a working copy", "Stop analysis and investigate acquisition errors"],
+  ["web-sessions-auth", "Is the session valid and unexpired?", "Check authorization for this resource", "Require re-authentication and revoke stale session"],
+  ["arch-routing-wifi", "Is the workload attached to the intended virtual switch and segment?", "Check NAT, bridged or host-only mode and permitted routes", "Check virtual NIC attachment, bridge or port group state"],
+  ["lsec-sudo", "Is this exact command allowed by sudo policy?", "Run only the scoped privileged operation", "Stop and request an approved role or rule"]
+];
+const escapeRegExp = value => value.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\const decisionDiagramSourceIds = [...decisionDiagramSource.matchAll(/"([^"]+)":/g)].map(match => match[1]);");
+const decisionBranchContractFailures = decisionBranchContracts.filter(([id, question, yes, no]) => {
+  const pattern = new RegExp('"' + escapeRegExp(id) + '":\\{question:"' + escapeRegExp(question) + '",yes:"' + escapeRegExp(yes) + '",no:"' + escapeRegExp(no) + '"');
+  return !pattern.test(decisionDiagramSource);
+}).map(([id]) => id);
+
 const duplicateSourceIds = ids => [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 const hexLuminance = hex => {
   const values = hex.replace("#", "").match(/.{2}/g).map(value => parseInt(value, 16) / 255).map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
@@ -537,6 +563,7 @@ const visualMapQualityChecks = [
   ["83 flow diagrams contain source/destination/message rows and 17 decision diagrams contain yes/no branches", flowDiagramData.length === 83 && decisionDiagramData.length === 17 && malformedDiagramIds.length === 0],
   ["all 100 diagrams have distinct row content", duplicateDiagramSignatures.length === 0],
   ["all 17 branching maps are present and render four decision states", missingDecisionDiagramIds.length === 0 && malformedDecisionDiagramIds.length === 0],
+  ["all 17 decision maps keep the exact question-to-yes/no branch pairing", decisionBranchContracts.length === 17 && decisionBranchContractFailures.length === 0],
   ["system and security diagrams cover their domain-specific mechanisms: " + JSON.stringify(missingDiagramTerms), systemDiagramContentCoverage],
   ["flow and decision diagrams have responsive styling", /\.learning-flow-diagram\{/.test(styles) && /\.learning-decision-diagram\{/.test(styles) && /@media\(min-width:700px\)/.test(styles) && /@media\(max-width:480px\)/.test(styles)],
   ["learning map controls have visible keyboard focus and forced-colors support", /\.learning-map-curated \.learning-stage:focus-visible/.test(styles) && /\.learning-map-nav button:focus-visible/.test(styles) && /@media\(forced-colors:active\)/.test(styles)],
