@@ -440,3 +440,10 @@ Visual Learning Maps расширены до 72 предметных диагр�
 Завершено покрытие визуальными схемами всех 100 теоретических уроков. Каждая интерактивная карта содержит четыре шага; каждому шагу соответствует отдельная строка предметной схемы с источником, получателем, направлением и конкретным действием/состоянием. Итого 100/100 карт, 400/400 шагов и 400/400 строк схемы. Схема синхронизируется с выбранным этапом. Для всех карт отсутствуют пропуски отдельной схемы.
 
 Валидация на commit `989e37ba1911b85085ea4aa7aac3216e9e17b0ef`: Current State Audit PASS; 15 visual quality checks, 0 failures, 0 missing domain terms; 100 curated maps rendered, exactly four steps each, 400 step details. В Question Bank Quality Gate также проверяются остальные компоненты приложения. Реальная ручная проверка в Safari/iPhone по-прежнему не заявляется.
+
+
+## Дополнение — branching decision diagrams (30 декабря 2026)
+
+Линейные схемы не подходят для каждого диагностического механизма. Для пяти уроков добавлен отдельный branching decision layout с условием, ветками ДА/НЕТ, следующей проверкой и результатом: Network Diagnostics, Vulnerability Validation, Web/API Authorization, DNSSEC validation и Incident Response containment. Активный этап подсвечивает соответствующую часть схемы; ветки адаптируются под узкую ширину экрана.
+
+Подтверждение: Question Bank Quality Gate run **52758425320** — PASS; 100/100 диаграмм, из них 95 линейных flow и 5 branching decision diagrams; 400 шагов/узлов, 17/17 visual quality checks, 0 malformed diagrams, 0 duplicate signatures, 0 missing domain terms. Все 100 карт покрыты, legacy source не загружается.
