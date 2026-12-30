@@ -17,12 +17,14 @@ on:
       - "question-expansion.js"
       - "scripts/validate-question-bank.mjs"
       - "scripts/validate-learning-coverage.mjs"
+      - "scripts/validate-lab-simulation.mjs"
       - ".github/workflows/question-bank-quality.yml"
   pull_request:
     paths:
       - "app.js"
       - "question-expansion.js"
       - "scripts/validate-question-bank.mjs"
+      - "scripts/validate-lab-simulation.mjs"
       - ".github/workflows/question-bank-quality.yml"
 
 permissions:
@@ -45,6 +47,8 @@ jobs:
           done
           node --check scripts/validate-question-bank.mjs
           node --check scripts/validate-learning-coverage.mjs
+          node --check scripts/validate-lab-simulation.mjs
           node scripts/validate-learning-coverage.mjs
+          node scripts/validate-lab-simulation.mjs
       - name: Validate the complete merged question bank
         run: node scripts/validate-question-bank.mjs
