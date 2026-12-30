@@ -551,3 +551,14 @@ Question Bank Quality Gate run **52769277315** — PASS. GitHub Pages build/depl
 В кейсе Linux Security уточнено действие ACL mask: оно ограничивает эффективные права всей group class, включая owning group, а не только named users и дополнительные group entries. Добавлена отдельная semantic regression check для этого правила.
 
 Question Bank Quality Gate run **52774243041** — PASS. Итоговый набор практики: 172/172 rendered, 172 уникальных prompts, 0 duplicates, 0 generic cases, 0 malformed cases. PWA: `app.js?v=138`, Service Worker `cyber-academy-v203`.
+
+
+## Аудит неоднозначности и качества дистракторов — пакет 16 (30 декабря 2026)
+
+Проведён дополнительный анализ 816 вопросов. Выявлены и исправлены пять неоднозначных диагностических вопросов, в которых два варианта ответа частично описывали один и тот же возможный шаг: VPN routing, NSS/DNS, DNS troubleshooting, межсегментная фильтрация VLAN и split DNS.
+
+В 31 вопросе заменены 50 явно не относящихся к теме дистракторов на содержательные варианты из соответствующей предметной области. Дополнительно уточнены два вопроса Windows: KRB_AP_ERR_SKEW теперь проверяет понимание clock skew в Kerberos, а вопрос по Group Policy различает файловые компоненты GPT в SYSVOL и метаданные GPC в Active Directory. В Linux logging добавлена проверка SELinux/AppArmor denials в контексте отказа доступа к файлу.
+
+В quality gate добавлены регрессии для новых диагностических сценариев, Kerberos/GPO и Linux ACL/logging, а также автоматическая проверка явно бессмысленных distractors. Результат: **126 semantic regression checks**, **11 assessment-engine checks**, **0 implausible off-topic distractors**. Question Bank Quality Gate run **52776423053** — PASS. Итоговый банк остаётся 816 вопросов на 100 уроков; правильные варианты равномерно распределены — 204 на каждую из четырёх позиций.
+
+Текущая версия в этом пакете: `question-expansion.js?v=34`, cache `cyber-academy-v205`.
