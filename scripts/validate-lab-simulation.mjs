@@ -44,6 +44,21 @@ if (unexpectedSingleEntries.length || allowedSingleEntryLessons.some(id => !sing
   throw new Error("Unexpected single-entry practical lessons: " + singleEntryLessons.join(", "));
 }
 
+const commandStringsForSafety = Object.values(platforms).flatMap(entries => entries.map(entry => entry[1]));
+const prohibitedPatterns = [
+  ["destructive file removal", /\\b(remove-item|rm\\s+-|del\\s+|erase\\s+|unlink|rmdir)\\b/i],
+  ["event-log clearing", /\\b(clear-eventlog|wevtutil\\s+cl|journalctl\\s+--vacuum)\\b/i],
+  ["service state changes", /\\b(stop-service|restart-service|set-service|systemctl\\s+(stop|restart|disable|mask))\\b/i],
+  ["firewall changes", /\\b(set-netfirewall|new-netfirewall|remove-netfirewall|netsh advfirewall.*(set|reset))\\b/i],
+  ["permission changes", /\\b(set-acl|icacls.*\\/(grant|deny)|chmod\\s+[0-7]{3,4}|chown)\\b/i],
+  ["domain changes", /\\b(remove-computer|add-computer|set-ad|disable-adaccount|reset-adaccountpassword)\\b/i],
+  ["network configuration changes", /\\b(set-netip|new-netroute|remove-netroute|netsh interface.*set)\\b/i]
+];
+const prohibitedFound = prohibitedPatterns.flatMap(([name, pattern]) => commandStringsForSafety.filter(command => pattern.test(command)).map(command => name + ": " + command));
+if (prohibitedFound.length) throw new Error("Unsafe state-changing commands found in lab catalogue:\\n" + prohibitedFound.join("\\n"));
+const controlledWrites = commandStringsForSafety.filter(command => /new-item -itemtype directory|set-content -path \\$env:temp/i.test(command));
+if (controlledWrites.length !== 2) throw new Error("Expected exactly two documented non-destructive training artifact writes; found " + controlledWrites.length);
+
 const outputStart = app.indexOf("function miniTerminalOutput(command,description){");
 const outputEnd = app.indexOf("\nfunction miniTerminalCategory", outputStart);
 if (outputStart < 0 || outputEnd < 0) throw new Error("Could not locate mini terminal simulation output function");
@@ -113,5 +128,7 @@ console.log(JSON.stringify({
   matchedCommandExamples: commandStrings.length,
   unmatchedCommandExamples: unmatchedCommands.length,
   commandSpecificOutputFamilies: requiredFamilies.length,
-  malformedEntries: 0
+  malformedEntries: 0,
+  prohibitedStateChangingCommands: prohibitedFound.length,
+  controlledTrainingWrites: controlledWrites.length
 }, null, 2));
