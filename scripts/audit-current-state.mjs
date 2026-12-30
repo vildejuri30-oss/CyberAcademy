@@ -198,7 +198,7 @@ const requiredVisualMapDetails = [
   ["arp", /EtherType 0x0806/, /ff:ff:ff:ff:ff:ff/, /Neighbor cache/],
   ["dns", /NXDOMAIN.*NODATA/, /DNSSEC/, /SERVFAIL/],
   ["nat-routing", /Conntrack state/, /SNAT\/PAT mapping/, /Reverse translation/],
-  ["tcp-udp-ports", /TCP · SYN/, /SYN-ACK \/ ACK/, /UDP datagram/, /FIN\/ACK/],
+  ["tcp-udp-ports", /TCP connection path/, /SYN-ACK/, /UDP datagram path/, /FIN\/ACK/],
   ["http-tls", /TLS ClientHello/, /SAN\/hostname/, /HTTP over TLS/]
 ];
 const missingVisualMapDetails = requiredVisualMapDetails.filter(([id, ...patterns]) =>
