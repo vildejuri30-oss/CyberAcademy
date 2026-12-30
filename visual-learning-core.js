@@ -75,20 +75,20 @@
   ],
   "wifi": [
     [
-      "Association",
-      "Клиент обнаруживает сеть и связывается с AP."
+      "Discovery",
+      "Клиент обнаруживает SSID/BSSID через beacon или probe и выбирает точку доступа."
     ],
     [
-      "Authentication",
-      "Проверяется допустимость подключения."
+      "802.11 authentication",
+      "До association выполняется 802.11 authentication; WPA3-Personal SAE использует этот этап для взаимной аутентификации."
     ],
     [
-      "Protected link",
-      "Согласуются ключи и параметры шифрования."
+      "Association and 802.1X/EAP",
+      "AP принимает association; в Enterprise после неё проходит 802.1X/EAP через authenticator к RADIUS."
     ],
     [
-      "Network access",
-      "Трафик проходит в назначенный сетевой сегмент."
+      "Key establishment and access",
+      "Стороны выполняют key handshake; после успешной проверки и установки ключей controlled port пропускает защищённый трафик."
     ]
   ],
   "network-security": [
