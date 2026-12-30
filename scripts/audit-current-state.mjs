@@ -471,6 +471,10 @@ const hasSpecificOutput = command => outputPatterns.some(pattern => { pattern.la
 const unmatchedLinuxCommandsByLesson = lessons.flatMap(lesson => (lesson.lab?.commands || [])
   .filter(entry => !hasSpecificOutput(entry[1]))
   .map(entry => ({ lessonId: lesson.id, label: entry[0], command: entry[1] })));
+const diagnosticScenarioCommands = scenarioIds.flatMap(id => (scenarioFactory({ id })?.steps || []).map(step => step.cmd).filter(Boolean));
+const unmatchedDiagnosticScenarioCommands = diagnosticScenarioCommands.filter(command => !hasSpecificOutput(command));
+if (unmatchedDiagnosticScenarioCommands.length) fail("Diagnostic scenario commands without specific simulated output: " + [...new Set(unmatchedDiagnosticScenarioCommands)].slice(0, 30).join("; "));
+
 if (unmatchedLinuxCommands.length) fail("Mini Terminal commands without command-specific simulated output: " + unmatchedLinuxCommands.slice(0, 30).join("; "));
 
 const outputFamilies = [
