@@ -503,3 +503,12 @@ Quality Gate на commit `69a838db073a1f9d8b1089f042533a7414f7763b`: PASS. 100/1
 Добавлены 10 кейсов: CVE prioritization, scope violation, vendor backport validation, pentest reporting, NTFS timeline interpretation, E01 completeness, PID reuse/process-socket correlation, forensic fact-vs-inference, cloud shared responsibility и IAM secret exposure.
 
 Текущий результат: 76/76 structured practice cases рендерятся в UI; 53 урока содержат кейсы, 47 пока без отдельного structured case; ответы и подсказки скрыты до раскрытия; 0 malformed cases. Question Bank Quality Gate run **52761829385** — PASS, GitHub Pages build/deploy run **52761827798** — success.
+
+
+## Дополнение — аудит уникальности и технической точности визуальных схем (30 декабря 2026)
+
+Во время повторного content audit обнаружены 26 повторных ключей в исходном объекте flow diagrams и 6 переопределений в реестре учебных карт. JavaScript скрывал проблему, выбирая последнее значение. Удалены устаревшие дубли, сохранены актуальные версии. Теперь source-level audit проверяет уникальность всех 100 lesson map definitions, всех 100 flow diagram definitions и 17 decision diagram definitions.
+
+Дополнительно исправлены две содержательные неточности: TCP handshake и UDP datagram больше не выглядят как последовательные шаги одного соединения; DNS схема не утверждает, что любой ответ обязательно прошёл DNSSEC validation. В карте криптографии явно разделены hash для проверки целостности и MAC/цифровая подпись для аутентичности; hash сам по себе не подтверждает источник данных.
+
+Итоговый визуальный аудит: **25/25 checks PASS**, 100/100 уникальных карт, 100/100 уникальных flow diagrams, 17/17 уникальных decision maps, 0 duplicate keys, 0 duplicate rendered signatures, 0 malformed diagrams, 0 missing domain terms. Question Bank Quality Gate run **52766185939** — success; GitHub Pages build/deploy run **52766184311** — success. Service Worker cache — `cyber-academy-v197`, visual core — `visual-learning-core.js?v=22`.
