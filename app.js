@@ -528,36 +528,47 @@ function renderLabPanel(l){
  return head+body+`<div class="callout small"><strong>Безопасность:</strong> команды предназначены для чтения состояния собственной системы или безопасной проверки учебного домена. Не отключай защиту и не проверяй чужие системы без разрешения. Вывод журналов может содержать персональные или внутренние сведения.</div></section>`;
 }
 function shuffleQuestionOptions(question){const options=question.a.map((text,index)=>({text,index}));for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}return {...question,a:options.map(option=>option.text),correct:options.findIndex(option=>option.index===question.correct)};}
+function historyTimestamp(value,fallback=Date.now()){
+ const parsed=typeof value==="number"?value:Date.parse(value||"");
+ return Number.isFinite(parsed)&&parsed>0?parsed:fallback;
+}
 function questionHistorySnapshot(lessonId){
- const history=state.questionHistory.filter(item=>item.lessonId===lessonId);
- const grouped={};
- for(const item of history){const key=item.questionId;if(!grouped[key])grouped[key]=[];grouped[key].push(item);}
- const result={};
- for(const [id,items] of Object.entries(grouped)){
-  items.sort((a,b)=>String(a.at||"").localeCompare(String(b.at||"")));
+ const grouped=new Map();
+ for(const item of state.questionHistory){
+  if(!item||item.lessonId!==lessonId||typeof item.questionId!=="string"||!item.questionId||!["correct","wrong","unknown"].includes(item.outcome))continue;
+  if(!grouped.has(item.questionId))grouped.set(item.questionId,[]);
+  grouped.get(item.questionId).push(item);
+ }
+ const result=Object.create(null);
+ for(const [id,items] of grouped){
+  items.sort((a,b)=>historyTimestamp(a.at,0)-historyTimestamp(b.at,0));
   const latest=items[items.length-1];
   let streak=0;for(let i=items.length-1;i>=0&&items[i].outcome==="correct";i--)streak++;
-  const dueAt=latest.dueAt?new Date(latest.dueAt).getTime():(new Date(latest.at||Date.now()).getTime()+(latest.outcome==="correct"?86400000:0));
-  result[id]={latest,wrong:items.filter(x=>x.outcome==="wrong").length,unknown:items.filter(x=>x.outcome==="unknown").length,streak,dueAt,intervalDays:Number(latest.intervalDays)||0};
+  const latestAt=historyTimestamp(latest.at);
+  const suppliedDue=latest.dueAt?Date.parse(latest.dueAt):NaN;
+  const dueAt=Number.isFinite(suppliedDue)&&suppliedDue>0?suppliedDue:latestAt+(latest.outcome==="correct"?86400000:0);
+  const interval=Number(latest.intervalDays);
+  result[id]={latest,wrong:items.filter(x=>x.outcome==="wrong").length,unknown:items.filter(x=>x.outcome==="unknown").length,streak,dueAt,intervalDays:Number.isFinite(interval)&&interval>0?interval:0};
  }
  return result;
 }
 function countReviewQuestions(lessonId,pool){
  const snapshot=questionHistorySnapshot(lessonId);
- return pool.filter(question=>{const record=snapshot[question.id];return record&&record.latest&&(record.latest.outcome==="wrong"||record.latest.outcome==="unknown");}).length;
+ return pool.filter(question=>{const record=question&&snapshot[question.id];return !!(record&&record.latest&&(record.latest.outcome==="wrong"||record.latest.outcome==="unknown"));}).length;
 }
 function countDueQuestions(lessonId,pool,now=Date.now()){
  const snapshot=questionHistorySnapshot(lessonId);
- return pool.filter(question=>{const record=snapshot[question.id];return record&&record.dueAt<=now;}).length;
+ return pool.filter(question=>{const record=question&&snapshot[question.id];return !!(record&&Number.isFinite(record.dueAt)&&record.dueAt<=now);}).length;
 }
 function nextScheduledReviewAt(lessonIds){
  const now=Date.now(),times=[];
- for(const lessonId of lessonIds){const snapshot=questionHistorySnapshot(lessonId);for(const record of Object.values(snapshot))if(record.dueAt>now)times.push(record.dueAt);}
+ for(const lessonId of lessonIds){const snapshot=questionHistorySnapshot(lessonId);for(const record of Object.values(snapshot))if(Number.isFinite(record.dueAt)&&record.dueAt>now)times.push(record.dueAt);}
  return times.length?Math.min(...times):null;
 }
 function getNextReviewInterval(previous,outcome){
  if(outcome!=="correct")return 1;
- const streak=previous&&previous.latest&&previous.latest.outcome==="correct"?(previous.streak||0)+1:1;
+ const previousStreak=Number(previous&&previous.streak);
+ const streak=previous&&previous.latest&&previous.latest.outcome==="correct"&&Number.isFinite(previousStreak)?Math.max(0,previousStreak)+1:1;
  return [1,3,7,14,30,60][Math.min(streak-1,5)];
 }
 function selectAssessmentQuestions(lessonId,mode="standard"){
