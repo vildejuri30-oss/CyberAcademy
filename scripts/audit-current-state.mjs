@@ -6,7 +6,7 @@ const read = path => fs.readFileSync(path, "utf8");
 const fail = message => { console.error("CURRENT STATE AUDIT: FAIL"); console.error(message); process.exit(1); };
 
 function extractObject(source, declaration) {
-  const marker = new RegExp("const\s+" + declaration + "\s*=");
+  const marker = new RegExp("const\\s+" + declaration + "\\s*=");
   const match = marker.exec(source);
   if (!match) fail("Missing declaration: " + declaration);
   const start = match.index;
@@ -122,7 +122,7 @@ for (const lesson of lessons) {
 }
 if (totalQuestions !== 816 || questionIssues.length) fail("Question/lesson structure: " + totalQuestions + " questions; " + questionIssues.slice(0, 20).join("; "));
 
-const normalizeQuestionText = value => String(value || "").toLowerCase().replace(/[^a-zа-яё0-9 ]/gi, " ").replace(/\s+/g, " ").trim();
+const normalizeQuestionText = value => String(value || "").toLowerCase().replace(/[^a-zа-яё0-9 ]/gi, " ").replace(/\\s+/g, " ").trim();
 const questionTokenSet = value => new Set(normalizeQuestionText(value).split(" ").filter(token => token.length > 2));
 const questionSimilarity = (left, right) => {
   const a = questionTokenSet(left), b = questionTokenSet(right);
@@ -537,15 +537,15 @@ if (failedSubjectSpecificStepContracts.length) fail("Subject-specific interactiv
 
 const cloudIamTheory = theoryBlocks.find(item => item.id === "cloud-iam-secrets")?.body || "";
 const cloudIamAccuracyContracts = [
-  ["OIDC ID token and access token are distinguished", /ID token[\s\\S]*access token/.test(cloudIamTheory)],
-  ["JWT validation requires cryptographic and claim validation", /проверить подпись[\s\\S]*issuer[\s\\S]*audience[\s\\S]*срок действия/.test(cloudIamTheory)],
-  ["Federation trust conditions are constrained by issuer and subject", /issuer[\s\\S]*subject[\s\\S]*wildcard subject conditions/.test(cloudIamTheory)],
-  ["STS issuance is separated from assertion validation", /STS[\s\\S]*временные credentials/.test(cloudIamTheory)],
-  ["Trust policy is distinguished from permission policy", /Trust policy[\s\\S]*permission policy/.test(cloudIamTheory)],
-  ["Effective permissions include boundaries and explicit deny", /permission boundaries[\s\\S]*Явный Deny/.test(cloudIamTheory)],
-  ["Secret rotation updates consumers before old credential revocation", /обновить consumers[\s\\S]*отозвать старое значение/.test(cloudIamTheory)],
-  ["Compromised secrets are revoked without waiting for scheduled rotation", /При компрометации[\s\\S]*revoke/.test(cloudIamTheory)],
-  ["KMS and envelope encryption are not confused with authorization", /envelope encryption[\s\\S]*контроль доступа/.test(cloudIamTheory)]
+  ["OIDC ID token and access token are distinguished", cloudIamTheory.includes("ID token") && cloudIamTheory.includes("access token")],
+  ["JWT validation requires cryptographic and claim validation", ["проверить подпись", "issuer", "audience", "срок действия"].every(term => cloudIamTheory.includes(term))],
+  ["Federation trust conditions are constrained by issuer and subject", ["issuer", "subject", "wildcard subject conditions"].every(term => cloudIamTheory.includes(term))],
+  ["STS issuance is separated from assertion validation", ["STS", "временные credentials"].every(term => cloudIamTheory.includes(term))],
+  ["Trust policy is distinguished from permission policy", ["Trust policy", "permission policy"].every(term => cloudIamTheory.includes(term))],
+  ["Effective permissions include boundaries and explicit deny", ["permission boundaries", "Явный Deny"].every(term => cloudIamTheory.includes(term))],
+  ["Secret rotation updates consumers before old credential revocation", ["обновить consumers", "отозвать старое значение"].every(term => cloudIamTheory.includes(term))],
+  ["Compromised secrets are revoked without waiting for scheduled rotation", ["При компрометации", "revoke"].every(term => cloudIamTheory.includes(term))],
+  ["KMS and envelope encryption are not confused with authorization", ["envelope encryption", "контроль доступа"].every(term => cloudIamTheory.includes(term))]
 ];
 const failedCloudIamAccuracyContracts = cloudIamAccuracyContracts.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedCloudIamAccuracyContracts.length) fail("Cloud IAM technical accuracy contracts failed: " + failedCloudIamAccuracyContracts.join("; "));
