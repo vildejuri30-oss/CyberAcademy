@@ -346,3 +346,19 @@
 - Обнаружен и устранён дефект интеграции визуальных карт: прежний renderer искал placeholder, отсутствовавший в фактическом HTML теории. Теперь он заменяет placeholder при наличии или вставляет карту перед закрывающим тегом секции. Аудит использует реальные CA_DEEP_THEORY блоки, а не dummy placeholders; source-level runtime simulation подтверждает 100/100 rendered maps и 400/400 шагов. Проверка реальной браузерной вёрстки/iPhone остаётся отдельной задачей.
 
 - Последний подтверждённый quality gate: PASS — 816 вопросов, 118 semantic checks, 11 assessment-engine checks, 0 failures, 0 near-duplicate prompts. GitHub Pages build/deploy также PASS на commit d9c3d2ae; source-level audit подтвердил 100 rendered maps и 400 шагов. Реальный iPhone runtime по-прежнему не заявляется.
+
+## Мобильная интеграция, сохранение прогресса и PWA — дополнительная проверка
+
+В `scripts/audit-current-state.mjs` добавлены source-level runtime checks фактического экрана урока и localStorage:
+
+- 7/7 проверок: карта из фактической теории, реальный Mini Terminal, каталог команд, поиск, фильтры, маркировка симуляции, точка входа в тест и завершение урока.
+- 6/6 проверок сохранения: все основные разделы прогресса, частичный отказ хранилища, сохранение outcome/selectedAnswer и исключение дублируемых prompt/correct answer из истории.
+- 4/4 проверок чтения хранилища и 3/3 проверок миграции старых результатов тестов в историю.
+- 100/100 визуальных карт, 400/400 шагов.
+- 8/8 script assets из index.html присутствуют в precache Service Worker.
+
+GitHub Actions run 52745109385: PASS. Полная проверка банка: 100 уроков, 816 вопросов, 0 generic template questions, 0 near-duplicate prompts; 118 semantic checks и 11 assessment-engine regression checks.
+
+**Граница доказанности:** тесты выполняются в изолированном JavaScript runtime. Реальное приложение на iPhone Safari/desktop browser в этой сессии не запускалось. Поэтому touch behavior, реальная вёрстка, PWA install/update flow и browser-specific storage quotas ещё не подтверждены.
+
+**Синхронизация с Lab Manager:** в текущем мобильном репозитории механизм межприложенческой синхронизации не обнаружен. Автономное локальное сохранение работает, но это не синхронизация. Для будущей интеграции сохраняется узкий контракт: читать/завершать теорию и результаты/история теоретических тестов; лаборатории и практический прогресс остаются только в Lab Manager.
