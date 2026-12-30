@@ -418,7 +418,7 @@ Visual Learning Maps расширены за пределы четырёх те�
 
 Visual Learning Maps расширены до 58 предметных схем / 232 строк обмена. Добавлены шесть Windows/Enterprise потоков: процессы и SCM, Event Log, Active Directory, Kerberos AS/TGS, LDAP/LDAPS и Group Policy. Добавлены четыре сценария scripting: shell parsing/expansion, PowerShell object pipeline, безопасная Python-автоматизация и Git/API. Для SOC добавлены telemetry collection/normalization, SIEM ingestion/correlation и ATT&CK detection validation. Для Incident Response добавлены containment/recovery, evidence preservation/hash verification и incident reporting.
 
-CI на commit `2748ca69c17e4997ece5bb86536a239c1a72068e`: 100/100 диаграмм, 400 строк, 14/14 visual quality checks, 0 missing domain terms, 0 failures. Все 100 интерактивных карт и 400 шагов сохранены. Схемы остаются дополнением к доступным текстовым шагам, а не заменой объяснений.
+CI на commit `2748ca69c17e4997ece5bb86536a239c1a72068e`: 100 диаграмм: 83 линейных схемы и 17 разветвлённых decision maps; 400 строк/состояний, 14/14 visual quality checks, 0 missing domain terms, 0 failures. Все 100 интерактивных карт и 400 шагов сохранены. Схемы остаются дополнением к доступным текстовым шагам, а не заменой объяснений.
 
 
 ## Дополнение — фундаментальные IT и Linux security схемы (30 декабря 2026)
@@ -447,3 +447,10 @@ Visual Learning Maps расширены до 72 предметных диагр�
 Линейные схемы не подходят для каждого диагностического механизма. Для пяти уроков добавлен отдельный branching decision layout с условием, ветками ДА/НЕТ, следующей проверкой и результатом: Network Diagnostics, Vulnerability Validation, Web/API Authorization, DNSSEC validation и Incident Response containment. Активный этап подсвечивает соответствующую часть схемы; ветки адаптируются под узкую ширину экрана.
 
 Подтверждение: Question Bank Quality Gate run **52758425320** — PASS; 100/100 диаграмм, из них 95 линейных flow и 5 branching decision diagrams; 400 шагов/узлов, 17/17 visual quality checks, 0 malformed diagrams, 0 duplicate signatures, 0 missing domain terms. Все 100 карт покрыты, legacy source не загружается.
+
+
+## Дополнение — разветвлённые схемы принятия решений (30 декабря 2026)
+
+Линейная схема подходит не для каждого урока. Для диагностических и защитных решений добавлены 12 дополнительных branching decision maps. Всего теперь 17 разветвлённых карт и 83 линейных схемы — 100/100 уроков покрыты отдельной визуальной моделью. Ветвления содержат явные исходы «ДА/НЕТ», следующий шаг проверки и итоговое решение. Новые ветви охватывают сетевую диагностику, границы авторизованного recon, SOC correlation, Windows ACL, IAM, выбор криптографического механизма, firewall policy, cloud shared responsibility, целостность forensic image, session validation, Wi‑Fi/routing и sudo policy.
+
+Quality Gate на commit `69a838db073a1f9d8b1089f042533a7414f7763b`: PASS. 100/100 интерактивных карт, 400/400 шагов, 83 flow + 17 decision diagrams, 19 visual quality checks, 0 failures, 0 missing diagram terms, 0 duplicate diagram signatures, 0 malformed diagrams. CI подтверждает DOM/JS/CSS структуру и интерактивную подсветку; ручная проверка iPhone/Safari и desktop остаётся отдельной задачей.
