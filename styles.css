@@ -387,3 +387,9 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .learning-decision-node.outcome>span{color:#3f704b}
 @media(max-width:480px){.learning-decision-branches{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.learning-decision-node,.learning-decision-branch{transition:none}}
+
+
+/* Keyboard focus for interactive learning maps */
+.learning-map-curated .learning-stage:focus-visible,
+.learning-map-curated .learning-map-nav button:focus-visible{outline:3px solid #155da8;outline-offset:3px;box-shadow:0 0 0 2px #fff}
+@media(forced-colors:active){.learning-map-curated .learning-stage:focus-visible,.learning-map-curated .learning-map-nav button:focus-visible{outline:3px solid Highlight;outline-offset:3px}}
