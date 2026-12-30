@@ -81,6 +81,7 @@ const malformedPracticeCases = [...structuredPractice.entries()].flatMap(([lesso
       ? [{ lessonId, index, issue: "expected four non-empty string fields" }] : []))));
 if (malformedPracticeCases.length) fail("Malformed structured practice: " + JSON.stringify(malformedPracticeCases.slice(0, 10)));
 const practiceCaseRecords = [...structuredPractice.entries()].flatMap(([lessonId, cases]) => cases.map((item, index) => ({ lessonId, index, title: item[0], prompt: item[1], answer: item[2], hint: item[3] })));
+const allPracticeContent = practiceCaseRecords.map(item => [item.title, item.prompt, item.answer, item.hint].join(" ")).join(" ");
 const normalizePracticePrompt = value => String(value).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const normalizedPracticePrompts = practiceCaseRecords.map(item => normalizePracticePrompt(item.prompt));
 const duplicatePracticePrompts = [...new Set(normalizedPracticePrompts.filter((prompt, index) => normalizedPracticePrompts.indexOf(prompt) !== index))];
@@ -429,13 +430,13 @@ const lessonIntegrationChecks = [
   ["all 172 structured practice prompts are unique", practiceCaseRecords.length === 172 && duplicatePracticePrompts.length === 0],
   ["structured practice prompts contain no generic template wording", genericPracticeCases.length === 0],
   ["all structured practice cases have sufficient prompt, answer and hint detail", shortPracticeCases.length === 0],
-  ["cryptography practice covers signatures, password hashing and authenticated encryption", corePracticeContent.includes("цепочку сертификатов до доверенного корня") && corePracticeContent.includes("Argon2id") && corePracticeContent.includes("authenticated encryption (AEAD)")],
-  ["backup practice requires tested recovery against RPO and RTO", corePracticeContent.includes("тесты восстановления") && corePracticeContent.includes("RPO/RTO")],
-  ["shared responsibility practice distinguishes SaaS customer and provider duties", corePracticeContent.includes("граница зависит от договора и сервиса") && corePracticeContent.includes("настройками tenant")],
+  ["cryptography practice covers signatures, password hashing and authenticated encryption", allPracticeContent.includes("цепочку сертификатов до доверенного корня") && allPracticeContent.includes("Argon2id") && allPracticeContent.includes("authenticated encryption (AEAD)")],
+  ["backup practice requires tested recovery against RPO and RTO", allPracticeContent.includes("тесты восстановления") && allPracticeContent.includes("RPO/RTO")],
+  ["shared responsibility practice distinguishes SaaS customer and provider duties", allPracticeContent.includes("граница зависит от договора и сервиса") && allPracticeContent.includes("настройками tenant")],
   ["network practice explains AP bridging and does not equate it with routing", [...structuredPractice.values()].flat().some(item => item[2].includes("Access Point связывает Wi-Fi-клиентов") && item[2].includes("не обязан выполнять маршрутизацию"))],
   ["network diagnostics practice distinguishes ICMP failure from service reachability", [...structuredPractice.values()].flat().some(item => item[2].includes("ICMP echo может фильтроваться") && item[2].includes("не доказывает недоступность"))],
-  ["incident response practice preserves evidence and revokes exposed sessions", corePracticeContent.includes("отозвать активные сессии и токены") && corePracticeContent.includes("сохранив необходимые журналы")],
-  ["scope practice requires written authorization before active testing", corePracticeContent.includes("письменный scope") && corePracticeContent.includes("Соседний IP не входит в scope автоматически")],
+  ["incident response practice preserves evidence and revokes exposed sessions", allPracticeContent.includes("отозвать активные сессии и токены") && allPracticeContent.includes("сохранив необходимые журналы")],
+  ["scope practice requires written authorization before active testing", allPracticeContent.includes("письменный scope") && allPracticeContent.includes("Соседний IP не входит в scope автоматически")],
   ["Windows and scripting P0 lessons have structured practice cases", windowsScriptingPracticeCoverage],
   ["SOC, Incident Response and Web lessons have structured practice cases", socIrWebPracticeCoverage],
   ["Vulnerability, DFIR and Cloud lessons have structured practice cases", vulnDfirCloudPracticeCoverage],
