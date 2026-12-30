@@ -844,3 +844,30 @@ Expanded theory дополнена явным различением:
 ### Ограничения
 
 Проверены типовые Linux/Docker и VM networking patterns. Конкретное поведение зависит от гипервизора, ОС, container runtime и версии WSL/Docker; универсальные гарантии изоляции не заявляются. Ручная проверка на всех хостовых платформах и устройствах не проводилась.
+
+
+## Пакет 34 — IAM, federation и управление секретами
+
+### Предметная проверка
+
+1. **OIDC token semantics.** Разведены ID token и access token. ID token предназначен для клиента и несёт сведения об аутентификации; access token предназначен для обращения к защищённому API. JWT не считается доверенным из-за одного факта декодирования: проверяются подпись, допустимый алгоритм, issuer, audience, expiry и необходимые claims.
+2. **Federation trust.** Trust relationship ограничивается конкретным issuer и ожидаемыми subject/claims. Широкие wildcard subject conditions могут разрешить доступ workload, который не предполагался владельцем роли. Точная структура subject зависит от identity provider и платформы.
+3. **STS.** Federated assertion и временные облачные credentials — разные сущности и этапы. STS после проверки assertion может выдать ограниченную по сроку и scope сессию. Session policies, permission boundaries, role chaining и duration являются provider-specific механизмами.
+4. **Trust vs permission.** Trust policy отвечает за то, кто может принять роль или установить доверенную сессию. Permission policy отвечает за действия уже авторизованного principal. Эти решения не смешиваются.
+5. **Effective permissions.** Рассматриваются identity-based и resource-based policies, inheritance, session restrictions, permission boundaries и explicit Deny. Проверяется итоговое решение по principal/action/resource/context, а не отдельный policy document.
+6. **Secret rotation.** Ротация включает создание нового credential/version, обновление consumers, проверку работы, revoke старого значения и подтверждение прекращения его действия. При компрометации требуется немедленный revoke/containment, не ожидание планового окна.
+7. **Encryption vs authorization.** KMS и envelope encryption защищают криптографический материал, но не заменяют IAM-разрешения на получение/расшифровку секрета. Значение секрета и токены не должны попадать в audit logs.
+
+### Регрессионные проверки и результат
+
+Добавлены девять accuracy contracts для теории и пять contracts для интерактивной карты. Первые две версии новых assertions выявили ошибки самих проверок: некорректное экранирование regex и неверный источник строки после runtime evaluation. Проверки переведены на прямые текстовые контракты исходного файла; после этого полный Quality Gate прошёл.
+
+Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+
+Commits: f7133d359ffbf705aa9b5c2c1bb4685d14f235ef, 9a63cd23fd7d5954d33f7a4c31aead2c26d8f567, 41fee0133eded36f925ee5717cb19cd9b80b6ddc.
+
+**Question Bank Quality Gate 52832899180 — PASS.** JavaScript syntax, Learning coverage validation, Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно.
+
+### Ограничения
+
+Проверены общие IAM/OIDC/federation patterns. Конкретная семантика claims, STS session, role chaining, policy evaluation и deny precedence зависит от провайдера и конфигурации. Не заявляется проверка конкретной production policy или ручной тест всех облачных платформ.
