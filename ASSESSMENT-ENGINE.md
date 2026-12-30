@@ -278,3 +278,12 @@
 GitHub Actions run #30: **PASS**. Проверено 100 уроков и 800 вопросов; 800 competency mappings; 0 точных дублей; near-duplicate threshold 0.78 пройден. Типы: knowledge 198, application 182, reasoning 247, diagnosis 173. Сложность: level 1 — 215, level 2 — 364, level 3 — 221. Позиции правильных ответов: A/B/C/D — 200/200/200/200.
 
 В каждый урок встроен Mini Terminal. Он показывает allowlisted команды из каталога урока, их описания и синтетические результаты. Произвольный ввод не исполняется и не передаётся в системный shell. Визуальные цепочки и архитектурные схемы добавлены в 12 Web/API, Vulnerability и DFIR уроков; Cloud Security & DevSecOps включает схемы внутри расширенной теории.
+
+
+### Visual Learning Maps — расширение 2.2
+
+В `visual-learning-core.js` теперь 59 предметно-специфичных интерактивных карт. Дополнительно охвачены Windows boot/ACL/process/event logs/Kerberos/GPO, PowerShell/Python/Git, SOC telemetry/SIEM/detection, Incident Response, Web sessions/injection/HTTP architecture, DFIR filesystem/disk/memory and cloud network logging. Каждая карта содержит четыре последовательных этапа с пояснением каждого шага. Остальные уроки сохраняют общую интерактивную карту.
+
+### Mini Terminal — ввод и allowlist
+
+Ввод команды проверяется по точному совпадению с каталогом текущего урока до симуляции. Кнопка запуска отключается для произвольной или изменённой команды; статус allowlist отображается рядом с полем. Команды не исполняются на устройстве. Также исправлено условное отображение пустого результата поиска в каталоге команд.
