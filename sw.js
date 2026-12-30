@@ -1,5 +1,5 @@
-const CACHE="cyber-academy-v82";
-const ASSETS=["./","./index.html","./styles.css","./app.js?v=76","./deep-theory.js?v=21","./architecture-theory.js?v=1","./lab-platforms.js?v=3","./lab-catalog.js?v=1","./manifest.webmanifest"];
+const CACHE="cyber-academy-v83";
+const ASSETS=["./","./index.html","./styles.css","./app.js?v=76","./deep-theory.js?v=21","./question-expansion.js?v=1","./architecture-theory.js?v=1","./lab-platforms.js?v=3","./lab-catalog.js?v=1","./manifest.webmanifest"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));
 });
@@ -12,7 +12,7 @@ self.addEventListener("message",event=>{
 self.addEventListener("fetch",event=>{
  if(event.request.method!=="GET")return;
  const url=new URL(event.request.url);
- const isAppAsset=/\/(index\.html|app\.js|styles\.css|sw\.js|deep-theory\.js|lab-platforms\.js|lab-catalog\.js)$/.test(url.pathname) || url.pathname.endsWith("/CyberAcademy/");
+ const isAppAsset=/\/(index\.html|app\.js|styles\.css|sw\.js|deep-theory\.js|question-expansion\.js|lab-platforms\.js|lab-catalog\.js)$/.test(url.pathname) || url.pathname.endsWith("/CyberAcademy/");
  if(isAppAsset){
   event.respondWith(fetch(event.request,{cache:"no-store"}).then(response=>{
    if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}
