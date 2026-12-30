@@ -587,7 +587,7 @@ const protocolSequenceContracts = [
   ["dhcp", ["Discover · UDP 68→67", "Offer · yiaddr + options", "Request · option 50/54", "ACK · lease active"]],
   ["nat-routing", ["Route lookup", "Conntrack state", "SNAT/PAT mapping", "Reverse translation"]],
   ["http-tls", ["Transport setup", "TLS handshake", "Certificate validation", "HTTP exchange"]],
-  ["nsec-dns", ["Client query", "Resolver policy", "Validation", "Monitoring"]],
+  ["nsec-dns", ["Client query", "Recursive resolution", "Chain validation", "Result and policy"]],
   ["win-identity-acl", ["Security principal", "Access token", "ACL evaluation", "Access decision"]],
   ["arch-ethernet-mac", ["Device controller", "DMA mapping", "IOMMU and interrupt", "Driver completion"]],
   ["arch-dhcp-dns-nat", ["UEFI firmware", "Secure Boot policy", "OS loader", "Kernel startup"]],
