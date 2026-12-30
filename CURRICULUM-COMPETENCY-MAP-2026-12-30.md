@@ -120,3 +120,15 @@
 | Git, JSON и основы HTTP API | SCRIPT-GIT-API-01 | Читать diff, понимать commit/branch, интерпретировать HTTP и защищать API tokens |
 
 Курс даёт основу автоматизации и чтения скриптов, но не заменяет подготовку software engineer или secure developer.
+
+
+## 11. Компетенции Security Operations & Detection — 30 декабря 2026
+
+| Урок | Компетенция | Проверяемый результат |
+|---|---|---|
+| SOC: роли, процессы и жизненный цикл оповещения | SOC-OPS-01 | Различать alert/case/incident, выполнять triage и документировать решение |
+| Источники телеметрии: Windows, Linux и Sysmon | SOC-TELEM-01 | Определять источники событий и ограничения видимости |
+| SIEM: поиск, корреляция и временные шкалы | SOC-SIEM-01 | Понимать parsing, нормализацию, correlation и false positives/negatives |
+| MITRE ATT&CK, IOC/IOA и логика обнаружения | SOC-DETECT-01 | Различать tactic/technique, IOC/IOA, Sigma/YARA и оценивать правила |
+
+Курс даёт вводную компетентность для дальнейшего обучения SOC, но не подтверждает готовность самостоятельно вести production incident response или разрабатывать detection coverage для организации.
