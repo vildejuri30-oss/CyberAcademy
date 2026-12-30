@@ -1553,12 +1553,7 @@ window.CA_LAB_WINDOWS = {
       "Демонстрация SHA-256 на системном файле."
     ]
   ],
-  "cloud-shared-responsibility": [
-    [
-      "Cloud security checklist",
-      "'MFA: review; IAM: least privilege; Logging: enabled; Storage: private'",
-      "Текстовая памятка, не подключается к облаку."
-    ],
+  "cloud-shared-responsibility": [["IaaS/PaaS/SaaS matrix","@([pscustomobject]@{Model='IaaS';Provider='Physical + virtualization';Customer='OS + app + data'},[pscustomobject]@{Model='PaaS';Provider='Platform + runtime';Customer='Code + identity + data'},[pscustomobject]@{Model='SaaS';Provider='Application';Customer='Users + roles + data'}) | Format-Table -AutoSize","Показывает синтетическое распределение обязанностей; сверяй границы с документацией конкретного сервиса."],["Control ownership","@([pscustomobject]@{Control='Privileged MFA';Owner='Customer'},[pscustomobject]@{Control='Datacenter access';Owner='Provider'},[pscustomobject]@{Control='Tenant roles';Owner='Customer'}) | Format-Table -AutoSize","Сопоставляет контроль с ответственной стороной."],["Evidence record","[pscustomobject]@{Service='Training SaaS';Control='Privileged MFA';Owner='Customer';Evidence='Tenant policy + sign-in audit'} | Format-List","Создаёт локальную учебную запись контроля без подключения к tenant."]],
     [
       "JSON policy example",
       "$policy = @{ Effect = 'Allow'; Action = @('read'); Resource = 'training' }; $policy | ConvertTo-Json -Depth 4",
@@ -1570,12 +1565,7 @@ window.CA_LAB_WINDOWS = {
       "Фиксирует время UTC для учебного журнала."
     ]
   ],
-  "cloud-iam-secrets": [
-    [
-      "Cloud security checklist",
-      "'MFA: review; IAM: least privilege; Logging: enabled; Storage: private'",
-      "Текстовая памятка, не подключается к облаку."
-    ],
+  "cloud-iam-secrets": [["Scoped workload role","[pscustomobject]@{Principal='training-workload';Action='storage:GetObject';Resource='training-bucket/reports/*';Credential='short-lived'} | Format-List","Показывает ограниченную синтетическую роль workload."],["Policy comparison","@([pscustomobject]@{Name='reader';Action='GetObject';Resource='training/*'},[pscustomobject]@{Name='admin';Action='*';Resource='*'}) | Format-Table -AutoSize","Сравнивает узкую политику и wildcard-доступ."],["Secret lifecycle","'Create: owner assigned','Store: secret manager','Use: short-lived access','Rotate: update consumers','Revoke: disable old credential' | ForEach-Object { $_ }","Показывает безопасные этапы жизненного цикла секрета без создания настоящих ключей."]],
     [
       "JSON policy example",
       "$policy = @{ Effect = 'Allow'; Action = @('read'); Resource = 'training' }; $policy | ConvertTo-Json -Depth 4",
@@ -1587,12 +1577,7 @@ window.CA_LAB_WINDOWS = {
       "Фиксирует время UTC для учебного журнала."
     ]
   ],
-  "cloud-network-logging": [
-    [
-      "Cloud security checklist",
-      "'MFA: review; IAM: least privilege; Logging: enabled; Storage: private'",
-      "Текстовая памятка, не подключается к облаку."
-    ],
+  "cloud-network-logging": [["Route table sample","@([pscustomobject]@{Prefix='10.20.0.0/16';NextHop='local'},[pscustomobject]@{Prefix='10.30.0.0/16';NextHop='peering-01'},[pscustomobject]@{Prefix='0.0.0.0/0';NextHop='nat-gateway-01'}) | Format-Table -AutoSize","Показывает синтетические маршруты; это не конфигурация реальной VPC/VNet."],["Flow log triage","@([pscustomobject]@{Source='10.20.1.4';Destination='10.20.2.8';Port=443;Action='ACCEPT'},[pscustomobject]@{Source='10.20.1.4';Destination='203.0.113.9';Port=443;Action='REJECT'}) | Format-Table -AutoSize","Интерпретируй метаданные потока и решение фильтра; payload здесь отсутствует."],["Telemetry sources","'Flow logs: traffic metadata','DNS logs: name resolution','Firewall logs: policy decision','Host logs: process context' | ForEach-Object { $_ }","Сравни источники видимости и ограничения каждого."]],
     [
       "JSON policy example",
       "$policy = @{ Effect = 'Allow'; Action = @('read'); Resource = 'training' }; $policy | ConvertTo-Json -Depth 4",
@@ -1604,12 +1589,7 @@ window.CA_LAB_WINDOWS = {
       "Фиксирует время UTC для учебного журнала."
     ]
   ],
-  "cloud-devsecops": [
-    [
-      "Cloud security checklist",
-      "'MFA: review; IAM: least privilege; Logging: enabled; Storage: private'",
-      "Текстовая памятка, не подключается к облаку."
-    ],
+  "cloud-devsecops": [["Pipeline stages","'1 source review + branch protection','2 SAST + SCA + secret scan','3 build + SBOM + provenance','4 image/IaC policy checks','5 verify digest + deployment gate','6 runtime monitoring' | ForEach-Object { $_ }","Показывает контрольные точки безопасной поставки."],["SBOM sample","@([pscustomobject]@{Name='training-lib';Version='1.2.0';Type='library'},[pscustomobject]@{Name='base-image';Version='2026.01';Type='container'}) | ConvertTo-Json -Depth 4","Создаёт синтетический перечень компонентов; SBOM не доказывает отсутствие уязвимостей."],["Artifact admission","[pscustomobject]@{Digest='immutable';Provenance='verified';Findings='triaged';ExceptionOwner='required';Expiry='required'} | Format-List","Проверяет метаданные допуска артефакта без запуска pipeline."]],
     [
       "JSON policy example",
       "$policy = @{ Effect = 'Allow'; Action = @('read'); Resource = 'training' }; $policy | ConvertTo-Json -Depth 4",
