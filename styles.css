@@ -295,3 +295,21 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .learning-map-nav button{min-height:38px;padding:8px 11px;border:1px solid #cbdced;border-radius:9px;background:#fff;color:#245b91;font-size:11px;font-weight:700}
 .learning-map-nav button:disabled{opacity:.42;cursor:not-allowed}
 @media(max-width:520px){.learning-map-nav button{flex:1;min-height:42px}}
+
+/* Mini Terminal command knowledge check */
+.terminal-challenge{margin:18px 0;padding:16px;border:1px solid #d5e2ef;border-radius:14px;background:linear-gradient(180deg,#f6faff,#fff)}
+.terminal-challenge-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.terminal-challenge-head h4{margin:3px 0 0;font-size:15px}
+.terminal-challenge-prompt{margin:12px 0;font-size:13px;line-height:1.55;color:#344b63}
+.terminal-challenge-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.terminal-challenge-option{display:flex;align-items:flex-start;gap:8px;min-width:0;min-height:64px;padding:10px;border:1px solid #d5e0eb;border-radius:10px;background:#fff;text-align:left;color:#253b53;cursor:pointer}
+.terminal-challenge-option>span{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:7px;background:#eaf1f8;font-size:11px;font-weight:800}
+.terminal-challenge-option code{overflow-wrap:anywhere;white-space:normal;font-size:11px;line-height:1.45}
+.terminal-challenge-option.selected{border-color:#4b83ba;background:#edf5ff}
+.terminal-challenge-option.correct{border-color:#4b9b76;background:#eef9f2}
+.terminal-challenge-option.incorrect{border-color:#c77a72;background:#fff3f1}
+.terminal-challenge-actions{display:flex;align-items:center;gap:14px;margin-top:12px}
+.terminal-challenge-feedback{margin:12px 0 0;padding:10px 12px;border-radius:9px;font-size:12px;line-height:1.5}
+.terminal-challenge-feedback.correct{background:#edf8f1;color:#216b46}
+.terminal-challenge-feedback.incorrect{background:#fff3f1;color:#8a3c35}
+@media(max-width:600px){.terminal-challenge-options{grid-template-columns:1fr}.terminal-challenge-option{min-height:48px}.terminal-challenge-actions{flex-wrap:wrap}}
