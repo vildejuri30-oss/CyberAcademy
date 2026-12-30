@@ -525,7 +525,7 @@ const report = {
     flowDiagramRows: visualDiagramData.reduce((sum, item) => sum + item.rows, 0),
     qualityChecks: visualMapQualityChecks.length,
     qualityFailures: failedVisualMapQualityChecks,
-    format: "14 maps include protocol/system exchange diagrams; remaining maps use four-stage interactive flows",
+    format: "29 maps include protocol/system exchange diagrams; remaining maps use four-stage interactive flows",
     legacyMapSourceLoaded: indexHtml.includes("visual-learning.js") || serviceWorker.includes("visual-learning.js")
   },
   commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
