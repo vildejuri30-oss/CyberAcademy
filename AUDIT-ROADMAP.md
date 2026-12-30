@@ -319,3 +319,16 @@ CI #52737766746: PASS; 40/40 semantic regression checks, 0 failures, 800 воп�
 - Это source-level runtime simulation, а не ручная проверка браузера/iPhone. UI interaction и визуальную вёрстку на реальном устройстве ещё нужно проверить отдельно.
 
 - Последний подтверждённый quality gate: PASS — 816 вопросов, 118 semantic checks, 11 assessment-engine checks, 0 failures, 0 near-duplicate prompts. GitHub Pages build/deploy также PASS на commit d9c3d2ae; source-level audit подтвердил 100 rendered maps и 400 шагов. Реальный iPhone runtime по-прежнему не заявляется.
+
+## Mobile lesson integration and persistence checks — 30 декабря 2026
+
+- Усилен source-level runtime audit экрана урока: `renderLesson()` запускается в изолированном JavaScript runtime на фактическом блоке теории и реальной функции `renderMiniTerminal()`.
+- Проверяются 7 условий интеграции: реальная curated map, Mini Terminal, поиск по каталогу команд, фильтры платформы/категории, явное предупреждение о симуляции, кнопка запуска теста и завершение урока.
+- Для всех 100 уроков подтверждено формирование карты с четырьмя шагами: 100/100 карт, 400 шагов.
+- Добавлены 6 тестов сохранения: все шесть ключей прогресса записываются; отказ одного ключа не останавливает остальные; сохраняется исход ответа; текст вопроса и правильный ответ не дублируются в question history.
+- Добавлены 4 проверки чтения localStorage: корректные данные, отсутствие ключа, повреждённый JSON и отклонение неверной структуры.
+- Добавлены 3 проверки совместимости истории: миграция старого результата, отсутствие дублирования attemptId и ограничение истории последними 500 записями.
+- Precache Service Worker проверяется против всех 8 script URL из index.html; пропуск файла блокирует CI.
+- Последний подтверждённый CI: run 52745109385 — PASS; 7/7 lesson integration checks, 6/6 persistence checks, 4/4 storage-read checks, 3/3 migration checks, 100/100 visual maps и 816 вопросов.
+- Ограничение: это source-level runtime simulation. Реальный iPhone Safari и PC browser не запускались в доступной среде, поэтому визуальное и сенсорное тестирование устройства остаётся открытым.
+- Cross-app sync не обнаружен в мобильном коде: нет fetch/XHR/IndexedDB/BroadcastChannel/sendBeacon. Это соответствует текущей автономной реализации, но не выполняет утверждённое будущее требование узкой синхронизации с Cyber Academy Lab Manager. Синхронизация чтения/завершения теории и результатов/истории тестов должна быть отдельной интеграционной задачей; лаборатории и практический прогресс синхронизировать нельзя.
