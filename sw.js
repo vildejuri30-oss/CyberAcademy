@@ -1,5 +1,5 @@
-const CACHE="cyber-academy-v86";
-const ASSETS=["./","./index.html","./styles.css","./app.js?v=77","./deep-theory.js?v=21","./question-expansion.js?v=4","./architecture-theory.js?v=1","./lab-platforms.js?v=3","./lab-catalog.js?v=1","./manifest.webmanifest"];
+const CACHE="cyber-academy-v87";
+const ASSETS=["./","./index.html","./styles.css","./app.js?v=77","./deep-theory.js?v=21","./question-expansion.js?v=5","./architecture-theory.js?v=1","./lab-platforms.js?v=3","./lab-catalog.js?v=1","./manifest.webmanifest"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));
 });
