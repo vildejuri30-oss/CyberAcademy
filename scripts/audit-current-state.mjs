@@ -257,7 +257,21 @@ const requiredDiagramTerms = {
   "soc-attack-detection": ["ATT&amp;CK technique", "Telemetry requirement", "Detection rule", "Detection result"],
   "ir-containment-recovery": ["Containment plan", "Eradication", "Recovery", "Residual risk"],
   "ir-evidence": ["Acquisition record", "Preservation", "Hash verification", "Analysis workspace"],
-  "ir-reporting": ["UTC timeline", "Impact assessment", "Findings", "Action register"]
+  "ir-reporting": ["UTC timeline", "Impact assessment", "Findings", "Action register"],
+  "intro": ["Asset and scope", "Threat model", "Security control", "Assurance check"],
+  "computer": ["Input data", "CPU instruction", "Memory hierarchy", "Output / storage"],
+  "os": ["System call / API", "Kernel", "Resource scheduler", "Isolation and audit"],
+  "network-hardware": ["Physical medium", "NIC", "MAC table", "Router"],
+  "ethernet-mac": ["Source host", "MAC table", "Forwarding decision", "Destination host"],
+  "linux-navigation": ["Working directory", "Directory entries", "Target object", "Verified target"],
+  "arch-network-devices": ["Endpoint", "Switch", "Access point", "Provider network"],
+  "lsec-permissions": ["UID / GID", "Mode bits", "POSIX ACL", "Target path"],
+  "lsec-services": ["Unit file", "systemd manager", "Service state", "Journal"],
+  "lsec-ssh": ["SSH client", "host key", "SSH authentication", "Encrypted channel"],
+  "sec-risk": ["Business impact", "Vulnerability", "Risk estimate", "Treatment plan"],
+  "sec-controls": ["Control requirement", "Control design", "Implementation owner", "Effectiveness review"],
+  "sec-data": ["Classification", "Data at rest", "Data in transit", "Lifecycle / disposal"],
+  "sec-governance": ["Security objectives", "Control owners", "Risk register", "Improvement plan"]
 };
 const missingDiagramTerms = Object.entries(requiredDiagramTerms).flatMap(([id, terms]) => terms.filter(term => !visualMapHtml(id).includes(term)).map(term => ({ id, term })));
 const systemDiagramContentCoverage = missingDiagramTerms.length === 0;
@@ -314,7 +328,7 @@ const visualMapQualityChecks = [
   ["cloud DevSecOps map covers checks and artifact provenance", ["SAST", "SBOM", "provenance", "runtime"].every(term => cloudMapText("cloud-devsecops").includes(term))],
   ["visual map steps expose current state accessibly", /aria-current=/.test(visualCore) && /aria-pressed=/.test(visualCore)],
   ["visual map progress exposes accessible values", /role="progressbar"/.test(visualCore) && /aria-valuenow=/.test(visualCore) && /setAttribute\("aria-valuenow"/.test(app)],
-  ["58 selected lessons render four-row process diagrams", visualDiagramData.length === 58 && visualDiagramData.every(item => item.rows === 4)],
+  ["72 selected lessons render four-row process diagrams", visualDiagramData.length === 72 && visualDiagramData.every(item => item.rows === 4)],
   ["process diagram highlight follows the selected lesson step", /data-diagram-step/.test(visualCore) && /classList.toggle\("active",Number\(node.dataset.diagramStep\)===index\)/.test(app)],
   ["process diagrams show domain-specific evidence and consistent arrow direction", ["DHCPDISCOVER", "ARP Request", "RRset lookup", "Conntrack table", "SYN-ACK", "ClientHello"].every(term => visualCore.includes(term)) && !visualCore.includes(',"←",')],
   ["system and security diagrams cover their domain-specific mechanisms: " + JSON.stringify(missingDiagramTerms), systemDiagramContentCoverage],
@@ -556,7 +570,7 @@ const report = {
     qualityChecks: visualMapQualityChecks.length,
     qualityFailures: failedVisualMapQualityChecks,
     missingDiagramTerms,
-    format: "58 maps include protocol/system exchange diagrams; remaining maps use four-stage interactive flows",
+    format: "72 maps include protocol/system exchange diagrams; remaining maps use four-stage interactive flows",
     legacyMapSourceLoaded: indexHtml.includes("visual-learning.js") || serviceWorker.includes("visual-learning.js")
   },
   commandTraining: { linuxCommandEntries: linuxCommands, windowsCommandEntries: windowsCommands, combinedCommandEntries: linuxCommands + windowsCommands, windowsPlatformLessons: platformIds.length },
