@@ -254,7 +254,7 @@ const requiredDiagramTerms = {
   "script-git-api": ["Git index", "Commit", "API endpoint", "JSON parser"],
   "soc-telemetry-logs": ["Telemetry event", "Collector", "Normalized event", "SIEM storage"],
   "soc-siem-search": ["SIEM ingestion", "Parser", "Correlation query", "Triage decision"],
-  "soc-attack-detection": ["ATT&CK technique", "Telemetry requirement", "Detection rule", "Detection result"],
+  "soc-attack-detection": ["ATT&amp;CK technique", "Telemetry requirement", "Detection rule", "Detection result"],
   "ir-containment-recovery": ["Containment plan", "Eradication", "Recovery", "Residual risk"],
   "ir-evidence": ["Acquisition record", "Preservation", "Hash verification", "Analysis workspace"],
   "ir-reporting": ["UTC timeline", "Impact assessment", "Findings", "Action register"]
