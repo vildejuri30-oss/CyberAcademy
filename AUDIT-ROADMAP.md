@@ -21,10 +21,10 @@
 - Визуальный quality gate: 25/25 PASS.
 
 ### Этап 3 — предметные structured practice cases
-- Добавлены и проверены 76/76 structured practice cases.
+- Добавлены и проверены 170/170 structured practice cases.
 - Кейсы охватывают Windows, scripting, SOC, Incident Response, Web/API, Vulnerability Management, DFIR и Cloud Security.
 - Кейсы рендерятся, ответы скрыты до раскрытия; 0 malformed cases.
-- 53 урока имеют отдельные structured cases; оставшиеся 47 не считаются автоматически недостатком: для части тем достаточно интерактивной карты, Mini Terminal или платформенного сценария.
+- Все 100 уроков имеют structured practice; 0 уроков без кейсов. В 47 ранее не охваченных уроках добавлено по два сценария.
 
 ## Следующие задачи
 
@@ -41,3 +41,14 @@
 - Visual core: `visual-learning-core.js?v=22`.
 - Service Worker cache: `cyber-academy-v197`.
 
+
+
+### Этап 3 — пакет 13: structured practice для всех оставшихся уроков (30 декабря 2026)
+
+- Добавлено 94 кейса в 47 ранее не охваченных уроков: 5 Linux Fundamentals, 9 Architecture, 8 Linux Security, 8 Linux Networking, 8 Network Security, 3 вводных, 2 Scripting, 2 Web/API и 2 Cloud.
+- Итоговое покрытие: 100/100 уроков, 170/170 кейсов отрисовываются, 0 malformed cases.
+- Ответы и подсказки скрыты до раскрытия.
+- Добавлены предметные проверки безопасности и технической точности: PID reuse, ACL mask, sudo wildcard, SSH host key, routing, ICMP, DNSSEC/DoT/DoH, VLAN, capture/display filters, SQLi/XSS, BOLA, SSRF, flow logs и SBOM/provenance.
+- Question Bank Quality Gate run **52768059276** — PASS.
+
+Следующий этап — повторный semantic review практических кейсов и баланс сложности; проверять не только наличие кейса, но и однозначность ожидаемого ответа, полноту контекста и корректность подсказки.
