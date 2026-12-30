@@ -432,10 +432,12 @@ const structuredPracticeAnswersHidden = [...structuredPractice.values()].flat().
 const activeRecallPracticeRendered = allStructuredPracticeHtml.includes('class="practice-response-input"') && allStructuredPracticeHtml.includes('data-exercise-unknown=') && allStructuredPracticeHtml.includes("Сверить с разбором");
 const activeRecallPracticeGate = renderStructuredPracticeSource.includes("practiceDrafts") && app.includes("draft.length<20") && app.includes("data-exercise-unknown") && app.includes("practiceUnknown");
 const practiceSelfAssessmentGate = renderStructuredPracticeSource.includes("practice-self-check") && renderStructuredPracticeSource.includes("data-practice-score") && app.includes("if(b.dataset.practiceScore)") && app.includes("practiceScores") && app.includes("Техническая точность") && app.includes("Доказательства") && app.includes("Следующий шаг");
+const practiceEvidencePersistence = ["ca_practice_drafts","ca_practice_scores","ca_practice_unknown","ca_mastery_scores"].every(key => app.includes(key)) && app.includes("state.practiceScores[key][criterion]=value;save();") && app.includes("state.masteryScores[lessonId+\"::\"+criterionId]=score;save();") && app.includes("delete state.practiceFeedback[key];save();");
 lessonRenderContext.state.revealedExercises = ["practice-dhcp-0"];
 const practiceSelfAssessmentHtml = lessonRenderContext.renderStructuredPractice({ id: "dhcp", practice: [["Audit practice case", "Audit practice prompt", "EXPECTED_PRACTICE_ANSWER", "EXPECTED_PRACTICE_HINT"]] });
 const practiceSelfAssessmentRendered = practiceSelfAssessmentHtml.includes("practice-self-check") && (practiceSelfAssessmentHtml.match(/data-practice-score=/g) || []).length === 9 && practiceSelfAssessmentHtml.includes("Не является автоматической проверкой смысла ответа");
 if (!practiceSelfAssessmentGate || !practiceSelfAssessmentRendered) fail("Structured practice self-assessment controls are missing or incomplete.");
+if (!practiceEvidencePersistence) fail("Practice drafts, self-assessments or mastery scores are not persisted locally.");
 if (!activeRecallPracticeRendered || !activeRecallPracticeGate) fail("Structured practice active-recall gate is missing or incomplete.");
 
 const requiredWindowsScriptingPracticeIds = ["win-architecture", "win-identity-acl", "win-process-services", "win-event-logs", "win-active-directory", "win-kerberos", "win-ldap-identity", "win-group-policy", "script-shell-basics", "script-powershell"];
