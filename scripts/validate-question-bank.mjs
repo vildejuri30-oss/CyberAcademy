@@ -119,7 +119,12 @@ const semanticChecks = [
   ["nat-routing-reasoning-05", question => /SNAT и DNAT/i.test(question.q) && /адрес источника.*адрес назначения/i.test(question.a[question.correct])],
   ["tcp-udp-ports-application-04", question => /минимальная задержка/i.test(question.q) && /^UDP,/i.test(question.a[question.correct])],
   ["http-tls-diagnosis-06", question => /срок действия TLS-сертификата истёк/i.test(question.q) && /системное время/i.test(question.a[question.correct])],
-  ["wifi-diagnosis-06", question => /корпоративного Wi-Fi/i.test(question.q) && /VLAN.*ACL.*маршрут/i.test(question.a[question.correct])]
+  ["wifi-diagnosis-06", question => /корпоративного Wi-Fi/i.test(question.q) && /VLAN.*ACL.*маршрут/i.test(question.a[question.correct])],
+  ["lnet-interface-if6", question => /tun0.*10\.8\.0\.2.*10\.20\.0\.0\/16/i.test(question.q) && /Push-маршруты VPN.*policy rules/i.test(question.a[question.correct]) && question.a.filter(option => /маршрут.*10\.20\.0\.0\/16/i.test(option)).length === 1],
+  ["lnet-dns-dns6", question => /nslookup.*getent ahosts/i.test(question.q) && /цепочке NSS.*nsswitch\.conf/i.test(question.a[question.correct]) && question.a.filter(option => /NSS/i.test(option)).length === 1],
+  ["lnet-connectivity-con6", question => /1\.1\.1\.1.*getent hosts/i.test(question.q) && /Сравнить ответ dig.*getent hosts/i.test(question.a[question.correct]) && question.a.filter(option => /resolver/i.test(option)).length === 1],
+  ["nsec-segmentation-vlan-06", question => /VLAN 30.*VLAN 10.*VLAN 20/i.test(question.q) && /межсегментные ACL\/firewall rules.*маршрутизацию/i.test(question.a[question.correct]) && question.a.filter(option => /ACL|firewall|межсегмент/i.test(option)).length === 1],
+  ["nsec-vpn-vpn-06", question => /10\.20\.0\.15.*files\.corp/i.test(question.q) && /Split-DNS policy VPN.*зоны corp/i.test(question.a[question.correct]) && question.a.filter(option => /DNS/i.test(option)).length === 1]
 ];
 const webSecurityRegression = [
   ["web-http-architecture-q1", /стартовую строку HTTP\/1\.1/i, /Метод, request-target и версия HTTP/i],
