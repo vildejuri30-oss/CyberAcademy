@@ -87,10 +87,8 @@ if (totalQuestions !== 800 || questionIssues.length) fail("Question/lesson struc
 const deepIds = [...deep.matchAll(/"([a-z0-9-]+)"\s*:\s*"/g)].map(match => match[1]);
 const architectureIds = [...architecture.matchAll(/"([a-z0-9-]+)"\s*:\s*\x60/g)].map(match => match[1]);
 const theoryIds = new Set([...deepIds, ...architectureIds]);
-const visualMaps = extractObject(visualCore, "maps");
-const visualIds = Object.keys(visualMaps);
+const visualIds = [...visualCore.matchAll(/"([^"]+)":\s*\[\s*\[/g)].map(match => match[1]);
 const visualUnique = new Set(visualIds);
-const visualStepCounts = Object.values(visualMaps).map(steps => Array.isArray(steps) ? steps.length : 0);
 const legacyVisualIds = [...visualLegacy.matchAll(/window\.CA_DEEP_THEORY\["([^"]+)"\]/g)].map(match => match[1]);
 const platformSandbox = { window: {} };
 vm.runInNewContext(platformSource, platformSandbox, { timeout: 1000 });
