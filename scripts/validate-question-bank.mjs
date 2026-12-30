@@ -6,11 +6,12 @@ const fail = (message) => { console.error("QUESTION BANK QUALITY GATE: FAIL"); c
 const read = (path) => { try { return fs.readFileSync(path, "utf8"); } catch { fail(`Cannot read ${path}`); } };
 
 function extractObject(source, declaration) {
-  const marker = `const ${declaration}=`;
-  const start = source.indexOf(marker);
-  if (start < 0) fail(`Missing declaration: ${declaration}`);
+  const marker = new RegExp("const\\s+" + declaration + "\\s*=");
+  const match = marker.exec(source);
+  if (!match) fail(`Missing declaration: ${declaration}`);
+  const start = match.index;
   let depth = 0, quote = null, escaped = false, lineComment = false, blockComment = false, begun = false;
-  const from = start + marker.length;
+  const from = start + match[0].length;
   for (let i = from; i < source.length; i++) {
     const ch = source[i], next = source[i + 1];
     if (lineComment) { if (ch === "\n") lineComment = false; continue; }
