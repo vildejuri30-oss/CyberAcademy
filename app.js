@@ -1339,7 +1339,9 @@ function miniTerminalOutput(command,description){
   {re:/openssl dgst -sha256/,rows:["SHA2-256(/etc/hostname)= 4f9d...training-example","// Hash equality confirms byte-for-byte match for the compared input; it does not prove acquisition completeness."]},
   {re:/umask -s/,rows:["u=rwx,g=rx,o=rx","// umask removes default permission bits when new files and directories are created."]},
   {re:/dpkg-query -w/,rows:["bash 5.2.21-2ubuntu4","openssl 3.0.13-0ubuntu3","// Package version inventory must be compared with the relevant security advisory and backport status."]},
-  {re:/date -i/,rows:["2026-12-30T09:30:00+00:00","// Timestamp includes an offset; normalize time zones before correlating event sources."]}
+  {re:/date -i/,rows:["2026-12-30T09:30:00+00:00","// Timestamp includes an offset; normalize time zones before correlating event sources."]},
+  {re:/ss -s/,rows:["Total: 42","TCP: 8 (estab 3, closed 2, orphaned 0, timewait 3)","UDP: 4","// Socket summary is a snapshot; inspect per-endpoint state and process context when needed."]},
+  {re:/guest\\s*→\\s*internal/i,rows:["Policy decision:","Guest → Internal : DENY","Guest → Internet : ALLOW","// Verify the source identity, destination zone, policy rule and logged decision."]}
  );
  const matched=samples.find(sample=>sample.re.test(c));
  if(matched)lines.push(...matched.rows);
