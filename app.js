@@ -1341,7 +1341,15 @@ function miniTerminalOutput(command,description){
   {re:/dpkg-query -w/,rows:["bash 5.2.21-2ubuntu4","openssl 3.0.13-0ubuntu3","// Package version inventory must be compared with the relevant security advisory and backport status."]},
   {re:/date -i/,rows:["2026-12-30T09:30:00+00:00","// Timestamp includes an offset; normalize time zones before correlating event sources."]},
   {re:/ss -s/,rows:["Total: 42","TCP: 8 (estab 3, closed 2, orphaned 0, timewait 3)","UDP: 4","// Socket summary is a snapshot; inspect per-endpoint state and process context when needed."]},
-  {re:/guest\s*→\s*internal/i,rows:["Policy decision:","Guest → Internal : DENY","Guest → Internet : ALLOW","// Verify the source identity, destination zone, policy rule and logged decision."]}
+  {re:/guest\s*→\s*internal/i,rows:["Policy decision:","Guest → Internal : DENY","Guest → Internet : ALLOW","// Verify the source identity, destination zone, policy rule and logged decision."]},
+  {re:/ip addr show/,rows:["1: lo: <LOOPBACK,UP> mtu 65536","2: eth0: <BROADCAST,MULTICAST,UP> mtu 1500","    inet 172.28.16.4/20 scope global eth0","// ip addr is an address-display form; compare interface state and prefix."]},
+  {re:/^file /,rows:["/path/to/evidence: regular file, size 4096, type data","// File identifies a broad file type; it does not validate provenance or contents."]},
+  {re:/cp --reflink=auto/,rows:["working-copy.img created as a training copy","Reflink: supported by sample filesystem","// Copy-on-write behavior depends on filesystem support; preserve and hash the source separately."]},
+  {re:/test-computersecurechannel/,rows:["True","Verbose: secure channel to example.local is healthy","// This checks the machine trust channel, not all domain controller or DNS health."]},
+  {re:/setspn -q/,rows:["Checking domain DC=example,DC=local","HTTP/app01.example.local","  CN=APP01,OU=Servers,DC=example,DC=local","Existing SPN found","// Check SPN uniqueness and account ownership before changing service identity."]},
+  {re:/auditpol \/get \/category:/,rows:["System audit policy","  Logon/Logoff                 Success and Failure","  Account Logon                Success and Failure","  Object Access                No Auditing","// Effective audit policy and actual event ingestion are separate verification points."]},
+  {re:/^index=security/,rows:["_time                 host        user          EventID source","2026-12-30 09:14:22   TRAIN-WS01  training.user 4625   WinEventLog:Security","2026-12-30 09:15:03   TRAIN-WS01  training.user 4624   WinEventLog:Security","// Synthetic SIEM rows; validate time range, host identity and field normalization."]},
+  {re:/get-ciminstance win32_service/,rows:["Name        : TrainingSvc","PathName    : C:\\Program Files\\Training\\svc.exe","StartName   : NT AUTHORITY\\LocalService","State       : Running","// Service path, account and process ID need correlation with signature and event evidence."]}
  );
  const matched=samples.find(sample=>sample.re.test(c));
  if(matched)lines.push(...matched.rows);
