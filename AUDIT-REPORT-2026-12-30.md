@@ -641,6 +641,6 @@ Question Bank Quality Gate run **52786639549** — PASS. GitHub Pages build/depl
 
 Изменён один файл: `scripts/audit-current-state.mjs`. Runtime-код, учебные блоки, вопросный банк, lesson IDs и PWA assets не менялись. Commit: `0efed803f27a980a387cad5145de5afc467cb2e8`.
 
-**CI:** Question bank quality gate run 52826475664 и GitHub Pages deployment run 52826472766 запущены, статус на момент записи — queued. Локальный запуск Node.js в этой сессии не выполнялся. Результат пакета остаётся pending до завершения Actions.
+**CI:** Question Bank Quality Gate run **52826475664** — PASS: JavaScript syntax, learning coverage, lab simulation validation, current-state audit и merged question bank. Pages deployment run 52826472766 был superseded/cancelled; в пакете не менялись runtime assets. Локальный Node.js запуск в этой сессии не выполнялся.
 
 **Ограничение:** semantic assertions проверяют наличие обязательных смысловых условий и формулировок, но не заменяют независимую экспертную редактуру каждой ветви и ручное тестирование iPhone Safari/VoiceOver.
