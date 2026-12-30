@@ -177,4 +177,5 @@
 - Добавлены 8 дополнительных предметных regression checks для network diagnostics, vulnerability validation, Linux network troubleshooting, SOC detection, workload IAM, web sessions, virtual networking и sudo policy.
 - Изменён только аудитный скрипт; учебные данные, ID уроков и runtime-код не менялись.
 - Commit: `0efed803f27a980a387cad5145de5afc467cb2e8`.
-- Question bank quality gate и GitHub Pages deployment запущены для нового commit; на момент записи оба workflow ещё queued. До завершения CI пакет не объявляется прошедшим.
+- Question Bank Quality Gate **52826475664** — PASS: JavaScript syntax, learning coverage, lab simulation validation, current-state audit и merged question bank.
+- GitHub Pages deployment для этого audit-only commit был superseded/cancelled; runtime assets не менялись.
