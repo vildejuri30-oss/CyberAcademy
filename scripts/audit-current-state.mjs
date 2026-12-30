@@ -560,6 +560,33 @@ const cloudIamMapContracts = [
 const failedCloudIamMapContracts = cloudIamMapContracts.filter(([, term]) => !cloudIamMapHtml.includes(term)).map(([name]) => name);
 if (failedCloudIamMapContracts.length) fail("Cloud IAM map accuracy contracts failed: " + failedCloudIamMapContracts.join("; "));
 
+const cloudDevsecopsTheory = deep;
+const cloudDevsecopsAccuracyContracts = [
+  ["Untrusted pull requests do not receive production secrets or write permissions", ["Pull request из fork", "production secrets", "write permissions"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Privileged workflow triggers and untrusted checkout are identified as a risk", ["привилегированного trigger", "checkout недоверенного PR"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Self-hosted runner persistence is distinguished from workspace cleanup", ["Self-hosted runner", "ephemeral runners", "не полной очисткой хоста"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Dependency integrity and namespace confusion are covered", ["lockfiles", "checksum/signature", "dependency confusion/typosquatting"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["SBOM is bound to an immutable artifact digest", ["SBOM должен быть связан", "immutable artifact digest"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Provenance verification includes trusted builder and source revision", ["Provenance описывает", "доверенному signer identity", "source revision"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["Artifact digest is not treated as proof of trusted origin", ["Digest подтверждает совпадение байтов", "не подтверждает, кто и как собрал"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["The same verified artifact is promoted between environments", ["Не пересобирай artifact после проверки", "тот же digest"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["IaC state is treated as potentially sensitive", ["IaC state может содержать", "не добавляй state files в Git"].every(term => cloudDevsecopsTheory.includes(term))],
+  ["IaC plan/apply and configuration drift are separately controlled", ["Разделяй plan и apply", "configuration drift"].every(term => cloudDevsecopsTheory.includes(term))]
+];
+const failedCloudDevsecopsAccuracyContracts = cloudDevsecopsAccuracyContracts.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedCloudDevsecopsAccuracyContracts.length) fail("Cloud DevSecOps technical accuracy contracts failed: " + failedCloudDevsecopsAccuracyContracts.join("; "));
+const cloudDevsecopsMapHtml = visualMapHtml("cloud-devsecops");
+const cloudDevsecopsMapContracts = [
+  ["untrusted pull request isolation", "недоверенный PR"],
+  ["security checks coverage", "false positives"],
+  ["verified artifact provenance", "builder identity"],
+  ["immutable artifact promotion", "тот же проверенный digest"],
+  ["IaC state and drift controls", "IaC plan/state"]
+];
+const failedCloudDevsecopsMapContracts = cloudDevsecopsMapContracts.filter(([, term]) => !cloudDevsecopsMapHtml.includes(term)).map(([name]) => name);
+if (failedCloudDevsecopsMapContracts.length) fail("Cloud DevSecOps map accuracy contracts failed: " + failedCloudDevsecopsMapContracts.join("; "));
+
+
 
 const visualSequenceContracts = [
   ["osi", ["Данные приложения", "Транспорт", "Сетевой уровень", "Канальный уровень"]],
