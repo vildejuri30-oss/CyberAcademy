@@ -564,3 +564,14 @@ Question Bank Quality Gate run **52774243041** — PASS. Итоговый наб
 Текущая версия в этом пакете: `question-expansion.js?v=35`, cache `cyber-academy-v206`.
 
 Финальная проверка после обновления PWA-версий: Quality Gate run **52776741414** — PASS, 126 semantic checks, 11 engine checks, 0 implausible distractors. GitHub Pages build/deploy run **52776738590** — PASS. Итоговые версии: `question-expansion.js?v=35`, cache `cyber-academy-v206`.
+
+
+## Аудит когнитивной сложности и сценариев уровня 3 — пакет 17 (30 декабря 2026)
+
+Проведена проверка согласованности difficulty labels и реальной когнитивной нагрузки. В 40 вопросах уровня 3 обновлены формулировки и контекст: DNSSEC trust-chain validation, NAT/SNAT/PAT, DNS fallback UDP→TCP, MAC randomization/NAC, совместимость CPU/BIOS, packet-loss analysis, firewall rule order, full-tunnel VPN, umask, CVSS business prioritization, Secure Boot/BitLocker, LDAPS certificate validation, JWT audience, refresh-token replay, SSRF redirects, command injection, multi-tenant object authorization, безопасная проверка production finding, secrets leakage в CI, policy-as-code, cloud bucket hardening, audit logging, rootless containers, IOMMU/DMA, backup isolation, JIT/PIM, password salts, third-party SaaS scope и DFIR USN coverage.
+
+Пять вопросов уровня 3 переведены из `knowledge` в `application`, поскольку они теперь проверяют решение практической задачи, а не воспроизведение определения. В результате в уровне 3 **0 knowledge-recall items**; распределение уровня 3: 44 application, 83 reasoning, 92 diagnosis. Общая сложность банка: level 1 — 200, level 2 — 397, level 3 — 219. Распределение позиций правильного ответа сохранено строго равномерным: 204/204/204/204.
+
+В quality gate добавлены 40 предметных semantic regression checks к уже существующим проверкам. Итог: **166 semantic regression checks**, **11 assessment-engine checks**, **0 level-three knowledge questions**, **0 implausible distractors**, **0 exact duplicate prompts**. Question Bank Quality Gate run **52779700168** — PASS. GitHub Pages build/deploy run **52779698794** — PASS.
+
+Текущие версии: `question-expansion.js?v=39`, Service Worker cache `cyber-academy-v210`. Проверка является статической и CI-based; ручной прогон интерфейса в Safari/iPhone и браузере ПК по-прежнему не заявляется как выполненный.
