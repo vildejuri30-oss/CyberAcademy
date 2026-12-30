@@ -259,3 +259,17 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .learning-map .deep-layer b{font-size:12px}
 .learning-map .deep-layer span{font-size:11px;line-height:1.5}
 @media(max-width:520px){.terminal-catalog-meta{flex-direction:column;gap:3px}.terminal-detail-panel{padding:11px}.terminal-token{grid-template-columns:1fr;gap:3px}.terminal-platform-tabs>*{flex:1}.learning-map{padding:11px}}
+
+/* Interactive visual maps */
+.learning-map-progress{height:5px;border-radius:99px;background:#e2eaf3;overflow:hidden;margin:7px 0 12px}
+.learning-map-progress span{display:block;height:100%;border-radius:99px;background:#4b88c9;transition:width .18s ease}
+.learning-stage-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.learning-stage{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:75px;padding:9px;border:1px solid #d8e3ee;border-radius:9px;background:#fff;color:#405a74;text-align:left}
+.learning-stage>span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#edf2f7;color:#49627c;font-size:10px;font-weight:800}
+.learning-stage strong{font-size:10px;line-height:1.35}
+.learning-stage.active{border-color:#5c91c8;background:#edf5ff;color:#174e87;box-shadow:inset 0 0 0 1px #5c91c8}
+.learning-stage.active>span{background:#2368aa;color:#fff}
+.learning-step-detail{margin-top:10px;padding:11px 12px;border-radius:9px;background:#eaf2fb;border-left:3px solid #4e85bd;color:#25496c}
+.learning-step-detail strong{font-size:12px}
+.learning-step-detail p{margin:5px 0 0;font-size:11px;line-height:1.55}
+@media(max-width:520px){.learning-stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-stage{min-height:68px}.learning-stage strong{font-size:11px}}
