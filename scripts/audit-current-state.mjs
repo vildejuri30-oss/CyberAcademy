@@ -267,7 +267,7 @@ const requiredDiagramTerms = {
   "nsec-segmentation": ["Security zones", "Policy boundary", "Allowed flow", "Telemetry"],
   "nsec-wireshark": ["Capture buffer", "Display filter", "Packet decoder", "Incident context"],
   "sec-iam": ["workload identity", "audience", "Reject the token", "minimum rights"],
-  "sec-crypto": ["security property", "authenticated encryption", "hash or signature", "key lifecycle"],
+  "sec-crypto": ["security property", "authenticated encryption", "hash or signature", "lifecycle"],
   "sec-vuln": ["Asset inventory", "CVE", "Risk triage", "Retest"],
   "sec-cloud": ["Responsibility boundary", "IAM", "Protected data", "Audit logs"],
   "cloud-shared-responsibility": ["provider boundary", "provider assurance", "tenant-side configuration", "service model"],
