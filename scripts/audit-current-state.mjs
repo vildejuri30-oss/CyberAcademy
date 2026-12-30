@@ -45,6 +45,8 @@ const visualCore = read("visual-learning-core.js");
 const visualLegacy = read("visual-learning.js");
 const platformSource = read("lab-platforms.js");
 const catalogSource = read("lab-catalog.js");
+const indexHtml = read("index.html");
+const serviceWorker = read("sw.js");
 
 const courses = extractObject(app, "courses");
 const quizzes = extractObject(app, "quizzes");
@@ -125,6 +127,10 @@ const linuxCommands = lessonsWithCommands.reduce((sum, lesson) => sum + lesson.l
 const lessonSectionCount = lessons.reduce((sum, lesson) => sum + (lesson.sections?.length || 0), 0);
 const legacyUnique = new Set(legacyVisualIds);
 const catalogNames = [...catalogSource.matchAll(/"name"\s*:\s*"([^"]+)"/g)].map(match => match[1]);
+const persistenceKeys = [...new Set([...app.matchAll(/localStorage\.(?:getItem|setItem)\("([^"]+)"/g)].map(match => match[1]))];
+const syncMechanisms = { fetch: /\bfetch\s*\(/.test(app), xhr: /XMLHttpRequest/.test(app), indexedDB: /indexedDB/.test(app), broadcastChannel: /BroadcastChannel/.test(app), sendBeacon: /sendBeacon/.test(app) };
+const cacheName = serviceWorker.match(/const CACHE="([^"]+)"/)?.[1] || null;
+const loadedAssets = [...indexHtml.matchAll(/<script src="([^"]+)"/g)].map(match => match[1]);
 
 function extractFunction(source, signature) {
   const start = source.indexOf(signature);
@@ -180,6 +186,7 @@ const report = {
   miniTerminal: { requiredCommandSpecificOutputFamilies: outputFamilies.length, missingFamilies: missingOutputFamilies, linuxCommandsWithoutSpecificHandler: unmatchedLinuxCommands.length, unmatchedLinuxCommandSamples: unmatchedLinuxCommands.slice(0, 20), commandsAreSynthetic: /SAFE MODE/.test(outputSource) && /команда не запускалась/.test(outputSource) },
   diagnostics: { scenarios: scenarioIds.length, steps: scenarioSteps, coverageOfLessons: scenarioIds.length + "/100" },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames },
+  persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets },
   limits: [
     "This audit checks structure, coverage and declared safety controls; it does not prove semantic correctness of every lesson or question.",
     "Visual-map coverage does not prove that every map is a sufficiently expressive technical diagram.",
