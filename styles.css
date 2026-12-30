@@ -341,3 +341,14 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .diagnostic-feedback.incorrect{background:#fff3f1;color:#8a3c35}
 .diagnostic-hint{font-size:11px!important;color:#708198!important}
 .diagnostic-complete{padding:14px;border-radius:12px;font-size:13px;line-height:1.55}
+
+
+/* Mobile touch-target correction: command and map controls stay usable on phone screens */
+.hero-actions .btn{min-height:44px}
+.mini-terminal-input-row .btn{min-height:44px}
+.terminal-search{min-height:44px}
+.terminal-filter,.terminal-category{min-height:44px;padding:9px 12px}
+.mini-command-chip{min-height:56px}
+.terminal-history-item{min-height:44px}
+.learning-map-nav button{min-height:44px}
+.terminal-challenge-option{min-height:56px}
