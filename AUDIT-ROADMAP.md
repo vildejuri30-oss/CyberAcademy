@@ -391,3 +391,19 @@
 - Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
 - Commits: theory ad781b211265b291def91300f10bd2083a7409b2; map 100f44ace157f438ea6db43542544db5bd2974cd; audit df00e4eaa261034f35d3db3f7f061bfed5250603. Последний map commit включает сохранение регрессионных условий предыдущих пакетов.
 - Ограничения: CI проверяет содержательную полноту выбранных contracts и согласованность карты, но не проверяет конфигурацию реального Kubernetes control plane, etcd, kubelet или CNI. Фактическая multi-tenant isolation зависит от дистрибутива, cloud provider и выбранных plugins; live cluster validation не выполнялась.
+
+### Пакет 40 — Kubernetes Runtime Security и защита worker nodes (30 декабря 2026)
+
+- Углублена теория cloud-devsecops: CRI, containerd/CRI-O, OCI runtime, RuntimeClass и привилегированный доступ к runtime sockets.
+- Добавлена модель Container Escape: уязвимости host kernel/runtime, чрезмерные capabilities, privileged mode, host namespaces, hostPath/device mounts, user namespace mapping и runtime socket exposure.
+- Разобраны Linux capability sets (effective/permitted/inheritable/bounding/ambient), риск CAP_SYS_ADMIN и принцип drop ALL с минимальным добавлением разрешений.
+- Разведены seccomp RuntimeDefault и Localhost profiles, ограничения syscall filtering и seccomp user notification.
+- AppArmor и SELinux рассмотрены как разные LSM/MAC модели; добавлена проверка фактического enforcing mode, audit denials и policy exceptions.
+- Углублены kernel boundary controls: hostPID/hostNetwork/hostIPC, /proc и /sys, devices, mount propagation, read-only filesystem и node patch lifecycle.
+- Добавлены eBPF/Falco runtime telemetry, sensor privilege, compatibility, dropped events, downtime и workload coverage.
+- Добавлен node compromise response: evidence preservation, cordon/drain sequencing, credential revocation, trusted immutable node image/reimage и post-recovery validation.
+- Добавлено 12 theory accuracy contracts и 4 map contracts.
+- Question Bank Quality Gate run **52843264531 — PASS**. Подтверждены JavaScript syntax, Learning coverage validation (100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios), Lab Simulation Quality Gate и Current State Audit.
+- Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+- Commits: theory 5ff2c0f4d1a348ffbfa931531681b91ea5ae3ba0; map 9ff8c5df46f7c8ccc2184ae473ef5951f2783979; audit 30d25667493bf7be69fb8181b5ecb419e8dfacec.
+- Ограничения: CI проверяет теорию, структурную полноту карты и regression contracts. Реальный escape resistance, kernel/runtime compatibility, LSM enforcement и eBPF/Falco event coverage на живых worker nodes не тестировались.
