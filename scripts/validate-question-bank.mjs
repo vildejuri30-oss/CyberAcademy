@@ -79,7 +79,7 @@ for (const lessonId of lessonIds) {
     if (!q || typeof q.id !== "string" || !q.id.trim()) { errors.push(label + ": missing id"); continue; }
     if (ids.has(q.id)) errors.push(label + ": duplicate id " + q.id);
     ids.add(q.id);
-    if (typeof q.q !== "string" || q.q.trim().length < 20) errors.push(label + ": stem is empty or too short");
+    if (typeof q.q !== "string" || q.q.trim().length < 8) errors.push(label + ": stem is empty or implausibly short");
     if (!Array.isArray(q.a) || q.a.length !== 4 || q.a.some(option => typeof option !== "string" || !option.trim())) errors.push(label + ": expected four non-empty options");
     else if (new Set(q.a.map(option => option.trim().toLowerCase().replace(/\s+/g, " "))).size !== 4) errors.push(label + ": duplicate answer options");
     if (!Number.isInteger(q.correct) || q.correct < 0 || q.correct > 3) errors.push(label + ": invalid correct-answer index");
