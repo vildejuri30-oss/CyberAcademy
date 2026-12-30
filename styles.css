@@ -284,3 +284,9 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .learning-map-curated .learning-stage.active{background:#eaf3ff;border-color:#4e87c3}
 .learning-map-curated .learning-step-detail{background:#eaf2fb}
 @media(max-width:520px){.learning-map-curated .learning-stage{min-height:130px}.learning-map-curated .learning-stage:not(:last-child)::after{display:none}.learning-map-curated .learning-stage small{font-size:10px}}
+
+/* Mini Terminal command allowlist feedback */
+.terminal-command-validation{margin:6px 0 0;font-size:11px;color:#8a5a17}
+.terminal-command-validation.valid{color:#16734f}
+.terminal-command-validation.invalid{color:#8a5a17}
+.mini-terminal-input-row button:disabled{opacity:.48;cursor:not-allowed}
