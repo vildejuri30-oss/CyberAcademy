@@ -391,6 +391,7 @@ const visualMapQualityChecks = [
   ["cloud DevSecOps map covers checks and artifact provenance", ["SAST", "SBOM", "provenance", "runtime"].every(term => cloudMapText("cloud-devsecops").includes(term))],
   ["visual map steps expose current state accessibly", /aria-current=/.test(visualCore) && /aria-pressed=/.test(visualCore)],
   ["visual map progress exposes accessible values", /role="progressbar"/.test(visualCore) && /aria-valuenow=/.test(visualCore) && /setAttribute\("aria-valuenow"/.test(app)],
+  ["visual maps support arrow and Home/End keyboard navigation", /view\.addEventListener\("keydown"/.test(app) && /ArrowRight/.test(app) && /ArrowLeft/.test(app) && /key==="Home"/.test(app) && /key==="End"/.test(app) && /buttons\[target\]\.focus\(\)/.test(app)],
   ["100 lessons render four-row subject-specific diagrams", visualDiagramData.length === 100 && visualDiagramData.every(item => item.rows === 4)],
   ["process diagram highlight follows the selected lesson step", /data-diagram-step/.test(visualCore) && /classList.toggle\("active",Number\(node.dataset.diagramStep\)===index\)/.test(app)],
   ["process diagrams show domain-specific evidence and consistent arrow direction", ["DHCPDISCOVER", "ARP Request", "RRset lookup", "Conntrack table", "SYN-ACK", "ClientHello"].every(term => visualCore.includes(term)) && !visualCore.includes(',"←",')],
