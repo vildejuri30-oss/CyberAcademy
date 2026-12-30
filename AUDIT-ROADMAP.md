@@ -168,3 +168,13 @@
 - Удалено временное дублирование определения; 100 уникальных map definitions.
 - Quality Gate **52789702629** — PASS; Pages build/deploy **52789700790** — PASS.
 - PWA: `visual-learning-core.js?v=32`, cache `cyber-academy-v221`.
+
+
+### Пакет 23 — расширение semantic regression checks для decision maps (30 декабря 2026)
+
+- Проверены определения всех 17 branching decision maps и сопоставлены с текущими проверками в `scripts/audit-current-state.mjs`.
+- Обнаружен пробел в автоматическом покрытии: восемь карт имели отдельные предметные assertions, остальные девять проверялись только на наличие/структуру ветвей.
+- Добавлены 8 дополнительных предметных regression checks для network diagnostics, vulnerability validation, Linux network troubleshooting, SOC detection, workload IAM, web sessions, virtual networking и sudo policy.
+- Изменён только аудитный скрипт; учебные данные, ID уроков и runtime-код не менялись.
+- Commit: `0efed803f27a980a387cad5145de5afc467cb2e8`.
+- Question bank quality gate и GitHub Pages deployment запущены для нового commit; на момент записи оба workflow ещё queued. До завершения CI пакет не объявляется прошедшим.
