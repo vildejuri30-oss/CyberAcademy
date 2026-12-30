@@ -81,7 +81,7 @@ const malformedPracticeCases = [...structuredPractice.entries()].flatMap(([lesso
       ? [{ lessonId, index, issue: "expected four non-empty string fields" }] : []))));
 if (malformedPracticeCases.length) fail("Malformed structured practice: " + JSON.stringify(malformedPracticeCases.slice(0, 10)));
 const practiceCaseRecords = [...structuredPractice.entries()].flatMap(([lessonId, cases]) => cases.map((item, index) => ({ lessonId, index, title: item[0], prompt: item[1], answer: item[2], hint: item[3] })));
-const normalizePracticePrompt = value => String(value).toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, " ").trim();
+const normalizePracticePrompt = value => String(value).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const normalizedPracticePrompts = practiceCaseRecords.map(item => normalizePracticePrompt(item.prompt));
 const duplicatePracticePrompts = [...new Set(normalizedPracticePrompts.filter((prompt, index) => normalizedPracticePrompts.indexOf(prompt) !== index))];
 const genericPracticeCases = practiceCaseRecords.filter(item => /в учебном сценарии обнаружен|какой принцип наиболее точно описывает|что нужно сделать в такой ситуации без дополнительного контекста/i.test(item.prompt));
