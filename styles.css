@@ -404,6 +404,14 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .lesson-practice-card h3{margin:0 0 7px;color:#274663;font-size:14px}
 .lesson-practice-prompt{margin:0 0 12px;color:#40566c;font-size:13px;line-height:1.55}
 .lesson-practice-card .btn{min-height:44px}
+.practice-response-label{display:block;margin:10px 0 5px;color:#40566c;font-size:12px;font-weight:650}
+.practice-response-input{display:block;width:100%;min-height:88px;resize:vertical;padding:10px 11px;border:1px solid #cbd8e5;border-radius:9px;background:#fff;color:#20384f;font:inherit;font-size:13px;line-height:1.5}
+.practice-response-input:focus-visible{outline:3px solid #6b9bca;outline-offset:2px;border-color:#4d83b6}
+.practice-response-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.practice-response-actions .btn{flex:1 1 150px}
+.practice-response-actions .text-button{min-height:44px;padding:8px 10px;border:1px solid #d5e0eb;border-radius:8px;background:#fff;color:#405d78;font-size:12px}
+.practice-response-feedback{margin:7px 0 0;color:#9a4a20;font-size:12px;line-height:1.45}
+.practice-response-note{margin:10px 2px 0;color:#718397;font-size:11px;line-height:1.45}
 .lesson-practice-answer{margin-top:11px;padding:10px;border-left:3px solid #6b9bca;border-radius:5px;background:#f0f5fb;color:#36516b;font-size:12px;line-height:1.55}
 .lesson-practice-answer p{margin:0 0 7px}
 .lesson-practice-answer p:last-child{margin-bottom:0}
