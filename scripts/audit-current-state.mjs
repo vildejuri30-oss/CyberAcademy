@@ -477,8 +477,17 @@ const mapRegistryIds = [...mapRegistrySource.matchAll(/"([^"]+)":/g)].map(match 
 const flowDiagramSourceIds = [...flowDiagramSource.matchAll(/"([^"]+)":/g)].map(match => match[1]);
 const decisionDiagramSourceIds = [...decisionDiagramSource.matchAll(/"([^"]+)":/g)].map(match => match[1]);
 const duplicateSourceIds = ids => [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+const hexLuminance = hex => {
+  const values = hex.replace("#", "").match(/.{2}/g).map(value => parseInt(value, 16) / 255).map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2];
+};
+const contrastRatio = (foreground, background) => {
+  const a = hexLuminance(foreground), b = hexLuminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+};
 const visualMapQualityChecks = [
   ["all 400 visual steps have meaningful descriptions", visualStepDetails.length === 400 && visualStepDetails.every(step => step.detail.trim().length >= 20)],
+  ["flow diagram supporting text meets WCAG AA normal-text contrast", styles.includes(".learning-flow-message{") && styles.includes("color:#5f748c") && contrastRatio("#5f748c", "#ffffff") >= 4.5],
   ["100 lesson map definitions are unique in source", mapRegistryIds.length === 100 && duplicateSourceIds(mapRegistryIds).length === 0],
   ["100 process diagram definitions and 17 decision definitions are unique in source", flowDiagramSourceIds.length === 100 && duplicateSourceIds(flowDiagramSourceIds).length === 0 && decisionDiagramSourceIds.length === 17 && duplicateSourceIds(decisionDiagramSourceIds).length === 0],
   ["TCP and UDP are shown as separate transport paths", visualCore.includes("UDP path (separate)") && visualCore.includes("no handshake or delivery guarantee") && visualCore.includes("TCP stream vs UDP datagram")],
