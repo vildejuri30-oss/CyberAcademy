@@ -143,6 +143,9 @@ const theoryMarkers = { headings: theoryBlocks.reduce((sum, item) => sum + (item
 const theoryWithoutSummary = theoryBlocks.filter(item => !item.body.includes("deep-summary")).map(item => item.id);
 if (theoryWithoutSummary.length) fail("Theory blocks without learning summary: " + theoryWithoutSummary.join(", "));
 const theoryWithoutCode = theoryBlocks.filter(item => !/<(?:pre|code)(?:\s|>)/.test(item.body)).map(item => item.id);
+const requiredCodeExampleLessonIds = ["win-architecture", "win-identity-acl", "win-process-services", "win-active-directory", "win-kerberos", "win-ldap-identity", "win-group-policy", "script-powershell", "script-python-security", "script-git-api", "soc-workflow", "soc-telemetry-logs", "soc-siem-search", "soc-attack-detection", "ir-lifecycle", "ir-containment-recovery", "ir-evidence", "ir-reporting"];
+const missingRequiredCodeExamples = requiredCodeExampleLessonIds.filter(id => theoryWithoutCode.includes(id));
+if (missingRequiredCodeExamples.length) fail("Required Windows/SOC/IR theory examples missing: " + missingRequiredCodeExamples.join(", "));
 const visualIds = [...visualCore.matchAll(/"([^"]+)":\s*\[\s*\[/g)].map(match => match[1]);
 const visualSandbox = { window: { CA_DEEP_THEORY: Object.fromEntries([...uniqueLessonIds].map(id => [id, '<section class="learning-map"></section>'])) } };
 vm.runInNewContext(visualCore, visualSandbox, { timeout: 1000 });
