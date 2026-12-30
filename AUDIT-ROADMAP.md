@@ -343,3 +343,20 @@
 - Commits: theory 6c1c2fd5bde5b76326067b04d9d59edd925670e9; map fc87bf296a520d0b51790040886d3942fc67665f, f8362f26ccde63cb713d3f6f2227c1c4ce04ea17, 6fddc61c67913fdd1bfca40f25547ed1d680dec7, 7d2507367777c3f2f984f07a434c716d5fb8a882; audit e72e55418e215c69a25d74b584a08dfe0c45b7fa.
 - Question Bank Quality Gate run 52834751088 — PASS. JavaScript syntax, Learning coverage validation (100/100), Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно. Question bank: 100 lessons, 816 questions, 166 manual semantic regression checks.
 - Ограничение: проверены общие Kubernetes security patterns; фактическое enforcement NetworkPolicy зависит от CNI, а admission/runtime controls — от версии кластера, конфигурации и провайдера. Реальный кластер и runtime на iPhone/PC не тестировались.
+
+
+### Пакет 37 — Kubernetes image supply chain и runtime assurance (30 декабря 2026)
+
+- В урок cloud-devsecops добавлена углублённая теория о закреплении image по immutable digest и platform manifest; mutable tags не считаются надёжной идентичностью.
+- Добавлена проверка image signatures (Sigstore/Cosign): signer identity, OIDC issuer, доверенная policy и ожидаемый digest.
+- Разобраны provenance attestations, trusted builder identity, source revision, build parameters и корректная связь SBOM с тем же digest. Наличие provenance-файла само по себе не объявляется соответствием SLSA level.
+- Добавлены admission verification controls: проверка подписи/provenance до запуска, охват Pod и workload controllers, fail-closed, исключения, cache freshness и bypass paths.
+- Добавлены registry/build isolation controls: раздельные push/pull и build/sign/deploy identities, отсутствие production credentials в недоверенных PR jobs, registry audit/retention.
+- Добавлена runtime detection: eBPF sensors/Falco, triage, sensor coverage, dropped events, корреляция Pod UID/node/ServiceAccount/image digest с audit logs и cloud telemetry.
+- Добавлен incident response: сохранение digest/signature/provenance/deployment/runtime evidence, ограничение workload, отзыв signer identity при компрометации и блокирование старого digest admission policy.
+- Карта cloud-devsecops переработана в 4 этапа: Pin image identity → Verify signature and provenance → Enforce admission policy → Detect and respond at runtime. Сохранены регрессионные требования предыдущих пакетов 35 и 36.
+- Добавлены 10 theory accuracy contracts и 4 map contracts. Несколько промежуточных прогонов выявили устаревшие/строго регистрозависимые assertions и несовпадение текста контракта с формулировкой теории; исправлены по точным CI logs.
+- Изменённые файлы: deep-theory.js, visual-learning-core.js, scripts/audit-current-state.mjs.
+- Commits: theory c9e29d7b8609bf4189520cc0dfb20aba2513cd50; map a73ae35336f8310de183c35a9285f15ea0aa56d8, 3b2ce3bc37794721068671db08c5f99cda7ea251, 0b035263dca0e5bfb67df451d7b9a4fea3aebc29, 881bb226b1a2282ddef5c28e36fe67d224947a1f; audit 9dc2eea4d68ae277bb1717ef6e48a11528fe252f, b7c37ea2fdd96108f0fef9c2de9ec0c532cedc7f.
+- Question Bank Quality Gate run 52835903078 — PASS. JavaScript syntax, Learning coverage validation (100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios), Lab simulation validation, Current State Audit и Question Bank Quality Gate завершились успешно. Question bank: 816 questions, 166 manual semantic regression checks, 0 semantic regression failures.
+- Ограничения: подпись подтверждает signer identity только в пределах доверенной verification policy; provenance не гарантирует безопасность исходного кода; runtime sensors зависят от kernel/runtime compatibility и не исключают blind spots. Реальный Kubernetes cluster и workload не тестировались.
