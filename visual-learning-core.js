@@ -4050,4 +4050,12 @@
   else{const close=original.lastIndexOf("</section>");window.CA_DEEP_THEORY[lessonId]=close>=0?original.slice(0,close)+html+original.slice(close):original+html;}
  }
  window.CA_VISUAL_MAPS_CURATED=Object.keys(maps);
+ /* Package 36 — Kubernetes workload security sequence. */
+ maps["cloud-devsecops"] = [
+  ["Workload identity and RBAC", "Проверь ServiceAccount, projected token audience/срок действия и эффективные Role/ClusterRole bindings; identity не означает наличие прав."],
+  ["Pod admission and hardening", "Примени Pod Security Standards и admission policy; проверь исключения, webhook failure policy, capabilities и host access."],
+  ["Network and secret boundaries", "Подтверди поддержку NetworkPolicy со стороны CNI, ingress/egress isolation, encryption at rest и минимальный доступ к external secrets."],
+  ["Runtime and audit detection", "Ограничь runtime и node boundary; проверь Kubernetes audit events, защищённость log sink, coverage и detection."]
+ ];
+
 })();
