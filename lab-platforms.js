@@ -144,6 +144,11 @@ window.CA_LAB_WINDOWS = {
       "TCP 443",
       "Test-NetConnection -ComputerName example.com -Port 443",
       "Проверяет TCP, но не сертификат TLS."
+    ],
+    [
+      "TLS handshake и сертификат",
+      "curl.exe -Iv --max-time 10 https://example.com",
+      "Показывает подробности TLS-соединения и сведения о сертификате; не отключает проверку сертификата."
     ]
   ],
   "lnet-troubleshoot": [
@@ -166,6 +171,11 @@ window.CA_LAB_WINDOWS = {
       "HTTPS port",
       "Test-NetConnection -ComputerName example.com -Port 443",
       "Проверяет TCP-доступность порта."
+    ],
+    [
+      "HTTP status",
+      "curl.exe -sS -o NUL -w \"%{http_code}\" --max-time 10 https://example.com",
+      "Проверяет прикладной HTTP-ответ после установления HTTPS-соединения; код 000 означает, что запрос не завершился успешно."
     ]
   ],
   "nsec-basics": [
