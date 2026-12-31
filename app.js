@@ -1629,7 +1629,7 @@ function diagnosticScenarioFor(l){
    {goal:"Отделить отказ маршрута от отказа policy.",label:"Route",cmd:"printf 'Source subnet | Route target | Next hop | Effective route\\n'",choices:["printf 'Source subnet | Route target | Next hop | Effective route\\n'","Считать deny log доказательством отсутствия маршрута","Отключить route table"],correct:0,evidence:"Маршрут и policy — разные механизмы. Проверь effective route, next hop и состояние целевого ресурса."},
    {goal:"Сформировать вывод с учётом неполноты flow logs.",label:"Assessment",cmd:"printf 'Observed flow | Policy result | Route | App result | Limitation\\n'",choices:["Утверждать, что flow logs показывают payload","printf 'Observed flow | Policy result | Route | App result | Limitation\\n'","Отключить логирование"],correct:1,evidence:"Flow logs обычно содержат метаданные, а не payload. Учитывай задержку доставки, sampling и особенности платформы."}
   ]}
-  ]} };
+ };
  return scenarios[l.id]||null;
 }
 function diagnosticChoiceOrder(lessonId,step,count){
