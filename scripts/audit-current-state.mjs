@@ -450,11 +450,16 @@ const structuredPracticeAnswersHidden = [...structuredPractice.values()].flat().
 const activeRecallPracticeRendered = allStructuredPracticeHtml.includes('class="practice-response-input"') && allStructuredPracticeHtml.includes('data-exercise-unknown=') && allStructuredPracticeHtml.includes("Сверить с разбором");
 const activeRecallPracticeGate = renderStructuredPracticeSource.includes("practiceDrafts") && app.includes("draft.length<20") && app.includes("data-exercise-unknown") && app.includes("practiceUnknown");
 const practiceSelfAssessmentGate = renderStructuredPracticeSource.includes("practice-self-check") && renderStructuredPracticeSource.includes("data-practice-score") && app.includes("if(b.dataset.practiceScore)") && app.includes("practiceScores") && app.includes("Условие и факты") && app.includes("Техническая модель") && app.includes("Решение и проверка") && app.includes("Ограничения") && app.includes("Вывод и безопасное действие") && app.includes("Оцени все пять критериев");
-const practiceEvidencePersistence = ["ca_practice_drafts","ca_practice_scores","ca_practice_unknown","ca_mastery_scores"].every(key => app.includes(key)) && app.includes("view.addEventListener(\"input\"") && app.includes("localStorage.setItem(\"ca_practice_drafts\"") && app.includes("state.practiceScores[key][criterion]=value;save();") && app.includes("state.masteryScores[lessonId+\"::\"+criterionId]=score;save();") && app.includes("delete state.practiceFeedback[key];save();");
+const practiceEvidencePersistence = ["ca_practice_drafts","ca_practice_scores","ca_practice_unknown","ca_mastery_scores"].every(key => app.includes(key)) && app.includes("view.addEventListener(\"input\"") && app.includes("localStorage.setItem(\"ca_practice_drafts\"") && app.includes("state.practiceScores[key][criterion]=value;save();") && app.includes("state.masteryScores[lessonId+\"::\"+criterionId]=score;save();") && app.includes("delete state.practiceFeedback[key];save();") && app.includes("delete state.practiceScores[key];");
 lessonRenderContext.state.revealedExercises = ["practice-dhcp-0"];
 const practiceSelfAssessmentHtml = lessonRenderContext.renderStructuredPractice({ id: "dhcp", practice: [["Audit practice case", "Audit practice prompt", "EXPECTED_PRACTICE_ANSWER", "EXPECTED_PRACTICE_HINT"]] });
 const practiceSelfAssessmentRendered = practiceSelfAssessmentHtml.includes("practice-self-check") && (practiceSelfAssessmentHtml.match(/data-practice-score=/g) || []).length === 15 && practiceSelfAssessmentHtml.includes("Не является автоматической проверкой смысла ответа");
+lessonRenderContext.state.practiceUnknown = ["practice-dhcp-0"];
+const unknownPracticeHtml = lessonRenderContext.renderStructuredPractice({ id: "dhcp", practice: [["Audit unknown case", "Audit unknown prompt", "EXPECTED_PRACTICE_ANSWER", "EXPECTED_PRACTICE_HINT"]] });
+const unknownPracticeCannotBeScored = !unknownPracticeHtml.includes("data-practice-score=") && unknownPracticeHtml.includes("Самооценка недоступна");
+
 if (!practiceSelfAssessmentGate || !practiceSelfAssessmentRendered) fail("Structured practice self-assessment controls are missing or incomplete.");
+if (!unknownPracticeCannotBeScored) fail("A learner who selects \"Не знаю\" can still self-score the practice case.");
 if (!practiceEvidencePersistence) fail("Practice drafts, self-assessments or mastery scores are not persisted locally.");
 if (!activeRecallPracticeRendered || !activeRecallPracticeGate) fail("Structured practice active-recall gate is missing or incomplete.");
 
