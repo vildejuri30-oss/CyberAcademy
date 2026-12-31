@@ -13283,5 +13283,3 @@ window.CA_QUESTION_EXPANSION = {
     }
   ]
 };
-;
-;
