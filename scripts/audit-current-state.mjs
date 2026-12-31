@@ -68,18 +68,16 @@ if (lessons.length !== 100 || uniqueLessonIds.size !== 100 || duplicateLessonIds
   fail("Lesson structure mismatch: total=" + lessons.length + ", unique=" + uniqueLessonIds.size + ", duplicate IDs=" + duplicateLessonIds.join(","));
 }
 
-const learningOutcomesSandbox = { window: {} };
-try { vm.runInNewContext(learningOutcomesSource, learningOutcomesSandbox, { timeout: 1000 }); }
-catch (error) { fail("Learning outcomes data is invalid: " + error.message); }
-const learningOutcomes = learningOutcomesSandbox.window.CA_LEARNING_OUTCOMES || {};
-const learningOutcomeIds = Object.keys(learningOutcomes);
-const invalidLearningOutcomes = learningOutcomeIds.filter(id => !uniqueLessonIds.has(id) || !Array.isArray(learningOutcomes[id].outcomes) || learningOutcomes[id].outcomes.length < 3 || typeof learningOutcomes[id].evidence !== "string" || learningOutcomes[id].evidence.length < 40);
-if (learningOutcomeIds.length !== 100 || invalidLearningOutcomes.length) fail("Learning outcomes coverage/quality mismatch: count=" + learningOutcomeIds.length + ", invalid=" + invalidLearningOutcomes.join(","));
-const invalidMasteryRubrics = learningOutcomeIds.filter(id => {
- const criteria = learningOutcomes[id].mastery;
- return !Array.isArray(criteria) || criteria.length !== 4 || criteria.some(item => !item || typeof item.id !== "string" || !item.id || typeof item.title !== "string" || item.title.length < 3 || typeof item.lookFor !== "string" || item.lookFor.length < 35) || new Set(criteria.map(item => item.id)).size !== 4;
-});
-if (invalidMasteryRubrics.length) fail("Mastery rubric coverage/quality mismatch: " + invalidMasteryRubrics.join(","));
+const learningOutcomeIds = lessons.filter(lesson => Array.isArray(lesson.outcomes) && lesson.outcomes.length).map(lesson => lesson.id);
+const learningOutcomes = Object.fromEntries(lessons.map(lesson => [lesson.id, lesson]));
+const invalidLearningOutcomes = lessons.filter(lesson => !Array.isArray(lesson.outcomes) || lesson.outcomes.length !== 3 || typeof lesson.evidence !== "string" || lesson.evidence.length < 40).map(lesson => lesson.id);
+if (learningOutcomeIds.length !== 100 || invalidLearningOutcomes.length) fail("Embedded learning outcomes coverage/quality mismatch: count=" + learningOutcomeIds.length + ", invalid=" + invalidLearningOutcomes.join(","));
+const invalidMasteryRubrics = lessons.filter(lesson => {
+ const criteria = lesson.mastery;
+ return !Array.isArray(criteria) || criteria.length !== 4 || criteria.some(item => !item || typeof item.id !== "string" || !item.id || typeof item.title !== "string" || item.title.length < 3 || typeof item.lookFor !== "string" || item.lookFor.length < 35) || new Set((criteria || []).map(item => item.id)).size !== 4;
+}).map(lesson => lesson.id);
+if (invalidMasteryRubrics.length) fail("Embedded mastery rubric coverage/quality mismatch: " + invalidMasteryRubrics.join(","));
+if (indexHtml.includes("learning-outcomes.js")) fail("Parallel learning-outcomes.js registry is still loaded by index.html.");
 const requiredSocIrOutcomes = ["soc-workflow","soc-telemetry-logs","soc-siem-search","soc-attack-detection","ir-lifecycle","ir-containment-recovery","ir-evidence","ir-reporting"];
 const socIrOutcomeContracts = requiredSocIrOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 3 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
 if (!socIrOutcomeContracts) fail("SOC/IR competency outcomes and mastery rubric coverage is incomplete.");
@@ -440,7 +438,7 @@ const renderLearningOutcomesSource = extractFunction(app, "function renderLearni
 const renderMiniTerminalSource = extractFunction(app, "function renderMiniTerminal(l){");
 const lessonRenderContext = {
   allLessons: () => [{ id: "dhcp", title: "DHCP и выдача адресов", duration: "12 мин", level: "Средний", course: { title: "Computer Networks" }, sections: [["DHCP", "Основы DHCP"]], key: "DORA", practice: [["Audit practice case", "Audit practice prompt", "EXPECTED_PRACTICE_ANSWER", "EXPECTED_PRACTICE_HINT"]], lab: { commands: [] } }],
-  window: { CA_DEEP_THEORY: visualSandbox.window.CA_DEEP_THEORY, CA_LEARNING_OUTCOMES: learningOutcomes },
+  window: { CA_DEEP_THEORY: visualSandbox.window.CA_DEEP_THEORY },
   questionBank: { dhcp: questionPools.dhcp },
   countReviewQuestions: () => 0,
   countDueQuestions: () => 0,
@@ -458,12 +456,12 @@ const lessonRenderContext = {
 lessonRenderContext.renderMiniTerminal = vm.runInNewContext("(" + renderMiniTerminalSource + ")", lessonRenderContext, { timeout: 1000 });
 
 lessonRenderContext.renderLearningOutcomes = vm.runInNewContext("(" + renderLearningOutcomesSource + ")", lessonRenderContext, { timeout: 1000 });
-const learningOutcomeHtml = learningOutcomeIds.map(id => lessonRenderContext.renderLearningOutcomes({ id })).join("");
+const learningOutcomeHtml = lessons.map(lesson => lessonRenderContext.renderLearningOutcomes(lesson)).join("");
 const learningOutcomesRendered = (learningOutcomeHtml.match(/<section class="lesson-learning-outcomes"/g) || [] ).length === 100 && (learningOutcomeHtml.match(/<li>/g) || []).length === 300 && learningOutcomeHtml.includes("Как проверить результат");
 if (!learningOutcomesRendered || !renderLessonSource.includes("renderLearningOutcomes(l)")) fail("Measurable learning outcomes are not rendered in lesson pages.");
 const masteryRubricRendered = (learningOutcomeHtml.match(/class="mastery-criterion"/g) || []).length === 400 && (learningOutcomeHtml.match(/data-mastery-score=/g) || []).length === 1600 && learningOutcomeHtml.includes("Это инструмент самооценки") && learningOutcomeHtml.includes("Точно и самостоятельно");
 lessonRenderContext.state.masteryScores = { "web-http-architecture::layer": 3, "web-http-architecture::evidence": 1 };
-const masteryScoredHtml = lessonRenderContext.renderLearningOutcomes({ id: "web-http-architecture" });
+const masteryScoredHtml = lessonRenderContext.renderLearningOutcomes(lessons.find(lesson => lesson.id === "web-http-architecture"));
 const masteryScoreUpdates = masteryScoredHtml.includes("Оценено критериев: 2 из 4") && masteryScoredHtml.includes("набрано 4 из 6 возможных баллов") && masteryScoredHtml.includes('data-mastery-score="web-http-architecture|layer|3"') && masteryScoredHtml.includes('aria-pressed="true"');
 const masteryRubricInteraction = app.includes("if(b.dataset.masteryScore)") && app.includes('state.masteryScores[lessonId+"::"+criterionId]=score') && app.includes("ca_mastery_scores");
 if (!masteryRubricRendered || !masteryRubricInteraction || !masteryScoreUpdates) fail("Mastery rubric rendering, scoring summary or self-assessment interaction is missing.");
@@ -1376,8 +1374,8 @@ const report = {
   },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames, platformRequirements: { wsl: wslCatalog.platform, docker: dockerCatalog.platform, dockerWslMinimum: "2.1.5" } },
   structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, shortCases: shortPracticeCases.length, cloudSecurityFocusedContracts: cloudPracticeContracts.length, failedCloudSecurityContracts: failedCloudPracticeContracts, dfirFocusedContracts: dfirPracticeContracts.length, failedDfirContracts: failedDfirPracticeContracts, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, activeRecallRendered: activeRecallPracticeRendered, activeRecallGate: activeRecallPracticeGate, malformedCases: malformedPracticeCases.length },
-  learningOutcomes: { lessons: learningOutcomeIds.length, outcomes: learningOutcomeIds.reduce((sum,id)=>sum+learningOutcomes[id].outcomes.length,0), rendered: learningOutcomesRendered, invalidLessonIds: invalidLearningOutcomes },
-  masteryAssessment: { lessons: learningOutcomeIds.length, rubricCriteria: learningOutcomeIds.reduce((sum,id)=>sum+learningOutcomes[id].mastery.length,0), scoreChoices: 4, rendered: masteryRubricRendered, interactive: masteryRubricInteraction, scoreSummaryUpdates: masteryScoreUpdates, storedInLocalStorage: persistenceKeys.includes("ca_mastery_scores") },
+  learningOutcomes: { source: "embedded lesson records", lessons: learningOutcomeIds.length, outcomes: lessons.reduce((sum,lesson)=>sum+lesson.outcomes.length,0), rendered: learningOutcomesRendered, invalidLessonIds: invalidLearningOutcomes },
+  masteryAssessment: { source: "embedded lesson records", lessons: learningOutcomeIds.length, rubricCriteria: lessons.reduce((sum,lesson)=>sum+lesson.mastery.length,0), scoreChoices: 4, rendered: masteryRubricRendered, interactive: masteryRubricInteraction, scoreSummaryUpdates: masteryScoreUpdates, storedInLocalStorage: persistenceKeys.includes("ca_mastery_scores") },
   persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets, precacheScripts: loadedAssets.length, persistenceRuntimeChecks: persistenceRuntimeChecks.length, persistenceRuntimeFailures: failedPersistenceChecks, storedReadChecks: storedReadChecks.length, storedReadFailures: failedStoredReadChecks, assessmentHistoryMigrationChecks: migrationChecks.length, migrationFailures: failedMigrationChecks },
   limits: [
     "This audit checks structure, coverage and declared safety controls; it does not prove semantic correctness of every lesson or question.",
