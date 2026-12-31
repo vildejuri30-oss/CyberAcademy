@@ -83,7 +83,7 @@ const quizRandomizationCoverage={localModes:["standard","review-errors","review-
 
 const learningOutcomeIds = lessons.filter(lesson => Array.isArray(lesson.outcomes) && lesson.outcomes.length).map(lesson => lesson.id);
 const learningOutcomes = Object.fromEntries(lessons.map(lesson => [lesson.id, lesson]));
-const invalidLearningOutcomes = lessons.filter(lesson => !Array.isArray(lesson.outcomes) || lesson.outcomes.length !== 3 || typeof lesson.evidence !== "string" || lesson.evidence.length < 40).map(lesson => lesson.id);
+const invalidLearningOutcomes = lessons.filter(lesson => !Array.isArray(lesson.outcomes) || lesson.outcomes.length !== 4 || typeof lesson.evidence !== "string" || lesson.evidence.length < 40).map(lesson => lesson.id);
 if (learningOutcomeIds.length !== 100 || invalidLearningOutcomes.length) fail("Embedded learning outcomes coverage/quality mismatch: count=" + learningOutcomeIds.length + ", invalid=" + invalidLearningOutcomes.join(","));
 
 const allLearningOutcomeTexts=lessons.flatMap(lesson=>(lesson.outcomes||[]).map((outcome,index)=>({lessonId:lesson.id,index,text:outcome})));
@@ -92,7 +92,7 @@ const normalizedLearningOutcomeTexts=allLearningOutcomeTexts.map(item=>normalize
 const duplicateLearningOutcomes=[...new Set(normalizedLearningOutcomeTexts.filter((value,index)=>normalizedLearningOutcomeTexts.indexOf(value)!==index))];
 const malformedLearningOutcomeTexts=allLearningOutcomeTexts.filter(item=>typeof item.text!=="string"||item.text.trim().length<45);
 const repeatedOutcomesWithinLesson=lessons.filter(lesson=>new Set((lesson.outcomes||[]).map(normalizeLearningOutcome)).size!==(lesson.outcomes||[]).length).map(lesson=>lesson.id);
-if(allLearningOutcomeTexts.length!==300||duplicateLearningOutcomes.length||malformedLearningOutcomeTexts.length||repeatedOutcomesWithinLesson.length)fail("Learning outcome content quality mismatch: total="+allLearningOutcomeTexts.length+", duplicate="+duplicateLearningOutcomes.length+", shortOrMalformed="+malformedLearningOutcomeTexts.length+", repeatedWithinLesson="+repeatedOutcomesWithinLesson.join(","));
+if(allLearningOutcomeTexts.length!==400||duplicateLearningOutcomes.length||malformedLearningOutcomeTexts.length||repeatedOutcomesWithinLesson.length)fail("Learning outcome content quality mismatch: total="+allLearningOutcomeTexts.length+", duplicate="+duplicateLearningOutcomes.length+", shortOrMalformed="+malformedLearningOutcomeTexts.length+", repeatedWithinLesson="+repeatedOutcomesWithinLesson.join(","));
 const allMasteryLookFors=lessons.flatMap(lesson=>(lesson.mastery||[]).map(item=>({lessonId:lesson.id,id:item.id,text:item.lookFor})));
 const malformedMasteryLookFors=allMasteryLookFors.filter(item=>typeof item.text!=="string"||item.text.trim().length<45);
 const repeatedMasteryLookFors=lessons.filter(lesson=>new Set((lesson.mastery||[]).map(item=>normalizeLearningOutcome(item.lookFor))).size!==(lesson.mastery||[]).length).map(lesson=>lesson.id);
@@ -105,22 +105,22 @@ const invalidMasteryRubrics = lessons.filter(lesson => {
 if (invalidMasteryRubrics.length) fail("Embedded mastery rubric coverage/quality mismatch: " + invalidMasteryRubrics.join(","));
 if (indexHtml.includes("learning-outcomes.js")) fail("Parallel learning-outcomes.js registry is still loaded by index.html.");
 const requiredSocIrOutcomes = ["soc-workflow","soc-telemetry-logs","soc-siem-search","soc-attack-detection","ir-lifecycle","ir-containment-recovery","ir-evidence","ir-reporting"];
-const socIrOutcomeContracts = requiredSocIrOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 3 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
+const socIrOutcomeContracts = requiredSocIrOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 4 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
 if (!socIrOutcomeContracts) fail("SOC/IR competency outcomes and mastery rubric coverage is incomplete.");
 const requiredWindowsScriptingOutcomes = ["win-architecture","win-identity-acl","win-process-services","win-event-logs","win-active-directory","win-kerberos","win-ldap-identity","win-group-policy","script-shell-basics","script-powershell","script-python-security","script-git-api"];
-const windowsScriptingOutcomeContracts = requiredWindowsScriptingOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 3 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
+const windowsScriptingOutcomeContracts = requiredWindowsScriptingOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 4 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
 if (!windowsScriptingOutcomeContracts) fail("Windows Enterprise/Scripting competency outcomes and mastery rubric coverage is incomplete.");
 const requiredLinuxNetworkOutcomes = ["lnet-interface","lsec-users","lsec-ssh","nsec-basics","nsec-firewall","nsec-segmentation","nsec-wireshark","nsec-tcp","nsec-dns","nsec-vpn","nsec-threats","sec-risk"];
-const linuxNetworkOutcomeContracts = requiredLinuxNetworkOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 3 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
+const linuxNetworkOutcomeContracts = requiredLinuxNetworkOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 4 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
 if (!linuxNetworkOutcomeContracts) fail("Linux/Network Security competency outcomes and mastery rubric coverage is incomplete.");
 const requiredCloudGovernanceOutcomes = ["sec-controls","sec-iam","sec-crypto","sec-data","sec-vuln","sec-cloud","sec-governance","cloud-devsecops","cloud-shared-responsibility","cloud-iam-secrets","cloud-network-logging"];
-const cloudGovernanceOutcomeContracts = requiredCloudGovernanceOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 3 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
+const cloudGovernanceOutcomeContracts = requiredCloudGovernanceOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 4 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
 if (!cloudGovernanceOutcomeContracts) fail("Cloud Security/Governance competency outcomes and mastery rubric coverage is incomplete.");
 const requiredFoundationLinuxOutcomes = ["intro","computer","os","arch-ip-subnet","arch-dhcp-dns-nat","arch-tcp-udp-ports","arch-http-tls","arch-routing-wifi","lnet-route","lnet-dns","lnet-connectivity","lnet-sockets"];
-const foundationLinuxOutcomeContracts = requiredFoundationLinuxOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 3 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
+const foundationLinuxOutcomeContracts = requiredFoundationLinuxOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 4 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
 if (!foundationLinuxOutcomeContracts) fail("Foundation/Architecture/Linux competency outcomes and mastery rubric coverage is incomplete.");
 const requiredRemainingLinuxOutcomes = ["lnet-path","lnet-http","lnet-troubleshoot","lsec-mindset","lsec-permissions","lsec-sudo","lsec-updates","lsec-services","lsec-logs"];
-const remainingLinuxOutcomeContracts = requiredRemainingLinuxOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 3 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
+const remainingLinuxOutcomeContracts = requiredRemainingLinuxOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 4 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
 if (!remainingLinuxOutcomeContracts) fail("Remaining Linux lesson competency outcomes and mastery rubric coverage is incomplete.");
 
 
@@ -545,7 +545,7 @@ lessonRenderContext.renderMiniTerminal = vm.runInNewContext("(" + renderMiniTerm
 
 lessonRenderContext.renderLearningOutcomes = vm.runInNewContext("(" + renderLearningOutcomesSource + ")", lessonRenderContext, { timeout: 1000 });
 const learningOutcomeHtml = lessons.map(lesson => lessonRenderContext.renderLearningOutcomes(lesson)).join("");
-const learningOutcomesRendered = (learningOutcomeHtml.match(/<section class="lesson-learning-outcomes"/g) || [] ).length === 100 && (learningOutcomeHtml.match(/<li>/g) || []).length === 300 && learningOutcomeHtml.includes("Как проверить результат");
+const learningOutcomesRendered = (learningOutcomeHtml.match(/<section class="lesson-learning-outcomes"/g) || [] ).length === 100 && (learningOutcomeHtml.match(/<li>/g) || []).length === 400 && learningOutcomeHtml.includes("Как проверить результат");
 if (!learningOutcomesRendered || !renderLessonSource.includes("renderLearningOutcomes(l)")) fail("Measurable learning outcomes are not rendered in lesson pages.");
 const masteryRubricRendered = (learningOutcomeHtml.match(/class="mastery-criterion"/g) || []).length === 400 && (learningOutcomeHtml.match(/data-mastery-score=/g) || []).length === 1600 && learningOutcomeHtml.includes("Это инструмент самооценки") && learningOutcomeHtml.includes("Точно и самостоятельно") && learningOutcomeHtml.includes("Нет ответа либо выбранный подход неверен") && learningOutcomeHtml.includes("Есть отдельные верные элементы, но остаются существенные пробелы или ошибки") && learningOutcomeHtml.includes("Основная часть критерия выполнена верно, но ответ неполон или требует подсказки") && learningOutcomeHtml.includes("Критерий выполнен точно, полно и самостоятельно") && learningOutcomeHtml.includes("Оценки сохраняются локально на этом устройстве") && learningOutcomeHtml.includes("не синхронизируются между устройствами") && learningOutcomeHtml.includes("не влияют на завершение уроков или результаты тестов");
 lessonRenderContext.state.masteryScores = { "web-http-architecture::layer": 3, "web-http-architecture::evidence": 1 };
