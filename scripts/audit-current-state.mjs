@@ -40,7 +40,6 @@ function extractObject(source, declaration) {
 const app = read("app.js");
 const expansionSource = read("question-expansion.js");
 const deep = read("deep-theory.js");
-const learningOutcomesSource = read("learning-outcomes.js");
 const architecture = read("architecture-theory.js");
 const visualCore = read("visual-learning-core.js");
 const platformSource = read("lab-platforms.js");
