@@ -13159,7 +13159,7 @@ window.CA_QUESTION_EXPANSION = {
       ],
       "correct": 2,
       "why": "Разделение ролей, short-lived identity и approval уменьшают blast radius компрометации pipeline и исключают постоянные широкие credentials.",
-      "type": "diagnosis",
+      "type": "application",
       "difficulty": 3,
       "tags": [
         "cloud-devsecops",
