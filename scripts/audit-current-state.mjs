@@ -1238,7 +1238,9 @@ if (missingPrecacheScripts.length) fail("Loaded scripts missing from Service Wor
 const scenarioSource = extractFunction(app, "function diagnosticScenarioFor(l){");
 const scenarioFactory = vm.runInNewContext("(" + scenarioSource + ")", {}, { timeout: 1000 });
 const diagnosticRenderer = extractFunction(app, "function renderDiagnosticScenario(l){");
-const preAnswerCommandBlock = diagnosticRenderer.match(/<div class="diagnostic-command">([\\s\\S]*?)<\\/div>/)?.[1] || "";
+const diagnosticCommandStart = diagnosticRenderer.indexOf('<div class="diagnostic-command">');
+const diagnosticCommandEnd = diagnosticRenderer.indexOf("</div>", diagnosticCommandStart);
+const preAnswerCommandBlock = diagnosticCommandStart >= 0 && diagnosticCommandEnd > diagnosticCommandStart ? diagnosticRenderer.slice(diagnosticCommandStart, diagnosticCommandEnd) : "";
 if (/\\$\\{escapeHtml\\(item\\.cmd\\)\\}/.test(preAnswerCommandBlock)) fail("Diagnostic scenario exposes the correct command before learner response.");
 if (!diagnosticRenderer.includes("${escapeHtml(item.evidence)}")) fail("Diagnostic scenario is missing post-answer evidence feedback.");
 const scenarioIds = [...scenarioSource.matchAll(/^\s*"([^"]+)":\{title:/gm)].map(match => match[1]);
