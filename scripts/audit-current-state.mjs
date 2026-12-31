@@ -619,15 +619,10 @@ const practiceAnswerRevealed = revealedPracticeHtml.includes("EXPECTED_PRACTICE_
 
 const lessonIntegrationChecks = [
   ["lesson renders actual curated visual map", renderedLessonHtml.includes("learning-map-curated")],
-  ["lesson renders Mini Terminal", renderedLessonHtml.includes("mini-terminal-panel")],
-  ["Mini Terminal renders searchable command catalogue", renderedLessonHtml.includes("mini-terminal-search") && renderedLessonHtml.includes("ip addr show")],
-  ["Mini Terminal renders platform/category filters", renderedLessonHtml.includes("data-terminal-platform") && renderedLessonHtml.includes("data-terminal-category")],
-  ["Mini Terminal declares simulation-only safety boundary", renderedLessonHtml.includes("Команды не исполняются на устройстве")],
+  ["mobile lesson excludes desktop Mini Terminal", !renderedLessonHtml.includes("mini-terminal-panel") && !renderedLessonHtml.includes("mini-terminal-search")],
+  ["mobile lesson excludes structured practical case cards", !renderedLessonHtml.includes("lesson-practice-cases") && !renderedLessonHtml.includes("Audit practice case") && !renderedLessonHtml.includes("Network audit case")],
   ["lesson renders assessment entry point", renderedLessonHtml.includes("data-action=\"start-quiz\"")],
   ["lesson renders completion control", renderedLessonHtml.includes("data-action=\"complete\"")],
-  ["lesson renders structured practice case card", renderedLessonHtml.includes("lesson-practice-cases") && renderedLessonHtml.includes("Audit practice case") && renderedLessonHtml.includes("Network audit case")],
-  ["practice answer and hint stay hidden before reveal", practiceAnswerInitiallyHidden && practiceRevealControlPresent],
-  ["practice answer and hint appear after reveal", practiceAnswerRevealed],
   ["mobile practice provides a five-step analyst response framework", allStructuredPracticeHtml.includes('class="practice-analysis-framework"') && ["Условие и факты","Техническая модель","Решение и проверка","Ограничения","Вывод и безопасное действие"].every(term => allStructuredPracticeHtml.includes(term)) && allStructuredPracticeHtml.includes("какие данные и ограничения заданы?") && allStructuredPracticeHtml.includes("что следует сделать безопасно?")],
   ["practice reveal control supports hide/show toggle after active recall", /if\(b\.dataset\.exercise\)\{const key=b\.dataset\.exercise/.test(app) && app.includes("draft.length<20") && app.includes("data-exercise-unknown")],
   ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 207],
