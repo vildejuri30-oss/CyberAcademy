@@ -534,11 +534,11 @@ lessonRenderContext.renderLearningOutcomes = vm.runInNewContext("(" + renderLear
 const learningOutcomeHtml = lessons.map(lesson => lessonRenderContext.renderLearningOutcomes(lesson)).join("");
 const learningOutcomesRendered = (learningOutcomeHtml.match(/<section class="lesson-learning-outcomes"/g) || [] ).length === 100 && (learningOutcomeHtml.match(/<li>/g) || []).length === 300 && learningOutcomeHtml.includes("Как проверить результат");
 if (!learningOutcomesRendered || !renderLessonSource.includes("renderLearningOutcomes(l)")) fail("Measurable learning outcomes are not rendered in lesson pages.");
-const masteryRubricRendered = (learningOutcomeHtml.match(/class="mastery-criterion"/g) || []).length === 400 && (learningOutcomeHtml.match(/data-mastery-score=/g) || []).length === 1600 && learningOutcomeHtml.includes("Это инструмент самооценки") && learningOutcomeHtml.includes("Точно и самостоятельно");
+const masteryRubricRendered = (learningOutcomeHtml.match(/class="mastery-criterion"/g) || []).length === 400 && (learningOutcomeHtml.match(/data-mastery-score=/g) || []).length === 1600 && learningOutcomeHtml.includes("Это инструмент самооценки") && learningOutcomeHtml.includes("Точно и самостоятельно") && learningOutcomeHtml.includes("Оценки сохраняются локально на этом устройстве") && learningOutcomeHtml.includes("не синхронизируются между устройствами") && learningOutcomeHtml.includes("не влияют на завершение уроков или результаты тестов");
 lessonRenderContext.state.masteryScores = { "web-http-architecture::layer": 3, "web-http-architecture::evidence": 1 };
 const masteryScoredHtml = lessonRenderContext.renderLearningOutcomes(lessons.find(lesson => lesson.id === "web-http-architecture"));
 const masteryScoreUpdates = masteryScoredHtml.includes("Оценено критериев: 2 из 4") && masteryScoredHtml.includes("набрано 4 из 6 возможных баллов") && masteryScoredHtml.includes('data-mastery-score="web-http-architecture|layer|3"') && masteryScoredHtml.includes('aria-pressed="true"');
-const masteryRubricInteraction = app.includes("if(b.dataset.masteryScore)") && app.includes('state.masteryScores[lessonId+"::"+criterionId]=score') && app.includes("ca_mastery_scores");
+const masteryRubricInteraction = app.includes("if(b.dataset.masteryScore)") && app.includes('state.masteryScores[lessonId+"::"+criterionId]=score') && app.includes("ca_mastery_scores") && app.includes('["ca_mastery_scores",JSON.stringify(state.masteryScores)]');
 if (!masteryRubricRendered || !masteryRubricInteraction || !masteryScoreUpdates) fail("Mastery rubric rendering, scoring summary or self-assessment interaction is missing.");
 
 
