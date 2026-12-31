@@ -85,6 +85,19 @@ const learningOutcomeIds = lessons.filter(lesson => Array.isArray(lesson.outcome
 const learningOutcomes = Object.fromEntries(lessons.map(lesson => [lesson.id, lesson]));
 const invalidLearningOutcomes = lessons.filter(lesson => !Array.isArray(lesson.outcomes) || lesson.outcomes.length !== 3 || typeof lesson.evidence !== "string" || lesson.evidence.length < 40).map(lesson => lesson.id);
 if (learningOutcomeIds.length !== 100 || invalidLearningOutcomes.length) fail("Embedded learning outcomes coverage/quality mismatch: count=" + learningOutcomeIds.length + ", invalid=" + invalidLearningOutcomes.join(","));
+
+const allLearningOutcomeTexts=lessons.flatMap(lesson=>(lesson.outcomes||[]).map((outcome,index)=>({lessonId:lesson.id,index,text:outcome})));
+const normalizeLearningOutcome=value=>String(value||"").toLocaleLowerCase("ru").replace(/[^\\p{L}\\p{N}]+/gu," ").trim();
+const normalizedLearningOutcomeTexts=allLearningOutcomeTexts.map(item=>normalizeLearningOutcome(item.text));
+const duplicateLearningOutcomes=[...new Set(normalizedLearningOutcomeTexts.filter((value,index)=>normalizedLearningOutcomeTexts.indexOf(value)!==index))];
+const malformedLearningOutcomeTexts=allLearningOutcomeTexts.filter(item=>typeof item.text!=="string"||item.text.trim().length<45);
+const repeatedOutcomesWithinLesson=lessons.filter(lesson=>new Set((lesson.outcomes||[]).map(normalizeLearningOutcome)).size!==(lesson.outcomes||[]).length).map(lesson=>lesson.id);
+if(allLearningOutcomeTexts.length!==300||duplicateLearningOutcomes.length||malformedLearningOutcomeTexts.length||repeatedOutcomesWithinLesson.length)fail("Learning outcome content quality mismatch: total="+allLearningOutcomeTexts.length+", duplicate="+duplicateLearningOutcomes.length+", shortOrMalformed="+malformedLearningOutcomeTexts.length+", repeatedWithinLesson="+repeatedOutcomesWithinLesson.join(","));
+const allMasteryLookFors=lessons.flatMap(lesson=>(lesson.mastery||[]).map(item=>({lessonId:lesson.id,id:item.id,text:item.lookFor})));
+const malformedMasteryLookFors=allMasteryLookFors.filter(item=>typeof item.text!=="string"||item.text.trim().length<45);
+const repeatedMasteryLookFors=lessons.filter(lesson=>new Set((lesson.mastery||[]).map(item=>normalizeLearningOutcome(item.lookFor))).size!==(lesson.mastery||[]).length).map(lesson=>lesson.id);
+if(allMasteryLookFors.length!==400||malformedMasteryLookFors.length||repeatedMasteryLookFors.length)fail("Mastery criterion evidence quality mismatch: total="+allMasteryLookFors.length+", shortOrMalformed="+malformedMasteryLookFors.length+", repeatedWithinLesson="+repeatedMasteryLookFors.join(","));
+
 const invalidMasteryRubrics = lessons.filter(lesson => {
  const criteria = lesson.mastery;
  return !Array.isArray(criteria) || criteria.length !== 4 || criteria.some(item => !item || typeof item.id !== "string" || !item.id || typeof item.title !== "string" || item.title.length < 3 || typeof item.lookFor !== "string" || item.lookFor.length < 35) || new Set((criteria || []).map(item => item.id)).size !== 4;
