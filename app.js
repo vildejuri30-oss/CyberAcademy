@@ -153,120 +153,7 @@ const courses = [
      ]
     ]
    }
-  ,outcomes:["Разложить путь запроса на DNS, transport, TLS, HTTP и backend; определить, какие уровни подтверждены имеющимися данными.","Интерпретировать HTTP status, headers и request ID без смешения сетевой ошибки с отказом приложения.","Определить границы доверия между browser, reverse proxy, application и data store."],evidence:"По синтетическому incident trace ученик указывает подтверждённый слой, два нужных log/evidence источника и следующий диагностический шаг.",mastery:[{"id":"layer","title":"Layer diagnosis","lookFor":"Верно разделены DNS, transport, TLS, HTTP и backend; вывод не выходит за пределы доступных данных."},{"id":"evidence","title":"Evidence selection","lookFor":"Выбраны независимые и релевантные browser/proxy/application logs, status, headers или request ID."},{"id":"limits","title":"Trust boundaries","lookFor":"Указаны границы browser, reverse proxy, application и data store; отмечены недостающие данные."},{"id":"action","title":"Next diagnostic step","lookFor":"Предложен безопасный следующий тест, который различает конкурирующие гипотезы."}]},
-  {
-   "id": "web-sessions-auth",
-   "title": "Сессии, cookies и аутентификация",
-   "duration": "45 мин",
-   "level": "Средний",
-   "key": "session · cookie · Secure · HttpOnly · SameSite · authentication · MFA · token · expiry · rotation",
-   "sections": [
-    [
-     "Техническая модель",
-     " Сессии, cookies и аутентификация Аутентификация отвечает на вопрос «кто ты?», авторизация — «что тебе разрешено?». Успешный вход не означает неограниченный доступ. Веб-приложение должно проверять полномочия при каждом чувствительном действии, а не полагаться на то, что пользователь уже прошёл форму входа. Серверная сессия После входа сервер создаёт случайный идентификатор сессии и храни"
-    ],
-    [
-     "Практическое применение",
-     "Кейс: после входа приложение оставляет прежний session ID; cookie содержит Secure, но не HttpOnly, SameSite=Lax. После Logout браузер удаляет cookie, однако сервер продолжает принимать старый ID. Найди три дефекта и предложи исправление. Ожидаемый результат: ротация ID после аутентификации, подходящие cookie-атрибуты и серверная инвалидизация сессии с проверкой повторного запроса."
-    ]
-   ],
-   "practice":[["Session fixation","Пользователь входит в систему, но идентификатор сессии до и после входа остаётся прежним. В чём риск и что нужно сделать?","Это риск session fixation. После успешной аутентификации выдать новый непредсказуемый session ID, инвалидировать прежний, использовать Secure/HttpOnly и подходящий SameSite, проверять expiry и server-side authorization.","Сессия должна ротироваться при смене уровня доверия, особенно после входа."]],"lab": {
-    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
-    "commands": [
-     [
-      "Cookie concepts",
-      "printf '%s\\n' 'Secure: HTTPS only' 'HttpOnly: no document.cookie access' 'SameSite: cross-site sending policy'",
-      "Синтетическая памятка без чтения реальных cookie."
-     ],
-     [
-      "Browser security docs",
-      "python3 -c 'print(\"Inspect only a local training app; never copy session tokens\")'",
-      "Напоминание о безопасных границах учебной проверки."
-     ],
-     [
-      "PowerShell note",
-      "'Review cookie attributes in a local training app only'",
-      "Текстовая памятка, не извлекает данные."
-     ]
-    ]
-   }
-  ,outcomes:["Объяснить жизненный цикл server-side session и назначение session identifier.","Оценить cookie attributes Secure, HttpOnly, SameSite, Domain и Path в заданном контексте.","Обнаружить session fixation или неполную logout invalidation и предложить серверное исправление."],evidence:"По trace входа/выхода ученик показывает, где должен ротироваться session ID, когда сессия становится недействительной и какие повторные запросы это подтверждают.",mastery:[{"id":"lifecycle","title":"Session lifecycle","lookFor":"Объяснены создание, ротация, срок действия и серверная инвалидизация session ID."},{"id":"cookies","title":"Cookie controls","lookFor":"Secure, HttpOnly, SameSite, Domain и Path оценены по контексту, без ложного обещания полной защиты."},{"id":"evidence","title":"Validation evidence","lookFor":"Проверены login/logout traces и повторное использование старого session ID после logout."},{"id":"remediation","title":"Remediation","lookFor":"Предложено серверное исправление fixation/invalidation с проверкой повторного запроса."}]},
-  {
-   "id": "web-owasp-injection",
-   "title": "Ключевые веб-уязвимости: SQLi, XSS, CSRF и SSRF",
-   "duration": "50 мин",
-   "level": "Продвинутый",
-   "key": "OWASP Top 10 · injection · SQLi · XSS · CSRF · SSRF · output encoding · parameterized query",
-   "sections": [
-    [
-     "Техническая модель",
-     " OWASP Top 10: инъекции и ошибки доверия OWASP Top 10 — обзор значимых классов рисков веб-приложений, а не исчерпывающий стандарт тестирования. В редакции 2025 года категории отражают широкие проблемы архитектуры и реализации. Для разработчика и защитника важно понимать первопричину уязвимости и подходящий контроль, а не запоминать только название атаки. Инъекция и SQL injection Инъекция"
-    ],
-    [
-     "Практическое применение",
-     "Кейс: endpoint поиска собирает SQL через конкатенацию строки, а результат комментария вставляет через innerHTML. Определи два независимых класса риска и сопоставь каждому правильный контроль. Ожидаемый результат: параметризованный SQL-запрос отдельно от данных; безопасный DOM API/контекстное кодирование для HTML; объяснение, почему blacklist символов и одна CSP-политика не устраняют первопричину."
-    ]
-   ],"practice":[["SQLi и XSS — два разных контекста","Endpoint поиска строит SQL через конкатенацию, а комментарий выводится через `innerHTML`. Почему один blacklist не решит обе проблемы?","SQLi устраняется параметризованными запросами; XSS — безопасными DOM API и контекстным output encoding. Контекст интерпретатора разный, поэтому нужны разные меры и тесты.","Сначала определи sink и контекст, затем выбери контроль."],["SSRF через URL","API принимает URL для загрузки изображения. Как ограничить SSRF-риск, не полагаясь только на проверку строки?","Использовать allowlist доверенных доменов/схем, проверять DNS resolution и итоговый IP после redirects, блокировать loopback/link-local/private ranges по требованиям, ограничить redirects, ports и egress.","Проверяй адрес назначения после разрешения имени и на каждом redirect."]],
-   "lab": {
-    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
-    "commands": [
-     [
-      "Safe input/output example",
-      "python3 -c 'value=\"<training text>\"; print(value)'",
-      "Работает только с локальной строкой, не отправляет payload в сеть."
-     ],
-     [
-      "Parameterized query concept",
-      "python3 -c 'sql=\"SELECT * FROM users WHERE id = ?\"; params=(7,); print(sql, params)'",
-      "Демонстрирует отделение структуры SQL от данных."
-     ],
-     [
-      "PowerShell note",
-      "'Use parameterized commands and context-aware output encoding'",
-      "Памятка по защитным мерам."
-     ]
-    ]
-   }
-  ,outcomes:["Различать SQL injection, XSS, CSRF и SSRF по trust boundary и способу обработки данных.","Подбирать контроль к контексту: parameterized queries, context-aware output encoding/DOM APIs, CSRF defenses и SSRF egress restrictions.","Объяснить, почему blacklist filtering или одна CSP policy не устраняют первопричину разных классов уязвимостей."],evidence:"Ученик сопоставляет четыре коротких случая с первопричиной, безопасным контролем и ограничением этого контроля.",mastery:[{"id":"classification","title":"Root-cause classification","lookFor":"SQLi, XSS, CSRF и SSRF различены по источнику данных, trust boundary и механизму воздействия."},{"id":"control","title":"Control selection","lookFor":"Выбран подходящий контроль: parameterized queries, contextual encoding/DOM APIs, CSRF defense или egress restrictions."},{"id":"limits","title":"Control limitations","lookFor":"Объяснено, почему blacklist или одна CSP не устраняют первопричину и не заменяют защиту на сервере."},{"id":"validation","title":"Safe validation","lookFor":"Проверка не затрагивает чужие системы/данные и подтверждает причину минимально необходимым evidence."}]},
-  {
-   "id": "web-api-security",
-   "title": "API security: авторизация объектов и защита интерфейсов",
-   "duration": "50 мин",
-   "level": "Продвинутый",
-   "key": "API · BOLA · object authorization · rate limiting · schema validation · OAuth · scopes · pagination",
-   "sections": [
-    [
-     "Техническая модель",
-     " API security: защита интерфейсов и объектов API предоставляет программный интерфейс к данным и операциям приложения. REST-подобный API часто использует HTTP-методы и JSON, но само наличие HTTPS или токена не делает API безопасным. Основная задача — проверить, имеет ли конкретный субъект право выполнить конкретную операцию над конкретным объектом в данном контексте. Аутентификация не рав"
-    ],
-    [
-     "Практическое применение",
-     "Кейс: пользователь tenant A меняет /api/orders/184 на /api/orders/185 и получает чужой заказ; обычный пользователь также может вызвать административный export endpoint. Определи два разных дефекта авторизации и составь минимальную матрицу проверки. Ожидаемый результат: BOLA для объекта и BFLA для функции; серверные проверки subject × tenant × object × action; негативные тесты для owner/other-user/admin."
-    ]
-   ],"practice":[["BOLA в API","Пользователь A меняет `objectId` в запросе и получает запись пользователя B. Какой контроль отсутствовал?","Object-level authorization: сервер должен проверять, имеет ли текущий principal право на конкретный объект и tenant при каждом запросе. Скрытие ID или проверка только роли недостаточны.","Проверяй субъект + действие + объект, а не только факт входа."],["Пагинация и rate limit","API разрешает запрашивать `limit=1000000` и не ограничивает частоту. Какие риски и контроли нужно оценить?","Риск исчерпания ресурсов и массового извлечения данных. Ввести server-side maximum page size, rate limits/quotas, authorization на каждый объект, monitoring и безопасные ошибки.","Клиентские ограничения не заменяют серверные."]],
-   "lab": {
-    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
-    "commands": [
-     [
-      "API schema example",
-      "python3 -c 'request={\"userId\":7,\"action\":\"read\"}; print(sorted(request.keys()))'",
-      "Синтетическая структура запроса без обращения к API."
-     ],
-     [
-      "Rate limit example",
-      "python3 -c 'limit=60; window=60; print({\"requests\":limit,\"seconds\":window})'",
-      "Иллюстрация параметров лимита, не создаёт трафик."
-     ],
-     [
-      "PowerShell note",
-      "'Test object authorization only against an owned mock API'",
-      "Памятка о границах тестирования."
-     ]
-    ]
-   }
-  }
- ]
-,outcomes:["Различать authentication, object-level authorization и function-level authorization.","Построить authorization matrix для user, role, tenant, object и API operation.","Выявить BOLA/BFLA и определить отрицательные тесты, подтверждающие изоляцию объектов и функций."],evidence:"Ученик формирует матрицу разрешённых/запрещённых действий и объясняет, какие запросы должны быть отклонены для другого пользователя и tenant.",mastery:[{"id":"identity","title":"Identity and authorization","lookFor":"Authentication отделена от object-level и function-level authorization."},{"id":"matrix","title":"Authorization matrix","lookFor":"Матрица учитывает user, role, tenant, object и API operation, включая deny cases."},{"id":"negative","title":"Negative tests","lookFor":"Определены тесты доступа к чужому объекту и запрещённой функции; проверяется серверное решение."},{"id":"isolation","title":"Tenant isolation","lookFor":"Объяснено, как подтвердить изоляцию tenant и исключить обход через альтернативный endpoint."}]},
+  },
 {
  "id": "vulnerability-pentest",
  "title": "Vulnerability Management & Pentest Methodology",
@@ -595,68 +482,7 @@ const courses = [
     "intro":"Локальная учебная лаборатория по распределению ответственности. Не подключается к облаку и не требует учётной записи; использует синтетическую матрицу.",
     "commands": [["Матрица IaaS/PaaS/SaaS","printf '%s\\n' 'IaaS: provider=physical+virtualization; customer=OS+app+data' 'PaaS: provider=platform+runtime; customer=code+identity+data' 'SaaS: provider=application; customer=users+roles+sharing+data'","Сравни, как меняется граница управления в трёх моделях."],["Пример владельцев контролей","printf '%s\\n' 'MFA: customer' 'Datacenter: provider' 'Tenant roles: customer' 'Hypervisor: provider'","Выводит синтетическое распределение владельцев контролей."],["Фиксация оценки","printf '%s\\n' 'Service: training SaaS' 'Control: privileged MFA' 'Owner: customer' 'Evidence: tenant policy + sign-in audit'","Формирует пример записи о контроле и доказательстве."]]
    }
-  ,outcomes:["Распределять security responsibilities между provider и customer по service model и конкретному control.","Определять ownership для identity, guest OS, runtime, network, data, encryption и physical infrastructure.","Проверять responsibility assumptions через contract, provider documentation, configuration evidence и operational procedures."],evidence:"Ученик заполняет responsibility matrix для IaaS/PaaS/SaaS и указывает, где требуется customer-side evidence.",mastery:[{"id":"boundary","title":"Responsibility boundary","lookFor":"Provider/customer split определён по service model и control layer."},{"id":"ownership","title":"Control ownership","lookFor":"Для каждого control назначен owner, включая shared и inherited controls."},{"id":"evidence","title":"Responsibility evidence","lookFor":"Контракт, provider assurance и tenant configuration подтверждают заявленное распределение."},{"id":"gaps","title":"Shared-control gaps","lookFor":"Неясные и неуправляемые shared responsibilities превращены в action items."}]},
-  {
-   "id": "cloud-iam-secrets",
-   "title": "Cloud IAM: идентичности, роли и секреты",
-   "duration": "50 мин",
-   "level": "Продвинутый",
-   "key": "IAM · RBAC · ABAC · least privilege · workload identity · federation · secrets · rotation",
-   "sections": [["Principal и policy","Различай human identity, workload identity, principal, authentication и authorization. Эффективный доступ зависит от совокупности identity, resource и trust policies."],["RBAC, ABAC и credentials","Сравни ролевые и атрибутные правила; изучи временные credentials, federation и риск долгоживущих access keys."],["Практическое применение","Разбери синтетическую IAM policy, минимизируй Action и Resource, затем опиши ротацию и отзыв секрета."]], "practice":[["Static cloud key в коде","В репозитории обнаружен статический cloud access key, используемый приложением. Какой безопасный план?","Ограничить и отозвать скомпрометированный ключ, оценить audit logs и область доступа, перейти на workload identity/short-lived credentials, хранить секреты в secret manager и проверить ротацию/мониторинг.","Не ограничивайся удалением ключа из текущего файла: проверь историю, использование и права."],["OIDC federation: token audience не совпадает","CI workload получает OIDC token, но cloud STS отклоняет обмен. В token issuer и subject соответствуют ожидаемым значениям, а audience отличается от audience в trust policy. Что исправлять?","Сопоставить точные issuer, audience и subject claims с trust policy и настройкой CI provider. Исправить только согласованное значение audience либо policy; сохранить узкий subject scope для конкретного repository/branch/environment. Не расширять trust на любой subject или issuer ради обхода ошибки.","Успешная аутентификация CI в своём провайдере не гарантирует, что cloud trust policy примет token: проверяются claims и их точное соответствие."],["Эффективные IAM-права шире identity policy","Identity policy разрешает workload только GetObject для reports/*, но в тесте workload читает объект из backups/*. Какие источники эффективных прав нужно проверить?","Проверить resource-based policy, group/role attachments, session policy, permissions boundary, organization-level guardrails и explicit deny/allow semantics конкретного провайдера. Сопоставить principal, action и точный resource ARN; затем сузить источник лишнего разрешения и повторить positive/negative authorization tests.","Не оценивай доступ по одной identity policy: effective permissions формируются несколькими слоями контроля."]],"lab": {
-    "intro":"Синтетическая лаборатория IAM. Политики и credentials создаются только как локальные учебные данные; реальные облачные ключи не используются.",
-    "commands": [["Пример ограниченной роли","printf '%s\\n' 'Principal: training-workload' 'Action: storage:GetObject' 'Resource: training-bucket/reports/*' 'Credential: short-lived'","Показывает ограниченную роль чтения для одного учебного пути."],["Сравнение политик","printf '%s\\n' 'reader: GetObject on training/*' 'admin: * on *' 'Question: which policy violates least privilege?'","Сравни две синтетические политики и найди wildcard-доступ."],["Жизненный цикл секрета","printf '%s\\n' 'Create: generate and assign owner' 'Store: secret manager + access policy' 'Use: short-lived access, no logs' 'Rotate: update consumers and verify' 'Revoke: disable old credential and audit'","Фиксирует безопасную последовательность работы с секретом без создания реальных ключей."]]
-   }
-  ,outcomes:["Проектировать cloud IAM roles, resource policies и workload identities с минимальными permissions.","Управлять secrets lifecycle через managed vault, rotation, access audit и short-lived credentials.","Выявлять privilege escalation paths, exposed keys и over-permissive trust policies по configuration evidence."],evidence:"Ученик разбирает cloud identity policy, выявляет чрезмерное доверие и описывает безопасное исправление с проверкой.",mastery:[{"id":"roles","title":"Role and policy scope","lookFor":"Principal, action, resource и conditions ограничены требуемым use case."},{"id":"workload","title":"Workload identity","lookFor":"Workloads используют managed/federated identity вместо статических ключей."},{"id":"secrets","title":"Secrets lifecycle","lookFor":"Storage, access, rotation, revocation и audit trail определены."},{"id":"trust","title":"Trust relationships","lookFor":"Cross-account/federation trust и escalation paths проверены на чрезмерные permissions."}]},
-  {
-   "id": "cloud-network-logging",
-   "title": "Облачные сети, сегментация и логирование",
-   "duration": "50 мин",
-   "level": "Продвинутый",
-   "key": "VPC/VNet · subnet · security group · route table · private endpoint · flow logs · cloud audit",
-   "sections": [["VPC/VNet и подсети","Разбери адресное пространство, CIDR, зоны, peering и последствия пересекающихся диапазонов."],["Маршруты и фильтрация","Сопоставь route table, gateway, security group, network ACL и private endpoint; учитывай различия stateful/stateless у конкретного провайдера."],["Практическое применение","Интерпретируй синтетические flow logs и определи, какие данные нельзя восстановить без packet capture или host telemetry."]],"practice":[["Flow log без payload","Cloud flow log показывает ACCEPT для TCP/443, но не содержит HTTP request body. Можно ли по нему определить, какие данные передавались?","Нет. Flow logs обычно описывают метаданные потока и решение сетевой политики, а не содержимое приложения. Для контекста нужны разрешённые application, proxy, identity или endpoint logs.","Не приписывай flow logs видимость packet payload."],["Маршрут есть, доступ запрещён","В cloud route table есть маршрут к подсети, но поток получает REJECT. Какие механизмы проверить?","Проверить security group, network ACL, firewall policy, peering/route propagation и stateful/stateless semantics конкретного провайдера; сопоставить flow log и source/destination tuple.","Наличие маршрута не означает разрешённый трафик."],["Egress к metadata endpoint","Workload в private subnet неожиданно обращается к cloud instance metadata endpoint. В route table нет интернет-маршрута. Можно ли считать workload изолированным?","Нет. Проверить фактический путь к link-local metadata endpoint, node/host networking, CNI и egress policy, IMDS settings/hop limit и доступные workload credentials. Ограничить metadata access на уровне платформы и workload identity, проверить flow/host telemetry и повторить negative test из tenant Pod.","Отсутствие default route в subnet не доказывает блокировку link-local metadata и node-local paths."],["Flow log: ACCEPT, но приложение недоступно","Flow log фиксирует ACCEPT для TCP/443 между двумя подсетями, однако приложение сообщает timeout. Какие следующие проверки разделят сетевую и прикладную причины?","Сверить полный 5-tuple, время, направление и connection state; проверить обратный маршрут/asymmetric routing, stateful security controls, listener/target health, TLS handshake и application logs. Flow ACCEPT подтверждает прохождение наблюдаемого сетевого контроля, но не успешный TLS или HTTP request.","Не делай вывод сеть полностью исправна по одному ACCEPT: он не доказывает доступность listener и успешность приложения."]], "lab": {
-    "intro":"Локальная лаборатория по облачной сетевой диагностике. Все потоки синтетические; сетевые запросы и облачные API не выполняются.",
-    "commands": [["Пример таблицы маршрутов","printf '%s\\n' '10.20.0.0/16 -> local' '10.30.0.0/16 -> peering-01' '0.0.0.0/0 -> nat-gateway-01'","Разбери назначение local, peering и default route на учебной схеме."],["Синтетические flow logs","printf '%s\\n' '10.20.1.4 10.20.2.8 443 ACCEPT' '10.20.1.4 203.0.113.9 443 REJECT' '10.20.2.8 10.20.1.4 50000 ACCEPT'","Интерпретируй источник, назначение, порт и действие; содержимое пакетов в flow logs отсутствует."],["Источники видимости","printf '%s\\n' 'Flow logs: traffic metadata' 'DNS logs: name resolution' 'Firewall logs: policy decision' 'Host logs: process context'","Сравни источники и укажи, какой контекст даёт каждый журнал."]]
-   }
-  ,outcomes:["Проектировать cloud network segmentation, ingress/egress controls, private endpoints и service exposure.","Различать flow logs, control-plane audit logs, workload logs и application telemetry.","Коррелировать cloud events с identity, resource IDs, regions и timestamps, учитывая retention и coverage gaps."],evidence:"Ученик анализирует cloud network/logging scenario, строит flow path и определяет, какие источники подтвердят или опровергнут гипотезу.",mastery:[{"id":"network","title":"Cloud network design","lookFor":"VPC/VNet, subnet, route, security group и private endpoint roles определены."},{"id":"logging","title":"Telemetry sources","lookFor":"Flow, control-plane, workload и application logs выбраны под аналитическую задачу."},{"id":"correlation","title":"Event correlation","lookFor":"Resource identity, region, account, timestamps и actor связаны корректно."},{"id":"coverage","title":"Logging coverage","lookFor":"Retention, disabled sources, ingestion delay и blind spots указаны."}]},
-  {
-   "id": "cloud-devsecops",
-   "title": "DevSecOps: безопасность CI/CD, контейнеров и IaC",
-   "duration": "55 мин",
-   "level": "Продвинутый",
-   "key": "CI/CD · SAST · SCA · image scanning · SBOM · IaC · policy as code · artifact provenance",
-   "sections": [
-    [
-     "Архитектурная модель",
-     "DevSecOps: безопасность CI/CD, контейнеров и IaC"
-    ],
-    [
-     "Защитные контроли",
-     "Практика с безопасными, read-only и синтетическими сценариями."
-    ]
-   ],"practice":[["Секрет попал в CI log","Pipeline вывел значение API-токена в build log. Что нужно сделать помимо маскирования следующего запуска?","Отозвать/ротировать токен, проверить его использование и доступность логов, удалить секрет из доступных артефактов по процедуре, исправить источник утечки и ограничить права CI identity.","Masking не отзывает уже раскрытый секрет."],["SBOM без provenance","Артефакт имеет SBOM, но нет проверяемой информации, кем и из каких исходников он собран. Какой риск остаётся?","SBOM описывает состав компонентов, но не доказывает происхождение сборки. Нужны provenance/attestation, digest, доверенный pipeline и проверка соответствия артефакта ожидаемому source commit.","Состав и происхождение — разные свойства supply chain."],["Fork pull request запускает privileged workflow","Workflow с write token и доступом к production secrets запускается после checkout кода из внешнего fork pull request. Как перестроить pipeline?","Разделить untrusted PR validation и privileged release workflow. Для fork PR использовать read-only token, не передавать secrets, не выполнять недоверенный код в привилегированном контексте и применять изолированные ephemeral runners. Доверенный release запускать после review/merge из защищённой ветки с отдельными permissions и environment approval.","Не соединяй checkout недоверенного PR с привилегированными secrets и write permissions."],["Проверенный image digest не совпадает с deployed digest","CI проверил подпись и provenance образа с digest A, но deployment manifest ссылается на mutable tag, который сейчас разрешается в digest B. Можно ли считать production deployment проверенным?","Нет. Зафиксировать immutable digest A в deployment artifact, проверить подпись/provenance именно для этого digest и убедиться, что admission/deployment gate проверяет тот же digest, который фактически запускается. Провести сверку runtime imageID после rollout.","Проверка подписи одного digest не распространяется на другой образ с тем же tag."],["IaC plan открывает публичный ingress","Перед apply IaC plan показывает, что storage и management endpoint становятся публичными. Разработчик утверждает, что это нужно для smoke test. Какой безопасный следующий шаг?","Остановить apply до согласованного review. Проверить diff, module inputs, resource policy и state drift; определить требуемый источник тестового трафика и использовать временный ограниченный доступ либо private test path. Зафиксировать владельца и срок исключения, затем повторно проверить plan и policy gate.","Не применяй production plan с публичной экспозицией только ради удобства smoke test."]],
-   "lab": {
-    "intro": "Практика выполняется на локальных синтетических примерах или в собственной учебной среде. Не изменяй production cloud, IAM или CI/CD без отдельного согласованного задания.",
-    "commands": [
-     [
-      "Cloud control checklist",
-      "printf '%s\\n' 'MFA: review' 'IAM: least privilege' 'Logging: enabled' 'Storage: private' 'Backup: tested'",
-      "Печатает синтетический checklist, не обращаясь к облаку."
-     ],
-     [
-      "JSON policy inspection",
-      "python3 -c 'import json; p={\"Effect\":\"Allow\",\"Action\":[\"read\"],\"Resource\":\"training\"}; print(json.dumps(p,indent=2))'",
-      "Показывает локальный пример policy JSON."
-     ],
-     [
-      "IaC review marker",
-      "printf '%s\\n' 'Review: public exposure' 'Review: wildcard IAM' 'Review: encryption' 'Review: logging'",
-      "Формирует список проверок конфигурации."
-     ]
-    ]
-   }
   }
- ]
-,outcomes:["Встраивать threat modeling, dependency scanning, SAST/DAST и IaC checks в CI/CD без ложного обещания полного покрытия.","Защищать build pipeline, runners, artifacts, signing keys и deployment credentials от supply-chain compromise.","Организовывать remediation gates, provenance, approvals и rollback для безопасного release."],evidence:"Ученик анализирует pipeline diagram, определяет trust boundaries и формирует минимальный набор проверяемых release controls.",mastery:[{"id":"pipeline","title":"Pipeline trust model","lookFor":"Source, runner, build, artifact registry и deployment boundaries явно определены."},{"id":"supply-chain","title":"Supply-chain controls","lookFor":"Dependencies, provenance, signatures и artifact integrity проверяются."},{"id":"secrets","title":"Pipeline secrets","lookFor":"Credentials short-lived, scoped, protected и отсутствуют в logs/artifacts."},{"id":"release","title":"Release assurance","lookFor":"Security gates, approvals, exception handling и rollback проверяемы."}]}
 ];
 
 const invalidCourseEntries=courses.filter(c=>!c||!Array.isArray(c.lessons));
@@ -1095,7 +921,181 @@ function save(){
  return !state.persistenceWarning;
 }
 function header(title,sub=""){return `<div class="page-head"><p class="eyebrow"><span class="eyebrow-mark"></span>${sub}</p><h1>${title}</h1></div>`}
-function cardCourse(c){const done=c.lessons.filter(l=>state.completed.includes(l.id)).length;const percent=Math.round(done/c.lessons.length*100);const code=(validCourses.indexOf(c)+1).toString().padStart(2,"0");return `<article class="course-card"><button class="list-button course-card-button" data-course="${c.id}"><div class="course-card-top"><div class="course-icon">${c.icon}</div><span class="course-code">TRACK / ${code}</span></div><div class="course-card-copy"><h3>${c.title}</h3><p>${c.subtitle}</p></div><div class="course-card-bottom"><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div><div class="row between"><span class="small muted">${done} / ${c.lessons.length} уроков</span><span class="course-percent">${percent}%</span></div></div><span class="course-open" aria-hidden="true">↗</span></button></article>`}
+function cardCourse(c){const done=c.lessons.filter(l=>state.completed.includes(l.id)).length;const percent=Math.round(done/c.lessons.length*100);const code=(validCourses.indexOf(c)+1).toString().padStart(2,"0");return `<article class="course-card"><button class="list-button course-card-button" data-course="${c.id,outcomes:["Разложить путь запроса на DNS, transport, TLS, HTTP и backend; определить, какие уровни подтверждены имеющимися данными.","Интерпретировать HTTP status, headers и request ID без смешения сетевой ошибки с отказом приложения.","Определить границы доверия между browser, reverse proxy, application и data store."],evidence:"По синтетическому incident trace ученик указывает подтверждённый слой, два нужных log/evidence источника и следующий диагностический шаг.",mastery:[{"id":"layer","title":"Layer diagnosis","lookFor":"Верно разделены DNS, transport, TLS, HTTP и backend; вывод не выходит за пределы доступных данных."},{"id":"evidence","title":"Evidence selection","lookFor":"Выбраны независимые и релевантные browser/proxy/application logs, status, headers или request ID."},{"id":"limits","title":"Trust boundaries","lookFor":"Указаны границы browser, reverse proxy, application и data store; отмечены недостающие данные."},{"id":"action","title":"Next diagnostic step","lookFor":"Предложен безопасный следующий тест, который различает конкурирующие гипотезы."}],outcomes:["Распределять security responsibilities между provider и customer по service model и конкретному control.","Определять ownership для identity, guest OS, runtime, network, data, encryption и physical infrastructure.","Проверять responsibility assumptions через contract, provider documentation, configuration evidence и operational procedures."],evidence:"Ученик заполняет responsibility matrix для IaaS/PaaS/SaaS и указывает, где требуется customer-side evidence.",mastery:[{"id":"boundary","title":"Responsibility boundary","lookFor":"Provider/customer split определён по service model и control layer."},{"id":"ownership","title":"Control ownership","lookFor":"Для каждого control назначен owner, включая shared и inherited controls."},{"id":"evidence","title":"Responsibility evidence","lookFor":"Контракт, provider assurance и tenant configuration подтверждают заявленное распределение."},{"id":"gaps","title":"Shared-control gaps","lookFor":"Неясные и неуправляемые shared responsibilities превращены в action items."}]},
+  {
+   "id": "cloud-iam-secrets",
+   "title": "Cloud IAM: идентичности, роли и секреты",
+   "duration": "50 мин",
+   "level": "Продвинутый",
+   "key": "IAM · RBAC · ABAC · least privilege · workload identity · federation · secrets · rotation",
+   "sections": [["Principal и policy","Различай human identity, workload identity, principal, authentication и authorization. Эффективный доступ зависит от совокупности identity, resource и trust policies."],["RBAC, ABAC и credentials","Сравни ролевые и атрибутные правила; изучи временные credentials, federation и риск долгоживущих access keys."],["Практическое применение","Разбери синтетическую IAM policy, минимизируй Action и Resource, затем опиши ротацию и отзыв секрета."]], "practice":[["Static cloud key в коде","В репозитории обнаружен статический cloud access key, используемый приложением. Какой безопасный план?","Ограничить и отозвать скомпрометированный ключ, оценить audit logs и область доступа, перейти на workload identity/short-lived credentials, хранить секреты в secret manager и проверить ротацию/мониторинг.","Не ограничивайся удалением ключа из текущего файла: проверь историю, использование и права."],["OIDC federation: token audience не совпадает","CI workload получает OIDC token, но cloud STS отклоняет обмен. В token issuer и subject соответствуют ожидаемым значениям, а audience отличается от audience в trust policy. Что исправлять?","Сопоставить точные issuer, audience и subject claims с trust policy и настройкой CI provider. Исправить только согласованное значение audience либо policy; сохранить узкий subject scope для конкретного repository/branch/environment. Не расширять trust на любой subject или issuer ради обхода ошибки.","Успешная аутентификация CI в своём провайдере не гарантирует, что cloud trust policy примет token: проверяются claims и их точное соответствие."],["Эффективные IAM-права шире identity policy","Identity policy разрешает workload только GetObject для reports/*, но в тесте workload читает объект из backups/*. Какие источники эффективных прав нужно проверить?","Проверить resource-based policy, group/role attachments, session policy, permissions boundary, organization-level guardrails и explicit deny/allow semantics конкретного провайдера. Сопоставить principal, action и точный resource ARN; затем сузить источник лишнего разрешения и повторить positive/negative authorization tests.","Не оценивай доступ по одной identity policy: effective permissions формируются несколькими слоями контроля."]],"lab": {
+    "intro":"Синтетическая лаборатория IAM. Политики и credentials создаются только как локальные учебные данные; реальные облачные ключи не используются.",
+    "commands": [["Пример ограниченной роли","printf '%s\\n' 'Principal: training-workload' 'Action: storage:GetObject' 'Resource: training-bucket/reports/*' 'Credential: short-lived'","Показывает ограниченную роль чтения для одного учебного пути."],["Сравнение политик","printf '%s\\n' 'reader: GetObject on training/*' 'admin: * on *' 'Question: which policy violates least privilege?'","Сравни две синтетические политики и найди wildcard-доступ."],["Жизненный цикл секрета","printf '%s\\n' 'Create: generate and assign owner' 'Store: secret manager + access policy' 'Use: short-lived access, no logs' 'Rotate: update consumers and verify' 'Revoke: disable old credential and audit'","Фиксирует безопасную последовательность работы с секретом без создания реальных ключей."]]
+   }
+  ,outcomes:["Проектировать cloud IAM roles, resource policies и workload identities с минимальными permissions.","Управлять secrets lifecycle через managed vault, rotation, access audit и short-lived credentials.","Выявлять privilege escalation paths, exposed keys и over-permissive trust policies по configuration evidence."],evidence:"Ученик разбирает cloud identity policy, выявляет чрезмерное доверие и описывает безопасное исправление с проверкой.",mastery:[{"id":"roles","title":"Role and policy scope","lookFor":"Principal, action, resource и conditions ограничены требуемым use case."},{"id":"workload","title":"Workload identity","lookFor":"Workloads используют managed/federated identity вместо статических ключей."},{"id":"secrets","title":"Secrets lifecycle","lookFor":"Storage, access, rotation, revocation и audit trail определены."},{"id":"trust","title":"Trust relationships","lookFor":"Cross-account/federation trust и escalation paths проверены на чрезмерные permissions."}]},
+  {
+   "id": "cloud-network-logging",
+   "title": "Облачные сети, сегментация и логирование",
+   "duration": "50 мин",
+   "level": "Продвинутый",
+   "key": "VPC/VNet · subnet · security group · route table · private endpoint · flow logs · cloud audit",
+   "sections": [["VPC/VNet и подсети","Разбери адресное пространство, CIDR, зоны, peering и последствия пересекающихся диапазонов."],["Маршруты и фильтрация","Сопоставь route table, gateway, security group, network ACL и private endpoint; учитывай различия stateful/stateless у конкретного провайдера."],["Практическое применение","Интерпретируй синтетические flow logs и определи, какие данные нельзя восстановить без packet capture или host telemetry."]],"practice":[["Flow log без payload","Cloud flow log показывает ACCEPT для TCP/443, но не содержит HTTP request body. Можно ли по нему определить, какие данные передавались?","Нет. Flow logs обычно описывают метаданные потока и решение сетевой политики, а не содержимое приложения. Для контекста нужны разрешённые application, proxy, identity или endpoint logs.","Не приписывай flow logs видимость packet payload."],["Маршрут есть, доступ запрещён","В cloud route table есть маршрут к подсети, но поток получает REJECT. Какие механизмы проверить?","Проверить security group, network ACL, firewall policy, peering/route propagation и stateful/stateless semantics конкретного провайдера; сопоставить flow log и source/destination tuple.","Наличие маршрута не означает разрешённый трафик."],["Egress к metadata endpoint","Workload в private subnet неожиданно обращается к cloud instance metadata endpoint. В route table нет интернет-маршрута. Можно ли считать workload изолированным?","Нет. Проверить фактический путь к link-local metadata endpoint, node/host networking, CNI и egress policy, IMDS settings/hop limit и доступные workload credentials. Ограничить metadata access на уровне платформы и workload identity, проверить flow/host telemetry и повторить negative test из tenant Pod.","Отсутствие default route в subnet не доказывает блокировку link-local metadata и node-local paths."],["Flow log: ACCEPT, но приложение недоступно","Flow log фиксирует ACCEPT для TCP/443 между двумя подсетями, однако приложение сообщает timeout. Какие следующие проверки разделят сетевую и прикладную причины?","Сверить полный 5-tuple, время, направление и connection state; проверить обратный маршрут/asymmetric routing, stateful security controls, listener/target health, TLS handshake и application logs. Flow ACCEPT подтверждает прохождение наблюдаемого сетевого контроля, но не успешный TLS или HTTP request.","Не делай вывод сеть полностью исправна по одному ACCEPT: он не доказывает доступность listener и успешность приложения."]], "lab": {
+    "intro":"Локальная лаборатория по облачной сетевой диагностике. Все потоки синтетические; сетевые запросы и облачные API не выполняются.",
+    "commands": [["Пример таблицы маршрутов","printf '%s\\n' '10.20.0.0/16 -> local' '10.30.0.0/16 -> peering-01' '0.0.0.0/0 -> nat-gateway-01'","Разбери назначение local, peering и default route на учебной схеме."],["Синтетические flow logs","printf '%s\\n' '10.20.1.4 10.20.2.8 443 ACCEPT' '10.20.1.4 203.0.113.9 443 REJECT' '10.20.2.8 10.20.1.4 50000 ACCEPT'","Интерпретируй источник, назначение, порт и действие; содержимое пакетов в flow logs отсутствует."],["Источники видимости","printf '%s\\n' 'Flow logs: traffic metadata' 'DNS logs: name resolution' 'Firewall logs: policy decision' 'Host logs: process context'","Сравни источники и укажи, какой контекст даёт каждый журнал."]]
+   }
+  ,outcomes:["Проектировать cloud network segmentation, ingress/egress controls, private endpoints и service exposure.","Различать flow logs, control-plane audit logs, workload logs и application telemetry.","Коррелировать cloud events с identity, resource IDs, regions и timestamps, учитывая retention и coverage gaps."],evidence:"Ученик анализирует cloud network/logging scenario, строит flow path и определяет, какие источники подтвердят или опровергнут гипотезу.",mastery:[{"id":"network","title":"Cloud network design","lookFor":"VPC/VNet, subnet, route, security group и private endpoint roles определены."},{"id":"logging","title":"Telemetry sources","lookFor":"Flow, control-plane, workload и application logs выбраны под аналитическую задачу."},{"id":"correlation","title":"Event correlation","lookFor":"Resource identity, region, account, timestamps и actor связаны корректно."},{"id":"coverage","title":"Logging coverage","lookFor":"Retention, disabled sources, ingestion delay и blind spots указаны."}]},
+  {
+   "id": "cloud-devsecops",
+   "title": "DevSecOps: безопасность CI/CD, контейнеров и IaC",
+   "duration": "55 мин",
+   "level": "Продвинутый",
+   "key": "CI/CD · SAST · SCA · image scanning · SBOM · IaC · policy as code · artifact provenance",
+   "sections": [
+    [
+     "Архитектурная модель",
+     "DevSecOps: безопасность CI/CD, контейнеров и IaC"
+    ],
+    [
+     "Защитные контроли",
+     "Практика с безопасными, read-only и синтетическими сценариями."
+    ]
+   ],"practice":[["Секрет попал в CI log","Pipeline вывел значение API-токена в build log. Что нужно сделать помимо маскирования следующего запуска?","Отозвать/ротировать токен, проверить его использование и доступность логов, удалить секрет из доступных артефактов по процедуре, исправить источник утечки и ограничить права CI identity.","Masking не отзывает уже раскрытый секрет."],["SBOM без provenance","Артефакт имеет SBOM, но нет проверяемой информации, кем и из каких исходников он собран. Какой риск остаётся?","SBOM описывает состав компонентов, но не доказывает происхождение сборки. Нужны provenance/attestation, digest, доверенный pipeline и проверка соответствия артефакта ожидаемому source commit.","Состав и происхождение — разные свойства supply chain."],["Fork pull request запускает privileged workflow","Workflow с write token и доступом к production secrets запускается после checkout кода из внешнего fork pull request. Как перестроить pipeline?","Разделить untrusted PR validation и privileged release workflow. Для fork PR использовать read-only token, не передавать secrets, не выполнять недоверенный код в привилегированном контексте и применять изолированные ephemeral runners. Доверенный release запускать после review/merge из защищённой ветки с отдельными permissions и environment approval.","Не соединяй checkout недоверенного PR с привилегированными secrets и write permissions."],["Проверенный image digest не совпадает с deployed digest","CI проверил подпись и provenance образа с digest A, но deployment manifest ссылается на mutable tag, который сейчас разрешается в digest B. Можно ли считать production deployment проверенным?","Нет. Зафиксировать immutable digest A в deployment artifact, проверить подпись/provenance именно для этого digest и убедиться, что admission/deployment gate проверяет тот же digest, который фактически запускается. Провести сверку runtime imageID после rollout.","Проверка подписи одного digest не распространяется на другой образ с тем же tag."],["IaC plan открывает публичный ingress","Перед apply IaC plan показывает, что storage и management endpoint становятся публичными. Разработчик утверждает, что это нужно для smoke test. Какой безопасный следующий шаг?","Остановить apply до согласованного review. Проверить diff, module inputs, resource policy и state drift; определить требуемый источник тестового трафика и использовать временный ограниченный доступ либо private test path. Зафиксировать владельца и срок исключения, затем повторно проверить plan и policy gate.","Не применяй production plan с публичной экспозицией только ради удобства smoke test."]],
+   "lab": {
+    "intro": "Практика выполняется на локальных синтетических примерах или в собственной учебной среде. Не изменяй production cloud, IAM или CI/CD без отдельного согласованного задания.",
+    "commands": [
+     [
+      "Cloud control checklist",
+      "printf '%s\\n' 'MFA: review' 'IAM: least privilege' 'Logging: enabled' 'Storage: private' 'Backup: tested'",
+      "Печатает синтетический checklist, не обращаясь к облаку."
+     ],
+     [
+      "JSON policy inspection",
+      "python3 -c 'import json; p={\"Effect\":\"Allow\",\"Action\":[\"read\"],\"Resource\":\"training\"}; print(json.dumps(p,indent=2))'",
+      "Показывает локальный пример policy JSON."
+     ],
+     [
+      "IaC review marker",
+      "printf '%s\\n' 'Review: public exposure' 'Review: wildcard IAM' 'Review: encryption' 'Review: logging'",
+      "Формирует список проверок конфигурации."
+     ]
+    ]
+   }
+  }
+ ]
+,outcomes:["Встраивать threat modeling, dependency scanning, SAST/DAST и IaC checks в CI/CD без ложного обещания полного покрытия.","Защищать build pipeline, runners, artifacts, signing keys и deployment credentials от supply-chain compromise.","Организовывать remediation gates, provenance, approvals и rollback для безопасного release."],evidence:"Ученик анализирует pipeline diagram, определяет trust boundaries и формирует минимальный набор проверяемых release controls.",mastery:[{"id":"pipeline","title":"Pipeline trust model","lookFor":"Source, runner, build, artifact registry и deployment boundaries явно определены."},{"id":"supply-chain","title":"Supply-chain controls","lookFor":"Dependencies, provenance, signatures и artifact integrity проверяются."},{"id":"secrets","title":"Pipeline secrets","lookFor":"Credentials short-lived, scoped, protected и отсутствуют в logs/artifacts."},{"id":"release","title":"Release assurance","lookFor":"Security gates, approvals, exception handling и rollback проверяемы."}]},
+  {
+   "id": "web-sessions-auth",
+   "title": "Сессии, cookies и аутентификация",
+   "duration": "45 мин",
+   "level": "Средний",
+   "key": "session · cookie · Secure · HttpOnly · SameSite · authentication · MFA · token · expiry · rotation",
+   "sections": [
+    [
+     "Техническая модель",
+     " Сессии, cookies и аутентификация Аутентификация отвечает на вопрос «кто ты?», авторизация — «что тебе разрешено?». Успешный вход не означает неограниченный доступ. Веб-приложение должно проверять полномочия при каждом чувствительном действии, а не полагаться на то, что пользователь уже прошёл форму входа. Серверная сессия После входа сервер создаёт случайный идентификатор сессии и храни"
+    ],
+    [
+     "Практическое применение",
+     "Кейс: после входа приложение оставляет прежний session ID; cookie содержит Secure, но не HttpOnly, SameSite=Lax. После Logout браузер удаляет cookie, однако сервер продолжает принимать старый ID. Найди три дефекта и предложи исправление. Ожидаемый результат: ротация ID после аутентификации, подходящие cookie-атрибуты и серверная инвалидизация сессии с проверкой повторного запроса."
+    ]
+   ],
+   "practice":[["Session fixation","Пользователь входит в систему, но идентификатор сессии до и после входа остаётся прежним. В чём риск и что нужно сделать?","Это риск session fixation. После успешной аутентификации выдать новый непредсказуемый session ID, инвалидировать прежний, использовать Secure/HttpOnly и подходящий SameSite, проверять expiry и server-side authorization.","Сессия должна ротироваться при смене уровня доверия, особенно после входа."]],"lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "Cookie concepts",
+      "printf '%s\\n' 'Secure: HTTPS only' 'HttpOnly: no document.cookie access' 'SameSite: cross-site sending policy'",
+      "Синтетическая памятка без чтения реальных cookie."
+     ],
+     [
+      "Browser security docs",
+      "python3 -c 'print(\"Inspect only a local training app; never copy session tokens\")'",
+      "Напоминание о безопасных границах учебной проверки."
+     ],
+     [
+      "PowerShell note",
+      "'Review cookie attributes in a local training app only'",
+      "Текстовая памятка, не извлекает данные."
+     ]
+    ]
+   }
+  ,outcomes:["Объяснить жизненный цикл server-side session и назначение session identifier.","Оценить cookie attributes Secure, HttpOnly, SameSite, Domain и Path в заданном контексте.","Обнаружить session fixation или неполную logout invalidation и предложить серверное исправление."],evidence:"По trace входа/выхода ученик показывает, где должен ротироваться session ID, когда сессия становится недействительной и какие повторные запросы это подтверждают.",mastery:[{"id":"lifecycle","title":"Session lifecycle","lookFor":"Объяснены создание, ротация, срок действия и серверная инвалидизация session ID."},{"id":"cookies","title":"Cookie controls","lookFor":"Secure, HttpOnly, SameSite, Domain и Path оценены по контексту, без ложного обещания полной защиты."},{"id":"evidence","title":"Validation evidence","lookFor":"Проверены login/logout traces и повторное использование старого session ID после logout."},{"id":"remediation","title":"Remediation","lookFor":"Предложено серверное исправление fixation/invalidation с проверкой повторного запроса."}]},
+  {
+   "id": "web-owasp-injection",
+   "title": "Ключевые веб-уязвимости: SQLi, XSS, CSRF и SSRF",
+   "duration": "50 мин",
+   "level": "Продвинутый",
+   "key": "OWASP Top 10 · injection · SQLi · XSS · CSRF · SSRF · output encoding · parameterized query",
+   "sections": [
+    [
+     "Техническая модель",
+     " OWASP Top 10: инъекции и ошибки доверия OWASP Top 10 — обзор значимых классов рисков веб-приложений, а не исчерпывающий стандарт тестирования. В редакции 2025 года категории отражают широкие проблемы архитектуры и реализации. Для разработчика и защитника важно понимать первопричину уязвимости и подходящий контроль, а не запоминать только название атаки. Инъекция и SQL injection Инъекция"
+    ],
+    [
+     "Практическое применение",
+     "Кейс: endpoint поиска собирает SQL через конкатенацию строки, а результат комментария вставляет через innerHTML. Определи два независимых класса риска и сопоставь каждому правильный контроль. Ожидаемый результат: параметризованный SQL-запрос отдельно от данных; безопасный DOM API/контекстное кодирование для HTML; объяснение, почему blacklist символов и одна CSP-политика не устраняют первопричину."
+    ]
+   ],"practice":[["SQLi и XSS — два разных контекста","Endpoint поиска строит SQL через конкатенацию, а комментарий выводится через `innerHTML`. Почему один blacklist не решит обе проблемы?","SQLi устраняется параметризованными запросами; XSS — безопасными DOM API и контекстным output encoding. Контекст интерпретатора разный, поэтому нужны разные меры и тесты.","Сначала определи sink и контекст, затем выбери контроль."],["SSRF через URL","API принимает URL для загрузки изображения. Как ограничить SSRF-риск, не полагаясь только на проверку строки?","Использовать allowlist доверенных доменов/схем, проверять DNS resolution и итоговый IP после redirects, блокировать loopback/link-local/private ranges по требованиям, ограничить redirects, ports и egress.","Проверяй адрес назначения после разрешения имени и на каждом redirect."]],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "Safe input/output example",
+      "python3 -c 'value=\"<training text>\"; print(value)'",
+      "Работает только с локальной строкой, не отправляет payload в сеть."
+     ],
+     [
+      "Parameterized query concept",
+      "python3 -c 'sql=\"SELECT * FROM users WHERE id = ?\"; params=(7,); print(sql, params)'",
+      "Демонстрирует отделение структуры SQL от данных."
+     ],
+     [
+      "PowerShell note",
+      "'Use parameterized commands and context-aware output encoding'",
+      "Памятка по защитным мерам."
+     ]
+    ]
+   }
+  ,outcomes:["Различать SQL injection, XSS, CSRF и SSRF по trust boundary и способу обработки данных.","Подбирать контроль к контексту: parameterized queries, context-aware output encoding/DOM APIs, CSRF defenses и SSRF egress restrictions.","Объяснить, почему blacklist filtering или одна CSP policy не устраняют первопричину разных классов уязвимостей."],evidence:"Ученик сопоставляет четыре коротких случая с первопричиной, безопасным контролем и ограничением этого контроля.",mastery:[{"id":"classification","title":"Root-cause classification","lookFor":"SQLi, XSS, CSRF и SSRF различены по источнику данных, trust boundary и механизму воздействия."},{"id":"control","title":"Control selection","lookFor":"Выбран подходящий контроль: parameterized queries, contextual encoding/DOM APIs, CSRF defense или egress restrictions."},{"id":"limits","title":"Control limitations","lookFor":"Объяснено, почему blacklist или одна CSP не устраняют первопричину и не заменяют защиту на сервере."},{"id":"validation","title":"Safe validation","lookFor":"Проверка не затрагивает чужие системы/данные и подтверждает причину минимально необходимым evidence."}]},
+  {
+   "id": "web-api-security",
+   "title": "API security: авторизация объектов и защита интерфейсов",
+   "duration": "50 мин",
+   "level": "Продвинутый",
+   "key": "API · BOLA · object authorization · rate limiting · schema validation · OAuth · scopes · pagination",
+   "sections": [
+    [
+     "Техническая модель",
+     " API security: защита интерфейсов и объектов API предоставляет программный интерфейс к данным и операциям приложения. REST-подобный API часто использует HTTP-методы и JSON, но само наличие HTTPS или токена не делает API безопасным. Основная задача — проверить, имеет ли конкретный субъект право выполнить конкретную операцию над конкретным объектом в данном контексте. Аутентификация не рав"
+    ],
+    [
+     "Практическое применение",
+     "Кейс: пользователь tenant A меняет /api/orders/184 на /api/orders/185 и получает чужой заказ; обычный пользователь также может вызвать административный export endpoint. Определи два разных дефекта авторизации и составь минимальную матрицу проверки. Ожидаемый результат: BOLA для объекта и BFLA для функции; серверные проверки subject × tenant × object × action; негативные тесты для owner/other-user/admin."
+    ]
+   ],"practice":[["BOLA в API","Пользователь A меняет `objectId` в запросе и получает запись пользователя B. Какой контроль отсутствовал?","Object-level authorization: сервер должен проверять, имеет ли текущий principal право на конкретный объект и tenant при каждом запросе. Скрытие ID или проверка только роли недостаточны.","Проверяй субъект + действие + объект, а не только факт входа."],["Пагинация и rate limit","API разрешает запрашивать `limit=1000000` и не ограничивает частоту. Какие риски и контроли нужно оценить?","Риск исчерпания ресурсов и массового извлечения данных. Ввести server-side maximum page size, rate limits/quotas, authorization на каждый объект, monitoring и безопасные ошибки.","Клиентские ограничения не заменяют серверные."]],
+   "lab": {
+    "intro": "Практика выполняется только на собственной или специально подготовленной учебной среде. Не тестируй сторонние системы без письменного разрешения.",
+    "commands": [
+     [
+      "API schema example",
+      "python3 -c 'request={\"userId\":7,\"action\":\"read\"}; print(sorted(request.keys()))'",
+      "Синтетическая структура запроса без обращения к API."
+     ],
+     [
+      "Rate limit example",
+      "python3 -c 'limit=60; window=60; print({\"requests\":limit,\"seconds\":window})'",
+      "Иллюстрация параметров лимита, не создаёт трафик."
+     ],
+     [
+      "PowerShell note",
+      "'Test object authorization only against an owned mock API'",
+      "Памятка о границах тестирования."
+     ]
+    ]
+   }
+  }
+ ]
+,outcomes:["Различать authentication, object-level authorization и function-level authorization.","Построить authorization matrix для user, role, tenant, object и API operation.","Выявить BOLA/BFLA и определить отрицательные тесты, подтверждающие изоляцию объектов и функций."],evidence:"Ученик формирует матрицу разрешённых/запрещённых действий и объясняет, какие запросы должны быть отклонены для другого пользователя и tenant.",mastery:[{"id":"identity","title":"Identity and authorization","lookFor":"Authentication отделена от object-level и function-level authorization."},{"id":"matrix","title":"Authorization matrix","lookFor":"Матрица учитывает user, role, tenant, object и API operation, включая deny cases."},{"id":"negative","title":"Negative tests","lookFor":"Определены тесты доступа к чужому объекту и запрещённой функции; проверяется серверное решение."},{"id":"isolation","title":"Tenant isolation","lookFor":"Объяснено, как подтвердить изоляцию tenant и исключить обход через альтернативный endpoint."}]}"><div class="course-card-top"><div class="course-icon">${c.icon}</div><span class="course-code">TRACK / ${code}</span></div><div class="course-card-copy"><h3>${c.title}</h3><p>${c.subtitle}</p></div><div class="course-card-bottom"><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div><div class="row between"><span class="small muted">${done} / ${c.lessons.length} уроков</span><span class="course-percent">${percent}%</span></div></div><span class="course-open" aria-hidden="true">↗</span></button></article>`}
 function render(){
  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.tab));
  if(state.quizMode==="exam"&&state.quizRun.length){renderCumulativeExam();return}
