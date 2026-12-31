@@ -5754,7 +5754,7 @@ window.CA_QUESTION_EXPANSION = {
       ],
       "correct": 3,
       "why": "RTO задаёт целевое время восстановления. Допустимая потеря данных во времени описывается RPO.",
-      "type": "diagnosis",
+      "type": "knowledge",
       "difficulty": 2,
       "tags": [
         "sec-controls",
@@ -12929,7 +12929,7 @@ window.CA_QUESTION_EXPANSION = {
       ],
       "correct": 2,
       "why": "Private endpoint уменьшает публичную экспозицию, но не отменяет identity и resource policies.",
-      "type": "diagnosis",
+      "type": "knowledge",
       "difficulty": 2,
       "tags": [
         "cloud-network-logging",
