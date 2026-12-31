@@ -165,7 +165,7 @@ const semanticChecks = [
   ["web-api-security-q6", question => question.difficulty === 3 && /дорогой endpoint экспорта/i.test(question.q) && /субъект\/токен.*endpoint.*стоимость/i.test(question.a[question.correct])],
   ["vuln-pentest-report-q6", question => question.difficulty === 3 && /production-сервисе/i.test(question.q) && /предпосылки.*привилегии.*влияние.*масштаб/i.test(question.a[question.correct])],
   ["vuln-pentest-report-q8", question => question.difficulty === 3 && /control plane/i.test(question.q) && /право тестировать инфраструктуру провайдера/i.test(question.a[question.correct])],
-  ["dfir-filesystems-q6", question => question.difficulty === 3 && /USN Journal/i.test(question.q) && /не доказывает отсутствие события/i.test(question.a[question.correct])],
+  ["dfir-filesystems-q6", question => question.difficulty === 3 && /USN Journal/i.test(question.q) && /не исключает операцию/i.test(question.a[question.correct])],
   ["cloud-network-logging-q8", question => question.difficulty === 3 && /привилегированной роли/i.test(question.q) && /отключение централизованного логирования/i.test(question.a[question.correct])],
   ["cloud-devsecops-q8", question => question.difficulty === 3 && /CI\/CD runner/i.test(question.q) && /краткоживущие права.*approval/i.test(question.a[question.correct])]
 ];
@@ -235,7 +235,7 @@ const dfirRegression = [
   ["dfir-memory-network-q8", /credentials-like strings/i, /фактическое использование.*не установлены/i],
   ["dfir-analysis-report-q1", /Sysmon и EDR/i, /идентификаторы событий/i],
   ["dfir-analysis-report-q2", /два объяснения/i, /альтернатив/i],
-  ["dfir-analysis-report-q3", /учётной записи/i, /конкретным субъектом/i],
+  ["dfir-analysis-report-q3", /учётной запис/i, /конкретным субъектом/i],
   ["dfir-analysis-report-q4", /разные времена/i, /clock offset/i],
   ["dfir-analysis-report-q5", /Findings/i, /наблюдаемый артефакт/i],
   ["dfir-analysis-report-q6", /хеш одного экспортированного файла/i, /ретроспективную целостность/i],
