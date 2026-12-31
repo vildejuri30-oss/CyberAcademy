@@ -6278,7 +6278,7 @@ window.CA_QUESTION_EXPANSION = {
       ],
       "correct": 3,
       "why": "Аутентифицированное сканирование часто даёт более точные сведения о пакетах и настройках, но требует безопасного управления учётными данными и всё равно нуждается в валидации.",
-      "type": "diagnosis",
+      "type": "knowledge",
       "difficulty": 3,
       "tags": [
         "sec-vuln",
@@ -7904,7 +7904,7 @@ window.CA_QUESTION_EXPANSION = {
       ],
       "correct": 0,
       "why": "WSL запускает Linux kernel в отдельной среде; его версию нельзя принимать за версию Windows kernel.",
-      "type": "diagnosis",
+      "type": "knowledge",
       "difficulty": 2,
       "tags": [
         "win-architecture",
@@ -11087,7 +11087,7 @@ window.CA_QUESTION_EXPANSION = {
       ],
       "correct": 0,
       "why": "Дистрибутив может перенести исправление в свой revision/build. Нужно сверить точный пакет с vendor advisory.",
-      "type": "diagnosis",
+      "type": "reasoning",
       "difficulty": 3,
       "tags": [
         "vuln-lifecycle",
