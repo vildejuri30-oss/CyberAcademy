@@ -74,7 +74,7 @@ catch (error) { fail("Learning outcomes data is invalid: " + error.message); }
 const learningOutcomes = learningOutcomesSandbox.window.CA_LEARNING_OUTCOMES || {};
 const learningOutcomeIds = Object.keys(learningOutcomes);
 const invalidLearningOutcomes = learningOutcomeIds.filter(id => !uniqueLessonIds.has(id) || !Array.isArray(learningOutcomes[id].outcomes) || learningOutcomes[id].outcomes.length < 3 || typeof learningOutcomes[id].evidence !== "string" || learningOutcomes[id].evidence.length < 40);
-if (learningOutcomeIds.length !== 56 || invalidLearningOutcomes.length) fail("Learning outcomes coverage/quality mismatch: count=" + learningOutcomeIds.length + ", invalid=" + invalidLearningOutcomes.join(","));
+if (learningOutcomeIds.length !== 68 || invalidLearningOutcomes.length) fail("Learning outcomes coverage/quality mismatch: count=" + learningOutcomeIds.length + ", invalid=" + invalidLearningOutcomes.join(","));
 const invalidMasteryRubrics = learningOutcomeIds.filter(id => {
  const criteria = learningOutcomes[id].mastery;
  return !Array.isArray(criteria) || criteria.length !== 4 || criteria.some(item => !item || typeof item.id !== "string" || !item.id || typeof item.title !== "string" || item.title.length < 3 || typeof item.lookFor !== "string" || item.lookFor.length < 35) || new Set(criteria.map(item => item.id)).size !== 4;
@@ -86,6 +86,9 @@ if (!socIrOutcomeContracts) fail("SOC/IR competency outcomes and mastery rubric 
 const requiredWindowsScriptingOutcomes = ["win-architecture","win-identity-acl","win-process-services","win-event-logs","win-active-directory","win-kerberos","win-ldap-identity","win-group-policy","script-shell-basics","script-powershell","script-python-security","script-git-api"];
 const windowsScriptingOutcomeContracts = requiredWindowsScriptingOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 3 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
 if (!windowsScriptingOutcomeContracts) fail("Windows Enterprise/Scripting competency outcomes and mastery rubric coverage is incomplete.");
+const requiredLinuxNetworkOutcomes = ["linux-networking","linux-security","nsec-basics","nsec-firewall","nsec-segmentation","nsec-wireshark","nsec-tcp","nsec-dns","nsec-vpn","nsec-threats","security-core","sec-risk"];
+const linuxNetworkOutcomeContracts = requiredLinuxNetworkOutcomes.every(id => learningOutcomes[id] && learningOutcomes[id].outcomes.length === 3 && learningOutcomes[id].evidence.length >= 40 && learningOutcomes[id].mastery.length === 4);
+if (!linuxNetworkOutcomeContracts) fail("Linux/Network Security competency outcomes and mastery rubric coverage is incomplete.");
 
 
 
@@ -416,9 +419,9 @@ lessonRenderContext.renderMiniTerminal = vm.runInNewContext("(" + renderMiniTerm
 
 lessonRenderContext.renderLearningOutcomes = vm.runInNewContext("(" + renderLearningOutcomesSource + ")", lessonRenderContext, { timeout: 1000 });
 const learningOutcomeHtml = learningOutcomeIds.map(id => lessonRenderContext.renderLearningOutcomes({ id })).join("");
-const learningOutcomesRendered = (learningOutcomeHtml.match(/<section class="lesson-learning-outcomes"/g) || [] ).length === 56 && (learningOutcomeHtml.match(/<li>/g) || []).length === 168 && learningOutcomeHtml.includes("Как проверить результат");
+const learningOutcomesRendered = (learningOutcomeHtml.match(/<section class="lesson-learning-outcomes"/g) || [] ).length === 68 && (learningOutcomeHtml.match(/<li>/g) || []).length === 204 && learningOutcomeHtml.includes("Как проверить результат");
 if (!learningOutcomesRendered || !renderLessonSource.includes("renderLearningOutcomes(l)")) fail("Measurable learning outcomes are not rendered in lesson pages.");
-const masteryRubricRendered = (learningOutcomeHtml.match(/class="mastery-criterion"/g) || []).length === 224 && (learningOutcomeHtml.match(/data-mastery-score=/g) || []).length === 896 && learningOutcomeHtml.includes("Это инструмент самооценки") && learningOutcomeHtml.includes("Точно и самостоятельно");
+const masteryRubricRendered = (learningOutcomeHtml.match(/class="mastery-criterion"/g) || []).length === 272 && (learningOutcomeHtml.match(/data-mastery-score=/g) || []).length === 1088 && learningOutcomeHtml.includes("Это инструмент самооценки") && learningOutcomeHtml.includes("Точно и самостоятельно");
 lessonRenderContext.state.masteryScores = { "web-http-architecture::layer": 3, "web-http-architecture::evidence": 1 };
 const masteryScoredHtml = lessonRenderContext.renderLearningOutcomes({ id: "web-http-architecture" });
 const masteryScoreUpdates = masteryScoredHtml.includes("Оценено критериев: 2 из 4") && masteryScoredHtml.includes("набрано 4 из 6 возможных баллов") && masteryScoredHtml.includes('data-mastery-score="web-http-architecture|layer|3"') && masteryScoredHtml.includes('aria-pressed="true"');
