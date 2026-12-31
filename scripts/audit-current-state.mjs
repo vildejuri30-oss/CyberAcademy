@@ -75,7 +75,7 @@ if(!cumulativeAssessmentSelectorSource.includes("chosen.push(shuffleQuestionOpti
 const activeQuizRunAssignments=(app.match(/state\.quizRun\s*=\s*(?!\[\])[^;]+/g)||[]);
 const permittedQuizRunAssignments=activeQuizRunAssignments.filter(line=>/state\.quizRun\s*=\s*(?:selectAssessmentQuestions\(state\.lesson,mode\)|selectCumulativeQuestions\(\)|selectDueCumulativeQuestions\(\))/.test(line));
 if(activeQuizRunAssignments.length!==4||permittedQuizRunAssignments.length!==4)fail("A quiz mode assigns quizRun outside the two randomized selection pipelines: "+activeQuizRunAssignments.join(" | "));
-const deterministicShuffle=vm.runInNewContext("("+shuffleQuestionOptionsSource+")",{Math:{random:()=>0}},{timeout:1000});
+const deterministicShuffle=vm.runInNewContext("("+shuffleQuestionOptionsSource+")",{Math:{random:()=>0,floor:Math.floor}},{timeout:1000});
 const shuffleProbe={q:"probe",a:["correct answer","option B","option C","option D"],correct:0};
 const shuffledProbe=deterministicShuffle(shuffleProbe);
 if(shuffledProbe.a.length!==4||new Set(shuffledProbe.a).size!==4||shuffledProbe.a.indexOf("correct answer")!==shuffledProbe.correct||shuffledProbe.a.every((value,index)=>value===shuffleProbe.a[index]))fail("Option shuffle failed to reorder choices while preserving the correct answer mapping.");
