@@ -463,3 +463,7 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .practice-analysis-framework b{color:#1769d2;font-size:11px;letter-spacing:.06em}
 .practice-response-input{min-height:116px;line-height:1.5}
 @media(max-width:520px){.practice-analysis-framework{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.practice-analysis-framework span{font-size:13px}.practice-response-input{min-height:132px}}
+
+/* Criterion-specific practice self-assessment anchors */
+.practice-score-level{display:block;margin-top:6px;padding:6px 8px;border-left:3px solid var(--accent,#2459a6);border-radius:0 6px 6px 0;background:var(--surface,#fff);color:var(--text,#182230)!important;font-size:.78rem!important;line-height:1.4}
+.practice-score-button:focus-visible{outline:3px solid var(--accent,#2459a6);outline-offset:2px}
