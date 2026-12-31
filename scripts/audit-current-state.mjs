@@ -68,6 +68,20 @@ if (lessons.length !== 100 || uniqueLessonIds.size !== 100 || duplicateLessonIds
   fail("Lesson structure mismatch: total=" + lessons.length + ", unique=" + uniqueLessonIds.size + ", duplicate IDs=" + duplicateLessonIds.join(","));
 }
 
+const shuffleQuestionOptionsSource=extractFunction(app,"function shuffleQuestionOptions(question){");
+const localAssessmentSelectorSource=extractFunction(app,"function selectAssessmentQuestions(lessonId,mode=\"standard\"){");
+const cumulativeAssessmentSelectorSource=extractFunction(app,"function selectQuestionsAcrossLessons(lessonIds,scope=\"cumulative\"){");
+if(!localAssessmentSelectorSource.includes(".map(item=>shuffleQuestionOptions(item.question))"))fail("Lesson standard/review/due assessment bypasses option randomization.");
+if(!cumulativeAssessmentSelectorSource.includes("chosen.push(shuffleQuestionOptions(question))"))fail("Cumulative/due-all assessment bypasses option randomization.");
+const activeQuizRunAssignments=(app.match(/state\\.quizRun\\s*=\\s*(?!\\[\\])[^;]+/g)||[]);
+const permittedQuizRunAssignments=activeQuizRunAssignments.filter(line=>/state\\.quizRun\\s*=\\s*(?:selectAssessmentQuestions\\(state\\.lesson,mode\\)|selectCumulativeQuestions\\(\\)|selectDueCumulativeQuestions\\(\\))/.test(line));
+if(activeQuizRunAssignments.length!==4||permittedQuizRunAssignments.length!==4)fail("A quiz mode assigns quizRun outside the two randomized selection pipelines: "+activeQuizRunAssignments.join(" | "));
+const deterministicShuffle=vm.runInNewContext("("+shuffleQuestionOptionsSource+")",{Math:{random:()=>0}},{timeout:1000});
+const shuffleProbe={q:"probe",a:["correct answer","option B","option C","option D"],correct:0};
+const shuffledProbe=deterministicShuffle(shuffleProbe);
+if(shuffledProbe.a.length!==4||new Set(shuffledProbe.a).size!==4||shuffledProbe.a.indexOf("correct answer")!==shuffledProbe.correct||shuffledProbe.a.every((value,index)=>value===shuffleProbe.a[index]))fail("Option shuffle failed to reorder choices while preserving the correct answer mapping.");
+const quizRandomizationCoverage={localModes:["standard","review-errors","review-due"],cumulativeModes:["exam","restart-cumulative"],scheduledCumulativeModes:["review-due-all"],activePipelines:2,activeQuizRunAssignments:activeQuizRunAssignments.length,deterministicShuffle:"PASS"};
+
 const learningOutcomeIds = lessons.filter(lesson => Array.isArray(lesson.outcomes) && lesson.outcomes.length).map(lesson => lesson.id);
 const learningOutcomes = Object.fromEntries(lessons.map(lesson => [lesson.id, lesson]));
 const invalidLearningOutcomes = lessons.filter(lesson => !Array.isArray(lesson.outcomes) || lesson.outcomes.length !== 3 || typeof lesson.evidence !== "string" || lesson.evidence.length < 40).map(lesson => lesson.id);
