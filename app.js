@@ -1232,9 +1232,10 @@ function miniTerminalChallenge(l){
  const seed=[...l.id].reduce((sum,ch)=>sum+ch.charCodeAt(0),0);
  const targetIndex=seed%entries.length;
  const target=entries[targetIndex];
- const options=[target,entries[(targetIndex+1)%entries.length],entries[(targetIndex+2)%entries.length]];
- const correctIndex=seed%3;
- [options[0],options[correctIndex]]=[options[correctIndex],options[0]];
+ const base=[target,entries[(targetIndex+1)%entries.length],entries[(targetIndex+2)%entries.length]];
+ const order=diagnosticChoiceOrder(l.id+"|mini-terminal",0,base.length);
+ const options=order.map(index=>base[index]);
+ const correctIndex=options.findIndex(item=>item.command===target.command);
  return {target,options,correctIndex};
 }
 
