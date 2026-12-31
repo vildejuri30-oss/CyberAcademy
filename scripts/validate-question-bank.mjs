@@ -106,7 +106,7 @@ for (const lessonId of lessonIds) {
 // Guard against known semantic regressions found during the manual stage-one review.
 const byQuestionId = new Map(questions.map(question => [question.id, question]));
 const semanticChecks = [
-  ["ir-evidence-q6", question => /журнале передачи evidence/i.test(question.q) && /пробел.*chain of custody/i.test(question.a[question.correct]) && /непрерывность хранения/i.test(question.q),
+  ["ir-evidence-q6", question => /журнале передачи evidence/i.test(question.q) && /пробел.*chain of custody/i.test(question.a[question.correct]) && /непрерывность хранения/i.test(question.q)],
   ["linux-terminal-term6", question => /Чем отличается.*>>.*от.*>/i.test(question.q) && /добавляет вывод в конец файла/i.test(question.a[question.correct])],
   ["lnet-troubleshoot-application-01", question => /TCP-подключение к 443/i.test(question.q) && /ACL\/firewall.*listener/i.test(question.a[question.correct])],
   ["nsec-dns-dnssec1", question => /rollover ключей/i.test(question.q) && /цепочку DS\/DNSKEY.*RRSIG/i.test(question.a[question.correct])],
