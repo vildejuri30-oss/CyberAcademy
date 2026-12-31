@@ -412,7 +412,7 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .mastery-score-option{min-height:40px;border:1px solid #cbd9e6;border-radius:7px;background:#f7fafd;color:#35546f;font-weight:700;cursor:pointer}
 .mastery-score-option.is-selected{border-color:#315f87;background:#e4eff8;color:#173f63;box-shadow:inset 0 0 0 1px #315f87}
 .mastery-score-option:focus-visible{outline:3px solid #6b9bca;outline-offset:2px}
-.mastery-score-label{margin:6px 0 0;color:#61778b;font-size:11px}
+.mastery-score-label{margin:6px 0 0;padding:7px 8px;border-left:2px solid #6b91b5;border-radius:0 5px 5px 0;background:#f1f5f9;color:#40566c;font-size:11px;line-height:1.45}
 .mastery-score-summary{margin:10px 0 0;padding:9px;border-radius:7px;background:#e9f1f8;color:#284b6a;font-size:12px;font-weight:650}
 .mastery-disclaimer{margin:8px 0 0;color:#718397;font-size:11px;line-height:1.5}
 @media(min-width:700px){.mastery-criteria{grid-template-columns:repeat(2,minmax(0,1fr))}}
