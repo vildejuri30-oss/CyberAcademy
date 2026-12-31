@@ -143,7 +143,7 @@ const socIrPracticeContracts = [
  ["soc-siem-search","Корреляция при рассинхронизации времени",["event time","ingestion time","смещение"]],
  ["soc-attack-detection","Проверка качества детекта",["false positives","false negatives","regression test"]],
  ["ir-lifecycle","Оценка severity при неполном scope",["предварительную severity","неизвестный scope","пересмотреть severity"]],
- ["ir-containment-recovery","Выбор между изоляцией и ограничением",["узкие блокировки","rollback","полномочий"]],
+ ["ir-containment-recovery","Выбор между изоляцией и ограничением",["containment","rollback","incident lead"]],
  ["ir-evidence","Летучие данные и порядок сбора",["volatile artifacts","acquisition","хеш"]],
  ["ir-reporting","Рекомендации после инцидента",["корректирующее действие","измеримый критерий","остаточный риск"]]
 ].map(([lessonId,title,terms])=>{
