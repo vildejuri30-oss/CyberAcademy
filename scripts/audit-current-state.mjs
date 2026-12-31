@@ -73,8 +73,8 @@ const localAssessmentSelectorSource=extractFunction(app,"function selectAssessme
 const cumulativeAssessmentSelectorSource=extractFunction(app,"function selectQuestionsAcrossLessons(lessonIds,scope=\"cumulative\"){");
 if(!localAssessmentSelectorSource.includes(".map(item=>shuffleQuestionOptions(item.question))"))fail("Lesson standard/review/due assessment bypasses option randomization.");
 if(!cumulativeAssessmentSelectorSource.includes("chosen.push(shuffleQuestionOptions(question))"))fail("Cumulative/due-all assessment bypasses option randomization.");
-const activeQuizRunAssignments=(app.match(/state\\.quizRun\\s*=\\s*(?!\\[\\])[^;]+/g)||[]);
-const permittedQuizRunAssignments=activeQuizRunAssignments.filter(line=>/state\\.quizRun\\s*=\\s*(?:selectAssessmentQuestions\\(state\\.lesson,mode\\)|selectCumulativeQuestions\\(\\)|selectDueCumulativeQuestions\\(\\))/.test(line));
+const activeQuizRunAssignments=(app.match(/state\.quizRun\s*=\s*(?!\[\])[^;]+/g)||[]);
+const permittedQuizRunAssignments=activeQuizRunAssignments.filter(line=>/state\.quizRun\s*=\s*(?:selectAssessmentQuestions\(state\.lesson,mode\)|selectCumulativeQuestions\(\)|selectDueCumulativeQuestions\(\))/.test(line));
 if(activeQuizRunAssignments.length!==4||permittedQuizRunAssignments.length!==4)fail("A quiz mode assigns quizRun outside the two randomized selection pipelines: "+activeQuizRunAssignments.join(" | "));
 const deterministicShuffle=vm.runInNewContext("("+shuffleQuestionOptionsSource+")",{Math:{random:()=>0}},{timeout:1000});
 const shuffleProbe={q:"probe",a:["correct answer","option B","option C","option D"],correct:0};
