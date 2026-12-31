@@ -13083,7 +13083,7 @@ window.CA_QUESTION_EXPANSION = {
       ],
       "correct": 2,
       "why": "SBOM помогает понять, какие компоненты затронуты новой уязвимостью.",
-      "type": "diagnosis",
+      "type": "knowledge",
       "difficulty": 2,
       "tags": [
         "cloud-devsecops",
