@@ -1665,7 +1665,7 @@ function renderMiniTerminal(l){
 }
 
 function renderLearningOutcomes(l){
- const data=window.CA_LEARNING_OUTCOMES?.[l.id];
+ const data=l;
  if(!data||!Array.isArray(data.outcomes)||!data.outcomes.length)return "";
  const criteria=Array.isArray(data.mastery)?data.mastery:[];
  const levels=["Пока не показано","Частично","В основном верно","Точно и самостоятельно"];
