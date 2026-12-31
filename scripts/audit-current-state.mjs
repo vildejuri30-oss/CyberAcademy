@@ -225,6 +225,16 @@ const integratedEndpointBody=integratedEndpointCase?[integratedEndpointCase.prom
 const integratedEndpointContract=Boolean(integratedEndpointCase)&&["1116","1117","Event ID 1","Event ID 3","ProcessGuid","ParentProcessGuid","UTC","forwarder","containment"].every(term=>integratedEndpointBody.toLowerCase().includes(term.toLowerCase()));
 if(!integratedEndpointContract)fail("Integrated Defender/Sysmon endpoint investigation contract failed.");
 
+const socScopeCase=practiceCaseRecords.find(record=>record.lessonId==="soc-workflow"&&record.title==="SOC: оценка scope и приоритета endpoint alert");
+const socScopeBody=socScopeCase?[socScopeCase.prompt,socScopeCase.answer,socScopeCase.hint].join(" "):"";
+const socScopeContract=Boolean(socScopeCase)&&["CA-WIN-07","CA-WIN-12","ProcessGuid","impact","confidence","evidence gaps","L2"].every(term=>socScopeBody.toLowerCase().includes(term.toLowerCase()));
+if(!socScopeContract)fail("SOC scope and priority practice contract failed.");
+const dfirReportCase=practiceCaseRecords.find(record=>record.lessonId==="dfir-analysis-report"&&record.title==="DFIR: временная шкала и аналитический отчёт");
+const dfirReportBody=dfirReportCase?[dfirReportCase.prompt,dfirReportCase.answer,dfirReportCase.hint].join(" "):"";
+const dfirReportContract=Boolean(dfirReportCase)&&["10:13:58Z","ProcessGuid P-77","CA-WIN-12","chain of custody","confidence","limitations","не подтверждён"].every(term=>dfirReportBody.toLowerCase().includes(term.toLowerCase()));
+if(!dfirReportContract)fail("DFIR timeline/report practice contract failed.");
+
+
 
 
 
@@ -606,9 +616,9 @@ const lessonIntegrationChecks = [
   ["practice answer and hint appear after reveal", practiceAnswerRevealed],
   ["mobile practice provides a five-step analyst response framework", allStructuredPracticeHtml.includes('class="practice-analysis-framework"') && ["Условие и факты","Техническая модель","Решение и проверка","Ограничения","Вывод и безопасное действие"].every(term => allStructuredPracticeHtml.includes(term)) && allStructuredPracticeHtml.includes("какие данные и ограничения заданы?") && allStructuredPracticeHtml.includes("что следует сделать безопасно?")],
   ["practice reveal control supports hide/show toggle after active recall", /if\(b\.dataset\.exercise\)\{const key=b\.dataset\.exercise/.test(app) && app.includes("draft.length<20") && app.includes("data-exercise-unknown")],
-  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 205],
+  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 207],
   ["all stored practice answers stay hidden before reveal", structuredPracticeAnswersHidden],
-  ["all 205 structured practice prompts are unique", practiceCaseRecords.length === 205 && duplicatePracticePrompts.length === 0],
+  ["all 207 structured practice prompts are unique", practiceCaseRecords.length === 207 && duplicatePracticePrompts.length === 0],
   ["structured practice prompts contain no generic template wording", genericPracticeCases.length === 0],
   ["all structured practice cases have sufficient prompt, answer and hint detail", shortPracticeCases.length === 0],
   ["cryptography practice covers signatures, password hashing and authenticated encryption", allPracticeContent.includes("цепочку сертификатов до доверенного корня") && allPracticeContent.includes("Argon2id") && allPracticeContent.includes("authenticated encryption (AEAD)")],
@@ -1438,7 +1448,7 @@ const report = {
     commandLinkDetails: scenarioCommandLinks
   },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames, platformRequirements: { wsl: wslCatalog.platform, docker: dockerCatalog.platform, dockerWslMinimum: "2.1.5" } },
-  structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, shortCases: shortPracticeCases.length, cloudSecurityFocusedContracts: cloudPracticeContracts.length, failedCloudSecurityContracts: failedCloudPracticeContracts, dfirFocusedContracts: dfirPracticeContracts.length, failedDfirContracts: failedDfirPracticeContracts, windowsFocusedContracts: windowsPracticeContracts.length, failedWindowsContracts: failedWindowsPracticeContracts, windowsSecurityFocusedContracts: windowsSecurityPracticeContracts.length, failedWindowsSecurityContracts: failedWindowsSecurityPracticeContracts, powershellLoggingContract, defenderDetectionContracts: defenderDetectionContracts.length, failedDefenderDetectionContracts, integratedEndpointContract, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, activeRecallRendered: activeRecallPracticeRendered, activeRecallGate: activeRecallPracticeGate, malformedCases: malformedPracticeCases.length },
+  structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, shortCases: shortPracticeCases.length, cloudSecurityFocusedContracts: cloudPracticeContracts.length, failedCloudSecurityContracts: failedCloudPracticeContracts, dfirFocusedContracts: dfirPracticeContracts.length, failedDfirContracts: failedDfirPracticeContracts, windowsFocusedContracts: windowsPracticeContracts.length, failedWindowsContracts: failedWindowsPracticeContracts, windowsSecurityFocusedContracts: windowsSecurityPracticeContracts.length, failedWindowsSecurityContracts: failedWindowsSecurityPracticeContracts, powershellLoggingContract, defenderDetectionContracts: defenderDetectionContracts.length, failedDefenderDetectionContracts, integratedEndpointContract, socScopeContract, dfirReportContract, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, activeRecallRendered: activeRecallPracticeRendered, activeRecallGate: activeRecallPracticeGate, malformedCases: malformedPracticeCases.length },
   learningOutcomes: { source: "embedded lesson records", lessons: learningOutcomeIds.length, outcomes: lessons.reduce((sum,lesson)=>sum+lesson.outcomes.length,0), rendered: learningOutcomesRendered, invalidLessonIds: invalidLearningOutcomes },
   quizRandomization: quizRandomizationCoverage,
   masteryAssessment: { source: "embedded lesson records", lessons: learningOutcomeIds.length, rubricCriteria: lessons.reduce((sum,lesson)=>sum+lesson.mastery.length,0), scoreChoices: 4, rendered: masteryRubricRendered, interactive: masteryRubricInteraction, scoreSummaryUpdates: masteryScoreUpdates, storedInLocalStorage: persistenceKeys.includes("ca_mastery_scores") },
