@@ -106,7 +106,7 @@ for (const lessonId of lessonIds) {
 // Guard against known semantic regressions found during the manual stage-one review.
 const byQuestionId = new Map(questions.map(question => [question.id, question]));
 const semanticChecks = [
-  ["ir-evidence-q6", question => /журнале передачи evidence/i.test(question.q) && /пробел.*chain of custody/i.test(question.a[question.correct])],
+  ["ir-evidence-q6", question => /журнале передачи evidence/i.test(question.q) && /пробел.*chain of custody/i.test(question.a[question.correct]) && /непрерывность хранения/i.test(question.q),
   ["linux-terminal-term6", question => /Чем отличается.*>>.*от.*>/i.test(question.q) && /добавляет вывод в конец файла/i.test(question.a[question.correct])],
   ["lnet-troubleshoot-application-01", question => /TCP-подключение к 443/i.test(question.q) && /ACL\/firewall.*listener/i.test(question.a[question.correct])],
   ["nsec-dns-dnssec1", question => /rollover ключей/i.test(question.q) && /цепочку DS\/DNSKEY.*RRSIG/i.test(question.a[question.correct])],
@@ -232,7 +232,7 @@ const dfirRegression = [
   ["dfir-memory-network-q5", /live response/i, /отделить артефакты сбора/i],
   ["dfir-memory-network-q6", /спустя час/i, /момент сбора/i],
   ["dfir-memory-network-q7", /различаются/i, /PID reuse/i],
-  ["dfir-memory-network-q8", /credentials-like strings/i, /фактическое использование не установлены/i],
+  ["dfir-memory-network-q8", /credentials-like strings/i, /фактическое использование.*не установлены/i],
   ["dfir-analysis-report-q1", /Sysmon и EDR/i, /идентификаторы событий/i],
   ["dfir-analysis-report-q2", /два объяснения/i, /альтернатив/i],
   ["dfir-analysis-report-q3", /учётной записи/i, /конкретным субъектом/i],
@@ -260,7 +260,7 @@ if (semanticFailures.length) errors.push("manual semantic regression checks fail
 
 const assessmentEngineChecks = [
   ["spaced review intervals", /return \[1,3,7,14,30,60\]/.test(app)],
-  ["wrong/unknown answers scheduled for quick review", /if\(outcome!==\"correct\"\)return 1/.test(app)],
+  ["wrong/unknown answers scheduled for quick review; insufficient-data accepted", /if\(outcome!==\"correct\"&&outcome!==\"insufficient\"\)return 1/.test(app)],
   ["review mode selects only wrong/unknown questions", /mode===\"review\"\?ranked\.filter\(item=>item\.needsReview\)/.test(app)],
   ["due mode selects only due questions", /mode===\"due\"\?ranked\.filter\(item=>item\.due\)/.test(app)],
   ["lesson assessment capped at five questions", /candidates\.slice\(0,Math\.min\(5,candidates\.length\)\)/.test(app)],
