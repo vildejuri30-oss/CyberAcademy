@@ -483,6 +483,7 @@ const courses = [
     "commands": [["Матрица IaaS/PaaS/SaaS","printf '%s\\n' 'IaaS: provider=physical+virtualization; customer=OS+app+data' 'PaaS: provider=platform+runtime; customer=code+identity+data' 'SaaS: provider=application; customer=users+roles+sharing+data'","Сравни, как меняется граница управления в трёх моделях."],["Пример владельцев контролей","printf '%s\\n' 'MFA: customer' 'Datacenter: provider' 'Tenant roles: customer' 'Hypervisor: provider'","Выводит синтетическое распределение владельцев контролей."],["Фиксация оценки","printf '%s\\n' 'Service: training SaaS' 'Control: privileged MFA' 'Owner: customer' 'Evidence: tenant policy + sign-in audit'","Формирует пример записи о контроле и доказательстве."]]
    }
   }
+ }
 ];
 
 const invalidCourseEntries=courses.filter(c=>!c||!Array.isArray(c.lessons));
