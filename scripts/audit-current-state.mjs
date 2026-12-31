@@ -153,6 +153,20 @@ const socIrPracticeContracts = [
 });
 const failedSocIrPracticeContracts=socIrPracticeContracts.filter(([,passed])=>!passed).map(([name])=>name);
 if(socIrPracticeContracts.length!==8||failedSocIrPracticeContracts.length)fail("SOC/IR practice contracts failed: "+failedSocIrPracticeContracts.join("; "));
+
+const dfirPracticeContracts=[
+ ["dfir-filesystems","Корреляция NTFS, USN и Prefetch",["file reference","Prefetch","identity/session evidence"]],
+ ["dfir-disk-images","Проверка acquisition с read errors",["acquisition log","диапазоны секторов","полноту чтения"]],
+ ["dfir-memory-network","Порядок volatile acquisition",["volatile сведения","UTC-время","live acquisition"]],
+ ["dfir-analysis-report","Альтернативные объяснения артефакта",["Zone.Identifier","Prefetch/Amcache","не объявлять execution"]]
+].map(([lessonId,title,terms])=>{
+ const item=practiceCaseRecords.find(record=>record.lessonId===lessonId&&record.title===title);
+ const body=item?[item.prompt,item.answer,item.hint].join(" "):"";
+ return [lessonId+": "+title,Boolean(item)&&terms.every(term=>body.toLowerCase().includes(term.toLowerCase()))];
+});
+const failedDfirPracticeContracts=dfirPracticeContracts.filter(([,passed])=>!passed).map(([name])=>name);
+if(dfirPracticeContracts.length!==4||failedDfirPracticeContracts.length)fail("DFIR practice contracts failed: "+failedDfirPracticeContracts.join("; "));
+
 const failedCloudPracticeContracts = cloudPracticeContracts.filter(([, passed]) => !passed).map(([name]) => name);
 if (cloudPracticeContracts.length !== 9 || failedCloudPracticeContracts.length) {
   fail("Cloud Security structured practice contracts failed: " + failedCloudPracticeContracts.join("; "));
@@ -529,9 +543,9 @@ const lessonIntegrationChecks = [
   ["practice answer and hint appear after reveal", practiceAnswerRevealed],
   ["mobile practice provides a five-step analyst response framework", allStructuredPracticeHtml.includes('class="practice-analysis-framework"') && ["Условие и факты","Техническая модель","Решение и проверка","Ограничения","Вывод и безопасное действие"].every(term => allStructuredPracticeHtml.includes(term)) && allStructuredPracticeHtml.includes("какие данные и ограничения заданы?") && allStructuredPracticeHtml.includes("что следует сделать безопасно?")],
   ["practice reveal control supports hide/show toggle after active recall", /if\(b\.dataset\.exercise\)\{const key=b\.dataset\.exercise/.test(app) && app.includes("draft.length<20") && app.includes("data-exercise-unknown")],
-  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 189],
+  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 193],
   ["all stored practice answers stay hidden before reveal", structuredPracticeAnswersHidden],
-  ["all 189 structured practice prompts are unique", practiceCaseRecords.length === 189 && duplicatePracticePrompts.length === 0],
+  ["all 193 structured practice prompts are unique", practiceCaseRecords.length === 193 && duplicatePracticePrompts.length === 0],
   ["structured practice prompts contain no generic template wording", genericPracticeCases.length === 0],
   ["all structured practice cases have sufficient prompt, answer and hint detail", shortPracticeCases.length === 0],
   ["cryptography practice covers signatures, password hashing and authenticated encryption", allPracticeContent.includes("цепочку сертификатов до доверенного корня") && allPracticeContent.includes("Argon2id") && allPracticeContent.includes("authenticated encryption (AEAD)")],
@@ -1361,7 +1375,7 @@ const report = {
     commandLinkDetails: scenarioCommandLinks
   },
   softwareCatalog: { entries: catalogNames.length, names: catalogNames, platformRequirements: { wsl: wslCatalog.platform, docker: dockerCatalog.platform, dockerWslMinimum: "2.1.5" } },
-  structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, shortCases: shortPracticeCases.length, cloudSecurityFocusedContracts: cloudPracticeContracts.length, failedCloudSecurityContracts: failedCloudPracticeContracts, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, activeRecallRendered: activeRecallPracticeRendered, activeRecallGate: activeRecallPracticeGate, malformedCases: malformedPracticeCases.length },
+  structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, shortCases: shortPracticeCases.length, cloudSecurityFocusedContracts: cloudPracticeContracts.length, failedCloudSecurityContracts: failedCloudPracticeContracts, dfirFocusedContracts: dfirPracticeContracts.length, failedDfirContracts: failedDfirPracticeContracts, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, activeRecallRendered: activeRecallPracticeRendered, activeRecallGate: activeRecallPracticeGate, malformedCases: malformedPracticeCases.length },
   learningOutcomes: { lessons: learningOutcomeIds.length, outcomes: learningOutcomeIds.reduce((sum,id)=>sum+learningOutcomes[id].outcomes.length,0), rendered: learningOutcomesRendered, invalidLessonIds: invalidLearningOutcomes },
   masteryAssessment: { lessons: learningOutcomeIds.length, rubricCriteria: learningOutcomeIds.reduce((sum,id)=>sum+learningOutcomes[id].mastery.length,0), scoreChoices: 4, rendered: masteryRubricRendered, interactive: masteryRubricInteraction, scoreSummaryUpdates: masteryScoreUpdates, storedInLocalStorage: persistenceKeys.includes("ca_mastery_scores") },
   persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets, precacheScripts: loadedAssets.length, persistenceRuntimeChecks: persistenceRuntimeChecks.length, persistenceRuntimeFailures: failedPersistenceChecks, storedReadChecks: storedReadChecks.length, storedReadFailures: failedStoredReadChecks, assessmentHistoryMigrationChecks: migrationChecks.length, migrationFailures: failedMigrationChecks },
