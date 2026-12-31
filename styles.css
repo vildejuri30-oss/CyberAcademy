@@ -456,3 +456,10 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .practice-score-button.selected{background:var(--accent,#2459a6);border-color:var(--accent,#2459a6);color:#fff}
 .practice-score-summary{margin:12px 0 0!important;font-weight:650;color:var(--text,#182230)!important}
 @media(max-width:520px){.practice-score-row{align-items:flex-start;flex-direction:column}.practice-score-options{width:100%}.practice-score-button{flex:1;min-height:44px}}
+
+/* Mobile analyst response framework */
+.practice-analysis-framework{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0 10px;padding:10px;background:#f2f6fc;border:1px solid #dce6f2;border-radius:12px}
+.practice-analysis-framework span{display:flex;flex-direction:column;gap:4px;min-width:0;color:#526984;font-size:12px;line-height:1.35}
+.practice-analysis-framework b{color:#1769d2;font-size:11px;letter-spacing:.06em}
+.practice-response-input{min-height:116px;line-height:1.5}
+@media(max-width:520px){.practice-analysis-framework{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.practice-analysis-framework span{font-size:13px}.practice-response-input{min-height:132px}}
