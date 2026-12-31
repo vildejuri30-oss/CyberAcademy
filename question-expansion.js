@@ -12775,7 +12775,7 @@ window.CA_QUESTION_EXPANSION = {
       ],
       "correct": 2,
       "why": "Минимальные права и ограниченное время уменьшают последствия компрометации workload.",
-      "type": "diagnosis",
+      "type": "knowledge",
       "difficulty": 2,
       "tags": [
         "cloud-iam-secrets",
