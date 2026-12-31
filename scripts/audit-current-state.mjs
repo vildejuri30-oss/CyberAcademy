@@ -136,6 +136,23 @@ const cloudPracticeContracts = [
   const text = item ? [item.prompt, item.answer, item.hint].join(" ") : "";
   return [lessonId + ": " + title, Boolean(item) && terms.every(term => text.toLowerCase().includes(term.toLowerCase()))];
 });
+
+const socIrPracticeContracts = [
+ ["soc-workflow","Эскалация по неполному сигналу",["VPN-телеметрии","передать L2","нерешённого риска"]],
+ ["soc-telemetry-logs","Оценка пробела в источнике",["ingestion time","telemetry gap","heartbeat"]],
+ ["soc-siem-search","Корреляция при рассинхронизации времени",["event time","ingestion time","смещение"]],
+ ["soc-attack-detection","Проверка качества детекта",["false positives","false negatives","regression test"]],
+ ["ir-lifecycle","Оценка severity при неполном scope",["предварительную severity","неизвестный scope","пересмотреть severity"]],
+ ["ir-containment-recovery","Выбор между изоляцией и ограничением",["узкие блокировки","rollback","полномочий"]],
+ ["ir-evidence","Летучие данные и порядок сбора",["volatile artifacts","acquisition","хеш"]],
+ ["ir-reporting","Рекомендации после инцидента",["корректирующее действие","измеримый критерий","остаточный риск"]]
+].map(([lessonId,title,terms])=>{
+ const item=practiceCaseRecords.find(record=>record.lessonId===lessonId&&record.title===title);
+ const body=item?[item.prompt,item.answer,item.hint].join(" "):"";
+ return [lessonId+": "+title,Boolean(item)&&terms.every(term=>body.toLowerCase().includes(term.toLowerCase()))];
+});
+const failedSocIrPracticeContracts=socIrPracticeContracts.filter(([,passed])=>!passed).map(([name])=>name);
+if(socIrPracticeContracts.length!==8||failedSocIrPracticeContracts.length)fail("SOC/IR practice contracts failed: "+failedSocIrPracticeContracts.join("; "));
 const failedCloudPracticeContracts = cloudPracticeContracts.filter(([, passed]) => !passed).map(([name]) => name);
 if (cloudPracticeContracts.length !== 9 || failedCloudPracticeContracts.length) {
   fail("Cloud Security structured practice contracts failed: " + failedCloudPracticeContracts.join("; "));
@@ -512,9 +529,9 @@ const lessonIntegrationChecks = [
   ["practice answer and hint appear after reveal", practiceAnswerRevealed],
   ["mobile practice provides a five-step analyst response framework", allStructuredPracticeHtml.includes('class="practice-analysis-framework"') && ["Условие и факты","Техническая модель","Решение и проверка","Ограничения","Вывод и безопасное действие"].every(term => allStructuredPracticeHtml.includes(term)) && allStructuredPracticeHtml.includes("какие данные и ограничения заданы?") && allStructuredPracticeHtml.includes("что следует сделать безопасно?")],
   ["practice reveal control supports hide/show toggle after active recall", /if\(b\.dataset\.exercise\)\{const key=b\.dataset\.exercise/.test(app) && app.includes("draft.length<20") && app.includes("data-exercise-unknown")],
-  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 181],
+  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 189],
   ["all stored practice answers stay hidden before reveal", structuredPracticeAnswersHidden],
-  ["all 181 structured practice prompts are unique", practiceCaseRecords.length === 181 && duplicatePracticePrompts.length === 0],
+  ["all 189 structured practice prompts are unique", practiceCaseRecords.length === 189 && duplicatePracticePrompts.length === 0],
   ["structured practice prompts contain no generic template wording", genericPracticeCases.length === 0],
   ["all structured practice cases have sufficient prompt, answer and hint detail", shortPracticeCases.length === 0],
   ["cryptography practice covers signatures, password hashing and authenticated encryption", allPracticeContent.includes("цепочку сертификатов до доверенного корня") && allPracticeContent.includes("Argon2id") && allPracticeContent.includes("authenticated encryption (AEAD)")],
