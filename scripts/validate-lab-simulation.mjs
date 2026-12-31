@@ -106,7 +106,7 @@ for (const lessonId of scenarioIds) {
     }
   });
 }
-if (scenarioIds.length !== 23 || diagnosticStepCount !== 117) scenarioIssues.push("Scenario inventory changed unexpectedly: " + scenarioIds.length + " scenarios, " + diagnosticStepCount + " steps");
+if (scenarioIds.length !== 28 || diagnosticStepCount !== 142) scenarioIssues.push("Scenario inventory changed unexpectedly: " + scenarioIds.length + " scenarios, " + diagnosticStepCount + " steps");
 const visibleTotal = visibleCorrectPositions.reduce((sum, count) => sum + count, 0);
 if (visibleTotal !== diagnosticStepCount || visibleCorrectPositions.some(count => count / visibleTotal < 0.2 || count / visibleTotal > 0.45)) {
   scenarioIssues.push("Deterministic visible answer positions are not sufficiently balanced: " + visibleCorrectPositions.join("/"));
