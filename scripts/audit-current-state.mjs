@@ -87,7 +87,7 @@ const invalidLearningOutcomes = lessons.filter(lesson => !Array.isArray(lesson.o
 if (learningOutcomeIds.length !== 100 || invalidLearningOutcomes.length) fail("Embedded learning outcomes coverage/quality mismatch: count=" + learningOutcomeIds.length + ", invalid=" + invalidLearningOutcomes.join(","));
 
 const allLearningOutcomeTexts=lessons.flatMap(lesson=>(lesson.outcomes||[]).map((outcome,index)=>({lessonId:lesson.id,index,text:outcome})));
-const normalizeLearningOutcome=value=>String(value||"").toLocaleLowerCase("ru").replace(/[^\\p{L}\\p{N}]+/gu," ").trim();
+const normalizeLearningOutcome=value=>String(value||"").toLocaleLowerCase("ru").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const normalizedLearningOutcomeTexts=allLearningOutcomeTexts.map(item=>normalizeLearningOutcome(item.text));
 const duplicateLearningOutcomes=[...new Set(normalizedLearningOutcomeTexts.filter((value,index)=>normalizedLearningOutcomeTexts.indexOf(value)!==index))];
 const malformedLearningOutcomeTexts=allLearningOutcomeTexts.filter(item=>typeof item.text!=="string"||item.text.trim().length<45);
