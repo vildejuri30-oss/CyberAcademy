@@ -1939,6 +1939,85 @@ const browserCheckScenarios={
       }
     ]
   }
+,
+"dns": {
+    "heading": "DNS: расследование разрешения имён",
+    "brief": "Отдели локальный resolver path, рекурсивный ответ, authoritative data и DNSSEC validation.",
+    "steps": [
+      {
+        "label": "dig работает, приложение — нет",
+        "goal": "`dig @10.0.0.53 portal.example A` возвращает ожидаемый IP. Приложение не разрешает имя; в `/etc/hosts` есть старая запись, а NSS использует `files` раньше `dns`.",
+        "choices": [
+          "Считать authoritative DNS неисправным",
+          "Проверить системный NSS path и hosts override; dig к конкретному resolver не воспроизводит весь путь приложения",
+          "Отключить DNSSEC на resolver"
+        ],
+        "correct": 1,
+        "evidence": "Прямой dig подтверждает ответ выбранного DNS-сервера, но приложение может получить локальное соответствие раньше DNS. Сравни getent/NSS, hosts, local cache и browser cache; не меняй сервер без локализации."
+      },
+      {
+        "label": "NXDOMAIN и NODATA",
+        "goal": "Resolver отвечает NXDOMAIN на `api.example A`. В другом запросе имя `mail.example` существует, но A отсутствует, при этом есть MX.",
+        "choices": [
+          "Оба ответа означают, что домен не существует",
+          "NXDOMAIN означает отсутствие имени; NODATA — имя существует, но запрошенного RR type нет",
+          "NODATA означает, что recursive resolver недоступен"
+        ],
+        "correct": 1,
+        "evidence": "NXDOMAIN относится к queried name; NODATA означает отсутствие конкретного типа записи для существующего имени. Проверь query name/type, authority section, SOA и TTL отрицательного ответа."
+      },
+      {
+        "label": "SERVFAIL после DNSSEC изменения",
+        "goal": "После ротации DNSKEY/DS часть validating resolvers возвращает SERVFAIL. Невалидирующий контрольный resolver возвращает A record.",
+        "choices": [
+          "Проверить DS↔DNSKEY linkage, RRSIG validity, цепочку делегирования и время; сохранить dig +dnssec и resolver logs",
+          "Считать SERVFAIL доказательством DDoS",
+          "Удалить все DNSSEC records без проверки зоны"
+        ],
+        "correct": 0,
+        "evidence": "Различие между validating и non-validating resolver согласуется с проблемой DNSSEC, но нужно проверить цепочку. DS mismatch, expired/missing RRSIG или некорректный rollover могут вызвать bogus и SERVFAIL. Не отключай защиту без плана восстановления."
+      }
+    ]
+  },
+"http-tls": {
+    "heading": "HTTP и TLS: локализация отказа",
+    "brief": "Определи, на каком этапе ломается запрос: DNS, transport, TLS identity, HTTP или upstream.",
+    "steps": [
+      {
+        "label": "Сертификат подписан, но hostname не совпадает",
+        "goal": "TLS certificate chain доверенная и срок действия корректен, но SAN содержит `api.internal.example`, а клиент обращается к `portal.example`.",
+        "choices": [
+          "Считать сертификат корректным, потому что CA доверенный",
+          "Проверить SNI и virtual-host certificate selection; SAN не соответствует requested hostname, поэтому identity validation должна завершиться ошибкой",
+          "Открыть HTTP вместо HTTPS как постоянное решение"
+        ],
+        "correct": 1,
+        "evidence": "Доверенная цепочка подтверждает издателя/подпись, но не имя нужного сайта. Клиент должен проверить hostname по SAN. Зафиксируй SNI, SAN и выбранный сертификат; не отключай hostname verification."
+      },
+      {
+        "label": "TLS успешен, HTTP возвращает 502",
+        "goal": "Клиент завершает TLS к reverse proxy. Proxy access log показывает 502 и upstream connect timeout; origin health check не проходит.",
+        "choices": [
+          "Клиентский сертификат обязательно просрочен",
+          "DNS клиента точно подменён",
+          "Проверить proxy-to-origin route, upstream address/port, origin listener, firewall и upstream logs; клиентский TLS уже завершился"
+        ],
+        "correct": 2,
+        "evidence": "502 указывает на проблему gateway/proxy при взаимодействии с upstream, но точная причина требует proxy и origin telemetry. TLS к edge не подтверждает здоровье backend."
+      },
+      {
+        "label": "Redirect ведёт на другой hostname",
+        "goal": "`https://portal.example` возвращает 302 Location: `https://login.example`. Первый hostname доступен, второй даёт certificate verify failed.",
+        "choices": [
+          "Проверить второй hostname отдельно: DNS answer, SNI, certificate SAN/chain, route и TLS policy; redirect запускает новый endpoint connection",
+          "Игнорировать ошибку сертификата, потому что первый сайт был защищён",
+          "Считать 302 доказательством компрометации"
+        ],
+        "correct": 0,
+        "evidence": "Redirect меняет authority/hostname, поэтому второй endpoint требует отдельного DNS lookup и TLS hostname validation. Первый успешный TLS handshake не переносит доверие на другое имя."
+      }
+    ]
+  }
 };
 function renderBrowserCheck(l){
  const scenario=browserCheckScenarios[l?.id];if(!scenario)return "";
