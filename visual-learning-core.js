@@ -223,7 +223,7 @@
     "Identify destination prefix and packet selectors."
   ],
   [
-    "Best route",
+    "Longest prefix match",
     "Apply longest prefix match; compare metric for equivalent prefixes."
   ],
   [
@@ -231,22 +231,22 @@
     "Resolve gateway with ARP/NDP or deliver on-link."
   ],
   [
-    "Egress interface",
+    "Egress",
     "Verify source address, fwmark, policy table and actual packet path."
   ]
 ],
   "lnet-dns": [
   [
-    "Stub resolver",
-    "Inspect NSS order, hosts file, search domains and local cache."
+    "Resolver config",
+    "Inspect NSS order, hosts file, search domains, per-link DNS policy and local cache."
   ],
   [
-    "Recursive resolver",
-    "Check per-link DNS policy, split DNS and upstream selection."
+    "Query",
+    "Compare system resolver query, split DNS selection and direct resolver requests."
   ],
   [
-    "record type",
-    "Read A/AAAA/MX, response code, TTL and transport."
+    "Response",
+    "Read A/AAAA/MX, response code, TTL and transport; distinguish timeout from negative response."
   ],
   [
     "Application",
