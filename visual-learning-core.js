@@ -327,7 +327,7 @@
   ],
   "lsec-logs": [
   [
-    "Event producer",
+    "Event source",
     "Context filter",
     "→",
     "Record source, boot ID, UID, PID, unit, time range and timezone"
@@ -345,7 +345,7 @@
     "Join SSH, sudo, auditd, systemd, process and network telemetry"
   ],
   [
-    "Evidence copy",
+    "Triage evidence copy",
     "Integrity and custody",
     "→",
     "Preserve original, collection context, source limitations and hash"
@@ -1825,7 +1825,7 @@
     "Unit file",
     "systemd manager",
     "→",
-    "Inspect service, socket, timer, cron and drop-ins"
+    "Inspect service, socket activation, timer, cron, cgroup and drop-ins"
   ],
   [
     "systemd manager",
@@ -1843,7 +1843,7 @@
     "Persistence review",
     "Verification",
     "→",
-    "Baseline, package provenance, deployment context and approved containment"
+    "Baseline, package provenance, bind address, deployment context, approved containment and rollback"
   ]
 ],"lsec-ssh":[
   [
@@ -1862,7 +1862,7 @@
     "SSH authentication",
     "Session correlation",
     "→",
-    "Correlate session, sudo, process lineage and peer host"
+    "Correlate session, sudo, process lineage, Match blocks, sshd -T -C and peer host"
   ],
   [
     "Session",
@@ -1968,7 +1968,7 @@
     "Evidence copy",
     "Integrity and custody",
     "→",
-    "Preserve original, acquisition context, limitations and hash"
+    "Triage: preserve original, acquisition context, source limitations and hash"
   ]
 ],"web-api-security":[["Access token","Token validation","→","Verify signature, issuer, audience, expiry and purpose"],["Principal","Function authorization","→","Check permission for requested endpoint/action"],["Subject and object","Object authorization","→","Verify tenant, ownership and allowed fields"],["Decision","Audit and limits","→","Return minimal data, enforce quota and log redacted decision"]],"web-http-architecture":[["Browser","HTTP request","→","Send method, target, headers and optional body"],["DNS / transport","Protected connection","→","Resolve host, establish TCP and negotiate TLS"],["Reverse proxy","Application backend","→","Route request and enforce trusted edge policy"],["Backend","HTTP response","→","Return status, headers, body and request ID"]],"web-sessions-auth":[["Credentials","Authentication","→","Verify identity and required MFA"],["Authenticated user","Session rotation","→","Issue a fresh high-entropy session identifier"],["Session","Cookie policy","→","Set Secure, HttpOnly and context-appropriate SameSite"],["Protected request","Authorization check","→","Revoke invalid sessions and check permissions on each action"]],"web-owasp-injection":[["Untrusted input","Input source","→","Identify path, query, header, body or stored data"],["Input source","Interpreter sink","→","Determine SQL, HTML, shell, URL or filesystem context"],["Sink context","Safe handling","→","Parameterize, encode, constrain or avoid interpreter"],["Regression test","Evidence","→","Confirm unsafe interpretation no longer occurs"]],"lnet-sockets":[
   [
@@ -2156,7 +2156,7 @@
     "sudo policy",
     "PAM and environment",
     "→",
-    "Authentication, timestamp, env_reset and secure_path"
+    "Authentication, timestamp, env_reset, wildcard handling and secure_path"
   ],
   [
     "Privilege transition",
