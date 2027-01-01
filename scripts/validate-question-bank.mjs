@@ -98,6 +98,9 @@ if (orphanBankIds.length) errors.push("question banks without matching lessons: 
 const typeCounts = {}, difficultyCounts = { 1: 0, 2: 0, 3: 0 };
 const positionCounts = { 0: 0, 1: 0, 2: 0, 3: 0 };
 const questions = [];
+const perLessonCounts = Object.fromEntries(lessonIds.map(lessonId => [lessonId, bank[lessonId].length]));
+const perLessonDistribution = Object.fromEntries([...new Set(Object.values(perLessonCounts))].sort((a, b) => a - b).map(count => [count, Object.values(perLessonCounts).filter(value => value === count).length]));
+const sourceComposition = { base: Object.values(quizzes).length, mergedExtra: Object.values(extras).reduce((sum, pool) => sum + pool.length, 0), expansion: Object.values(expansion).reduce((sum, pool) => sum + pool.length, 0) };
 for (const lessonId of lessonIds) {
   const pool = bank[lessonId];
   if (pool.length < 8) errors.push(`${lessonId}: expected at least 8 questions, found ${pool.length}`);
@@ -331,7 +334,8 @@ console.log("QUESTION BANK QUALITY GATE: PASS");
 console.log(JSON.stringify({
   lessons: lessonIds.length,
   questions: questions.length,
-  perLesson: { default: 8, expandedStage2Lessons: 10, cloudDevsecopsMultiTenant: 14 },
+  perLesson: { min: Math.min(...Object.values(perLessonCounts)), max: Math.max(...Object.values(perLessonCounts)), distribution: perLessonDistribution },
+  sourceComposition,
   types: typeCounts,
   difficulty: difficultyCounts,
   correctAnswerPositions: positionCounts,
