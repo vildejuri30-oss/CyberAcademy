@@ -513,7 +513,7 @@
   ],
   [
     "Acquire and preserve",
-    "Record evidence ID, source, acquisition method, hash, provenance and chain of custody."
+    "Record evidence ID, source, acquisition method, hash, provenance, chain of custody and verified copy."
   ],
   [
     "Correlate and test",
@@ -521,7 +521,7 @@
   ],
   [
     "Conclusion and limits",
-    "Separate fact, inference and hypothesis; state confidence, missing evidence and unresolved scope."
+    "Separate fact, inference and hypothesis; test альтернативные объяснения, state уровень уверенности, missing evidence and unresolved scope."
   ]
 ],
   "cloud-iam-secrets": [
