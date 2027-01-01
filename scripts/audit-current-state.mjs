@@ -597,10 +597,10 @@ const renderLessonSource = extractFunction(app, "function renderLesson(){");
 const browserCheckSourceStart=app.indexOf("const browserCheckScenarios={");
 const browserCheckSourceEnd=app.indexOf("function renderBrowserCheck(l){",browserCheckSourceStart);
 const browserCheckSource=browserCheckSourceStart>=0&&browserCheckSourceEnd>browserCheckSourceStart?app.slice(browserCheckSourceStart,browserCheckSourceEnd):"";
-const browserCheckLessons=[...browserCheckSource.matchAll(/^\s*(intro|computer|os|osi|"network-basics"|"ethernet-mac"|"arp"|"ipv4"|"subnet-cidr"|"dhcp"|"nat-routing"|"tcp-udp-ports"|"dns"|"http-tls"):\s*\{/gm)].map(match=>match[1].replace(/"/g,""));
+const browserCheckLessons=[...browserCheckSource.matchAll(/^\s*(intro|computer|os|osi|"network-basics"|"ethernet-mac"|"arp"|"ipv4"|"subnet-cidr"|"dhcp"|"nat-routing"|"tcp-udp-ports"|"dns"|"http-tls"|"wifi"|"nsec-firewall"|"nsec-vpn"|"nsec-segmentation"|"nsec-wireshark"):\s*\{/gm)].map(match=>match[1].replace(/"/g,""));
 const browserCheckSteps=(browserCheckSource.match(/(?:\bsteps:\[|"steps"\s*:\s*\[)/g)||[]).length;
 const browserCheckQuestions=(browserCheckSource.match(/(?:\bcorrect:\d+|"correct"\s*:\s*\d+)/g)||[]).length;
-if(browserCheckLessons.length!==14||new Set(browserCheckLessons).size!==14||browserCheckSteps!==14||browserCheckQuestions!==42||!renderLessonSource.includes("renderBrowserCheck(l)")||!app.includes('["ca_browser_check_progress",JSON.stringify(state.browserCheckProgress)]')||browserCheckSource.includes("cmd:"))fail("Foundational browser-check integration mismatch: lessons="+browserCheckLessons.length+", scenarios="+browserCheckSteps+", checks="+browserCheckQuestions);
+if(browserCheckLessons.length!==19||new Set(browserCheckLessons).size!==19||browserCheckSteps!==19||browserCheckQuestions!==57||!renderLessonSource.includes("renderBrowserCheck(l)")||!app.includes('["ca_browser_check_progress",JSON.stringify(state.browserCheckProgress)]')||browserCheckSource.includes("cmd:"))fail("Foundational browser-check integration mismatch: lessons="+browserCheckLessons.length+", scenarios="+browserCheckSteps+", checks="+browserCheckQuestions);
 
 const renderStructuredPracticeSource = extractFunction(app, "function renderStructuredPractice(l){");
 const renderLearningOutcomesSource = extractFunction(app, "function renderLearningOutcomes(l){");
@@ -1250,6 +1250,11 @@ const visualMapQualityChecks = [
   ["100 lessons render four-row subject-specific diagrams", visualDiagramData.length === 100 && visualDiagramData.every(item => item.rows === 4)],
   ["process diagram highlight follows the selected lesson step", /data-diagram-step/.test(visualCore) && /classList.toggle\("active",Number\(node.dataset.diagramStep\)===index\)/.test(app)],
   ["process diagrams show domain-specific evidence and consistent arrow direction", ["DHCPDISCOVER", "ARP Request", "RRset lookup", "Conntrack table", "SYN-ACK", "ClientHello"].every(term => visualCore.includes(term)) && !visualCore.includes(',"←",')],
+  ["Wi-Fi diagram separates 802.11 association, 802.1X/RADIUS and DHCP", ["802.11 association", "802.1X EAP", "RADIUS server", "DHCP and network services"].every(term => visualCore.includes(term))],
+  ["Firewall diagram distinguishes ordered policy, state and evidence", ["ordered rules", "Connection tracker", "Rule ID + tuple + timestamp"].every(term => visualCore.includes(term))],
+  ["VPN diagram includes identity, routes/DNS and MTU-relevant protected path", ["Peer identity", "Routes and DNS policy", "Encapsulation → decrypt", "MTU"].every(term => visualCore.includes(term))],
+  ["Segmentation diagram validates inter-zone least privilege", ["Trust zones", "Policy boundary", "Inter-zone flow", "Positive and negative tests"].every(term => visualCore.includes(term))],
+  ["Packet analysis diagram separates capture filter, display filter and evidence correlation", ["Capture filter", "Display filter", "Wireshark filter", "Correlate retransmission"].every(term => visualCore.includes(term))],
   ["motherboard lesson diagram covers board components and buses", ["arch-network-devices", "CPU and RAM", "Chipset", "PCIe bus", "Storage and USB"].every(term => visualCore.includes(term))],
   ["DMA and interrupt lesson diagram covers DMA, IOMMU and deferred handling", ["arch-ethernet-mac", "DMA engine", "IOMMU", "MSI-X", "softirq"].every(term => visualCore.includes(term))],
   ["virtual memory lesson diagram covers MMU, page tables, TLB and page faults", ["arch-ip-subnet", "MMU", "Page tables", "TLB", "Page fault"].every(term => visualCore.includes(term))],
