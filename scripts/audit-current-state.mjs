@@ -565,7 +565,7 @@ const requiredDiagramTerms = {
   "arch-ip-subnet": ["Virtual address", "Page tables", "TLB", "Page fault"],
   "arch-dhcp-dns-nat": ["UEFI firmware", "Secure Boot", "OS Loader", "OS startup"],
   "arch-tcp-udp-ports": ["Process", "System call", "Scheduler", "Calling thread"],
-  "arch-http-tls": ["Гипервизор", "Гостевая VM", "Namespaces и cgroups", "ядро хоста"],
+  "arch-http-tls": ["Гипервизор", "Гостевая VM", "Namespaces изолируют", "ядро хоста"],
   "arch-routing-wifi": ["virtual NIC", "virtual switch", "isolation boundary", "NAT, bridged"],
   "lnet-interface": ["Link state", "IP configuration", "Routing table", "Next hop"],
   "lnet-route": ["Best route", "longest prefix", "Next hop", "Egress interface"],
