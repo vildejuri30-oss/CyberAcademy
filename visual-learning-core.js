@@ -1296,7 +1296,7 @@
   ],
   [
     "Offer · yiaddr + options",
-    "Сервер выбирает scope по подсети клиента (giaddr relay при наличии) и предлагает адрес, mask, gateway, DNS и lease."
+    "Сервер предлагает yiaddr, subnet mask, router, DNS и lease time; клиент ещё не обязан использовать предложение."
   ],
   [
     "Request · option 50/54",
@@ -1304,7 +1304,7 @@
   ],
   [
     "ACK · lease active",
-    "DHCPACK подтверждает аренду; клиент проверяет конфликт. Сверь lease, binding и параметры с relay/server logs."
+    "DHCPACK подтверждает параметры и срок аренды; клиент проверяет конфликт и применяет конфигурацию."
   ]
 ],
   "arp": [
@@ -1350,15 +1350,15 @@
   ],
   [
     "Conntrack state",
-    "Stateful gateway отслеживает protocol и source/destination address+port; запись имеет timeout."
+    "Stateful gateway создаёт conntrack entry по protocol и source/destination address+port; запись имеет timeout."
   ],
   [
     "SNAT/PAT mapping",
-    "Исходящий поток получает translated source address и, при PAT, source port; фиксируй original и translated tuple."
+    "Для исходящего потока меняется source address и, при PAT, source port; сохраняется обратное соответствие."
   ],
   [
     "Reverse translation",
-    "Ответ сопоставляется с conntrack entry и переводится обратно; асимметричный путь может нарушить state tracking."
+    "Ответ сопоставляется с conntrack entry и переводится обратно к внутреннему адресу; асимметричный путь может нарушить state tracking."
   ]
 ],
   "tcp-udp-ports": [
