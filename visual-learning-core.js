@@ -327,20 +327,28 @@
   ],
   "lsec-logs": [
   [
-    "Event source",
-    "Установи источник, host, process identity, timestamp, boot ID и timezone."
+    "Event producer",
+    "Context filter",
+    "→",
+    "Record source, boot ID, UID, PID, unit, time range and timezone"
   ],
   [
-    "Journal",
-    "Фильтруй journal по unit, UID, PID, boot и time range; проверь retention."
+    "Context filter",
+    "Timeline",
+    "→",
+    "Normalize clock offset, retention, delivery delay and event ordering"
   ],
   [
-    "Context",
-    "Коррелируй auth, sudo, service, process и network telemetry; учитывай clock skew."
+    "Timeline",
+    "Correlation",
+    "→",
+    "Join SSH, sudo, auditd, systemd, process and network telemetry"
   ],
   [
-    "Triage",
-    "Сохрани original, acquisition context и hash; redact только рабочую копию."
+    "Evidence copy",
+    "Integrity and custody",
+    "→",
+    "Preserve original, collection context, source limitations and hash"
   ]
 ],
   "sec-iam": [
@@ -889,20 +897,28 @@
 ],
   "lsec-sudo": [
   [
-    "User command",
-    "Зафиксируй user, host, target identity, executable и аргументы."
+    "Privileged identity",
+    "sudo policy",
+    "→",
+    "Review UID 0, group membership, sudoers and capabilities"
   ],
   [
-    "Policy lookup",
-    "sudoers сопоставляет user/host/runas/command; wildcard и shell-capable programs могут расширить права."
+    "sudo policy",
+    "Privilege transition",
+    "→",
+    "Correlate exact command, target identity, terminal and process tree"
   ],
   [
-    "Authentication",
-    "PAM и timestamp policy влияют на повторную аутентификацию; проверь environment filtering."
+    "Privilege transition",
+    "Persistence indicators",
+    "→",
+    "Inspect modified units, sudoers, setuid files and writable paths"
   ],
   [
-    "Audited execution",
-    "Сопоставь sudo event, exit status, process telemetry и подтверждённое изменение."
+    "Audit event",
+    "Verification",
+    "→",
+    "Distinguish privilege opportunity, actual use and demonstrated impact"
   ]
 ],
   "lsec-updates": [
@@ -1072,38 +1088,54 @@
 ],
   "lsec-services": [
   [
-    "Service definition",
-    "Изучи unit, drop-ins, ExecStart, User/Group, dependencies и socket activation."
+    "Unit and persistence inventory",
+    "Service state",
+    "→",
+    "Inspect units, drop-ins, timers, sockets, cron and startup paths"
   ],
   [
-    "Manager state",
-    "Loaded, enabled, active и failed — разные свойства; проверь unit и socket units."
+    "Service state",
+    "Runtime process",
+    "→",
+    "Correlate PID/PPID, UID, cgroup, executable, hash and parent chain"
   ],
   [
-    "Runtime inspection",
-    "Сопоставь PID, cgroup, executable, capabilities, bind address, sockets и journal."
+    "Runtime process",
+    "Network exposure",
+    "→",
+    "Inspect sockets, bind address, outbound destinations and namespaces"
   ],
   [
-    "Controlled change",
-    "Примени согласованный hardening, затем проверь health, dependencies и rollback."
+    "Evidence and change context",
+    "Verification",
+    "→",
+    "Compare baseline, package provenance, deployment records and approved containment"
   ]
 ],
   "lsec-ssh": [
   [
-    "Client identity",
-    "Проверь user, key permissions, agent, source network и effective client config."
+    "SSH client",
+    "Host key verification",
+    "→",
+    "Verify endpoint identity using trusted independent fingerprint"
   ],
   [
-    "Host verification",
-    "Сверь server host-key fingerprint по независимому доверенному каналу."
+    "Host key verification",
+    "SSH authentication",
+    "→",
+    "Review account, key fingerprint, options, MFA and source address"
   ],
   [
-    "Authentication",
-    "Проверь effective sshd policy, Match blocks, PAM, key restrictions и allowed methods."
+    "SSH authentication",
+    "Session correlation",
+    "→",
+    "Join session, sudo, process lineage, outbound connections and peer host"
   ],
   [
-    "Session and audit",
-    "Коррелируй sshd logs, account, source IP, session, sudo и post-login process activity."
+    "Session",
+    "Audit and containment",
+    "→",
+    "Preserve keys/logs, assess lateral movement and coordinate credential revocation"
   ]
 ],
   "sec-risk": [
@@ -1790,53 +1822,53 @@
   ]
 ],"lsec-services":[
   [
-    "Unit and drop-ins",
-    "Manager state",
+    "Unit file",
+    "systemd manager",
     "→",
-    "Inspect service, socket, timer and dependencies"
+    "Inspect service, socket, timer, cron and drop-ins"
   ],
   [
-    "Manager state",
-    "Runtime process",
+    "systemd manager",
+    "Service state",
     "→",
-    "User/Group, PID, cgroup, capabilities and executable"
+    "Loaded/enabled/active plus runtime PID and cgroup"
   ],
   [
-    "Runtime process",
-    "Network exposure",
+    "Service state",
+    "Journal",
     "→",
-    "Bind address, socket activation, namespace and firewall"
+    "Correlate parent process, UID, executable, hash and network sockets"
   ],
   [
-    "Hardening change",
+    "Persistence review",
     "Verification",
     "→",
-    "Validate health, logs, dependencies and rollback"
+    "Baseline, package provenance, deployment context and approved containment"
   ]
 ],"lsec-ssh":[
   [
-    "Client",
+    "SSH client",
     "Host key verification",
     "→",
     "Compare fingerprint with trusted independent channel"
   ],
   [
     "Host key verification",
-    "User authentication",
+    "SSH authentication",
     "→",
-    "Public key, PAM, MFA and allowed methods"
+    "Public key, options, PAM, MFA and source network"
   ],
   [
-    "sshd policy",
-    "Effective configuration",
+    "SSH authentication",
+    "Session correlation",
     "→",
-    "Include, Match blocks and sshd -T -C context"
+    "Correlate session, sudo, process lineage and peer host"
   ],
   [
     "Session",
     "Audit and containment",
     "→",
-    "Correlate source, account, session, sudo and key changes"
+    "Preserve keys/logs, scope lateral movement and revoke credentials"
   ]
 ],"sec-risk":[["Asset","Business impact","→","Identify value and consequence of loss"],["Threat","Vulnerability","→","Describe a plausible threat exploiting a weakness"],["Likelihood","Risk estimate","→","Combine probability and consequence with assumptions"],["Risk owner","Treatment plan","→","Reduce, transfer, accept or avoid and schedule review"]],"sec-controls":[["Risk objective","Control requirement","→","Define event or harm the control must address"],["Control requirement","Control design","→","Choose preventive, detective or corrective measure"],["Control design","Implementation owner","→","Set scope, configuration and evidence requirements"],["Control operation","Effectiveness review","→","Test design and operating effectiveness"]],"sec-data":[["Data owner","Classification","→","Set sensitivity and handling requirements"],["Storage system","Data at rest","→","Protect stored data with access control and encryption"],["Client / service","Data in transit","→","Use authenticated protected protocols and certificate checks"],["Retention policy","Lifecycle / disposal","→","Control use, backup, retention and secure deletion"]],"sec-governance":[["Leadership","Security objectives","→","Set direction, risk appetite and accountability"],["Policy","Control owners","→","Translate objectives into owned requirements"],["Metrics and audit","Risk register","→","Measure control status and report residual risk"],["Review findings","Improvement plan","→","Update priorities after incidents and assurance reviews"]],"network-basics":[["Source host","LAN switch","→","Host sends a frame to the local segment"],["LAN switch","Default gateway","→","Forward toward the router when destination is remote"],["Router","Destination network","→","Select next hop and route the IP packet"],["Destination server","Client host","→","Service processes request and returns response"]],"osi":[["Application data","Transport","→","HTTP/DNS data receives TCP or UDP ports"],["Transport","Network","→","TCP/UDP segment is carried in an IP packet"],["Network","Data link","→","IP packet is wrapped in Ethernet or Wi-Fi frame"],["Data link","Physical medium","→","Frame bits travel over local medium"]],"ipv4":[
   [
@@ -1916,27 +1948,27 @@
 ],"network-security":[["Assets","Trust zones","→","Classify systems and network boundaries"],["Trust zones","Firewall policy","→","Define required source/destination flows"],["Firewall","Connection state","→","Evaluate rules and stateful context"],["Decision log","Monitoring","→","Review allowed/denied traffic and anomalies"]],"network-diagnostics":[["Physical / link","Interface state","→","Check carrier, adapter and Wi-Fi association"],["Interface","IP configuration","→","Verify address, prefix, gateway and DHCP"],["DNS and routes","Destination path","→","Test name resolution and routing separately"],["Service endpoint","Application result","→","Check port, TLS and application response"]],"linux-terminal":[["Command line","Shell parser","→","Tokenize command, arguments and operators"],["Shell parser","Expansion","→","Resolve variables, quotes and substitutions"],["Expanded command","Process launch","→","Run builtin or external executable"],["Process","Exit status","→","Return status code, stdout and stderr"]],"linux-filesystem":[["Path string","Path resolution","→","Resolve relative path from current directory or root"],["Directory","Inode / object","→","Map a name to filesystem object"],["Inode","Metadata","→","Read owner, permissions, type and timestamps"],["Access check","File content","→","Read or write according to effective permissions"]],"linux-processes":[["Program","Process creation","→","Create process with PID and execution context"],["Runnable process","Scheduler","→","Allocate CPU time across runnable tasks"],["Process","Kernel resources","→","Use memory mappings, files and sockets"],["Exit / signal","Process state","→","Terminate or transition process and release resources"]],"lsec-logs":[
   [
     "Event producer",
-    "Journal fields",
+    "Context filter",
     "→",
-    "Unit, PID, UID, boot ID, priority and timestamp"
+    "Unit, UID, PID, boot ID, source and time range"
   ],
   [
-    "Journal fields",
+    "Context filter",
     "Timeline",
     "→",
-    "Timezone, clock skew, retention and boot boundaries"
+    "Timezone, clock skew, retention and delivery delay"
   ],
   [
     "Timeline",
     "Correlation",
     "→",
-    "Auth, sudo, service, process and network telemetry"
+    "SSH, sudo, auditd, systemd, process and network events"
   ],
   [
     "Evidence copy",
     "Integrity and custody",
     "→",
-    "Preserve original, acquisition context and hash"
+    "Preserve original, acquisition context, limitations and hash"
   ]
 ],"web-api-security":[["Access token","Token validation","→","Verify signature, issuer, audience, expiry and purpose"],["Principal","Function authorization","→","Check permission for requested endpoint/action"],["Subject and object","Object authorization","→","Verify tenant, ownership and allowed fields"],["Decision","Audit and limits","→","Return minimal data, enforce quota and log redacted decision"]],"web-http-architecture":[["Browser","HTTP request","→","Send method, target, headers and optional body"],["DNS / transport","Protected connection","→","Resolve host, establish TCP and negotiate TLS"],["Reverse proxy","Application backend","→","Route request and enforce trusted edge policy"],["Backend","HTTP response","→","Return status, headers, body and request ID"]],"web-sessions-auth":[["Credentials","Authentication","→","Verify identity and required MFA"],["Authenticated user","Session rotation","→","Issue a fresh high-entropy session identifier"],["Session","Cookie policy","→","Set Secure, HttpOnly and context-appropriate SameSite"],["Protected request","Authorization check","→","Revoke invalid sessions and check permissions on each action"]],"web-owasp-injection":[["Untrusted input","Input source","→","Identify path, query, header, body or stored data"],["Input source","Interpreter sink","→","Determine SQL, HTML, shell, URL or filesystem context"],["Sink context","Safe handling","→","Parameterize, encode, constrain or avoid interpreter"],["Regression test","Evidence","→","Confirm unsafe interpretation no longer occurs"]],"lnet-sockets":[
   [
@@ -2128,15 +2160,15 @@
   ],
   [
     "Privilege transition",
-    "Command execution",
+    "Persistence indicators",
     "→",
-    "Effective identity, constrained command and process tree"
+    "Review UID 0, capabilities, sudoers and service changes"
   ],
   [
     "Audit event",
     "Verification",
     "→",
-    "Correlate sudo logs, exit status and actual outcome"
+    "Correlate process tree, actual privileged use and impact"
   ]
 ],"lsec-updates":[
   [
