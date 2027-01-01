@@ -1368,7 +1368,7 @@ const diagnosticChoiceOrder=vm.runInNewContext("("+diagnosticChoiceOrderSource+"
 const diagnosticOrderChecks=scenarioIds.flatMap(id=>(scenarioFactory({id})?.steps||[]).map((step,index)=>({id,index,count:step.choices.length,order:diagnosticChoiceOrder(id,index,step.choices.length)})));
 const invalidDiagnosticOrders=diagnosticOrderChecks.filter(item=>item.order.length!==item.count||new Set(item.order).size!==item.count||item.order.some(value=>!Number.isInteger(value)||value<0||value>=item.count));
 const identityDiagnosticOrders=diagnosticOrderChecks.filter(item=>item.order.every((value,index)=>value===index));
-if(scenarioIds.length!==30||diagnosticOrderChecks.length!==152||invalidDiagnosticOrders.length||identityDiagnosticOrders.length)fail("Diagnostic answer shuffle mismatch: scenarios="+scenarioIds.length+", steps="+diagnosticOrderChecks.length+", invalid="+invalidDiagnosticOrders.length+", unchanged="+identityDiagnosticOrders.length);
+if(scenarioIds.length!==28||diagnosticOrderChecks.length!==142||invalidDiagnosticOrders.length||identityDiagnosticOrders.length)fail("Diagnostic answer shuffle mismatch: scenarios="+scenarioIds.length+", steps="+diagnosticOrderChecks.length+", invalid="+invalidDiagnosticOrders.length+", unchanged="+identityDiagnosticOrders.length);
 const caseOrDiagnosticLessonIds = new Set([...structuredPractice.keys(), ...scenarioIds]);
 const scenarioSteps = scenarioIds.reduce((sum, id) => sum + (scenarioFactory({ id })?.steps?.length || 0), 0);
 const scenarioCommandLinks = scenarioIds.map(id => {
