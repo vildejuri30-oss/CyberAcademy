@@ -383,7 +383,20 @@ const curriculumAlignmentContracts = [
   ["arch-ethernet-mac", ["DMA", "IOMMU"]],
   ["network-diagnostics", ["DNS", "TCP"]],
   ["network-security", ["VLAN", "firewall"]],
-  ["wifi", ["RSSI", "DHCP"]]
+  ["wifi", ["RSSI", "DHCP"]],
+  ["web-http-architecture", ["HTTP", "request ID"]],
+  ["web-sessions-auth", ["session", "HttpOnly"]],
+  ["web-owasp-injection", ["SQL", "SSRF"]],
+  ["vuln-lifecycle", ["CVSS"]],
+  ["vuln-recon", ["scope"]],
+  ["vuln-validation", ["backport"]],
+  ["vuln-pentest-report", ["finding"]],
+  ["dfir-filesystems", ["MFT"]],
+  ["dfir-memory-network", ["PID"]],
+  ["dfir-analysis-report", ["confidence"]],
+  ["cloud-shared-responsibility", ["SaaS"]],
+  ["cloud-iam-secrets", ["secret"]],
+  ["cloud-network-logging", ["flow logs"]]
 ].map(([lessonId, anchors]) => {
   const lesson = learningOutcomes[lessonId];
   const theoryBody = theoryBlocks.find(item => item.id === lessonId)?.body || "";
