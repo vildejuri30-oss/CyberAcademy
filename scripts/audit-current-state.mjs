@@ -598,8 +598,8 @@ const browserCheckSourceStart=app.indexOf("const browserCheckScenarios={");
 const browserCheckSourceEnd=app.indexOf("function renderBrowserCheck(l){",browserCheckSourceStart);
 const browserCheckSource=browserCheckSourceStart>=0&&browserCheckSourceEnd>browserCheckSourceStart?app.slice(browserCheckSourceStart,browserCheckSourceEnd):"";
 const browserCheckLessons=[...browserCheckSource.matchAll(/^\s*(intro|computer|os|osi|"network-basics"|"ethernet-mac"|"arp"|"ipv4"|"subnet-cidr"):\s*\{/gm)].map(match=>match[1].replace(/"/g,""));
-const browserCheckSteps=(browserCheckSource.match(/\bsteps:\[/g)||[]).length;
-const browserCheckQuestions=(browserCheckSource.match(/\bcorrect:\d+/g)||[]).length;
+const browserCheckSteps=(browserCheckSource.match(/(?:\bsteps:\[|"steps"\s*:\s*\[)/g)||[]).length;
+const browserCheckQuestions=(browserCheckSource.match(/(?:\bcorrect:\d+|"correct"\s*:\s*\d+)/g)||[]).length;
 if(browserCheckLessons.length!==9||new Set(browserCheckLessons).size!==9||browserCheckSteps!==9||browserCheckQuestions!==27||!renderLessonSource.includes("renderBrowserCheck(l)")||!app.includes('["ca_browser_check_progress",JSON.stringify(state.browserCheckProgress)]')||browserCheckSource.includes("cmd:"))fail("Foundational browser-check integration mismatch: lessons="+browserCheckLessons.length+", scenarios="+browserCheckSteps+", checks="+browserCheckQuestions);
 
 const renderStructuredPracticeSource = extractFunction(app, "function renderStructuredPractice(l){");
