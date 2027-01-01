@@ -1381,19 +1381,19 @@
 ],
   "http-tls": [
   [
-    "DNS and endpoint selection",
-    "DNS lookup chooses A/AAAA endpoint; compare resolver view and TTL. HTTP/1.1 and HTTP/2 usually use TCP; HTTP/3 uses QUIC over UDP."
+    "Transport setup",
+    "DNS lookup chooses A/AAAA endpoint. HTTP/1.1 and HTTP/2 usually use TCP; HTTP/3 uses QUIC over UDP."
   ],
   [
-    "Transport and TLS handshake",
-    "TCP or QUIC setup precedes application exchange; TLS 1.3 negotiates keys and ALPN (h2/http/1.1), with QUIC integrating TLS."
+    "TLS handshake",
+    "TLS 1.3 handshake negotiates keys and ALPN (h2/http/1.1); QUIC integrates TLS for HTTP/3."
   ],
   [
-    "Certificate identity validation",
+    "Certificate validation",
     "Check SNI, trust chain, SAN/hostname, validity period and trust store; a valid signature without hostname match is insufficient."
   ],
   [
-    "HTTP exchange and upstream",
+    "HTTP exchange",
     "Inspect Host/:authority, method, status, redirects, request ID and proxy/CDN upstream; TLS to edge does not prove origin health."
   ]
 ]
