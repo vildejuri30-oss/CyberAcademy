@@ -107,7 +107,7 @@ const socIrBaseQuestions=socIrLessonIds.filter(id=>quizzes[id]).length;
 const socIrExpansionQuestions=socIrLessonIds.reduce((sum,id)=>sum+(expansion[id]||[]).length,0);
 const socIrFirstCorrectBase=socIrLessonIds.filter(id=>quizzes[id]?.correct===0);
 const socIrFirstCorrectExpansion=socIrLessonIds.flatMap(id=>(expansion[id]||[]).filter(question=>question.correct===0).map(question=>question.id));
-if(socIrBaseQuestions!==8||socIrExpansionQuestions!==58||socIrFirstCorrectBase.length||socIrFirstCorrectExpansion.length)fail("SOC/IR source answer positions: base="+socIrBaseQuestions+", expansion="+socIrExpansionQuestions+", first-position correct="+(socIrFirstCorrectBase.length+socIrFirstCorrectExpansion.length));
+if(socIrBaseQuestions!==8||socIrExpansionQuestions!==62||socIrFirstCorrectBase.length||socIrFirstCorrectExpansion.length)fail("SOC/IR source answer positions: base="+socIrBaseQuestions+", expansion="+socIrExpansionQuestions+", first-position correct="+(socIrFirstCorrectBase.length+socIrFirstCorrectExpansion.length));
 const errorRecoverySource=extractFunction(app,"function errorRecoveryForQuestion(question){");
 const errorRecoveryRenderer=vm.runInNewContext("("+errorRecoverySource+")",{escapeHtml:value=>String(value)},{timeout:1000});
 const errorRecoveryProbes=[{type:"knowledge",expected:"concept",step:"Теория"},{type:"application",expected:"procedure",step:"Тренировка шага"},{type:"diagnosis",expected:"procedure",step:"Тренировка шага"},{type:"reasoning",expected:"attention",step:"Задача на внимательность"}].map(item=>({item,html:errorRecoveryRenderer({type:item.type})}));
