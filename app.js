@@ -2018,6 +2018,202 @@ const browserCheckScenarios={
       }
     ]
   }
+,
+"wifi": {
+    "heading": "Wi-Fi: расследование проблем WLAN",
+    "brief": "Раздели radio association, 802.1X authentication, authorization, DHCP и качество радиосреды.",
+    "steps": [
+      {
+        "label": "Клиент подключён, но IP не получает",
+        "goal": "Ноутбук ассоциировался с корпоративным SSID и прошёл EAP. Controller назначил VLAN 120, но DHCP Discover не получает Offer.",
+        "choices": [
+          "Проверить DHCP relay/scope, VLAN mapping на AP/controller, trunk allowed VLAN и DHCP Snooping; EAP уже прошёл",
+          "Считать, что пароль Wi-Fi неверный",
+          "Отключить 802.1X и перевести SSID в open mode"
+        ],
+        "correct": 0,
+        "evidence": "Association и EAP authentication успешны, а отказ происходит на следующем этапе. Проверь назначенную роль/VLAN и DHCP path. Отсутствие IP не доказывает ошибку credentials."
+      },
+      {
+        "label": "Обрыв при roaming",
+        "goal": "Клиент стабильно работает рядом с AP-1, но теряет соединение при переходе к AP-2. AP-2 использует другой RADIUS policy и PMF required.",
+        "choices": [
+          "Увеличить мощность всех AP без анализа",
+          "Сопоставить roaming timeline, AP/BSSID, 802.11r/k/v compatibility, PMF policy и RADIUS result на обоих AP",
+          "Считать DNS причиной, потому что пользователь видит timeout"
+        ],
+        "correct": 1,
+        "evidence": "Проблема привязана к переходу между точками доступа. Сравнение security profile, PMF и RADIUS authorization помогает локализовать несовместимость; радиомощность не является первым доказательством."
+      },
+      {
+        "label": "Высокие retries при хорошем сигнале",
+        "goal": "RSSI около -55 dBm, но packet retries и channel utilization высокие; проводной клиент на том же VLAN работает нормально.",
+        "choices": [
+          "Проверить channel utilization, interference, airtime contention, channel width и соседние BSSID; не путать RSSI с качеством эфира",
+          "Считать, что DHCP scope исчерпан",
+          "Открыть все firewall порты"
+        ],
+        "correct": 0,
+        "evidence": "Хороший RSSI не гарантирует свободный эфир. Высокая занятость канала и retries указывают на radio contention/interference; сопоставь измерения и capture на правильном канале."
+      }
+    ]
+  },
+"nsec-firewall": {
+    "heading": "Firewall: диагностика policy decision",
+    "brief": "Свяжи rule order, connection state, route и наблюдения на обеих сторонах enforcement point.",
+    "steps": [
+      {
+        "label": "Deny rule не срабатывает",
+        "goal": "В конфигурации есть deny TCP/22 для guest zone, но соединение проходит. Выше него стоит broad allow TCP any to server subnet.",
+        "choices": [
+          "Проверить ordered policy и rule shadowing: broad allow может совпадать раньше deny; подтвердить effective policy и hit counters",
+          "Увеличить timeout TCP",
+          "Считать, что firewall не видит пакеты"
+        ],
+        "correct": 0,
+        "evidence": "Во многих firewall правила проверяются по порядку до первого совпадения. Подтверди модель конкретного продукта, effective rule order, zone и counters. Не переставляй production rules без change control."
+      },
+      {
+        "label": "SYN виден на ingress, не виден на egress",
+        "goal": "Capture на входном интерфейсе показывает SYN, на выходном интерфейсе SYN отсутствует. Firewall log содержит deny с rule ID 184.",
+        "choices": [
+          "Проверить rule 184, zone pair, source/destination tuple, route/NAT stage и конфигурацию; сохранить session/log evidence",
+          "Сразу разрешить any-any",
+          "Обвинить конечный сервер, хотя SYN не вышел из firewall"
+        ],
+        "correct": 0,
+        "evidence": "Наблюдения локализуют отказ на firewall или его forwarding path, но deny log и rule ID нужно сопоставить с точным tuple и текущей конфигурацией. Any-any не является безопасной диагностикой."
+      },
+      {
+        "label": "Firewall allow, приложение не отвечает",
+        "goal": "Firewall log показывает allow и session bytes > 0. Клиент получает timeout; серверный listener и host firewall ещё не проверены.",
+        "choices": [
+          "Считать, что приложение точно работает",
+          "Проверить egress/return path, server capture, listener, host firewall и application logs; allow подтверждает только решение firewall",
+          "Удалить state table на всех шлюзах"
+        ],
+        "correct": 1,
+        "evidence": "Allow подтверждает решение конкретного firewall, а не успешную доставку до приложения. Сопоставь двусторонний capture и endpoint evidence; проверь асимметрию и обратный маршрут."
+      }
+    ]
+  },
+"nsec-vpn": {
+    "heading": "VPN: маршруты, DNS и MTU",
+    "brief": "Проверь туннель, маршруты, DNS policy, posture и реальный путь внутреннего пакета.",
+    "steps": [
+      {
+        "label": "VPN connected, внутреннее имя не разрешается",
+        "goal": "VPN session established. `files.corp.example` не разрешается через локальный resolver; корпоративный DNS доступен только через tunnel interface.",
+        "choices": [
+          "Проверить pushed DNS servers, split-DNS suffix, route к resolver и фактический interface для DNS query",
+          "Считать туннель неустановленным",
+          "Отключить TLS certificate validation в браузере"
+        ],
+        "correct": 0,
+        "evidence": "Туннель установлен, но name resolution может идти по неверному интерфейсу или resolver. Проверь DNS policy, route и query path отдельно от VPN authentication."
+      },
+      {
+        "label": "Маленькие пакеты проходят, большие зависают",
+        "goal": "Через VPN ping небольшого размера и TCP handshake успешны. Передача больших объектов зависает; ICMP Packet Too Big не наблюдается.",
+        "choices": [
+          "Проверить tunnel overhead, inner/outer MTU, PMTUD/ICMP filtering и TCP MSS; подтвердить размеры теряемых пакетов",
+          "Считать DNS единственной причиной",
+          "Разрешить весь входящий трафик"
+        ],
+        "correct": 0,
+        "evidence": "Симптом совместим с PMTU black hole или неверным MTU/MSS. Маленький ping и handshake не подтверждают передачу больших сегментов. Сначала локализуй размер и участок потери."
+      },
+      {
+        "label": "User authenticated, device access restricted",
+        "goal": "MFA прошла, VPN gateway создал session, но endpoint posture failed и клиент получил quarantine role без маршрута к production subnet.",
+        "choices": [
+          "Проверить device identity, posture result, assigned role/policy и pushed routes; не трактовать это как ошибку пароля",
+          "Отключить posture enforcement для всех клиентов",
+          "Добавить production route вручную на клиент"
+        ],
+        "correct": 0,
+        "evidence": "User authentication успешна, но authorization/posture определяет доступную роль. Сопоставь IdP, VPN session и policy decision; не обходи карантинную политику."
+      }
+    ]
+  },
+"nsec-segmentation": {
+    "heading": "Сегментация: проверка границ доверия",
+    "brief": "Проверь разрешённые и запрещённые потоки, включая IPv6 и альтернативные пути.",
+    "steps": [
+      {
+        "label": "Guest VLAN изолирован только по IPv4",
+        "goal": "Тест из guest VLAN не достигает внутреннего сервера по IPv4. У сервера включён IPv6, а межзонная IPv6 ACL не проверялась.",
+        "choices": [
+          "Считать сегментацию полной по результату IPv4",
+          "Проверить IPv6 routes/ACL, DNS AAAA, gateway policy и другие пути; зафиксировать отдельный negative test",
+          "Отключить IPv6 без анализа зависимостей"
+        ],
+        "correct": 1,
+        "evidence": "IPv4 negative test не подтверждает изоляцию IPv6. Проверь оба стека и возможные VPN/proxy/management paths, а также точку enforcement."
+      },
+      {
+        "label": "VLAN не обеспечивает межсетевую изоляцию",
+        "goal": "VLAN 10 и VLAN 20 разделены на L2, но L3 switch имеет SVI и разрешает inter-VLAN routing без ACL.",
+        "choices": [
+          "VLAN автоматически блокирует маршрутизацию между подсетями",
+          "Проверить SVI routing и применённые ACL/firewall policies; VLAN разделяет broadcast domains, но не гарантирует L3 isolation",
+          "Изменить SSID"
+        ],
+        "correct": 1,
+        "evidence": "VLAN создаёт L2 broadcast boundary. При наличии L3 routing межсегментный трафик может проходить, если его не ограничивает политика. Проверяй effective forwarding и ACL."
+      },
+      {
+        "label": "Временное allow правило без владельца",
+        "goal": "Правило guest-to-server any/any не имеет owner, expiry или change ticket. Hit counter ненулевой за последний месяц.",
+        "choices": [
+          "Удалить немедленно без проверки",
+          "Оставить навсегда, раз есть hits",
+          "Идентифицировать фактические flows и владельца, проверить бизнес-зависимости, сузить правило с rollback и сроком действия"
+        ],
+        "correct": 2,
+        "evidence": "Ненулевой hit count показывает использование, но не оправдывает широкое разрешение. Нужны flow telemetry, owner, purpose, controlled replacement и проверка разрешённых/запрещённых путей."
+      }
+    ]
+  },
+"nsec-wireshark": {
+    "heading": "Packet analysis: capture и доказательства",
+    "brief": "Различай capture/display filters, retransmission hints и реальные ограничения точки наблюдения.",
+    "steps": [
+      {
+        "label": "Capture filter и display filter перепутаны",
+        "goal": "Аналитик вводит `ip.addr == 192.0.2.10` в поле capture filter, ожидая синтаксис Wireshark display filter.",
+        "choices": [
+          "Использовать BPF capture syntax, например `host 192.0.2.10`; `ip.addr == ...` применяется как display filter к уже записанному capture",
+          "Удалить pcap, потому что фильтр некорректен",
+          "Добавить `tcp.port == 443` в любой capture filter"
+        ],
+        "correct": 0,
+        "evidence": "Capture filter обычно использует libpcap/BPF и ограничивает запись до сохранения. Display filter применяется к уже записанным пакетам. Синтаксисы похожи, но не взаимозаменяемы."
+      },
+      {
+        "label": "TCP retransmission в одном capture",
+        "goal": "Wireshark помечает повторную передачу TCP сегмента. Capture сделан только на клиенте; packet drops на интерфейсе не проверялись.",
+        "choices": [
+          "Это доказывает потерю на конкретном маршрутизаторе",
+          "Это аналитический признак повторной передачи; проверь capture drops, sequence/ACK, RTT и capture на серверной стороне",
+          "Это доказывает атаку посредника"
+        ],
+        "correct": 1,
+        "evidence": "Retransmission может быть вызван потерей, reorder, задержкой ACK или capture artifacts. Одна точка наблюдения не локализует место потери. Сопоставляй обе стороны и host telemetry."
+      },
+      {
+        "label": "TLS capture не показывает HTTP path",
+        "goal": "В pcap видны TCP handshake и TLS 1.3, но HTTP URL path и body не читаются. Аналитик утверждает, что HTTP-запрос не отправлялся.",
+        "choices": [
+          "Вывод необоснован: application data зашифрованы; проверь endpoint/proxy telemetry или доступные session keys в разрешённой лаборатории",
+          "Считать, что HTTPS блокирует HTTP метод GET",
+          "Фильтровать только TCP/80"
+        ],
+        "correct": 0,
+        "evidence": "После TLS handshake application data зашифрованы, поэтому обычный capture не раскрывает HTTP path/body. Отсутствие читаемого URL не доказывает отсутствие HTTP запроса. Для HTTP/3 дополнительно учитывай QUIC/UDP."
+      }
+    ]
+  }
 };
 function renderBrowserCheck(l){
  const scenario=browserCheckScenarios[l?.id];if(!scenario)return "";
