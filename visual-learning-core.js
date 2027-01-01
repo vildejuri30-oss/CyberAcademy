@@ -200,77 +200,77 @@
     ]
   ],
   "lnet-interface": [
-    [
-      "Interface state",
-      "Проверить наличие интерфейса и состояние link."
-    ],
-    [
-      "Address config",
-      "Посмотреть IPv4/IPv6 и prefix."
-    ],
-    [
-      "Route association",
-      "Проверить маршруты, связанные с интерфейсом."
-    ],
-    [
-      "Traffic test",
-      "Проверить достижимость следующего узла."
-    ]
+  [
+    "Link state",
+    "Inspect carrier, UP/LOWER_UP, MTU and interface counters."
   ],
+  [
+    "IP configuration",
+    "Read IPv4/IPv6 addresses, prefixes and source address candidates."
+  ],
+  [
+    "Routing table",
+    "Check connected routes, policy rules and selected route."
+  ],
+  [
+    "Next hop",
+    "Resolve ARP/NDP and verify actual egress interface and namespace."
+  ]
+],
   "lnet-route": [
-    [
-      "Destination",
-      "Определить адрес или prefix назначения."
-    ],
-    [
-      "Longest prefix match",
-      "Таблица выбирает наиболее специфичный маршрут."
-    ],
-    [
-      "Next hop",
-      "Определяется gateway или on-link доставка."
-    ],
-    [
-      "Egress",
-      "Пакет отправляется через выбранный интерфейс."
-    ]
+  [
+    "Destination",
+    "Identify destination prefix and packet selectors."
   ],
+  [
+    "Best route",
+    "Apply longest prefix match; compare metric for equivalent prefixes."
+  ],
+  [
+    "Next hop",
+    "Resolve gateway with ARP/NDP or deliver on-link."
+  ],
+  [
+    "Egress interface",
+    "Verify source address, fwmark, policy table and actual packet path."
+  ]
+],
   "lnet-dns": [
-    [
-      "Resolver config",
-      "Проверить resolver и search domains."
-    ],
-    [
-      "Query",
-      "Клиент отправляет DNS-запрос."
-    ],
-    [
-      "Response",
-      "Получает record type, данные и TTL."
-    ],
-    [
-      "Application",
-      "Приложение использует разрешённый адрес."
-    ]
+  [
+    "Stub resolver",
+    "Inspect NSS order, hosts file, search domains and local cache."
   ],
+  [
+    "Recursive resolver",
+    "Check per-link DNS policy, split DNS and upstream selection."
+  ],
+  [
+    "record type",
+    "Read A/AAAA/MX, response code, TTL and transport."
+  ],
+  [
+    "Application",
+    "Compare getent, resolvectl, dig and browser DoH path."
+  ]
+],
   "lnet-connectivity": [
-    [
-      "Local interface",
-      "Проверить адрес, маску и состояние интерфейса."
-    ],
-    [
-      "Default gateway",
-      "Проверить доступность локального шлюза."
-    ],
-    [
-      "Remote destination",
-      "Проверить маршрут и DNS отдельно."
-    ],
-    [
-      "Service port",
-      "Проверить TCP/UDP endpoint и приложение."
-    ]
+  [
+    "Default gateway",
+    "Validate local link, IP prefix and neighbor state."
   ],
+  [
+    "Remote network",
+    "Check route, next hop and IPv4/IPv6 path separately."
+  ],
+  [
+    "DNS resolver",
+    "Separate name-resolution result from IP reachability."
+  ],
+  [
+    "Service port",
+    "Test TCP/UDP endpoint and application response."
+  ]
+],
   "nsec-firewall": [
     [
       "Packet arrival",
@@ -690,77 +690,77 @@
     ]
   ],
   "lnet-sockets": [
-    [
-      "Запрос приложения",
-      "Приложение создаёт socket."
-    ],
-    [
-      "Bind or connect",
-      "Сокет связывается с локальным или удалённым endpoint."
-    ],
-    [
-      "Kernel state",
-      "Ядро отслеживает состояние соединения и очереди."
-    ],
-    [
-      "Inspect",
-      "ss показывает сокеты и состояние соединений."
-    ]
+  [
+    "Socket API",
+    "Create endpoint inside the process network namespace."
   ],
+  [
+    "Kernel socket table",
+    "Inspect bind/connect local and peer addresses."
+  ],
+  [
+    "Connection state",
+    "Track LISTEN, SYN-SENT, ESTAB and CLOSE-WAIT."
+  ],
+  [
+    "ss inspection",
+    "Inspect process, bind address, namespace and published port."
+  ]
+],
   "lnet-path": [
-    [
-      "Source host",
-      "Пакет формируется и проверяется таблица маршрутов."
-    ],
-    [
-      "Gateway",
-      "Пакет передаётся следующему маршрутизатору."
-    ],
-    [
-      "Transit network",
-      "Маршрутизаторы пересылают пакет по hop-by-hop пути."
-    ],
-    [
-      "Destination",
-      "Сервис получает пакет; обратный путь может отличаться."
-    ]
+  [
+    "First-hop gateway",
+    "Resolve route and next hop; identify egress interface."
   ],
+  [
+    "Transit router",
+    "Forward packet; TTL/Hop Limit and ICMP policy affect probes."
+  ],
+  [
+    "Destination network",
+    "Compare capture points, asymmetric return path and PMTU."
+  ],
+  [
+    "Application service",
+    "Correlate tcpdump with endpoint and application telemetry."
+  ]
+],
   "lnet-http": [
-    [
-      "Name and route",
-      "Проверить DNS и маршрут до сервера."
-    ],
-    [
-      "TCP/TLS",
-      "Установить соединение и проверить сертификат."
-    ],
-    [
-      "HTTP request",
-      "Отправить метод, path и заголовки."
-    ],
-    [
-      "Response analysis",
-      "Проверить статус, заголовки, задержку и тело ответа."
-    ]
+  [
+    "DNS and route",
+    "Compare resolver result, IPv4/IPv6 and selected endpoint."
   ],
+  [
+    "TCP / TLS endpoint",
+    "Check SNI, SAN, chain, ALPN and hostname validation."
+  ],
+  [
+    "HTTP server",
+    "Preserve Host/:authority, method, redirects and request ID."
+  ],
+  [
+    "HTTP response",
+    "Inspect status, upstream timing and redact sensitive headers."
+  ]
+],
   "lnet-troubleshoot": [
-    [
-      "Layer 1/2",
-      "Проверить link, интерфейс и локальный сегмент."
-    ],
-    [
-      "Layer 3",
-      "Проверить адрес, prefix, gateway и route."
-    ],
-    [
-      "Name resolution",
-      "Отдельно проверить DNS."
-    ],
-    [
-      "Application",
-      "Проверить порт, TLS и ответ службы."
-    ]
+  [
+    "valid IP and route",
+    "Define scope and a testable, falsifiable hypothesis."
   ],
+  [
+    "Test gateway",
+    "Capture baseline: namespace, link, neighbor and route."
+  ],
+  [
+    "Resolve DNS",
+    "Compare resolver, transport, TLS and application evidence."
+  ],
+  [
+    "failing layer",
+    "Change one variable, verify, document rollback and confidence."
+  ]
+],
   "nsec-basics": [
     [
       "Asset",
