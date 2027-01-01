@@ -520,7 +520,7 @@
     "Normalize event time, preserve raw timestamps, compare independent sources and test benign alternatives."
   ],
   [
-    "Conclusion and limitations",
+    "Conclusion and limits",
     "Separate fact, inference and hypothesis; state confidence, missing evidence and unresolved scope."
   ]
 ],
@@ -566,7 +566,7 @@
     "Describe actor, action, object and context; ATT&CK mapping classifies behavior but does not prove malicious intent."
   ],
   [
-    "Telemetry requirements",
+    "Telemetry and context",
     "Specify event sources, fields, coverage, retention and expected benign lookalikes."
   ],
   [
