@@ -330,6 +330,8 @@ const genericQuestionIds = expandedQuestions.filter(question => genericQuestionP
 const repeatedCorrectAnswerLessons = Object.entries(expansion).filter(([, pool]) => pool.length >= 6 && new Set(pool.map(question => question.a?.[question.correct])).size === 1).map(([id]) => id);
 const questionCounts = Object.values(questionPools).map(pool => pool.length);
 const totalQuestions = questionCounts.reduce((sum, count) => sum + count, 0);
+const perLessonDistribution = Object.fromEntries([...new Set(questionCounts)].sort((a, b) => a - b).map(count => [count, questionCounts.filter(value => value === count).length]));
+const sourceComposition = { base: Object.values(quizzes).length, mergedExtra: Object.values(extras).reduce((sum, pool) => sum + pool.length, 0), expansion: expandedQuestions.length };
 const sourceCorrectPositions = [0, 0, 0, 0];
 for (const pool of Object.values(questionPools)) for (const question of pool) if (Number.isInteger(question.correct) && question.correct >= 0 && question.correct < 4) sourceCorrectPositions[question.correct]++;
 if (sourceCorrectPositions.reduce((sum, count) => sum + count, 0) !== 1094 || Math.max(...sourceCorrectPositions) - Math.min(...sourceCorrectPositions) > 1) fail("Full source bank answer positions are not balanced: " + sourceCorrectPositions.join("/"));
@@ -1499,7 +1501,7 @@ if (missingOutputFamilies) fail("Missing Mini Terminal output families: " + miss
 
 const report = {
   lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, exactDuplicateSectionBodyGroups: duplicateSectionBodies.length, duplicateSectionBodies, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
-  assessments: { total: totalQuestions, sourceCorrectPositions, perLesson: { default: 8, expandedStage2Lessons: 10 }, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons, nearDuplicateQuestionPairs: nearDuplicateQuestionPairs.length, nearDuplicateQuestionPairDetails: nearDuplicateQuestionPairs },
+  assessments: { total: totalQuestions, sourceCorrectPositions, sourceComposition, perLesson: { min: Math.min(...questionCounts), max: Math.max(...questionCounts), distribution: perLessonDistribution }, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons, nearDuplicateQuestionPairs: nearDuplicateQuestionPairs.length, nearDuplicateQuestionPairDetails: nearDuplicateQuestionPairs },
   expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, staticSummariesInDeepTheory: staticDeepSummaryCount, withoutCodeExample: theoryWithoutCode },
   lessonRuntimeIntegration: { checks: lessonIntegrationChecks.length, failures: failedLessonIntegrationChecks },
   mobileTouchTargets: { checks: mobileTouchTargetChecks.length, failures: failedMobileTouchTargets },
