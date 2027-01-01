@@ -1377,19 +1377,19 @@
   "dhcp": [
   [
     "Discover · UDP 68→67",
-    "Клиент без IPv4 отправляет DHCPDISCOVER с transaction ID и параметрами запроса; broadcast ограничен локальным VLAN."
+    "Клиент отправляет DHCPDISCOVER broadcast в своём VLAN; transaction ID связывает обмен, а relay при необходимости пересылает запрос в другую подсеть."
   ],
   [
     "Offer · yiaddr + options",
-    "Сервер предлагает yiaddr, subnet mask, router, DNS и lease time; клиент ещё не обязан использовать предложение."
+    "Сервер предлагает адрес, маску, router, DNS и lease time; предложение ещё не означает, что клиент принял конфигурацию."
   ],
   [
     "Request · option 50/54",
-    "Клиент выбирает Offer через requested IP и server identifier; relay Option 82 может передавать сведения о порте/VLAN."
+    "Клиент выбирает сервер и предложенный IPv4 через requested IP и server identifier; relay context помогает выбрать корректный scope."
   ],
   [
     "ACK · lease active",
-    "DHCPACK подтверждает параметры и срок аренды; клиент проверяет конфликт и применяет конфигурацию."
+    "DHCPACK подтверждает аренду; затем клиент отслеживает T1 renewal, T2 rebinding и expiry, после которого нельзя продолжать использовать адрес без продления."
   ]
 ],
   "arp": [
@@ -1543,10 +1543,10 @@
     "DHCPOFFER then DHCPREQUEST · options 50/54"
   ],
   [
-    "DHCP server",
-    "Client lease",
+    "DHCPACK",
+    "Lease lifecycle",
     "→",
-    "DHCPACK · address, gateway, DNS and lease"
+    "T1 renewal · T2 rebinding · lease expiry"
   ]
 ],"arp":[["Хост","Таблица маршрутов","→","Определить локальный адрес назначения или удалённый next hop"],["Хост","Ethernet broadcast ff:ff:ff:ff:ff:ff","→","ARP Request с EtherType 0x0806 спрашивает, кто использует нужный IPv4"],["Узел с нужным IP","Хост-инициатор","→","ARP Reply обычно сообщает MAC-адрес unicast-ответом"],["Хост","Neighbor cache","→","Сохранить временное соответствие IPv4 → MAC и отслеживать его состояние"]],"dns":[
   [
