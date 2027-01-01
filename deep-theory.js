@@ -445,3 +445,11 @@ Object.assign(window.CA_DEEP_THEORY, {
  "dhcp": window.CA_DEEP_THEORY["dhcp"].replace("</section>", '<figure class="deep-svg-figure"><img class="deep-svg" src="assets/diagrams/dhcp-dora-sequence.svg" alt="Четыре сообщения DHCP Discover Offer Request Ack"><figcaption>DORA: Discover → Offer → Request → ACK. После подтверждения клиент применяет параметры и срок аренды.</figcaption></figure></section>'),
  "lnet-route": window.CA_DEEP_THEORY["lnet-route"].replace("</section>", '<figure class="deep-svg-figure"><img class="deep-svg" src="assets/diagrams/routing-longest-prefix.svg" alt="Выбор наиболее специфичного совпадающего маршрута по longest prefix match"><figcaption>Сначала выбирается наиболее длинный совпадающий префикс, затем учитываются метрика и остальные правила выбора маршрута.</figcaption></figure></section>')
 });
+
+
+/* Специализированные схемы ARP, NAT и DNS. */
+Object.assign(window.CA_DEEP_THEORY, {
+ "arp": window.CA_DEEP_THEORY["arp"].replace("</section>", '<figure class="deep-svg-figure"><img class="deep-svg" src="assets/diagrams/arp-resolution-flow.svg" alt="ARP broadcast request и unicast reply для поиска MAC адреса"><figcaption>Если адрес назначения удалённый, хост разрешает MAC next hop — обычно своего default gateway, а не MAC удалённого сервера.</figcaption></figure></section>'),
+ "nat-routing": window.CA_DEEP_THEORY["nat-routing"].replace("</section>", '<figure class="deep-svg-figure"><img class="deep-svg" src="assets/diagrams/nat-conntrack-flow.svg" alt="NAT трансляция исходного IP и порта с conntrack обратным соответствием"><figcaption>Conntrack связывает исходный и транслированный tuple, чтобы ответный пакет вернулся к правильному внутреннему endpoint.</figcaption></figure></section>'),
+ "dns": window.CA_DEEP_THEORY["dns"].replace("</section>", '<figure class="deep-svg-figure"><img class="deep-svg" src="assets/diagrams/dns-resolution-chain.svg" alt="Путь DNS запроса через локальный resolver, recursive DNS и authoritative сервер"><figcaption>DNS-путь может включать локальные источники, кеш, рекурсивный и авторитетный серверы; VPN, split DNS и DoH меняют фактический маршрут запроса.</figcaption></figure></section>')
+});
