@@ -327,7 +327,7 @@ for (let i = 0; i < questions.length; i++) {
 }
 if (Math.max(...Object.values(positionCounts)) - Math.min(...Object.values(positionCounts)) > 1) errors.push("correct-answer positions are not balanced");
 
-if (questions.length !== 1094) errors.push("expected complete merged bank of 1094 questions, found " + questions.length);
+if (questions.length !== 1098) errors.push("expected complete merged bank of 1098 questions, found " + questions.length);
 if (Math.max(...Object.values(positionCounts)) - Math.min(...Object.values(positionCounts)) > 1) errors.push("source correct-answer positions are not balanced: " + JSON.stringify(positionCounts));
 if (errors.length) fail(errors.join("\n"));
 console.log("QUESTION BANK QUALITY GATE: PASS");
