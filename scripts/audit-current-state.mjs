@@ -1260,7 +1260,7 @@ const protocolSequenceContracts = [
   ["win-identity-acl", ["Security principal", "Access token", "ACL evaluation", "Access decision"]],
   ["arch-ethernet-mac", ["Device controller", "DMA mapping", "IOMMU and interrupt", "Driver completion"]],
   ["arch-dhcp-dns-nat", ["UEFI firmware", "Secure Boot policy", "OS loader", "Kernel startup"]],
-  ["arch-http-tls", ["Hypervisor boundary", "Container boundary", "Kernel security controls", "Workload hardening"]],
+  ["arch-http-tls", ["Граница гипервизора", "Граница контейнера", "Механизмы защиты ядра", "Укрепление рабочей среды"]],
   ["ethernet-mac", ["Формирование кадра", "Обучение коммутатора", "Решение о пересылке", "Доставка и обновление"]],
   ["lnet-http", ["Name and route", "TCP/TLS", "HTTP request", "Response analysis"]]
 ];
