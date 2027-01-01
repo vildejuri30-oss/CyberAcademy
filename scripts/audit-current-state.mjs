@@ -1112,7 +1112,7 @@ if (
 
 const visualSequenceContracts = [
   ["osi", ["Данные приложения", "Транспорт", "Сетевой уровень", "Канальный уровень"]],
-  ["subnet-cidr", ["CIDR prefix", "Subnet mask", "Network boundary", "Host capacity"]],
+  ["subnet-cidr", ["CIDR-префикс", "Маска подсети", "Границы сети", "Ёмкость и исключения"]],
   ["lnet-route", ["Destination", "Longest prefix match", "Next hop", "Egress"]],
   ["win-kerberos", ["AS exchange", "TGT", "TGS exchange", "Service authentication"]],
   ["web-owasp-injection", ["Untrusted source", "Interpreter sink", "Contextual control", "Regression evidence"]],
@@ -1167,7 +1167,7 @@ const protocolSequenceContracts = [
   ["arch-ethernet-mac", ["Device controller", "DMA mapping", "IOMMU and interrupt", "Driver completion"]],
   ["arch-dhcp-dns-nat", ["UEFI firmware", "Secure Boot policy", "OS loader", "Kernel startup"]],
   ["arch-http-tls", ["Hypervisor boundary", "Container boundary", "Kernel security controls", "Workload hardening"]],
-  ["ethernet-mac", ["Frame construction", "Local lookup", "Forward or flood", "Delivery and update"]],
+  ["ethernet-mac", ["Формирование кадра", "Обучение коммутатора", "Решение о пересылке", "Доставка и обновление"]],
   ["lnet-http", ["Name and route", "TCP/TLS", "HTTP request", "Response analysis"]]
 ];
 const failedProtocolSequenceContracts = protocolSequenceContracts.filter(function(contract) {
