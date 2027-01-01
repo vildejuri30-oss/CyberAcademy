@@ -414,7 +414,7 @@ const curriculumAlignmentContracts = [
   };
 });
 if (curriculumAlignmentContracts.length !== 20) fail("Curriculum alignment contract coverage mismatch: " + curriculumAlignmentContracts.length + "/20");
-const requiredScenarioCounts = new Map([["web-http-architecture", 3], ["web-sessions-auth", 3], ["vuln-recon", 3], ["vuln-validation", 3], ["vuln-pentest-report", 3]]);
+const requiredScenarioCounts = new Map([["web-http-architecture", 3], ["web-sessions-auth", 3], ["vuln-recon", 3], ["vuln-validation", 3], ["vuln-pentest-report", 3], ["web-api-security", 6]]);
 const scenarioCoverage = [...requiredScenarioCounts].map(([lessonId, minimum]) => {
   const lesson = lessons.find(item => item.id === lessonId);
   return { lessonId, minimum, actual: Array.isArray(lesson?.practice) ? lesson.practice.length : 0 };
