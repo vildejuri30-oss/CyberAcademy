@@ -468,3 +468,20 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .practice-score-level{display:block;margin-top:6px;padding:6px 8px;border-left:3px solid var(--accent,#2459a6);border-radius:0 6px 6px 0;background:var(--surface,#fff);color:var(--text,#182230)!important;font-size:.78rem!important;line-height:1.4}
 .practice-score-button:focus-visible{outline:3px solid var(--accent,#2459a6);outline-offset:2px}
 \n/* Optional advanced theory module */\n.deep-optional-module{margin:18px 0;border:1px solid var(--border);border-radius:14px;background:#f7f9fc;overflow:hidden}\n.deep-optional-module>summary{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-size:14px;font-weight:700;color:var(--text);list-style:none}\n.deep-optional-module>summary::-webkit-details-marker{display:none}\n.deep-optional-module>summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--accent)}\n.deep-optional-module[open]>summary::after{content:"−"}\n.deep-optional-module[open]>summary{border-bottom:1px solid var(--border)}\n.deep-optional-module>p:first-of-type{margin:14px 16px;padding:12px;background:#fff;border-radius:10px;color:var(--muted)}\n.deep-optional-module>h3,.deep-optional-module>h4,.deep-optional-module>p,.deep-optional-module>ol,.deep-optional-module>ul{margin-left:16px;margin-right:16px}\n.deep-optional-module>ol:last-child{padding-bottom:12px}\n
+
+/* Browser-based foundational checks: readable, keyboard- and touch-friendly on mobile. */
+.browser-check{margin:18px 0}
+.browser-check .diagnostic-head{align-items:center}
+.browser-check .diagnostic-step{display:grid;gap:10px}
+.browser-check .diagnostic-choice{align-items:flex-start;min-height:56px;line-height:1.45}
+.browser-check .diagnostic-choice strong{font-size:13px;font-weight:600}
+.browser-check .diagnostic-choice:focus-visible{outline:3px solid #347fc2;outline-offset:2px}
+.browser-check .diagnostic-choice[disabled]{cursor:default;opacity:1}
+.browser-check .diagnostic-feedback{font-size:13px}
+.browser-check .diagnostic-feedback p{line-height:1.6}
+@media(max-width:520px){
+ .browser-check{padding:12px}
+ .browser-check .diagnostic-step{padding:11px}
+ .browser-check .diagnostic-choice{min-height:58px;padding:11px}
+ .browser-check .diagnostic-choice strong{font-size:13px}
+}
