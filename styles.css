@@ -291,6 +291,12 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .learning-map-curated .learning-stage.active{background:#eaf3ff;border-color:#4e87c3}
 .learning-map-curated .learning-step-detail{background:#eaf2fb}
 @media(max-width:520px){.learning-map-curated .learning-stage{min-height:130px}.learning-map-curated .learning-stage:not(:last-child)::after{display:none}.learning-map-curated .learning-stage small{font-size:10px}}
+.learning-map-curated .learning-stage{min-width:0;box-sizing:border-box;white-space:normal}
+.learning-map-curated .learning-stage strong,.learning-map-curated .learning-stage small{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.learning-map-curated .learning-step-detail{min-width:0;overflow-wrap:anywhere}
+.learning-map-curated .learning-step-detail strong,.learning-map-curated .learning-step-detail p{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:380px){.learning-map-curated .learning-stage-list{grid-template-columns:minmax(0,1fr)}.learning-map-curated .learning-stage{min-height:0}}
+
 
 /* Mini Terminal command allowlist feedback */
 .terminal-command-validation{margin:6px 0 0;font-size:11px;color:#8a5a17}
@@ -423,6 +429,11 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 .mastery-score-summary{margin:10px 0 0;padding:9px;border-radius:7px;background:#e9f1f8;color:#284b6a;font-size:12px;font-weight:650}
 .mastery-disclaimer{margin:8px 0 0;color:#718397;font-size:11px;line-height:1.5}
 @media(min-width:700px){.mastery-criteria{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mastery-rubric,.mastery-level-guide,.mastery-criteria,.mastery-criterion{min-width:0;max-width:100%;box-sizing:border-box}
+.mastery-criterion h4,.mastery-criterion>p,.mastery-score-label,.mastery-score-summary,.mastery-disclaimer{overflow-wrap:anywhere;word-break:normal}
+.mastery-level-guide span{white-space:normal}
+@media(max-width:520px){.mastery-level-guide{grid-template-columns:minmax(0,1fr);gap:8px}.mastery-level-guide span{padding:10px 11px}.mastery-level-guide b{font-size:13px}.mastery-level-guide small{font-size:12px;line-height:1.5}.mastery-criteria{grid-template-columns:minmax(0,1fr)}}
+
 .lesson-learning-outcomes-head .eyebrow{margin:0 0 4px;color:#607b95;font-size:10px;font-weight:700;letter-spacing:.08em}
 .lesson-learning-outcomes h2{margin:0 0 10px;color:#213b55;font-size:18px}
 .lesson-learning-outcomes ul{margin:0;padding-left:20px;color:#344f68;font-size:13px;line-height:1.6}
