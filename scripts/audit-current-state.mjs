@@ -397,7 +397,8 @@ const curriculumAlignmentContracts = [
     theory: containsAll(theoryBody),
     outcomes: containsAll(outcomeBody),
     practice: containsAll(practiceBody),
-    questions: containsAll(questionBody)
+    questions: containsAll(questionBody),
+    outcomePreview: outcomeBody.slice(0, 420)
   };
 });
 const misalignedCurriculumContracts = curriculumAlignmentContracts.filter(item => !item.theory || !item.outcomes || !item.practice || !item.questions);
