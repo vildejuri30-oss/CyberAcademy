@@ -71,3 +71,9 @@ window.CA_DEEP_THEORY["arch-dhcp-dns-nat"] = window.CA_DEEP_THEORY["arch-dhcp-dn
 window.CA_DEEP_THEORY["arch-tcp-udp-ports"] = window.CA_DEEP_THEORY["arch-tcp-udp-ports"].replace("</section>", "<h3>Практический пример: процессы и сокеты</h3><pre class=\"terminal\"><code>ps -eLf | head -n 20\nss -tulpn</code></pre><p>Первая команда показывает процессы и потоки, вторая — локальные сокеты и listeners. Не делай вывод о владельце удалённого соединения только по номеру порта.</p></section>");
 window.CA_DEEP_THEORY["arch-http-tls"] = window.CA_DEEP_THEORY["arch-http-tls"].replace("</section>", "<h3>Практический пример: граница VM и контейнера</h3><pre class=\"terminal\"><code>systemd-detect-virt\ncat /proc/1/cgroup\ncat /proc/version</code></pre><p>Эти признаки помогают понять контекст виртуализации и контейнеризации, но не дают полной гарантии изоляции. Проверяй capabilities, namespaces и привилегии отдельно.</p></section>");
 window.CA_DEEP_THEORY["arch-routing-wifi"] = window.CA_DEEP_THEORY["arch-routing-wifi"].replace("</section>", "<h3>Практический пример: маршруты и соседи</h3><pre class=\"terminal\"><code>ip route\nip neigh\nGet-NetRoute | Select-Object DestinationPrefix,NextHop,RouteMetric</code></pre><p>Сопоставь таблицу маршрутов Linux и Windows. Наличие default route не доказывает доступность DNS, TCP-порта или корректность Wi-Fi security.</p></section>");
+
+
+/* Специализированная схема ролей сетевых устройств. */
+Object.assign(window.CA_DEEP_THEORY, {
+ "arch-network-devices": window.CA_DEEP_THEORY["arch-network-devices"].replace("</section>", '<figure class="deep-svg-figure"><img class="deep-svg" src="assets/diagrams/network-device-roles.svg" alt="Роли сетевых устройств в локальной сети и на границе доверия"><figcaption>Сопоставляй устройство с уровнем и функцией пересылки; комбинированный домашний роутер может выполнять сразу несколько ролей.</figcaption></figure></section>')
+});
