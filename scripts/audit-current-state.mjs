@@ -597,10 +597,10 @@ const renderLessonSource = extractFunction(app, "function renderLesson(){");
 const browserCheckSourceStart=app.indexOf("const browserCheckScenarios={");
 const browserCheckSourceEnd=app.indexOf("function renderBrowserCheck(l){",browserCheckSourceStart);
 const browserCheckSource=browserCheckSourceStart>=0&&browserCheckSourceEnd>browserCheckSourceStart?app.slice(browserCheckSourceStart,browserCheckSourceEnd):"";
-const browserCheckLessons=[...browserCheckSource.matchAll(/^\s*(intro|computer|os|osi|"network-basics"|"ethernet-mac"|"arp"|"ipv4"|"subnet-cidr"|"dhcp"|"nat-routing"|"tcp-udp-ports"):\s*\{/gm)].map(match=>match[1].replace(/"/g,""));
+const browserCheckLessons=[...browserCheckSource.matchAll(/^\s*(intro|computer|os|osi|"network-basics"|"ethernet-mac"|"arp"|"ipv4"|"subnet-cidr"|"dhcp"|"nat-routing"|"tcp-udp-ports"|"dns"|"http-tls"):\s*\{/gm)].map(match=>match[1].replace(/"/g,""));
 const browserCheckSteps=(browserCheckSource.match(/(?:\bsteps:\[|"steps"\s*:\s*\[)/g)||[]).length;
 const browserCheckQuestions=(browserCheckSource.match(/(?:\bcorrect:\d+|"correct"\s*:\s*\d+)/g)||[]).length;
-if(browserCheckLessons.length!==12||new Set(browserCheckLessons).size!==12||browserCheckSteps!==12||browserCheckQuestions!==36||!renderLessonSource.includes("renderBrowserCheck(l)")||!app.includes('["ca_browser_check_progress",JSON.stringify(state.browserCheckProgress)]')||browserCheckSource.includes("cmd:"))fail("Foundational browser-check integration mismatch: lessons="+browserCheckLessons.length+", scenarios="+browserCheckSteps+", checks="+browserCheckQuestions);
+if(browserCheckLessons.length!==14||new Set(browserCheckLessons).size!==14||browserCheckSteps!==14||browserCheckQuestions!==42||!renderLessonSource.includes("renderBrowserCheck(l)")||!app.includes('["ca_browser_check_progress",JSON.stringify(state.browserCheckProgress)]')||browserCheckSource.includes("cmd:"))fail("Foundational browser-check integration mismatch: lessons="+browserCheckLessons.length+", scenarios="+browserCheckSteps+", checks="+browserCheckQuestions);
 
 const renderStructuredPracticeSource = extractFunction(app, "function renderStructuredPractice(l){");
 const renderLearningOutcomesSource = extractFunction(app, "function renderLearningOutcomes(l){");
@@ -1190,7 +1190,9 @@ const protocolAccuracyContracts = [
   ["Windows access map distinguishes SID identity, access token and DACL/ACE evaluation", ["SID", "token", "DACL", "ACE"].every(term => visualMapHtml("win-identity-acl").includes(term))],
   ["DMA map distinguishes DMA mapping, IOMMU restriction and completion interrupt", ["DMA", "IOMMU", "MSI/MSI-X", "softirq"].every(term => visualMapHtml("arch-ethernet-mac").includes(term))],
   ["Ethernet switching map distinguishes MAC learning, known unicast and unknown-unicast flooding", ["source MAC", "destination MAC", "known unicast", "неизвестный"].every(term => visualMapHtml("ethernet-mac").includes(term))],
-  ["HTTP theory documents HTTP/3 over QUIC/UDP", ["HTTP/3", "QUIC поверх UDP"].every(term => theoryBlocks.find(item => item.id === "http-tls")?.body.includes(term))]
+  ["HTTP theory documents HTTP/3 over QUIC/UDP", ["HTTP/3", "QUIC поверх UDP"].every(term => theoryBlocks.find(item => item.id === "http-tls")?.body.includes(term))],
+  ["DNS map distinguishes NXDOMAIN, NODATA and resolver validation", ["NXDOMAIN", "NODATA", "SERVFAIL", "DNSSEC", "recursive resolver"].every(term => visualMapHtml("dns").includes(term))],
+  ["HTTP/TLS map includes SNI, ALPN and SAN identity checks plus upstream separation", ["SNI", "ALPN", "SAN/hostname", "upstream", "redirects"].every(term => visualMapHtml("http-tls").includes(term))]
 ];
 const failedProtocolAccuracyContracts = protocolAccuracyContracts.filter(contract => !contract[1]).map(contract => contract[0]);
 if (failedProtocolAccuracyContracts.length) fail("Protocol accuracy contracts failed: " + failedProtocolAccuracyContracts.join(", "));
