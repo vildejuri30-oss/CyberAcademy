@@ -802,7 +802,7 @@ const lessonIntegrationChecks = [
   ["Python practice constrains subprocess and canonical file paths", corePracticeContent.includes("shell=False") && corePracticeContent.includes("итоговый путь остаётся внутри разрешённого каталога") ]
 ];
 const failedLessonIntegrationChecks = lessonIntegrationChecks.filter(([, passed]) => !passed).map(([name]) => name);
-if (failedLessonIntegrationChecks.length) fail("Lesson runtime integration failed: " + failedLessonIntegrationChecks.join(", "));
+if (failedLessonIntegrationChecks.length) fail("Lesson runtime integration failed: " + failedLessonIntegrationChecks.join(", ") + "; practiceCases=" + totalStructuredPracticeCases + "; rendered=" + renderedStructuredPracticeCaseCount + "; duplicatePrompts=" + duplicatePracticePrompts.length);
 
 const visualStepDetails = visualStepData.flatMap(item => item.steps.map(step => ({ lessonId: item.id, label: step.label, detail: step.detail })));
 const visualLabelCounts = new Map();
