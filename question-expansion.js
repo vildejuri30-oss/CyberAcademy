@@ -10051,6 +10051,25 @@ window.CA_QUESTION_EXPANSION = {
         "persistence",
         "triage"
       ]
+    },
+    {
+      "id": "soc-det-q11",
+      "q": "Privileged account performed PowerShell remoting to a production server outside its usual window. The source was a known admin jump host, but no matching change ticket is found yet; 4624 Type 3 and 4672 exist, while endpoint command-line telemetry is incomplete. What is the strongest next step?",
+      "a": [
+        "Declare credential theft because the activity was outside the usual window",
+        "Close as legitimate because the source is a known jump host",
+        "Attribute the action to the account owner because 4672 confirms their identity",
+        "Preserve the host-local logon/session and process evidence, verify jump-host user/device session, check change/deployment records and independent VPN/EDR telemetry, then assess scope and confidence"
+      ],
+      "correct": 3,
+      "why": "A known jump host and privileged logon are compatible with legitimate administration but do not prove operator identity or authorization. Missing command-line data is a coverage limitation. Correlate session identity, source device, approved change context, process lineage and independent telemetry before attributing misuse.",
+      "type": "diagnosis",
+      "difficulty": 3,
+      "tags": [
+        "soc-attack-detection",
+        "credential-misuse",
+        "attribution"
+      ]
     }
   ],
   "ir-lifecycle": [
