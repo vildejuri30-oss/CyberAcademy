@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="none" stroke="#52708f" stroke-width="1.5"/></marker></defs>
+<rect width="1000" height="760" rx="24" fill="#f7f9fc"/>
+<text x="50" y="58" font-family="Arial" font-size="30" font-weight="700" fill="#142c4c">Диагностика: снизу вверх</text>
+<text x="50" y="91" font-family="Arial" font-size="17" fill="#52677f">Переходи на следующий слой, только когда предыдущий подтверждён фактами</text>
+<g font-family="Arial">
+<g><rect x="80" y="125" width="840" height="65" rx="12" fill="#e7eef7" stroke="#9bb0c8"/><text x="105" y="153" font-size="20" font-weight="700" fill="#17395e">1 · Link / Wi-Fi</text><text x="105" y="176" font-size="15" fill="#3c5876">Кабель, association, link state, RSSI</text><text x="770" y="164" font-size="16" fill="#17395e">ip link · Get-NetAdapter</text></g>
+<path d="M500 191 V214" stroke="#52708f" stroke-width="2" marker-end="url(#a)"/>
+<g><rect x="80" y="220" width="840" height="65" rx="12" fill="#eaf3f7" stroke="#9bbbc9"/><text x="105" y="248" font-size="20" font-weight="700" fill="#17395e">2 · IP configuration</text><text x="105" y="271" font-size="15" fill="#3c5876">Адрес, префикс, DHCP lease, DNS server</text><text x="770" y="259" font-size="16" fill="#17395e">ipconfig · ip addr</text></g>
+<path d="M500 286 V309" stroke="#52708f" stroke-width="2" marker-end="url(#a)"/>
+<g><rect x="80" y="315" width="840" height="65" rx="12" fill="#edf4ee" stroke="#a8c4ac"/><text x="105" y="343" font-size="20" font-weight="700" fill="#17395e">3 · Neighbour / Gateway</text><text x="105" y="366" font-size="15" fill="#3c5876">ARP/NDP resolution и доступность next hop</text><text x="770" y="354" font-size="16" fill="#17395e">ip neigh · ping</text></g>
+<path d="M500 381 V404" stroke="#52708f" stroke-width="2" marker-end="url(#a)"/>
+<g><rect x="80" y="410" width="840" height="65" rx="12" fill="#f4f1e8" stroke="#c9b991"/><text x="105" y="438" font-size="20" font-weight="700" fill="#17395e">4 · Routing</text><text x="105" y="461" font-size="15" fill="#3c5876">Выбранный маршрут, метрика, VPN, asymmetric path</text><text x="770" y="449" font-size="16" fill="#17395e">ip route · Get-NetRoute</text></g>
+<path d="M500 476 V499" stroke="#52708f" stroke-width="2" marker-end="url(#a)"/>
+<g><rect x="80" y="505" width="840" height="65" rx="12" fill="#f5eee9" stroke="#d1b4a0"/><text x="105" y="533" font-size="20" font-weight="700" fill="#17395e">5 · DNS</text><text x="105" y="556" font-size="15" fill="#3c5876">Resolver, response code, hosts/NSS, search suffix</text><text x="770" y="544" font-size="16" fill="#17395e">getent · Resolve-DnsName</text></g>
+<path d="M500 571 V594" stroke="#52708f" stroke-width="2" marker-end="url(#a)"/>
+<g><rect x="80" y="600" width="840" height="65" rx="12" fill="#f1edf7" stroke="#bcaed0"/><text x="105" y="628" font-size="20" font-weight="700" fill="#17395e">6 · TCP / Application</text><text x="105" y="651" font-size="15" fill="#3c5876">Порт, TLS, HTTP status, proxy и логи приложения</text><text x="770" y="639" font-size="16" fill="#17395e">nc · Test-NetConnection · curl</text></g>
+<text x="80" y="713" font-size="16" fill="#52677f">Важно: успешный тест одного слоя не подтверждает исправность всех последующих.</text>
+</g></svg>
