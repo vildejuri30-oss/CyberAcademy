@@ -287,11 +287,11 @@ const questionIssues = [];
 for (const lesson of lessons) {
   if (!Array.isArray(lesson.sections) || lesson.sections.length < 2) questionIssues.push(lesson.id + ": fewer than two base theory sections");
   const pool = questionPools[lesson.id] || [];
-  const expectedCount = lesson.id === "cloud-devsecops" ? 14 : ["vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-filesystems", "dfir-disk-images", "dfir-memory-network", "dfir-analysis-report"].includes(lesson.id) ? 10 : ["win-kerberos", "win-active-directory", "script-powershell", "soc-attack-detection", "ir-lifecycle"].includes(lesson.id) ? 9 : lesson.id === "win-process-services" ? 10 : 8;
+  const expectedCount = lesson.id === "cloud-devsecops" ? 14 : ["vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-filesystems", "dfir-disk-images", "dfir-memory-network"].includes(lesson.id) ? 10 : lesson.id === "dfir-analysis-report" ? 11 : ["win-kerberos", "win-active-directory", "script-powershell", "soc-attack-detection", "ir-lifecycle"].includes(lesson.id) ? 9 : lesson.id === "win-process-services" ? 10 : 8;
   if (pool.length !== expectedCount) questionIssues.push(lesson.id + ": " + pool.length + " questions instead of " + expectedCount);
   if (!competencies[lesson.id]) questionIssues.push(lesson.id + ": missing competency mapping");
 }
-if (totalQuestions !== 829 || questionIssues.length) fail("Question/lesson structure: " + totalQuestions + " questions; " + questionIssues.slice(0, 20).join("; "));
+if (totalQuestions !== 830 || questionIssues.length) fail("Question/lesson structure: " + totalQuestions + " questions; " + questionIssues.slice(0, 20).join("; "));
 
 const normalizeQuestionText = value => String(value || "").toLowerCase().replace(/[^a-zа-яё0-9 ]/gi, " ").replace(/\\s+/g, " ").trim();
 const questionTokenSet = value => new Set(normalizeQuestionText(value).split(" ").filter(token => token.length > 2));
