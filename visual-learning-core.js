@@ -1382,19 +1382,19 @@
   "http-tls": [
   [
     "DNS and endpoint selection",
-    "DNS lookup выбирает адрес; сравни A/AAAA, resolver view, TTL и выбранный endpoint перед transport setup."
+    "DNS lookup chooses A/AAAA endpoint; compare resolver view and TTL. HTTP/1.1 and HTTP/2 usually use TCP; HTTP/3 uses QUIC over UDP."
   ],
   [
     "Transport and TLS handshake",
-    "HTTP/1.1 и HTTP/2 обычно используют TCP; HTTP/3 использует QUIC/UDP. TLS/QUIC negotiation согласует параметры и ALPN."
+    "TCP or QUIC setup precedes application exchange; TLS 1.3 negotiates keys and ALPN (h2/http/1.1), with QUIC integrating TLS."
   ],
   [
     "Certificate identity validation",
-    "Проверь chain, SAN/hostname, validity period, trust store и SNI; корректная подпись без совпадения имени недостаточна."
+    "Check SNI, trust chain, SAN/hostname, validity period and trust store; a valid signature without hostname match is insufficient."
   ],
   [
     "HTTP exchange and upstream",
-    "Проверь Host/:authority, method, status, redirects, request ID и proxy/CDN upstream; TLS к edge не доказывает здоровье origin."
+    "Inspect Host/:authority, method, status, redirects, request ID and proxy/CDN upstream; TLS to edge does not prove origin health."
   ]
 ]
 });
