@@ -334,7 +334,7 @@ const perLessonDistribution = Object.fromEntries([...new Set(questionCounts)].so
 const sourceComposition = { base: Object.values(quizzes).length, mergedExtra: Object.values(extras).reduce((sum, pool) => sum + pool.length, 0), expansion: expandedQuestions.length };
 const sourceCorrectPositions = [0, 0, 0, 0];
 for (const pool of Object.values(questionPools)) for (const question of pool) if (Number.isInteger(question.correct) && question.correct >= 0 && question.correct < 4) sourceCorrectPositions[question.correct]++;
-if (sourceCorrectPositions.reduce((sum, count) => sum + count, 0) !== 1099 || Math.max(...sourceCorrectPositions) - Math.min(...sourceCorrectPositions) > 1) fail("Full source bank answer positions are not balanced: " + sourceCorrectPositions.join("/"));
+if (sourceCorrectPositions.reduce((sum, count) => sum + count, 0) !== 1115 || Math.max(...sourceCorrectPositions) - Math.min(...sourceCorrectPositions) > 1) fail("Full source bank answer positions are not balanced: " + sourceCorrectPositions.join("/"));
 const questionIssues = [];
 for (const lesson of lessons) {
   if (!Array.isArray(lesson.sections) || lesson.sections.length < 2) questionIssues.push(lesson.id + ": fewer than two base theory sections");
