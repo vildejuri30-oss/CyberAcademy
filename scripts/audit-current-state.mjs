@@ -342,7 +342,7 @@ for (const lesson of lessons) {
   if (pool.length < 8) questionIssues.push(lesson.id + ": fewer than 8 questions (" + pool.length + ")");
   if (!competencies[lesson.id]) questionIssues.push(lesson.id + ": missing competency mapping");
 }
-if (totalQuestions !== 1094 || questionIssues.length) fail("Question/lesson structure: " + totalQuestions + " questions; " + questionIssues.slice(0, 20).join("; "));
+if (totalQuestions !== 1098 || questionIssues.length) fail("Question/lesson structure: " + totalQuestions + " questions; " + questionIssues.slice(0, 20).join("; "));
 
 const normalizeQuestionText = value => String(value || "").toLowerCase().replace(/[^a-zа-яё0-9 ]/gi, " ").replace(/\\s+/g, " ").trim();
 const questionTokenSet = value => new Set(normalizeQuestionText(value).split(" ").filter(token => token.length > 2));
