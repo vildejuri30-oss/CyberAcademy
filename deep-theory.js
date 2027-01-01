@@ -426,3 +426,11 @@ Object.assign(window.CA_DEEP_THEORY, {
  "sec-controls": window.CA_DEEP_THEORY["sec-controls"].replace("</section>", '<figure class="deep-svg-figure"><img class="deep-svg" src="assets/diagrams/security-defense-in-depth.svg" alt="Многоуровневая архитектура защиты Defense in Depth"><figcaption>Физические, сетевые, системные, IAM- и прикладные контроли дополняются мониторингом и реагированием.</figcaption></figure></section>'),
  "sec-iam": window.CA_DEEP_THEORY["sec-iam"].replace("</section>", '<figure class="deep-svg-figure"><img class="deep-svg" src="assets/diagrams/security-iam-lifecycle.svg" alt="Жизненный цикл идентичности, аутентификация и авторизация"><figcaption>Authentication отвечает на вопрос «кто ты?», authorization — «что разрешено?». Права должны регулярно пересматриваться и отзываться.</figcaption></figure></section>')
 });
+
+
+/* Специализированные модели криптографии, защиты данных и vulnerability management. */
+Object.assign(window.CA_DEEP_THEORY, {
+ "sec-crypto": window.CA_DEEP_THEORY["sec-crypto"].replace("</section>", '<figure class="deep-svg-figure"><img class="deep-svg" src="assets/diagrams/security-crypto-primitives.svg" alt="Различия между шифрованием, хешированием, MAC и цифровой подписью"><figcaption>Шифрование скрывает содержимое, хеш формирует отпечаток, MAC использует общий секрет, цифровая подпись связывает проверку с парой ключей.</figcaption></figure></section>'),
+ "sec-data": window.CA_DEEP_THEORY["sec-data"].replace("</section>", '<figure class="deep-svg-figure"><img class="deep-svg" src="assets/diagrams/security-data-lifecycle.svg" alt="Жизненный цикл данных и контроль на каждом этапе"><figcaption>Защита данных охватывает сбор, классификацию, хранение, использование, передачу, резервирование и подтверждённое удаление.</figcaption></figure></section>'),
+ "sec-vuln": window.CA_DEEP_THEORY["sec-vuln"].replace("</section>", '<figure class="deep-svg-figure"><img class="deep-svg" src="assets/diagrams/security-vulnerability-lifecycle.svg" alt="Цикл инвентаризации, обнаружения, оценки и устранения уязвимостей"><figcaption>Сканирование — только один этап. Уязвимость проверяют на применимость, приоритизируют по контексту и закрывают после повторной проверки.</figcaption></figure></section>')
+});
