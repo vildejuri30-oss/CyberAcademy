@@ -226,7 +226,7 @@ const webSecurityRegression = [
   ["web-api-security-q5", /OAuth 2\.0 и OpenID Connect/i, /делегированная авторизация/i],
   ["web-api-security-q6", /rate limiting для API/i, /субъект\/токен, endpoint/i],
   ["web-api-security-q7", /multi-tenant API/i, /принадлежность субъекта к tenant/i],
-  ["web-api-security-q8", /OpenAPI\/JSON Schema/i, /runtime validation/i]
+  ["web-api-security-q8", /JWT имеет корректную подпись/i, /audience должен соответствовать этому API/i]
 ];
 for (const [id, stemPattern, answerPattern] of webSecurityRegression) {
   semanticChecks.push([id, question => stemPattern.test(question.q) && answerPattern.test(question.a[question.correct])]);
