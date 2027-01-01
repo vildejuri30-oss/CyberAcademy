@@ -2519,6 +2519,8 @@
   if(existingMap)window.CA_DEEP_THEORY[lessonId]=original.replace(/<section class="learning-map[\s\S]*?<\/section>/,html);
   else{const close=original.lastIndexOf("</section>");window.CA_DEEP_THEORY[lessonId]=close>=0?original.slice(0,close)+html+original.slice(close):original+html;}
  }
- window.CA_VISUAL_MAPS_CURATED=Object.keys(maps);
+ maps["soc-telemetry-logs"]=[["Windows identity and logon","Correlate SID/UPN, Logon ID, authentication source and host-local session context."],["Linux authentication and privilege","Correlate sshd, UID, sudo and auditd records; preserve session and process context."],["Cross-platform process chain","Pivot through host, account, process start, parent, command line and network telemetry."],["Persistence and validation","Compare services, tasks, systemd units, timers and authorized changes before concluding."]];
+maps["dfir-analysis-report"]=[["Raw event time","Preserve original timestamp, timezone, source and collection context."],["UTC normalization","Normalize time while retaining clock offset and ingestion timestamp."],["Evidence correlation","Link identity, session, process, host and persistence artifacts using valid identifiers."],["Confidence-rated finding","Separate fact, inference and hypothesis; record alternatives and telemetry gaps."]];
+  window.CA_VISUAL_MAPS_CURATED=Object.keys(maps);
 
 })();
