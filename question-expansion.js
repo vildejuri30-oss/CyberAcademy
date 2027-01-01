@@ -1431,8 +1431,7 @@ window.CA_QUESTION_EXPANSION = {
         "ipv4",
         "listening-port"
       ]
-    }
-    ,
+    },
     {
       "id": "tcp-udp-ports-diagnosis-08",
       "q": "В захвате клиента видны SYN и повторные SYN, но SYN-ACK не приходит. Какой вывод наиболее корректен?",
@@ -1446,7 +1445,12 @@ window.CA_QUESTION_EXPANSION = {
       "why": "Повторные SYN без SYN-ACK указывают на отсутствие видимого ответа на этапе TCP. Это не доказывает конкретную причину: пакет мог быть потерян, отфильтрован или сервер мог не ответить.",
       "type": "diagnosis",
       "difficulty": 3,
-      "tags": ["tcp", "syn", "packet-analysis", "troubleshooting"]
+      "tags": [
+        "tcp",
+        "syn",
+        "packet-analysis",
+        "troubleshooting"
+      ]
     },
     {
       "id": "tcp-udp-ports-application-09",
@@ -1461,7 +1465,12 @@ window.CA_QUESTION_EXPANSION = {
       "why": "TCP-соединение идентифицируется протоколом и парой локального/удалённого IP-адреса и порта. Один listening endpoint может принимать множество соединений с различными удалёнными кортежами.",
       "type": "application",
       "difficulty": 3,
-      "tags": ["tcp", "five-tuple", "sockets", "ports"]
+      "tags": [
+        "tcp",
+        "five-tuple",
+        "sockets",
+        "ports"
+      ]
     },
     {
       "id": "tcp-udp-ports-reasoning-10",
@@ -1476,7 +1485,12 @@ window.CA_QUESTION_EXPANSION = {
       "why": "UDP не имеет транспортного handshake и не требует ответа на каждую датаграмму. Для вывода нужны дополнительные свидетельства: ICMP, захват на сервере, состояние приложения и сетевые правила.",
       "type": "reasoning",
       "difficulty": 3,
-      "tags": ["udp", "icmp", "packet-analysis", "diagnostics"]
+      "tags": [
+        "udp",
+        "icmp",
+        "packet-analysis",
+        "diagnostics"
+      ]
     },
     {
       "id": "tcp-udp-ports-diagnosis-11",
@@ -1491,7 +1505,12 @@ window.CA_QUESTION_EXPANSION = {
       "why": "Установленное соединение не гарантирует качественный канал. Повторные передачи могут указывать на потери или перегрузку; сопоставь packet capture, RTT, интерфейсные счётчики и сетевой путь.",
       "type": "diagnosis",
       "difficulty": 3,
-      "tags": ["tcp", "retransmission", "congestion", "performance"]
+      "tags": [
+        "tcp",
+        "retransmission",
+        "congestion",
+        "performance"
+      ]
     }
   ],
   "http-tls": [
@@ -1627,48 +1646,86 @@ window.CA_QUESTION_EXPANSION = {
         "confidentiality",
         "integrity"
       ]
-    }
-
-    ,
+    },
     {
       "id": "http-tls-diagnosis-08",
       "q": "DNS вернул ожидаемый IP, TCP/443 установился, но браузер остановился на ошибке проверки имени в сертификате. На каком этапе возникла проблема?",
-      "a": ["На DNS-разрешении", "На TCP handshake", "На проверке идентичности сервера в TLS handshake", "На обработке HTTP 404"],
+      "a": [
+        "На DNS-разрешении",
+        "На TCP handshake",
+        "На проверке идентичности сервера в TLS handshake",
+        "На обработке HTTP 404"
+      ],
       "correct": 2,
       "why": "DNS и TCP уже прошли. Несовпадение hostname с SAN сертификата относится к проверке идентичности сервера в TLS, до нормального обмена HTTP-данными.",
       "type": "diagnosis",
       "difficulty": 3,
-      "tags": ["tls", "san", "hostname-validation", "layered-diagnostics"]
+      "tags": [
+        "tls",
+        "san",
+        "hostname-validation",
+        "layered-diagnostics"
+      ]
     },
     {
       "id": "http-tls-reasoning-09",
       "q": "Один IP обслуживает несколько HTTPS-доменов. Как сервер обычно понимает, какой сертификат и virtual host выбрать во время TLS handshake?",
-      "a": ["По HTTP status code, который клиент отправляет первым", "По SNI в ClientHello, если клиент его передаёт", "По DNS TTL, который заменяет имя домена", "По исходному TCP-порту клиента"],
+      "a": [
+        "По HTTP status code, который клиент отправляет первым",
+        "По SNI в ClientHello, если клиент его передаёт",
+        "По DNS TTL, который заменяет имя домена",
+        "По исходному TCP-порту клиента"
+      ],
       "correct": 1,
       "why": "SNI передаёт имя запрашиваемого сервера в ClientHello и позволяет выбрать конфигурацию virtual host и сертификат до передачи HTTP-запроса.",
       "type": "reasoning",
       "difficulty": 3,
-      "tags": ["tls", "sni", "virtual-host", "https"]
+      "tags": [
+        "tls",
+        "sni",
+        "virtual-host",
+        "https"
+      ]
     },
     {
       "id": "http-tls-application-10",
       "q": "TLS handshake успешен, затем reverse proxy возвращает HTTP 502. Какое направление диагностики наиболее обосновано?",
-      "a": ["Проверить связь proxy с upstream, его доступность, протокол, timeout и журналы proxy", "Считать, что DNS клиента обязательно неисправен", "Отключить проверку сертификатов в браузере", "Проверить только TCP handshake между клиентом и proxy"],
+      "a": [
+        "Проверить связь proxy с upstream, его доступность, протокол, timeout и журналы proxy",
+        "Считать, что DNS клиента обязательно неисправен",
+        "Отключить проверку сертификатов в браузере",
+        "Проверить только TCP handshake между клиентом и proxy"
+      ],
       "correct": 0,
       "why": "502 — ответ HTTP gateway/proxy. Клиентский TLS уже установлен; нужно исследовать участок proxy → upstream и причины некорректного ответа от backend.",
       "type": "application",
       "difficulty": 3,
-      "tags": ["http", "502", "reverse-proxy", "upstream"]
+      "tags": [
+        "http",
+        "502",
+        "reverse-proxy",
+        "upstream"
+      ]
     },
     {
       "id": "http-tls-diagnosis-11",
       "q": "Сайт перенаправляет браузер с одного hostname на другой. Почему при переходе может понадобиться новый TLS handshake?",
-      "a": ["Каждый HTTP redirect автоматически сбрасывает IP-адрес клиента", "Новый hostname может требовать отдельного DNS-разрешения, соединения и проверки сертификата", "HTTP 301 отключает шифрование навсегда", "TLS использует один сертификат для всех доменов в интернете"],
+      "a": [
+        "Каждый HTTP redirect автоматически сбрасывает IP-адрес клиента",
+        "Новый hostname может требовать отдельного DNS-разрешения, соединения и проверки сертификата",
+        "HTTP 301 отключает шифрование навсегда",
+        "TLS использует один сертификат для всех доменов в интернете"
+      ],
       "correct": 1,
       "why": "Redirect меняет request target и иногда authority/hostname. Для нового origin браузер может установить отдельное соединение и проверить сертификат для нового имени.",
       "type": "diagnosis",
       "difficulty": 3,
-      "tags": ["http", "redirect", "tls", "dns"]
+      "tags": [
+        "http",
+        "redirect",
+        "tls",
+        "dns"
+      ]
     }
   ],
   "wifi": [
@@ -1803,6 +1860,86 @@ window.CA_QUESTION_EXPANSION = {
         "wifi",
         "guest-network",
         "segmentation"
+      ]
+    },
+    {
+      "id": "wifi-diagnosis-08",
+      "q": "Пользователь подключён к SSID, но RSSI −82 dBm, SNR низкий, а повторные передачи частые. Какой следующий шаг наиболее обоснован?",
+      "a": [
+        "Проверить радиопокрытие, помехи и канал в проблемной точке, затем сравнить рядом с AP",
+        "Сразу менять DNS-сервер",
+        "Отключить проверку сертификатов RADIUS",
+        "Открыть все порты на firewall"
+      ],
+      "correct": 0,
+      "why": "Слабый RSSI и низкий SNR вместе с повторными передачами указывают на проблему радиоканала. Сначала сравни измерения в разных точках и проверь загруженность/помехи.",
+      "type": "diagnosis",
+      "difficulty": 3,
+      "tags": [
+        "wifi",
+        "rssi",
+        "snr",
+        "interference"
+      ]
+    },
+    {
+      "id": "wifi-application-09",
+      "q": "В WPA-Enterprise клиенту предлагают принять неизвестный сертификат RADIUS-сервера. Почему нельзя просто нажать «Принять»?",
+      "a": [
+        "Сертификат влияет только на скорость Wi-Fi",
+        "Без проверки доверия клиент может аутентифицироваться через поддельную точку/сервер и раскрыть учётные данные",
+        "Принятие сертификата отключит DHCP",
+        "Сертификат нужен только для гостевой сети"
+      ],
+      "correct": 1,
+      "why": "Клиент должен проверить цепочку доверия и имя сервера согласно настройкам организации. Иначе злоумышленник может подменить сервер EAP-аутентификации.",
+      "type": "application",
+      "difficulty": 3,
+      "tags": [
+        "wifi",
+        "8021x",
+        "eap",
+        "certificate-validation"
+      ]
+    },
+    {
+      "id": "wifi-diagnosis-10",
+      "q": "Клиент успешно ассоциирован и прошёл WPA-аутентификацию, но получил адрес 169.254.18.7/16. Где искать причину в первую очередь?",
+      "a": [
+        "В сертификате HTTPS-сайта",
+        "В DNS-записи внешнего домена",
+        "В DHCP-пути: VLAN, DHCP server/relay и доступность сервера выдачи адресов",
+        "В HTTP status code"
+      ],
+      "correct": 2,
+      "why": "IPv4 link-local 169.254/16 часто появляется, когда клиент не получил DHCP lease. Радио и Wi-Fi-аутентификация уже прошли; исследуй VLAN и DHCP.",
+      "type": "diagnosis",
+      "difficulty": 3,
+      "tags": [
+        "wifi",
+        "dhcp",
+        "vlan",
+        "layered-diagnostics"
+      ]
+    },
+    {
+      "id": "wifi-reasoning-11",
+      "q": "Почему высокий PHY rate не гарантирует такую же скорость загрузки файла?",
+      "a": [
+        "PHY rate — физическая скорость передачи; полезную пропускную способность уменьшают overhead, конкуренция за эфир, retransmissions и качество канала",
+        "PHY rate является скоростью интернет-провайдера",
+        "Wi-Fi всегда передаёт полезные данные без заголовков",
+        "PHY rate измеряет только DNS latency"
+      ],
+      "correct": 0,
+      "why": "PHY rate описывает режим физического уровня, а не полезную скорость приложения. Реальный throughput зависит от airtime, протокольных накладных расходов, помех и повторных передач.",
+      "type": "reasoning",
+      "difficulty": 3,
+      "tags": [
+        "wifi",
+        "phy-rate",
+        "throughput",
+        "airtime"
       ]
     }
   ],
@@ -9969,24 +10106,24 @@ window.CA_QUESTION_EXPANSION = {
       ]
     },
     {
-        "id": "soc-siem-q9",
-        "q": "SIEM нормализовал source_ip для нескольких входов в один адрес корпоративного NAT. NAT translation logs за период недоступны, а endpoint session IDs не собраны. Можно ли связать все входы с одним workstation?",
-        "a": [
-          "Да, одинаковый source_ip доказывает один endpoint",
-          "Недостаточно данных для связи всех входов с одним workstation: общий адрес за NAT не идентифицирует исходный endpoint; нужны translation records и независимые endpoint/session fields",
-          "Да, если события произошли в пределах пяти минут",
-          "Можно определить workstation по имени пользователя без проверки сессии"
-        ],
-        "correct": 1,
-        "why": "NAT объединяет множество внутренних клиентов за одним внешним адресом. Без временно согласованных translation records и устойчивого endpoint/session identifier нельзя атрибутировать источник одному workstation.",
-        "type": "diagnosis",
-        "difficulty": 3,
-        "tags": [
-          "soc-siem-search",
-          "network-telemetry",
-          "attribution"
-        ]
-      }
+      "id": "soc-siem-q9",
+      "q": "SIEM нормализовал source_ip для нескольких входов в один адрес корпоративного NAT. NAT translation logs за период недоступны, а endpoint session IDs не собраны. Можно ли связать все входы с одним workstation?",
+      "a": [
+        "Да, одинаковый source_ip доказывает один endpoint",
+        "Недостаточно данных для связи всех входов с одним workstation: общий адрес за NAT не идентифицирует исходный endpoint; нужны translation records и независимые endpoint/session fields",
+        "Да, если события произошли в пределах пяти минут",
+        "Можно определить workstation по имени пользователя без проверки сессии"
+      ],
+      "correct": 1,
+      "why": "NAT объединяет множество внутренних клиентов за одним внешним адресом. Без временно согласованных translation records и устойчивого endpoint/session identifier нельзя атрибутировать источник одному workstation.",
+      "type": "diagnosis",
+      "difficulty": 3,
+      "tags": [
+        "soc-siem-search",
+        "network-telemetry",
+        "attribution"
+      ]
+    }
   ],
   "soc-attack-detection": [
     {
