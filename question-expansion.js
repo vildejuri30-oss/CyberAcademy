@@ -11523,20 +11523,21 @@ window.CA_QUESTION_EXPANSION = {
     },
     {
       "id": "web-api-security-q8",
-      "q": "Что доказывает наличие OpenAPI/JSON Schema?",
+      "q": "JWT имеет корректную подпись и exp, но его aud указывает на другой сервис. Как должен поступить resource server?",
       "a": [
-        "Что токены не могут истечь",
-        "Что runtime автоматически проверяет все запросы",
-        "Что API задокументирован; runtime validation и authorization всё равно должны выполняться",
-        "Что endpoint защищён от BOLA"
+        "Принять токен, если подпись корректна",
+        "Отклонить токен: audience должен соответствовать этому API",
+        "Игнорировать aud, если scope содержит read",
+        "Проверить только IP клиента"
       ],
-      "correct": 2,
-      "why": "Контракт описывает ожидаемую структуру, но приложение должно реально проверять входные данные и права при исполнении.",
-      "type": "knowledge",
-      "difficulty": 2,
+      "correct": 1,
+      "why": "Resource server проверяет не только подпись и срок, но и issuer/audience: токен должен быть предназначен именно этому API. После этого отдельно проверяются scopes и права на объект/операцию.",
+      "type": "diagnosis",
+      "difficulty": 3,
       "tags": [
         "web-api-security",
-        "api-contract",
+        "jwt-audience",
+        "oauth",
         "stage2-web"
       ]
     }
