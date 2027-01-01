@@ -9571,7 +9571,26 @@ window.CA_QUESTION_EXPANSION = {
         "soc-detection"
       ]
     }
+  ,
+{
+  "id": "soc-ops-q9",
+  "q": "SOC получает high-severity alert на сервере, но CMDB показывает устаревшего владельца, EDR сообщает неполную телеметрию, а SIEM ingest lag составляет 18 минут. Какое решение наиболее обоснованно?",
+  "a": [
+    "Закрыть alert: задержка SIEM означает, что событие уже неактуально",
+    "Считать компрометацию подтверждённой из-за high severity",
+    "Сохранить alert и raw references, проверить актуального владельца и критичность актива, восстановить timeline с event/ingest time и эскалировать неопределённость по risk criteria",
+    "Изолировать все серверы того же VLAN без оценки scope и полномочий"
   ],
+  "correct": 2,
+  "why": "Severity правила не заменяет оценку риска. Устаревший inventory и неполная телеметрия снижают уверенность, а ingest lag влияет на последовательность. Нужны проверенные asset context, исходные события и документированная эскалация.",
+  "type": "diagnosis",
+  "difficulty": 3,
+  "tags": [
+    "soc-workflow",
+    "soc-detection",
+    "triage"
+  ]
+}],
   "soc-telemetry-logs": [
     {
       "id": "soc-tele-q2",
@@ -9699,7 +9718,26 @@ window.CA_QUESTION_EXPANSION = {
         "soc-detection"
       ]
     }
+  ,
+{
+  "id": "soc-tele-q9",
+  "q": "Security 4688 и Sysmon Event ID 1 показывают запуск одного image на одном хосте, но parent process и время различаются на 70 секунд. Как корректно продолжить анализ?",
+  "a": [
+    "Выбрать Sysmon как всегда более точный источник и отбросить 4688",
+    "Считать расхождение доказательством подмены журнала",
+    "Объединить записи только по PID, поскольку PID уникален на хосте",
+    "Сохранить обе raw records, проверить event time/ingest time, clock skew, ProcessGuid, PID reuse, audit configuration и контекст источников до связывания"
   ],
+  "correct": 3,
+  "why": "Разные источники могут иметь отличающиеся timestamp semantics, задержку и coverage. PID переиспользуется; для связи нужны host, время создания, ProcessGuid и исходные поля. Несогласованность фиксируется, а не устраняется выбором удобного события.",
+  "type": "diagnosis",
+  "difficulty": 3,
+  "tags": [
+    "soc-telemetry-logs",
+    "windows-events",
+    "triage"
+  ]
+}],
   "soc-siem-search": [
     {
       "id": "soc-siem-q2",
@@ -9827,7 +9865,26 @@ window.CA_QUESTION_EXPANSION = {
         "soc-detection"
       ]
     }
+  ,
+{
+  "id": "soc-siem-q9",
+  "q": "SIEM нормализовал source_ip для нескольких входов в один адрес корпоративного NAT. NAT translation logs за период недоступны, а endpoint session IDs не собраны. Можно ли связать все входы с одним workstation?",
+  "a": [
+    "Нет: общий публичный/внешний адрес за NAT не идентифицирует исходный workstation; нужны translation records и независимые endpoint/session fields",
+    "Да, одинаковый source_ip доказывает один endpoint",
+    "Да, если события произошли в пределах пяти минут",
+    "Можно определить workstation по имени пользователя без проверки сессии"
   ],
+  "correct": 0,
+  "why": "NAT объединяет множество внутренних клиентов за одним внешним адресом. Без временно согласованных translation records и устойчивого endpoint/session identifier нельзя атрибутировать источник одному workstation.",
+  "type": "diagnosis",
+  "difficulty": 3,
+  "tags": [
+    "soc-siem-search",
+    "network-telemetry",
+    "attribution"
+  ]
+}],
   "soc-attack-detection": [
     {
       "id": "soc-det-q2",
@@ -9976,7 +10033,26 @@ window.CA_QUESTION_EXPANSION = {
         "incident-triage"
       ]
     }
+  ,
+{
+  "id": "soc-det-q10",
+  "q": "На endpoint обнаружены Task Scheduler event 4698 и PowerShell Event 4104. В change ticket указано плановое обновление, но task action указывает на неизвестный скрипт из пользовательского каталога. Что делать дальше?",
+  "a": [
+    "Закрыть alert: наличие change ticket полностью объясняет любое действие в это время",
+    "Подтвердить вредоносность только по пользовательскому пути",
+    "Сопоставить task XML, creator SID, action/arguments, hash/signature скрипта, 4104 content, process lineage, deployment package и фактический scope; отдельно проверить, покрывает ли ticket именно эту задачу",
+    "Удалить задачу и скрипт до сохранения конфигурации"
   ],
+  "correct": 2,
+  "why": "Change ticket — альтернативная гипотеза, а не автоматическое оправдание. Проверяется соответствие конкретной задачи, субъекта, содержимого и deployment package. Сначала сохраняются артефакты и определяется scope; путь сам по себе не доказывает вредоносность.",
+  "type": "diagnosis",
+  "difficulty": 3,
+  "tags": [
+    "soc-attack-detection",
+    "persistence",
+    "triage"
+  ]
+}],
   "ir-lifecycle": [
     {
       "id": "ir-life-q2",
