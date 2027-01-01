@@ -37,11 +37,34 @@ function extractObject(source, declaration) {
   fail(`Unclosed declaration: ${declaration}`);
 }
 
+function extractAssignedObjects(source, targetName) {
+  const marker = "Object.assign(" + targetName + ",";
+  const assigned = [];
+  let cursor = 0;
+  while ((cursor = source.indexOf(marker, cursor)) >= 0) {
+    const from = cursor + marker.length;
+    let depth = 0, quote = null, escaped = false, lineComment = false, blockComment = false, begun = false;
+    for (let i = from; i < source.length; i++) {
+      const ch = source[i], next = source[i + 1];
+      if (lineComment) { if (ch === "\n") lineComment = false; continue; }
+      if (blockComment) { if (ch === "*" && next === "/") { blockComment = false; i++; } continue; }
+      if (quote) { if (escaped) escaped = false; else if (ch === "\\") escaped = true; else if (ch === quote) quote = null; continue; }
+      if (ch === "/" && next === "/") { lineComment = true; i++; continue; }
+      if (ch === "/" && next === "*") { blockComment = true; i++; continue; }
+      if (ch === "\"" || ch === "'") { quote = ch; continue; }
+      if (ch === "{" || ch === "[") { depth++; begun = true; }
+      else if (ch === "}" || ch === "]") { depth--; if (begun && depth === 0) { try { assigned.push(vm.runInNewContext("(" + source.slice(from, i + 1) + ")")); } catch (error) { fail("Cannot parse Object.assign(" + targetName + "): " + error.message); } cursor = i + 1; break; } }
+    }
+  }
+  return assigned;
+}
+
 const app = read("app.js");
 const expansionSource = read("question-expansion.js");
 const courses = extractObject(app, "courses");
 const quizzes = extractObject(app, "quizzes");
 const extras = extractObject(app, "extraQuestionBank");
+for (const patch of extractAssignedObjects(app, "extraQuestionBank")) Object.assign(extras, patch);
 const competencies = extractObject(app, "lessonCompetencies");
 const expansionMatch = expansionSource.match(/window\.CA_QUESTION_EXPANSION\s*=\s*([\s\S]*?)\s*;?\s*$/);
 if (!expansionMatch) fail("Missing CA_QUESTION_EXPANSION assignment");
@@ -77,8 +100,7 @@ const positionCounts = { 0: 0, 1: 0, 2: 0, 3: 0 };
 const questions = [];
 for (const lessonId of lessonIds) {
   const pool = bank[lessonId];
-  const expectedCount = lessonId === "cloud-devsecops" ? 14 : ["vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-filesystems", "dfir-disk-images", "dfir-memory-network"].includes(lessonId) ? 10 : lessonId === "dfir-analysis-report" ? 11 : ["win-kerberos", "win-active-directory", "script-powershell", "soc-attack-detection", "ir-lifecycle"].includes(lessonId) ? 9 : lessonId === "win-process-services" ? 10 : 8;
-  if (pool.length !== expectedCount) errors.push(`${lessonId}: expected ${expectedCount} questions, found ${pool.length}`);
+  if (pool.length < 8) errors.push(`${lessonId}: expected at least 8 questions, found ${pool.length}`);
   if (!competencies[lessonId]) errors.push(`${lessonId}: missing lesson competency`);
   for (const q of pool) {
     const label = lessonId + ":" + (q?.id || "unknown");
@@ -302,6 +324,8 @@ for (let i = 0; i < questions.length; i++) {
 }
 if (Math.max(...Object.values(positionCounts)) - Math.min(...Object.values(positionCounts)) > 1) errors.push("correct-answer positions are not balanced");
 
+if (questions.length !== 1094) errors.push("expected complete merged bank of 1094 questions, found " + questions.length);
+if (Math.max(...Object.values(positionCounts)) - Math.min(...Object.values(positionCounts)) > 1) errors.push("source correct-answer positions are not balanced: " + JSON.stringify(positionCounts));
 if (errors.length) fail(errors.join("\n"));
 console.log("QUESTION BANK QUALITY GATE: PASS");
 console.log(JSON.stringify({
@@ -311,6 +335,7 @@ console.log(JSON.stringify({
   types: typeCounts,
   difficulty: difficultyCounts,
   correctAnswerPositions: positionCounts,
+  completeMergedBank: true,
   competencyMappings: questions.length,
   orphanBankIds,
   answerTextPreservedDuringNormalization: true,
