@@ -9866,24 +9866,24 @@ window.CA_QUESTION_EXPANSION = {
       ]
     },
     {
-      "id": "soc-siem-q9",
-      "q": "SIEM нормализовал source_ip для нескольких входов в один адрес корпоративного NAT. NAT translation logs за период недоступны, а endpoint session IDs не собраны. Можно ли связать все входы с одним workstation?",
-      "a": [
-        "Да, одинаковый source_ip доказывает один endpoint",
-        "Нет: общий публичный/внешний адрес за NAT не идентифицирует исходный workstation; нужны translation records и независимые endpoint/session fields",
-        "Да, если события произошли в пределах пяти минут",
-        "Можно определить workstation по имени пользователя без проверки сессии"
-      ],
-      "correct": 1,
-      "why": "NAT объединяет множество внутренних клиентов за одним внешним адресом. Без временно согласованных translation records и устойчивого endpoint/session identifier нельзя атрибутировать источник одному workstation.",
-      "type": "diagnosis",
-      "difficulty": 3,
-      "tags": [
-        "soc-siem-search",
-        "network-telemetry",
-        "attribution"
-      ]
-    }
+        "id": "soc-siem-q9",
+        "q": "SIEM нормализовал source_ip для нескольких входов в один адрес корпоративного NAT. NAT translation logs за период недоступны, а endpoint session IDs не собраны. Можно ли связать все входы с одним workstation?",
+        "a": [
+          "Да, одинаковый source_ip доказывает один endpoint",
+          "Недостаточно данных для связи всех входов с одним workstation: общий адрес за NAT не идентифицирует исходный endpoint; нужны translation records и независимые endpoint/session fields",
+          "Да, если события произошли в пределах пяти минут",
+          "Можно определить workstation по имени пользователя без проверки сессии"
+        ],
+        "correct": 1,
+        "why": "NAT объединяет множество внутренних клиентов за одним внешним адресом. Без временно согласованных translation records и устойчивого endpoint/session identifier нельзя атрибутировать источник одному workstation.",
+        "type": "diagnosis",
+        "difficulty": 3,
+        "tags": [
+          "soc-siem-search",
+          "network-telemetry",
+          "attribution"
+        ]
+      }
   ],
   "soc-attack-detection": [
     {
