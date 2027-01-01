@@ -607,6 +607,7 @@ const lessonRenderContext = {
   miniTerminalExplain: () => ({ summary: "Показывает адреса интерфейсов.", pieces: [], pitfalls: [] }),
   miniTerminalCategory: () => "Сети",
   renderDiagnosticScenario: () => "",
+  renderBrowserCheck: () => "",
   renderStructuredPractice: null,
   networkPractice: { dhcp: [["Network audit case", "Network practice prompt", "NETWORK_PRACTICE_ANSWER", "NETWORK_PRACTICE_HINT"]] },
   miniTerminalChallenge: () => null,
