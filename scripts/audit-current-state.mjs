@@ -591,7 +591,7 @@ const requiredDiagramTerms = {
 };
 const missingDiagramTerms = Object.entries(requiredDiagramTerms).flatMap(([id, terms]) => terms.filter(term => !visualMapHtml(id).includes(term)).map(term => ({ id, term })));
 const systemDiagramContentCoverage = missingDiagramTerms.length === 0;
-if (renderedVisualMaps.length !== 104 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
+if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
 
 const renderLessonSource = extractFunction(app, "function renderLesson(){");
 const browserCheckSourceStart=app.indexOf("const browserCheckScenarios={");
