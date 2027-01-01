@@ -600,7 +600,18 @@ const browserCheckSource=browserCheckSourceStart>=0&&browserCheckSourceEnd>brows
 const browserCheckLessons=[...browserCheckSource.matchAll(/^\s*(intro|computer|os|osi|"network-basics"|"ethernet-mac"|"arp"|"ipv4"|"subnet-cidr"|"dhcp"|"nat-routing"|"tcp-udp-ports"|"dns"|"http-tls"|"wifi"|"nsec-firewall"|"nsec-vpn"|"nsec-segmentation"|"nsec-wireshark"|"lnet-interface"|"lnet-route"|"lnet-dns"|"lnet-connectivity"|"lnet-sockets"|"lnet-path"|"lnet-http"|"lnet-troubleshoot"|"lsec-mindset"|"lsec-users"|"lsec-permissions"|"lsec-sudo"|"lsec-updates"|"lsec-services"|"lsec-logs"|"lsec-ssh"):\s*\{/gm)].map(match=>match[1].replace(/"/g,""));
 const browserCheckSteps=(browserCheckSource.match(/(?:\bsteps:\[|"steps"\s*:\s*\[)/g)||[]).length;
 const browserCheckQuestions=(browserCheckSource.match(/(?:\bcorrect:\d+|"correct"\s*:\s*\d+)/g)||[]).length;
-if(browserCheckLessons.length!==35||new Set(browserCheckLessons).size!==35||browserCheckSteps!==35||browserCheckQuestions!==89||!renderLessonSource.includes("renderBrowserCheck(l)")||!app.includes('["ca_browser_check_progress",JSON.stringify(state.browserCheckProgress)]')||browserCheckSource.includes("cmd:"))fail("Foundational browser-check integration mismatch: lessons="+browserCheckLessons.length+", scenarios="+browserCheckSteps+", checks="+browserCheckQuestions);
+if(browserCheckLessons.length!==35||new Set(browserCheckLessons).size!==35||browserCheckSteps!==35||browserCheckQuestions!==99||!renderLessonSource.includes("renderBrowserCheck(l)")||!app.includes('["ca_browser_check_progress",JSON.stringify(state.browserCheckProgress)]')||browserCheckSource.includes("cmd:"))fail("Foundational browser-check integration mismatch: lessons="+browserCheckLessons.length+", scenarios="+browserCheckSteps+", checks="+browserCheckQuestions);
+const linuxSecurityOperationsContracts = [
+  ["Linux identity abuse scenario covers unexpected UID 0 and account changes", ["Неожиданная запись с UID 0", "Service account получил интерактивный доступ", "identity source", "authentication telemetry"].every(term => browserCheckSource.includes(term))],
+  ["Linux privilege investigation covers sudoers and capabilities", ["Неожиданное изменение sudoers", "Возможное повышение привилегий через capabilities", "package provenance", "privileged use"].every(term => browserCheckSource.includes(term))],
+  ["Linux process and persistence triage correlates process lineage and systemd", ["Подозрительная цепочка процессов", "Новая systemd-служба после обновления", "PID/PPID", "deployment records"].every(term => browserCheckSource.includes(term))],
+  ["Linux log investigation covers persistence and telemetry gaps", ["Возможная persistence через timer", "Локальный журнал мог быть очищен", "audit rules", "retention"].every(term => browserCheckSource.includes(term))],
+  ["Linux SSH incident triage covers unknown keys and lateral movement", ["Новый SSH-ключ без подтверждённого владельца", "SSH вход и последующее lateral movement", "independent inventory", "corroborating evidence"].every(term => browserCheckSource.includes(term))],
+  ["Linux security operations theory covers process triage, persistence and evidence limits", ["parent-child chain", "systemd system/user units", "auditd", "confidence", "chain of custody"].every(term => deep.includes(term))]
+];
+const failedLinuxSecurityOperationsContracts = linuxSecurityOperationsContracts.filter(contract => !contract[1]).map(contract => contract[0]);
+if(failedLinuxSecurityOperationsContracts.length)fail("Linux Security Operations coverage failed: "+failedLinuxSecurityOperationsContracts.join("; "));
+
 
 const renderStructuredPracticeSource = extractFunction(app, "function renderStructuredPractice(l){");
 const renderLearningOutcomesSource = extractFunction(app, "function renderLearningOutcomes(l){");
