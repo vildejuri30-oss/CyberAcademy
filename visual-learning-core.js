@@ -1900,8 +1900,8 @@
   ]
 ],"sec-iam":[["User / workload","Identity provider","→","Identify subject and trusted identity source"],["Identity provider","Authentication result","→","Validate credentials, MFA or federation"],["Policy engine","Protected resource","→","Evaluate subject, action and resource"],["Resource","Audit log","→","Record allow/deny decision and context"]],"sec-crypto":[["Plaintext / data","Crypto operation","→","Choose encryption, hash or digital signature"],["Crypto operation","Key manager","→","Use the correct key and algorithm purpose"],["Key manager","Protected key","→","Enforce access, rotation and lifecycle controls"],["Verifier","Data / signature","→","Check integrity, authenticity or decryption result"]],"sec-vuln":[["Asset inventory","Product/version","→","Identify owner, exposure and exact build"],["Advisory / scanner","Finding","→","Map CVE, CWE and affected version"],["Risk triage","Priority decision","→","Combine CVSS, exploitability and business impact"],["Remediation owner","Retest","→","Fix, verify and record residual risk"]],"sec-cloud":[["Cloud provider","Responsibility boundary","→","Separate provider and customer control duties"],["IAM","Workload identity","→","Apply MFA and least-privilege roles"],["Network / storage","Protected data","→","Restrict exposure and access paths"],["Audit logs","Monitoring","→","Detect changes and validate recovery"]],"cloud-shared-responsibility":[["Service model","Control boundary","→","IaaS / PaaS / SaaS changes customer control"],["Provider control plane","Tenant configuration","→","Provider secures platform; customer configures tenant"],["Customer data plane","Application and data","→","Customer protects identities, data and workload use"],["Evidence register","Control owner","→","Verify responsibility with settings and audit evidence"]],"cloud-network-logging":[["Network boundary","VPC/VNet · CIDR · subnet","→","Define non-overlapping address ranges and subnet boundaries"],["Route and connectivity","Route table · gateway · peering","→","Trace the selected path, next hop and return route"],["Traffic enforcement","Security group · network ACL","→","Check stateful or stateless rules at the provider-specific boundary"],["Telemetry and detection","Flow · control-plane · workload logs","→","Correlate traffic with identity and configuration changes; verify coverage"]],"vuln-lifecycle":[["Asset context","Owner and version","→","Establish exposure and business criticality"],["CVE / CWE","Affected product","→","Identify vulnerability and weakness class"],["Risk engine","Priority","→","Combine CVSS with exploitation and asset context"],["Remediation","Retest evidence","→","Apply fix and verify the residual risk"]],"vuln-recon":[["Written authorization","Scope manifest","→","Define assets, methods, windows and stop rules"],["Approved scope","Passive sources","→","Collect permitted asset and service context"],["Validated target","Safe test","→","Use only approved, non-destructive validation"],["Evidence record","Finding queue","→","Record source, UTC time and uncertainty"]],"vuln-validation":[["Scanner","Candidate finding","→","Treat version or banner match as a hypothesis"],["Product advisory","Applicability check","→","Verify exact build, configuration and backport"],["Authorized test","Validation result","→","Confirm safely without exceeding scope"],["Evidence record","Disposition","→","Mark confirmed, false positive or needs review"]],"vuln-pentest-report":[["Rules of Engagement","Approved scope","→","Set authorization, exclusions and stop conditions"],["Approved assets","Discovery","→","Collect evidence within the agreed boundaries"],["Minimal proof","Impact assessment","→","Demonstrate impact without unnecessary access"],["Report","Retest","→","Document remediation and verify the fix"]],"dfir-filesystems":[["MFT / inode","Filesystem metadata","→","Record identifiers · timestamp fields · ownership · permissions"],["File artifact","User / process context","→","Correlate path · process · account · host · acquisition context"],["Raw timestamps","Normalized timeline","→","Preserve source values · UTC conversion · timezone · clock skew · parser limits"],["USN / independent logs","Corroborated sequence","→","Check journal range and retention before asserting chronology"]],"dfir-disk-images":[["Original media","Acquisition process","→","Identify device · record geometry · tool/version · authorized scope"],["Acquired image","Integrity check","→","Acquisition hashes · source/image scope · acquisition errors · segment sequence"],["Protected original","Chain of custody","→","Verified image · access control · transfer record · custody history"],["Working copy","Read-only analysis","→","Analyze verified copy · preserve offsets · paths · timestamps · limitations"]],"dfir-memory-network":[["Live endpoint","Volatile state","→","Capture context · OS build · acquisition time · tool · coverage limits"],["Memory image","Artifact extraction","→","Process identity · create time · parent · modules · handles · socket objects"],["Host / NAT / proxy logs","Correlation","→","5-tuple · DNS · translation · flow · EDR · time alignment"],["Analyst","Confidence statement","→","Separate observed objects from confirmed network activity · gaps · alternatives"]],"win-process-services":[["Service Control Manager","Service registration","→","7045 / 4697 · service name · ImagePath · StartName"],["Service state","Execution context","→","Start type · state transitions · dependencies · process ID"],["Service identity","Process token","→","Service SID · account · privileges · binary signer and hash"],["Event telemetry","Endpoint investigation","→","4688 / Sysmon 1 · Task Scheduler · registry · EDR · deployment context"]],"win-event-logs":[["Event provider","Source component","→","Provider identity · channel · audit policy"],["Event record","Raw XML","→","EventRecordID · TimeCreated · Computer · EventData"],["Event channel","Collector / SIEM","→","Retention · filtering · forwarding · ingest time"],["Timeline","Investigation","→","Host · SID · Logon ID · ProcessGuid · cross-source correlation"]],"win-active-directory":[["Directory object","Client identity","→","Object SID · distinguishedName · attributes · group membership"],["Domain controller","AD DS / LDAP","→","Directory services · DC Locator · replication metadata"],["KDC","Kerberos","→","TGT · service ticket · SPN · authentication context"],["GPO / audit","Endpoint","→","Scope · filtering · resultant policy · audit events"]],"win-kerberos":[["Client","KDC / AS","→","Pre-authentication · AS-REQ · AS-REP · TGT"],["Client","TGT cache","→","Ticket lifetime · session key · PAC context"],["Client","KDC / TGS","→","TGS-REQ · target SPN · service account · encryption type · service ticket"],["Client","Target service","→","Ticket validation · authenticator · authorization · delegation"]],"win-ldap-identity":[["Client","DNS SRV","→","Discover domain controller and directory service"],["Client","Domain controller","→","Connect with LDAPS or StartTLS"],["LDAP client","Directory objects","→","Bind and search by DN and attributes"],["Directory ACL","Audit log","→","Authorize operations and record changes"]],"win-group-policy":[["Administrator","GPO","→","Define settings in Group Policy Object"],["GPO","Site / domain / OU","→","Link policy to target scope"],["Security / WMI filter","Client scope","→","Determine whether policy applies"],["Client","Policy result","→","Process settings and record diagnostics"]],"script-shell-basics":[["Command text","Shell parser","→","Parse tokens, operators and redirections"],["Parser","Argument expansion","→","Apply quoting, variables and globbing"],["Arguments","Process","→","Execute with controlled environment"],["Process","Exit status / streams","→","Return exit code, stdout and stderr"]],"script-powershell":[["Command resolver","Cmdlet / function","→","Resolve alias, function, cmdlet or executable"],["Input objects","Pipeline","→","Pass structured objects between commands"],["Where / Select","Filtered objects","→","Filter and project properties"],["Output formatter","Result","→","Format or export after inspecting object data"]],"script-python-security":[["Untrusted input","Validation","→","Check type, size, encoding and allowed values"],["Validated data","Transformation","→","Use explicit structures and safe path handling"],["Application","Subprocess","→","Pass argument arrays; avoid shell interpolation"],["Error handler","Audit log","→","Handle expected errors without exposing secrets"]],"script-git-api":[["Working directory","Git index","→","Select changes for staging"],["Git index","Commit","→","Record a versioned snapshot"],["HTTP client","API endpoint","→","Send method, URL, headers and body"],["API response","JSON parser","→","Check status, schema and error fields"]],"soc-telemetry-logs":[["Telemetry event","Endpoint / identity","→","Исходные timestamps и event fields"],["Endpoint / identity","Collector","→","Agent health · transport · ingest lag"],["Collector","Normalized event","→","Parsing · schema · asset/account mapping"],["Normalized event","SIEM storage","→","Retention · access control · source coverage"]],"soc-siem-search":[
   [
+    "SIEM ingestion",
     "Raw event",
-    "Ingestion and parsing",
     "→",
     "Preserve source, event time and ingest time"
   ],
@@ -1918,7 +1918,7 @@
     "Prefer session/process/device IDs over shared IP"
   ],
   [
-    "Analyst",
+    "Triage decision",
     "Validated finding",
     "→",
     "Inspect raw events, benign lookalikes and rule version"
@@ -1975,26 +1975,26 @@
   ]
 ],"ir-evidence":[
   [
-    "Evidence ID",
     "Acquisition record",
+    "Source system",
     "→",
-    "Source · operator · tool/version · time · scope"
+    "Время · оператор · инструмент · состояние"
   ],
   [
-    "Acquisition",
-    "Preserved original",
+    "Preservation",
+    "Evidence copy",
     "→",
-    "Method · errors · format · size · volatile-state limits"
+    "Method · scope · errors · minimal changes"
   ],
   [
     "Hash verification",
-    "Chain of custody",
+    "Verified copy",
     "→",
     "Hash exact object · transfers · controlled storage"
   ],
   [
-    "Verified copy",
-    "Reproducible analysis",
+    "Analysis workspace",
+    "Analyst",
     "→",
     "Evidence ID · extraction method · limitations"
   ]
