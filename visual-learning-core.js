@@ -224,15 +224,15 @@
   ],
   [
     "Longest prefix match",
-    "Apply longest prefix match; compare metric for equivalent prefixes."
+    "Таблица выбирает наиболее специфичный маршрут; compare metric for equivalent prefixes."
   ],
   [
     "Next hop",
-    "Resolve gateway with ARP/NDP or deliver on-link."
+    "Определяется gateway или on-link доставка; resolve ARP/NDP."
   ],
   [
     "Egress",
-    "Verify source address, fwmark, policy table and actual packet path."
+    "Пакет отправляется через выбранный интерфейс; verify source address, fwmark and policy table."
   ]
 ],
   "lnet-dns": [
