@@ -139,7 +139,9 @@ if(allLearningOutcomeTexts.length!==400||duplicateLearningOutcomes.length||malfo
 const allMasteryLookFors=lessons.flatMap(lesson=>(lesson.mastery||[]).map(item=>({lessonId:lesson.id,id:item.id,text:item.lookFor})));
 const malformedMasteryLookFors=allMasteryLookFors.filter(item=>typeof item.text!=="string"||item.text.trim().length<45);
 const repeatedMasteryLookFors=lessons.filter(lesson=>new Set((lesson.mastery||[]).map(item=>normalizeLearningOutcome(item.lookFor))).size!==(lesson.mastery||[]).length).map(lesson=>lesson.id);
-if(allMasteryLookFors.length!==400||malformedMasteryLookFors.length||repeatedMasteryLookFors.length)fail("Mastery criterion evidence quality mismatch: total="+allMasteryLookFors.length+", shortOrMalformed="+malformedMasteryLookFors.length+", repeatedWithinLesson="+repeatedMasteryLookFors.join(","));
+const normalizedMasteryEvidence=allMasteryLookFors.map(item=>normalizeLearningOutcome(item.text));
+const duplicateMasteryEvidence=[...new Set(normalizedMasteryEvidence.filter((value,index)=>normalizedMasteryEvidence.indexOf(value)!==index))];
+if(allMasteryLookFors.length!==400||malformedMasteryLookFors.length||repeatedMasteryLookFors.length||duplicateMasteryEvidence.length)fail("Mastery criterion evidence quality mismatch: total="+allMasteryLookFors.length+", shortOrMalformed="+malformedMasteryLookFors.length+", repeatedWithinLesson="+repeatedMasteryLookFors.join(",")+", duplicateAcrossLessons="+duplicateMasteryEvidence.length);
 
 const invalidMasteryRubrics = lessons.filter(lesson => {
  const criteria = lesson.mastery;
