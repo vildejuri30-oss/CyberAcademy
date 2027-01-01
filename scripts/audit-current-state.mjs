@@ -79,7 +79,13 @@ const deterministicShuffle=vm.runInNewContext("("+shuffleQuestionOptionsSource+"
 const shuffleProbe={q:"probe",a:["correct answer","option B","option C","option D"],correct:0};
 const shuffledProbe=deterministicShuffle(shuffleProbe);
 if(shuffledProbe.a.length!==4||new Set(shuffledProbe.a).size!==4||shuffledProbe.a.indexOf("correct answer")!==shuffledProbe.correct||shuffledProbe.a.every((value,index)=>value===shuffleProbe.a[index]))fail("Option shuffle failed to reorder choices while preserving the correct answer mapping.");
-const quizRandomizationCoverage={localModes:["standard","review-errors","review-due"],cumulativeModes:["exam","restart-cumulative"],scheduledCumulativeModes:["review-due-all"],activePipelines:2,activeQuizRunAssignments:activeQuizRunAssignments.length,deterministicShuffle:"PASS"};
+const socIrLessonIds=["soc-workflow","soc-telemetry-logs","soc-siem-search","soc-attack-detection","ir-lifecycle","ir-containment-recovery","ir-evidence","ir-reporting"];
+const socIrBaseQuestions=socIrLessonIds.filter(id=>quizzes[id]).length;
+const socIrExpansionQuestions=socIrLessonIds.reduce((sum,id)=>sum+(expansion[id]||[]).length,0);
+const socIrFirstCorrectBase=socIrLessonIds.filter(id=>quizzes[id]?.correct===0);
+const socIrFirstCorrectExpansion=socIrLessonIds.flatMap(id=>(expansion[id]||[]).filter(question=>question.correct===0).map(question=>question.id));
+if(socIrBaseQuestions!==8||socIrExpansionQuestions!==58||socIrFirstCorrectBase.length||socIrFirstCorrectExpansion.length)fail("SOC/IR source answer positions: base="+socIrBaseQuestions+", expansion="+socIrExpansionQuestions+", first-position correct="+(socIrFirstCorrectBase.length+socIrFirstCorrectExpansion.length));
+const quizRandomizationCoverage={localModes:["standard","review-errors","review-due"],cumulativeModes:["exam","restart-cumulative"],scheduledCumulativeModes:["review-due-all"],activePipelines:2,activeQuizRunAssignments:activeQuizRunAssignments.length,diagnosticChoiceShuffle:"verified separately against all scenario steps",structuredPractice:"free-response; no multiple-choice answer positions",socIrSourceData:{lessons:socIrLessonIds.length,questions:socIrBaseQuestions+socIrExpansionQuestions,correctAnswerFirstPositions:0},deterministicShuffle:"PASS"};
 
 const learningOutcomeIds = lessons.filter(lesson => Array.isArray(lesson.outcomes) && lesson.outcomes.length).map(lesson => lesson.id);
 const learningOutcomes = Object.fromEntries(lessons.map(lesson => [lesson.id, lesson]));
@@ -1357,6 +1363,12 @@ const preAnswerCommandBlock = diagnosticCommandStart >= 0 && diagnosticCommandEn
 if (/\\$\\{escapeHtml\\(item\\.cmd\\)\\}/.test(preAnswerCommandBlock)) fail("Diagnostic scenario exposes the correct command before learner response.");
 if (!diagnosticRenderer.includes("${escapeHtml(item.evidence)}")) fail("Diagnostic scenario is missing post-answer evidence feedback.");
 const scenarioIds = [...scenarioSource.matchAll(/^\s*"([^"]+)":\{title:/gm)].map(match => match[1]);
+const diagnosticChoiceOrderSource=extractFunction(app,"function diagnosticChoiceOrder(lessonId,step,count){");
+const diagnosticChoiceOrder=vm.runInNewContext("("+diagnosticChoiceOrderSource+")",{}, {timeout:1000});
+const diagnosticOrderChecks=scenarioIds.flatMap(id=>(scenarioFactory({id})?.steps||[]).map((step,index)=>({id,index,count:step.choices.length,order:diagnosticChoiceOrder(id,index,step.choices.length)})));
+const invalidDiagnosticOrders=diagnosticOrderChecks.filter(item=>item.order.length!==item.count||new Set(item.order).size!==item.count||item.order.some(value=>!Number.isInteger(value)||value<0||value>=item.count));
+const identityDiagnosticOrders=diagnosticOrderChecks.filter(item=>item.order.every((value,index)=>value===index));
+if(scenarioIds.length!==30||diagnosticOrderChecks.length!==152||invalidDiagnosticOrders.length||identityDiagnosticOrders.length)fail("Diagnostic answer shuffle mismatch: scenarios="+scenarioIds.length+", steps="+diagnosticOrderChecks.length+", invalid="+invalidDiagnosticOrders.length+", unchanged="+identityDiagnosticOrders.length);
 const caseOrDiagnosticLessonIds = new Set([...structuredPractice.keys(), ...scenarioIds]);
 const scenarioSteps = scenarioIds.reduce((sum, id) => sum + (scenarioFactory({ id })?.steps?.length || 0), 0);
 const scenarioCommandLinks = scenarioIds.map(id => {
