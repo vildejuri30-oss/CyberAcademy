@@ -1206,7 +1206,7 @@ const protocolSequenceContracts = [
   ["arch-ethernet-mac", ["Device controller", "DMA mapping", "IOMMU and interrupt", "Driver completion"]],
   ["arch-dhcp-dns-nat", ["UEFI firmware", "Secure Boot policy", "OS loader", "Kernel startup"]],
   ["arch-http-tls", ["Hypervisor boundary", "Container boundary", "Kernel security controls", "Workload hardening"]],
-  ["ethernet-mac", ["Формирование кадра", "Обучение коммутатора", "Решение о пересылке", "Доставка и обновление"]],
+  ["ethernet-mac", ["Узел-источник", "Входной порт", "Решение коммутатора", "Узел назначения"]],
   ["lnet-http", ["Name and route", "TCP/TLS", "HTTP request", "Response analysis"]]
 ];
 const failedProtocolSequenceContracts = protocolSequenceContracts.filter(function(contract) {
