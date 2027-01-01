@@ -77,7 +77,7 @@ const positionCounts = { 0: 0, 1: 0, 2: 0, 3: 0 };
 const questions = [];
 for (const lessonId of lessonIds) {
   const pool = bank[lessonId];
-  const expectedCount = lessonId === "cloud-devsecops" ? 14 : ["vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-filesystems", "dfir-disk-images", "dfir-memory-network", "dfir-analysis-report"].includes(lessonId) ? 10 : ["win-kerberos", "win-active-directory", "script-powershell", "win-process-services", "soc-attack-detection"].includes(lessonId) ? 9 : 8;
+  const expectedCount = lessonId === "cloud-devsecops" ? 14 : ["vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-filesystems", "dfir-disk-images", "dfir-memory-network", "dfir-analysis-report"].includes(lessonId) ? 10 : ["win-kerberos", "win-active-directory", "script-powershell", "soc-attack-detection"].includes(lessonId) ? 9 : lessonId === "win-process-services" ? 10 : 8;
   if (pool.length !== expectedCount) errors.push(`${lessonId}: expected ${expectedCount} questions, found ${pool.length}`);
   if (!competencies[lessonId]) errors.push(`${lessonId}: missing lesson competency`);
   for (const q of pool) {
