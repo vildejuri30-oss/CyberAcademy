@@ -11,8 +11,16 @@ const platforms = read("lab-platforms.js");
 const unique = values => [...new Set(values)];
 const lessonIds = unique([...app.matchAll(/(?:\bid\s*:\s*|"id"\s*:\s*)"([^"]+)"\s*,\s*(?:title\s*:\s*|"title"\s*:\s*)"([^"]+)"\s*,\s*(?:duration\s*:\s*|"duration"\s*:\s*)"[^"]+"/g)].map(match => match[1]));
 
+const diagramAssignments = [...(deep + "\n" + architecture).matchAll(/^\s*"([a-z0-9-]+)":\s*window\.CA_DEEP_THEORY\["[^"]+"\]\.replace\("<\/section>",\s*'([^']*)'\)/gm)].map(match => ({ id: match[1], html: match[2] }));
+const diagramIds = unique(diagramAssignments.filter(item => /<img\b[^>]*src="assets\/diagrams\/[^"]+\.svg"/.test(item.html)).map(item => item.id));
+const missingDiagramFiles = diagramAssignments
+  .filter(item => /<img\b[^>]*src="(assets\/diagrams\/[^"]+\.svg)"/.test(item.html))
+  .map(item => item.html.match(/<img\b[^>]*src="(assets\/diagrams\/[^"]+\.svg)"/)[1])
+  .filter(path => !fs.existsSync(path));
+
 const registries = {
   "curated visual maps": unique([...visual.matchAll(/"([^"]+)":\s*\[\s*\[/g)].map(match => match[1])),
+  "dedicated SVG diagrams": diagramIds,
   "expanded theory": unique([
     ...[...deep.matchAll(/"([a-z0-9-]+)":\s*"/g)].map(match => match[1]),
     ...[...architecture.matchAll(/"([a-z0-9-]+)":\s*[\x60]/g)].map(match => match[1])
@@ -35,6 +43,11 @@ for (const [name, ids] of Object.entries(registries)) {
     console.error("  Missing: " + (missing.join(", ") || "none"));
     console.error("  Extra: " + (extra.join(", ") || "none"));
   }
+}
+
+if (missingDiagramFiles.length) {
+  failed = true;
+  console.error("  Missing SVG files: " + missingDiagramFiles.join(", "));
 }
 
 if (failed) process.exit(1);
