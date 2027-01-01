@@ -1410,7 +1410,7 @@ if (missingOutputFamilies) fail("Missing Mini Terminal output families: " + miss
 const report = {
   lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, exactDuplicateSectionBodyGroups: duplicateSectionBodies.length, duplicateSectionBodies, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
   assessments: { total: totalQuestions, perLesson: { default: 8, expandedStage2Lessons: 10 }, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons, nearDuplicateQuestionPairs: nearDuplicateQuestionPairs.length, nearDuplicateQuestionPairDetails: nearDuplicateQuestionPairs },
-  expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, withoutSummary: theoryWithoutSummary, withoutCodeExample: theoryWithoutCode },
+  expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, staticSummariesInDeepTheory: staticDeepSummaryCount, withoutCodeExample: theoryWithoutCode },
   lessonRuntimeIntegration: { checks: lessonIntegrationChecks.length, failures: failedLessonIntegrationChecks },
   mobileTouchTargets: { checks: mobileTouchTargetChecks.length, failures: failedMobileTouchTargets },
   miniTerminalInteractions: { checks: miniTerminalInteractionChecks.length, failures: failedMiniTerminalInteractions },
