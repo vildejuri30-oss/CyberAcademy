@@ -492,3 +492,6 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
  .browser-check .diagnostic-choice{min-height:58px;padding:11px}
  .browser-check .diagnostic-choice strong{font-size:13px}
 }
+
+/* Responsive instructional SVGs in mobile theory */
+.deep-svg-figure{margin:18px 0;padding:10px;background:#f5f8fd;border:1px solid var(--border);border-radius:14px;overflow:hidden}.deep-svg{display:block;width:100%;height:auto;max-width:100%;border-radius:9px}.deep-svg-figure figcaption{margin-top:8px;font-size:11px;line-height:1.5;color:var(--muted);text-align:center}
