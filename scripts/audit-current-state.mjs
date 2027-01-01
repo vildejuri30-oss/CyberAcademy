@@ -552,7 +552,7 @@ const requiredDiagramTerms = {
   "computer": ["SSD / HDD", "RAM", "CPU", "Аппаратные ресурсы"],
   "os": ["System call / API", "Ядро", "Проверка контекста", "Аудит и изоляция"],
   "network-hardware": ["Physical medium", "NIC", "MAC table", "Router"],
-  "ethernet-mac": ["Узел-источник", "MAC-таблица", "Решение коммутатора", "Узел назначения"],
+  "ethernet-mac": ["Формирование кадра", "Обучение коммутатора", "Решение о пересылке", "Доставка и обновление"],
   "linux-navigation": ["Working directory", "Directory entries", "Target object", "Verified target"],
   "arch-network-devices": ["CPU and RAM", "Chipset", "PCIe bus", "Storage and USB"],
   "lsec-permissions": ["UID / GID", "Mode bits", "POSIX ACL", "Target path"],
@@ -1206,7 +1206,7 @@ const protocolSequenceContracts = [
   ["arch-ethernet-mac", ["Device controller", "DMA mapping", "IOMMU and interrupt", "Driver completion"]],
   ["arch-dhcp-dns-nat", ["UEFI firmware", "Secure Boot policy", "OS loader", "Kernel startup"]],
   ["arch-http-tls", ["Hypervisor boundary", "Container boundary", "Kernel security controls", "Workload hardening"]],
-  ["ethernet-mac", ["Узел-источник", "Входной порт", "Решение коммутатора", "Узел назначения"]],
+  ["ethernet-mac", ["Формирование кадра", "Обучение коммутатора", "Решение о пересылке", "Доставка и обновление"]],
   ["lnet-http", ["Name and route", "TCP/TLS", "HTTP request", "Response analysis"]]
 ];
 const failedProtocolSequenceContracts = protocolSequenceContracts.filter(function(contract) {
