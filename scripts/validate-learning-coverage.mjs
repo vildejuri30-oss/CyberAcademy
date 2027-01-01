@@ -18,10 +18,10 @@ const missingDiagramFiles = diagramAssignments
   .map(item => item.html.match(/<img\b[^>]*src="(assets\/diagrams\/[^"]+\.svg)"/)[1])
   .filter(path => !fs.existsSync(path));
 const incompleteDiagramMarkup = diagramAssignments
-  .filter(item => !/<img\\b[^>]*\\balt="[^"]+"/.test(item.html) || !/<figcaption>[^<\\s][\\s\\S]*?<\\/figcaption>/.test(item.html))
+  .filter(item => !/<img\b[^>]*\balt="[^"]+"/.test(item.html) || !/<figcaption>[^<\s][\s\S]*?<\/figcaption>/.test(item.html))
   .map(item => item.id);
 const missingRussianSvgDescriptions = [...new Set(diagramAssignments
-  .flatMap(item => [...item.html.matchAll(/src="(assets\\/diagrams\\/[^"]+\\.svg)"/g)].map(match => match[1]))
+  .flatMap(item => [...item.html.matchAll(/src="(assets\/diagrams\/[^"]+\.svg)"/g)].map(match => match[1]))
   .filter(path => fs.existsSync(path))
   .filter(path => !/[А-Яа-яЁё]/.test(read(path))))];
 
