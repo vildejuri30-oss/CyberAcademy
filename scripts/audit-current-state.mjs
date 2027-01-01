@@ -594,6 +594,14 @@ const systemDiagramContentCoverage = missingDiagramTerms.length === 0;
 if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
 
 const renderLessonSource = extractFunction(app, "function renderLesson(){");
+const browserCheckSourceStart=app.indexOf("const browserCheckScenarios={");
+const browserCheckSourceEnd=app.indexOf("function renderBrowserCheck(l){",browserCheckSourceStart);
+const browserCheckSource=browserCheckSourceStart>=0&&browserCheckSourceEnd>browserCheckSourceStart?app.slice(browserCheckSourceStart,browserCheckSourceEnd):"";
+const browserCheckLessons=[...browserCheckSource.matchAll(/^\s*(intro|computer|os|osi|"network-basics"):\{/gm)].map(match=>match[1].replace(/"/g,""));
+const browserCheckSteps=(browserCheckSource.match(/\bsteps:\[/g)||[]).length;
+const browserCheckQuestions=(browserCheckSource.match(/\bcorrect:\d+/g)||[]).length;
+if(browserCheckLessons.length!==5||new Set(browserCheckLessons).size!==5||browserCheckSteps!==5||browserCheckQuestions!==15||!renderLessonSource.includes("renderBrowserCheck(l)")||!app.includes('["ca_browser_check_progress",JSON.stringify(state.browserCheckProgress)]')||browserCheckSource.includes("cmd:"))fail("Foundational browser-check integration mismatch: lessons="+browserCheckLessons.length+", scenarios="+browserCheckSteps+", checks="+browserCheckQuestions);
+
 const renderStructuredPracticeSource = extractFunction(app, "function renderStructuredPractice(l){");
 const renderLearningOutcomesSource = extractFunction(app, "function renderLearningOutcomes(l){");
 const renderMiniTerminalSource = extractFunction(app, "function renderMiniTerminal(l){");
