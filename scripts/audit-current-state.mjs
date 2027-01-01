@@ -376,6 +376,33 @@ const theorySandbox = { window: {} };
 vm.runInNewContext(deep, theorySandbox, { timeout: 1000 });
 vm.runInNewContext(architecture, theorySandbox, { timeout: 1000 });
 const theoryBlocks = Object.entries(theorySandbox.window.CA_DEEP_THEORY || {}).map(([id, body]) => ({ id, body: String(body) }));
+const curriculumAlignmentContracts = [
+  ["arch-hardware", ["CPU", "RAM"]],
+  ["arch-binary", ["hex", "bit"]],
+  ["arch-network-devices", ["PCIe", "DMA"]],
+  ["arch-ethernet-mac", ["DMA", "IOMMU"]],
+  ["network-diagnostics", ["DNS", "TCP"]],
+  ["network-security", ["VLAN", "firewall"]],
+  ["wifi", ["RSSI", "DHCP"]]
+].map(([lessonId, anchors]) => {
+  const lesson = learningOutcomes[lessonId];
+  const theoryBody = theoryBlocks.find(item => item.id === lessonId)?.body || "";
+  const practiceBody = (structuredPractice.get(lessonId) || []).flat().join(" ");
+  const questionBody = (questionPools[lessonId] || []).map(question => [question.q, ...(question.a || [])].join(" ")).join(" ");
+  const outcomeBody = [...(lesson?.outcomes || []), lesson?.evidence || ""].join(" ");
+  const containsAll = body => anchors.every(anchor => body.toLowerCase().includes(anchor.toLowerCase()));
+  return {
+    lessonId,
+    anchors,
+    theory: containsAll(theoryBody),
+    outcomes: containsAll(outcomeBody),
+    practice: containsAll(practiceBody),
+    questions: containsAll(questionBody)
+  };
+});
+const misalignedCurriculumContracts = curriculumAlignmentContracts.filter(item => !item.theory || !item.outcomes || !item.practice || !item.questions);
+if (misalignedCurriculumContracts.length) fail("Theory/outcomes/practice/question alignment mismatch: " + JSON.stringify(misalignedCurriculumContracts));
+
 const cloudDevsecopsRenderedBody=theoryBlocks.find(item=>item.id==="cloud-devsecops")?.body||"";
 const kubernetesModuleOpen=cloudDevsecopsRenderedBody.indexOf('<details class="deep-optional-module">');
 const kubernetesModuleClose=cloudDevsecopsRenderedBody.indexOf("</details>",kubernetesModuleOpen);
