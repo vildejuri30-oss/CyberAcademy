@@ -107,7 +107,7 @@ const socIrBaseQuestions=socIrLessonIds.filter(id=>quizzes[id]).length;
 const socIrExpansionQuestions=socIrLessonIds.reduce((sum,id)=>sum+(expansion[id]||[]).length,0);
 const socIrFirstCorrectBase=socIrLessonIds.filter(id=>quizzes[id]?.correct===0);
 const socIrFirstCorrectExpansion=socIrLessonIds.flatMap(id=>(expansion[id]||[]).filter(question=>question.correct===0).map(question=>question.id));
-if(socIrBaseQuestions!==8||socIrExpansionQuestions!==62||socIrFirstCorrectBase.length||socIrFirstCorrectExpansion.length)fail("SOC/IR source answer positions: base="+socIrBaseQuestions+", expansion="+socIrExpansionQuestions+", first-position correct="+(socIrFirstCorrectBase.length+socIrFirstCorrectExpansion.length));
+if(socIrBaseQuestions!==8||socIrExpansionQuestions!==63||socIrFirstCorrectBase.length||socIrFirstCorrectExpansion.length)fail("SOC/IR source answer positions: base="+socIrBaseQuestions+", expansion="+socIrExpansionQuestions+", first-position correct="+(socIrFirstCorrectBase.length+socIrFirstCorrectExpansion.length));
 const errorRecoverySource=extractFunction(app,"function errorRecoveryForQuestion(question){");
 const errorRecoveryRenderer=vm.runInNewContext("("+errorRecoverySource+")",{escapeHtml:value=>String(value)},{timeout:1000});
 const errorRecoveryProbes=[{type:"knowledge",expected:"concept",step:"Теория"},{type:"application",expected:"procedure",step:"Тренировка шага"},{type:"diagnosis",expected:"procedure",step:"Тренировка шага"},{type:"reasoning",expected:"attention",step:"Задача на внимательность"}].map(item=>({item,html:errorRecoveryRenderer({type:item.type})}));
@@ -121,7 +121,7 @@ const seniorInsufficientCorrect=seniorScenarioQuestions.filter(question=>/нед
 const seniorInsufficientMinimum=Math.ceil(seniorScenarioQuestions.length/5);
 const progressRendererForInsufficient=extractFunction(app,"function renderProgress(){");
 const insufficientOutcomeTracked=app.includes('insufficientCorrect?"insufficient":')&&app.includes('outcome==="insufficient"')&&progressRendererForInsufficient.includes('const questionInsufficient=questionAttempts.filter(x=>x.outcome==="insufficient").length')&&progressRendererForInsufficient.includes("«Недостаточно данных» — верно");
-if(seniorScenarioQuestions.length!==81||seniorInsufficientCorrect.length<seniorInsufficientMinimum||!insufficientOutcomeTracked)fail("Insufficient-data coverage/statistics mismatch: scenario="+seniorScenarioQuestions.length+", correct="+seniorInsufficientCorrect.length+", minimum="+seniorInsufficientMinimum+", separateCategory="+insufficientOutcomeTracked);
+if(seniorScenarioQuestions.length!==82||seniorInsufficientCorrect.length<seniorInsufficientMinimum||!insufficientOutcomeTracked)fail("Insufficient-data coverage/statistics mismatch: scenario="+seniorScenarioQuestions.length+", correct="+seniorInsufficientCorrect.length+", minimum="+seniorInsufficientMinimum+", separateCategory="+insufficientOutcomeTracked);
 const insufficientDataCoverage={seniorLessons:seniorLessonIds.length,scenarioQuestions:seniorScenarioQuestions.length,correctInsufficientData:seniorInsufficientCorrect.length,minimumRequired:seniorInsufficientMinimum,percentage:Number((seniorInsufficientCorrect.length/seniorScenarioQuestions.length*100).toFixed(2)),separateStatisticsCategory:insufficientOutcomeTracked};
 
 const learningOutcomeIds = lessons.filter(lesson => Array.isArray(lesson.outcomes) && lesson.outcomes.length).map(lesson => lesson.id);
@@ -334,7 +334,7 @@ const perLessonDistribution = Object.fromEntries([...new Set(questionCounts)].so
 const sourceComposition = { base: Object.values(quizzes).length, mergedExtra: Object.values(extras).reduce((sum, pool) => sum + pool.length, 0), expansion: expandedQuestions.length };
 const sourceCorrectPositions = [0, 0, 0, 0];
 for (const pool of Object.values(questionPools)) for (const question of pool) if (Number.isInteger(question.correct) && question.correct >= 0 && question.correct < 4) sourceCorrectPositions[question.correct]++;
-if (sourceCorrectPositions.reduce((sum, count) => sum + count, 0) !== 1098 || Math.max(...sourceCorrectPositions) - Math.min(...sourceCorrectPositions) > 1) fail("Full source bank answer positions are not balanced: " + sourceCorrectPositions.join("/"));
+if (sourceCorrectPositions.reduce((sum, count) => sum + count, 0) !== 1099 || Math.max(...sourceCorrectPositions) - Math.min(...sourceCorrectPositions) > 1) fail("Full source bank answer positions are not balanced: " + sourceCorrectPositions.join("/"));
 const questionIssues = [];
 for (const lesson of lessons) {
   if (!Array.isArray(lesson.sections) || lesson.sections.length < 2) questionIssues.push(lesson.id + ": fewer than two base theory sections");
@@ -342,7 +342,7 @@ for (const lesson of lessons) {
   if (pool.length < 8) questionIssues.push(lesson.id + ": fewer than 8 questions (" + pool.length + ")");
   if (!competencies[lesson.id]) questionIssues.push(lesson.id + ": missing competency mapping");
 }
-if (totalQuestions !== 1098 || questionIssues.length) fail("Question/lesson structure: " + totalQuestions + " questions; " + questionIssues.slice(0, 20).join("; "));
+if (totalQuestions !== 1099 || questionIssues.length) fail("Question/lesson structure: " + totalQuestions + " questions; " + questionIssues.slice(0, 20).join("; "));
 
 const normalizeQuestionText = value => String(value || "").toLowerCase().replace(/[^a-zа-яё0-9 ]/gi, " ").replace(/\\s+/g, " ").trim();
 const questionTokenSet = value => new Set(normalizeQuestionText(value).split(" ").filter(token => token.length > 2));
