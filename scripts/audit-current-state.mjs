@@ -591,13 +591,13 @@ const requiredDiagramTerms = {
 };
 const missingDiagramTerms = Object.entries(requiredDiagramTerms).flatMap(([id, terms]) => terms.filter(term => !visualMapHtml(id).includes(term)).map(term => ({ id, term })));
 const systemDiagramContentCoverage = missingDiagramTerms.length === 0;
-if (renderedVisualMaps.length !== 100 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
+if (renderedVisualMaps.length !== 104 || visualStepCounts.length !== 100 || visualStepCounts.some(count => count !== 4)) fail("Runtime visual map integration mismatch: " + renderedVisualMaps.length + " maps, step counts " + visualStepCounts.join(","));
 
 const renderLessonSource = extractFunction(app, "function renderLesson(){");
 const browserCheckSourceStart=app.indexOf("const browserCheckScenarios={");
 const browserCheckSourceEnd=app.indexOf("function renderBrowserCheck(l){",browserCheckSourceStart);
 const browserCheckSource=browserCheckSourceStart>=0&&browserCheckSourceEnd>browserCheckSourceStart?app.slice(browserCheckSourceStart,browserCheckSourceEnd):"";
-const requiredVisualLessons = ["intro","computer","os","network-basics","osi"];
+const requiredVisualLessons = ["intro","computer","os","network-basics","osi","dns","network-hardware","ethernet-mac","arp"];
 const visualLessonReports = requiredVisualLessons.map(id => ({id, svgCount:(theorySandbox.window.CA_DEEP_THEORY?.[id]?.match(/<svg/g)||[]).length, hasCaption:!!theorySandbox.window.CA_DEEP_THEORY?.[id]?.includes("ca-visual-caption")}));
 const failedVisualLessons = visualLessonReports.filter(item => item.svgCount < 1 || !item.hasCaption);
 if(failedVisualLessons.length)fail("Foundational visual diagram coverage failed: "+JSON.stringify(failedVisualLessons));
