@@ -328,27 +328,19 @@
   "lsec-logs": [
   [
     "Event source",
-    "Context filter",
-    "→",
-    "Record source, boot ID, UID, PID, unit, time range and timezone"
+    "Identify journal, auditd, SSH, sudo, systemd and remote telemetry sources"
   ],
   [
     "Context filter",
-    "Timeline",
-    "→",
-    "Normalize clock offset, retention, delivery delay and event ordering"
+    "Record unit, UID, PID, boot ID, timezone, time range and retention boundaries"
   ],
   [
-    "Timeline",
-    "Correlation",
-    "→",
-    "Join SSH, sudo, auditd, systemd, process and network telemetry"
+    "Timeline and correlation",
+    "Normalize clock skew and correlate identity, process, service and network activity"
   ],
   [
-    "Triage evidence copy",
-    "Integrity and custody",
-    "→",
-    "Preserve original, collection context, source limitations and hash"
+    "Triage evidence",
+    "Preserve original data, acquisition context, source limitations, hash and custody"
   ]
 ],
   "sec-iam": [
@@ -898,27 +890,19 @@
   "lsec-sudo": [
   [
     "Privileged identity",
-    "sudo policy",
-    "→",
-    "Review UID 0, group membership, sudoers and capabilities"
+    "Review UID/GID, privileged groups, sudoers policy and unexpected capabilities"
   ],
   [
     "sudo policy",
-    "Privilege transition",
-    "→",
-    "Correlate exact command, target identity, terminal and process tree"
+    "Match user, host, runas, exact command, arguments, wildcard and environment filtering"
   ],
   [
     "Privilege transition",
-    "Persistence indicators",
-    "→",
-    "Inspect modified units, sudoers, setuid files and writable paths"
+    "Correlate target identity, terminal, process tree and persistence indicators"
   ],
   [
-    "Audit event",
-    "Verification",
-    "→",
-    "Distinguish privilege opportunity, actual use and demonstrated impact"
+    "Audit and verification",
+    "Distinguish privilege opportunity, actual use, demonstrated impact and rollback"
   ]
 ],
   "lsec-updates": [
@@ -1089,53 +1073,37 @@
   "lsec-services": [
   [
     "Unit and persistence inventory",
-    "Service state",
-    "→",
-    "Inspect units, drop-ins, timers, sockets, cron and startup paths"
+    "Inspect systemd units, socket activation, timers, cron jobs and startup paths"
   ],
   [
     "Service state",
-    "Runtime process",
-    "→",
-    "Correlate PID/PPID, UID, cgroup, executable, hash and parent chain"
+    "Correlate PID/PPID, UID, cgroup, executable path, hash and parent process chain"
   ],
   [
-    "Runtime process",
     "Network exposure",
-    "→",
-    "Inspect sockets, bind address, outbound destinations and namespaces"
+    "Inspect listener bind address, outbound destinations, namespaces and firewall context"
   ],
   [
     "Evidence and change context",
-    "Verification",
-    "→",
-    "Compare baseline, package provenance, deployment records and approved containment"
+    "Compare baseline, package provenance, deployment records, approved containment and rollback"
   ]
 ],
   "lsec-ssh": [
   [
     "SSH client",
-    "Host key verification",
-    "→",
-    "Verify endpoint identity using trusted independent fingerprint"
-  ],
-  [
-    "Host key verification",
-    "SSH authentication",
-    "→",
-    "Review account, key fingerprint, options, MFA and source address"
+    "Verify server host key fingerprint through an independent trusted channel"
   ],
   [
     "SSH authentication",
+    "Review account, key options, MFA, source address and effective Match policy"
+  ],
+  [
     "Session correlation",
-    "→",
-    "Join session, sudo, process lineage, outbound connections and peer host"
+    "Correlate SSH session, sudo, process lineage, peer host and network telemetry"
   ],
   [
-    "Session",
     "Audit and containment",
-    "→",
-    "Preserve keys/logs, assess lateral movement and coordinate credential revocation"
+    "Preserve keys and logs, scope lateral movement and coordinate credential revocation"
   ]
 ],
   "sec-risk": [
