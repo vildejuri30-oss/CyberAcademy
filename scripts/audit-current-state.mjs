@@ -390,7 +390,7 @@ const visualInteractionChecks = [
   ["active step and aria state update", /classList\.toggle\("active"/.test(app) && /setAttribute\("aria-pressed"/.test(app)],
   ["step detail update", /learning-step-detail/.test(app)],
   ["counter and progress update", /learning-map-counter/.test(app) && /learning-map-progress span/.test(app)],
-  ["navigation boundary controls", /prev\.disabled=index===0/.test(app) && /next\.disabled=index===3/.test(app)]
+  ["navigation boundary controls", /prev\.disabled=index===0/.test(app) && /next\.disabled=index===stepCount-1/.test(app)]
 ];
 const failedVisualInteractionChecks = visualInteractionChecks.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedVisualInteractionChecks.length) fail("Interactive visual map controls missing: " + failedVisualInteractionChecks.join(", "));
