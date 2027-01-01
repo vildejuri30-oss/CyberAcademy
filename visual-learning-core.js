@@ -727,19 +727,19 @@
 ],
   "lnet-http": [
   [
-    "DNS and route",
+    "Name and route",
     "Compare resolver result, IPv4/IPv6 and selected endpoint."
   ],
   [
-    "TCP / TLS endpoint",
+    "TCP/TLS",
     "Check SNI, SAN, chain, ALPN and hostname validation."
   ],
   [
-    "HTTP server",
+    "HTTP request",
     "Preserve Host/:authority, method, redirects and request ID."
   ],
   [
-    "HTTP response",
+    "Response analysis",
     "Inspect status, upstream timing and redact sensitive headers."
   ]
 ],
