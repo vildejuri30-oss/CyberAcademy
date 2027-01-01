@@ -1059,7 +1059,7 @@ function save(){
 function header(title,sub=""){return `<div class="page-head"><p class="eyebrow"><span class="eyebrow-mark"></span>${sub}</p><h1>${title}</h1></div>`}
 function cardCourse(c){const done=c.lessons.filter(l=>state.completed.includes(l.id)).length;const percent=Math.round(done/c.lessons.length*100);const code=(validCourses.indexOf(c)+1).toString().padStart(2,"0");return `<article class="course-card"><button class="list-button course-card-button" data-course="${c.id}"><div class="course-card-top"><div class="course-icon">${c.icon}</div><span class="course-code">TRACK / ${code}</span></div><div class="course-card-copy"><h3>${c.title}</h3><p>${c.subtitle}</p></div><div class="course-card-bottom"><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div><div class="row between"><span class="small muted">${done} / ${c.lessons.length} уроков</span><span class="course-percent">${percent}%</span></div></div><span class="course-open" aria-hidden="true">↗</span></button></article>`}
 function render(){
- document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.tab));
+ document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===state.tab;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
  if(state.quizMode==="exam"&&state.quizRun.length){renderCumulativeExam();return}
  if(state.lesson){renderLesson();return}
  if(state.course){renderCourse();return}
