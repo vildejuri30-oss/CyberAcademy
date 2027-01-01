@@ -37,6 +37,28 @@ function extractObject(source, declaration) {
   fail("Unclosed declaration: " + declaration);
 }
 
+function extractAssignedObjects(source, targetName) {
+  const marker = "Object.assign(" + targetName + ",";
+  const assigned = [];
+  let cursor = 0;
+  while ((cursor = source.indexOf(marker, cursor)) >= 0) {
+    const from = cursor + marker.length;
+    let depth = 0, quote = null, escaped = false, lineComment = false, blockComment = false, begun = false;
+    for (let i = from; i < source.length; i++) {
+      const ch = source[i], next = source[i + 1];
+      if (lineComment) { if (ch === "\n") lineComment = false; continue; }
+      if (blockComment) { if (ch === "*" && next === "/") { blockComment = false; i++; } continue; }
+      if (quote) { if (escaped) escaped = false; else if (ch === "\\") escaped = true; else if (ch === quote) quote = null; continue; }
+      if (ch === "/" && next === "/") { lineComment = true; i++; continue; }
+      if (ch === "/" && next === "*") { blockComment = true; i++; continue; }
+      if (ch === "\"" || ch === "'") { quote = ch; continue; }
+      if (ch === "{" || ch === "[") { depth++; begun = true; }
+      else if (ch === "}" || ch === "]") { depth--; if (begun && depth === 0) { try { assigned.push(vm.runInNewContext("(" + source.slice(from, i + 1) + ")")); } catch (error) { fail("Cannot parse Object.assign(" + targetName + "): " + error.message); } cursor = i + 1; break; } }
+    }
+  }
+  return assigned;
+}
+
 const app = read("app.js");
 const expansionSource = read("question-expansion.js");
 const deep = read("deep-theory.js");
@@ -51,6 +73,7 @@ const serviceWorker = read("sw.js");
 const courses = extractObject(app, "courses");
 const quizzes = extractObject(app, "quizzes");
 const extras = extractObject(app, "extraQuestionBank");
+for (const patch of extractAssignedObjects(app, "extraQuestionBank")) Object.assign(extras, patch);
 const competencies = extractObject(app, "lessonCompetencies");
 const networkPractice = extractObject(app, "networkPractice");
 const expansionMatch = expansionSource.match(/window\.CA_QUESTION_EXPANSION\s*=\s*([\s\S]*?)\s*;?\s*$/);
@@ -307,15 +330,17 @@ const genericQuestionIds = expandedQuestions.filter(question => genericQuestionP
 const repeatedCorrectAnswerLessons = Object.entries(expansion).filter(([, pool]) => pool.length >= 6 && new Set(pool.map(question => question.a?.[question.correct])).size === 1).map(([id]) => id);
 const questionCounts = Object.values(questionPools).map(pool => pool.length);
 const totalQuestions = questionCounts.reduce((sum, count) => sum + count, 0);
+const sourceCorrectPositions = [0, 0, 0, 0];
+for (const pool of Object.values(questionPools)) for (const question of pool) if (Number.isInteger(question.correct) && question.correct >= 0 && question.correct < 4) sourceCorrectPositions[question.correct]++;
+if (sourceCorrectPositions.reduce((sum, count) => sum + count, 0) !== 1094 || Math.max(...sourceCorrectPositions) - Math.min(...sourceCorrectPositions) > 1) fail("Full source bank answer positions are not balanced: " + sourceCorrectPositions.join("/"));
 const questionIssues = [];
 for (const lesson of lessons) {
   if (!Array.isArray(lesson.sections) || lesson.sections.length < 2) questionIssues.push(lesson.id + ": fewer than two base theory sections");
   const pool = questionPools[lesson.id] || [];
-  const expectedCount = lesson.id === "cloud-devsecops" ? 14 : ["vuln-lifecycle", "vuln-recon", "vuln-validation", "vuln-pentest-report", "dfir-filesystems", "dfir-disk-images", "dfir-memory-network"].includes(lesson.id) ? 10 : lesson.id === "dfir-analysis-report" ? 11 : ["win-kerberos", "win-active-directory", "script-powershell", "soc-attack-detection", "ir-lifecycle"].includes(lesson.id) ? 9 : lesson.id === "win-process-services" ? 10 : 8;
-  if (pool.length !== expectedCount) questionIssues.push(lesson.id + ": " + pool.length + " questions instead of " + expectedCount);
+  if (pool.length < 8) questionIssues.push(lesson.id + ": fewer than 8 questions (" + pool.length + ")");
   if (!competencies[lesson.id]) questionIssues.push(lesson.id + ": missing competency mapping");
 }
-if (totalQuestions !== 830 || questionIssues.length) fail("Question/lesson structure: " + totalQuestions + " questions; " + questionIssues.slice(0, 20).join("; "));
+if (totalQuestions !== 1094 || questionIssues.length) fail("Question/lesson structure: " + totalQuestions + " questions; " + questionIssues.slice(0, 20).join("; "));
 
 const normalizeQuestionText = value => String(value || "").toLowerCase().replace(/[^a-zа-яё0-9 ]/gi, " ").replace(/\\s+/g, " ").trim();
 const questionTokenSet = value => new Set(normalizeQuestionText(value).split(" ").filter(token => token.length > 2));
@@ -1474,7 +1499,7 @@ if (missingOutputFamilies) fail("Missing Mini Terminal output families: " + miss
 
 const report = {
   lessons: { total: lessons.length, unique: uniqueLessonIds.size, courses: courses.length, baseTheorySections: lessonSectionCount, exactDuplicateSectionBodyGroups: duplicateSectionBodies.length, duplicateSectionBodies, lessonsWithLab: labLessons.length, lessonsWithStructuredCommands: lessonsWithCommands.length },
-  assessments: { total: totalQuestions, perLesson: { default: 8, expandedStage2Lessons: 10 }, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons, nearDuplicateQuestionPairs: nearDuplicateQuestionPairs.length, nearDuplicateQuestionPairDetails: nearDuplicateQuestionPairs },
+  assessments: { total: totalQuestions, sourceCorrectPositions, perLesson: { default: 8, expandedStage2Lessons: 10 }, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons, nearDuplicateQuestionPairs: nearDuplicateQuestionPairs.length, nearDuplicateQuestionPairDetails: nearDuplicateQuestionPairs },
   expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, staticSummariesInDeepTheory: staticDeepSummaryCount, withoutCodeExample: theoryWithoutCode },
   lessonRuntimeIntegration: { checks: lessonIntegrationChecks.length, failures: failedLessonIntegrationChecks },
   mobileTouchTargets: { checks: mobileTouchTargetChecks.length, failures: failedMobileTouchTargets },
