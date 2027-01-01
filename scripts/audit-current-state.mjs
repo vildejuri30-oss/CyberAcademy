@@ -597,10 +597,10 @@ const renderLessonSource = extractFunction(app, "function renderLesson(){");
 const browserCheckSourceStart=app.indexOf("const browserCheckScenarios={");
 const browserCheckSourceEnd=app.indexOf("function renderBrowserCheck(l){",browserCheckSourceStart);
 const browserCheckSource=browserCheckSourceStart>=0&&browserCheckSourceEnd>browserCheckSourceStart?app.slice(browserCheckSourceStart,browserCheckSourceEnd):"";
-const browserCheckLessons=[...browserCheckSource.matchAll(/^\s*(intro|computer|os|osi|"network-basics"|"ethernet-mac"|"arp"|"ipv4"|"subnet-cidr"|"dhcp"|"nat-routing"|"tcp-udp-ports"|"dns"|"http-tls"|"wifi"|"nsec-firewall"|"nsec-vpn"|"nsec-segmentation"|"nsec-wireshark"):\s*\{/gm)].map(match=>match[1].replace(/"/g,""));
+const browserCheckLessons=[...browserCheckSource.matchAll(/^\s*(intro|computer|os|osi|"network-basics"|"ethernet-mac"|"arp"|"ipv4"|"subnet-cidr"|"dhcp"|"nat-routing"|"tcp-udp-ports"|"dns"|"http-tls"|"wifi"|"nsec-firewall"|"nsec-vpn"|"nsec-segmentation"|"nsec-wireshark"|"lnet-interface"|"lnet-route"|"lnet-dns"|"lnet-connectivity"|"lnet-sockets"|"lnet-path"|"lnet-http"|"lnet-troubleshoot"):\s*\{/gm)].map(match=>match[1].replace(/"/g,""));
 const browserCheckSteps=(browserCheckSource.match(/(?:\bsteps:\[|"steps"\s*:\s*\[)/g)||[]).length;
 const browserCheckQuestions=(browserCheckSource.match(/(?:\bcorrect:\d+|"correct"\s*:\s*\d+)/g)||[]).length;
-if(browserCheckLessons.length!==19||new Set(browserCheckLessons).size!==19||browserCheckSteps!==19||browserCheckQuestions!==57||!renderLessonSource.includes("renderBrowserCheck(l)")||!app.includes('["ca_browser_check_progress",JSON.stringify(state.browserCheckProgress)]')||browserCheckSource.includes("cmd:"))fail("Foundational browser-check integration mismatch: lessons="+browserCheckLessons.length+", scenarios="+browserCheckSteps+", checks="+browserCheckQuestions);
+if(browserCheckLessons.length!==27||new Set(browserCheckLessons).size!==27||browserCheckSteps!==27||browserCheckQuestions!==73||!renderLessonSource.includes("renderBrowserCheck(l)")||!app.includes('["ca_browser_check_progress",JSON.stringify(state.browserCheckProgress)]')||browserCheckSource.includes("cmd:"))fail("Foundational browser-check integration mismatch: lessons="+browserCheckLessons.length+", scenarios="+browserCheckSteps+", checks="+browserCheckQuestions);
 
 const renderStructuredPracticeSource = extractFunction(app, "function renderStructuredPractice(l){");
 const renderLearningOutcomesSource = extractFunction(app, "function renderLearningOutcomes(l){");
@@ -1255,6 +1255,14 @@ const visualMapQualityChecks = [
   ["VPN diagram includes identity, routes/DNS and MTU-relevant protected path", ["Peer identity", "Routes and DNS policy", "Encapsulation → decrypt", "MTU"].every(term => visualCore.includes(term))],
   ["Segmentation diagram validates inter-zone least privilege", ["Trust zones", "Policy boundary", "Inter-zone flow", "Positive and negative tests"].every(term => visualCore.includes(term))],
   ["Packet analysis diagram separates capture filter, display filter and evidence correlation", ["Capture filter", "Display filter", "Wireshark filter", "Correlate retransmission"].every(term => visualCore.includes(term))],
+  ["Linux interface diagram includes namespace and link counters", ["Network namespace", "Interface inventory", "RX/TX errors and drops"].every(term => visualCore.includes(term))],
+  ["Linux routing diagram includes policy rules and next-hop resolution", ["ip rule", "fwmark", "Longest prefix match", "ARP/NDP"].every(term => visualCore.includes(term))],
+  ["Linux DNS diagram separates NSS, per-link resolver and DoH", ["NSS / resolver API", "Per-link DNS policy", "getent", "browser DoH"].every(term => visualCore.includes(term))],
+  ["Linux connectivity diagram distinguishes transport and application tests", ["Neighbor / gateway", "TCP / UDP", "curl/TLS/HTTP"].every(term => visualCore.includes(term))],
+  ["Linux sockets diagram includes namespace and bind-address reachability", ["Network namespace", "Kernel socket table", "Bind address", "published port"].every(term => visualCore.includes(term))],
+  ["Linux packet path diagram includes capture point and PMTU", ["tcpdump", "asymmetric return path", "PMTU", "packet drops"].every(term => visualCore.includes(term))],
+  ["Linux HTTP diagram preserves hostname and proxy-origin separation", ["SNI", "SAN", "Host/:authority", "upstream timing"].every(term => visualCore.includes(term))],
+  ["Linux troubleshooting diagram includes falsifiable hypothesis and rollback", ["Testable hypothesis", "falsifying evidence", "rollback", "Conclusion and confidence"].every(term => visualCore.includes(term))],
   ["motherboard lesson diagram covers board components and buses", ["arch-network-devices", "CPU and RAM", "Chipset", "PCIe bus", "Storage and USB"].every(term => visualCore.includes(term))],
   ["DMA and interrupt lesson diagram covers DMA, IOMMU and deferred handling", ["arch-ethernet-mac", "DMA engine", "IOMMU", "MSI-X", "softirq"].every(term => visualCore.includes(term))],
   ["virtual memory lesson diagram covers MMU, page tables, TLB and page faults", ["arch-ip-subnet", "MMU", "Page tables", "TLB", "Page fault"].every(term => visualCore.includes(term))],
