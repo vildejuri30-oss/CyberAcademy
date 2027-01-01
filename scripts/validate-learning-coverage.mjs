@@ -17,6 +17,14 @@ const missingDiagramFiles = diagramAssignments
   .filter(item => /<img\b[^>]*src="(assets\/diagrams\/[^"]+\.svg)"/.test(item.html))
   .map(item => item.html.match(/<img\b[^>]*src="(assets\/diagrams\/[^"]+\.svg)"/)[1])
   .filter(path => !fs.existsSync(path));
+const incompleteDiagramMarkup = diagramAssignments
+  .filter(item => !/<img\\b[^>]*\\balt="[^"]+"/.test(item.html) || !/<figcaption>[^<\\s][\\s\\S]*?<\\/figcaption>/.test(item.html))
+  .map(item => item.id);
+const missingRussianSvgDescriptions = [...new Set(diagramAssignments
+  .flatMap(item => [...item.html.matchAll(/src="(assets\\/diagrams\\/[^"]+\\.svg)"/g)].map(match => match[1]))
+  .filter(path => fs.existsSync(path))
+  .filter(path => !/[А-Яа-яЁё]/.test(read(path))))];
+
 
 const registries = {
   "curated visual maps": unique([...visual.matchAll(/"([^"]+)":\s*\[\s*\[/g)].map(match => match[1])),
@@ -45,10 +53,10 @@ for (const [name, ids] of Object.entries(registries)) {
   }
 }
 
-if (missingDiagramFiles.length) {
+if (incompleteDiagramMarkup.length) {\n  failed = true;\n  console.error("  SVG without descriptive alt/caption: " + incompleteDiagramMarkup.join(", "));\n}\n\nif (missingRussianSvgDescriptions.length) {\n  failed = true;\n  console.error("  SVG without Russian description: " + missingRussianSvgDescriptions.join(", "));\n}\n\nif (missingDiagramFiles.length) {
   failed = true;
   console.error("  Missing SVG files: " + missingDiagramFiles.join(", "));
 }
 
 if (failed) process.exit(1);
-console.log("Learning coverage validation: PASS (100 lessons, 100 theory blocks, 100 curated maps, 100 question banks, 100 lab scenarios).");
+console.log("Learning coverage validation: PASS (100 lessons, 100 theory blocks, 100 curated maps, 100 dedicated SVG diagrams, 100 question banks, 100 lab scenarios).");
