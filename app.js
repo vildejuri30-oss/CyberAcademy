@@ -2439,6 +2439,231 @@ const browserCheckScenarios={
       }
     ]
   }
+,
+"lsec-mindset": {
+    "heading": "Linux host security baseline",
+    "brief": "Отдели наблюдения от гипотез и не смешивай WSL guest с Windows host.",
+    "steps": [
+      {
+        "label": "Порт слушает на wildcard address",
+        "goal": "`ss -lntp` показывает службу на `0.0.0.0:8443` внутри Ubuntu WSL. Данных о Windows firewall, WSL network mode и внешней маршрутизации пока нет.",
+        "choices": [
+          "Сразу объявить службу доступной из интернета",
+          "Зафиксировать bind address и process, затем проверить WSL/Windows forwarding, firewall и путь с разрешённой внешней точки",
+          "Отключить службу без проверки владельца"
+        ],
+        "correct": 1,
+        "evidence": "Wildcard bind описывает локальную привязку, а не фактическую интернет-доступность. Нужны данные о host firewall, NAT/forwarding и внешнем маршруте."
+      },
+      {
+        "label": "Изменение без baseline",
+        "goal": "Оператор предлагает включить firewall и перезапустить сеть на удалённом сервере. Текущие правила и способ восстановления доступа не зафиксированы.",
+        "choices": [
+          "Сначала сохранить текущие правила и management path, оценить риск lockout, согласовать change и rollback",
+          "Выполнить команды одновременно и посмотреть, что произойдёт",
+          "Считать firewall включённым — значит сервер защищён"
+        ],
+        "correct": 0,
+        "evidence": "Изменение firewall может оборвать административный канал. Сначала фиксируют baseline, доступный recovery path, scope и критерии проверки."
+      }
+    ]
+  },
+"lsec-users": {
+    "heading": "Linux identity lifecycle",
+    "brief": "Различай identity lookup, credentials процесса и доступ после изменения учётной записи.",
+    "steps": [
+      {
+        "label": "Группа добавлена, доступ всё ещё запрещён",
+        "goal": "Администратор добавил пользователя в группу `reports`. `getent group reports` показывает пользователя, но уже открытая shell всё ещё не имеет нового GID.",
+        "choices": [
+          "Выдать каталогам права 777",
+          "Проверить `id` в текущей сессии и credentials процесса; после подтверждения обновить пользовательскую сессию штатным способом",
+          "Удалить пользователя и создать заново"
+        ],
+        "correct": 1,
+        "evidence": "Supplementary groups процесса фиксируются при создании сессии/процесса. Изменение group database не обновляет автоматически credentials уже работающей shell."
+      },
+      {
+        "label": "Уволенный пользователь удалён, но риск остаётся",
+        "goal": "Локальная запись пользователя удалена. В системе обнаружены активная сессия, SSH authorized key на другом узле и API token в CI.",
+        "choices": [
+          "Считать offboarding завершённым после userdel",
+          "Проверить и отозвать активные sessions, SSH keys, tokens, group memberships и централизованные grants; сохранить ownership данных",
+          "Повторно использовать прежний UID для нового сотрудника без проверки"
+        ],
+        "correct": 1,
+        "evidence": "Локальная запись — только один identity source. Offboarding должен охватывать активные сессии, ключи, токены, внешние системы и принадлежащие пользователю ресурсы."
+      }
+    ]
+  },
+"lsec-permissions": {
+    "heading": "Linux effective access decision",
+    "brief": "Проверяй ACL mask, весь путь и дополнительные механизмы контроля.",
+    "steps": [
+      {
+        "label": "ACL выглядит как rwx, но запись запрещена",
+        "goal": "`getfacl report.csv` показывает `user:analyst:rwx`, но также `mask::r-x` и `#effective:r-x`. Analyst не может изменить файл.",
+        "choices": [
+          "Проверить ACL mask и согласованно скорректировать только необходимую запись после подтверждения политики",
+          "Выполнить chmod 777 для файла и каталога",
+          "Считать ядро Linux неисправным"
+        ],
+        "correct": 0,
+        "evidence": "ACL mask ограничивает effective permissions named user/group entries. Запись `rwx` сама по себе не означает эффективное право записи."
+      },
+      {
+        "label": "Файл читается администратором, но не службой",
+        "goal": "Интерактивный администратор читает `/srv/app/config.json`, а сервис под UID 992 получает Permission denied. У каталога `/srv/app` отсутствует execute для service identity.",
+        "choices": [
+          "Проверить UID/GID процесса и каждый directory component, затем ACL и MAC policy; выдать минимально необходимый доступ",
+          "Сделать файл world-writable",
+          "Запустить службу постоянно от root"
+        ],
+        "correct": 0,
+        "evidence": "Для traversal каждого каталога по пути нужен execute/search permission. Успех администратора не доказывает доступность от имени service account."
+      }
+    ]
+  },
+"lsec-sudo": {
+    "heading": "sudo policy review",
+    "brief": "Оценивай фактическую свободу действий, а не только имя разрешённой команды.",
+    "steps": [
+      {
+        "label": "Разрешён только редактор",
+        "goal": "В sudoers оператору разрешён запуск `vim` от root для редактирования одного конфигурационного файла. Требуется минимальная делегация.",
+        "choices": [
+          "Считать правило безопасным, потому что указан один файл",
+          "Проверить shell escapes, alternate files, plugins и возможность запуска команд; предпочесть sudoedit или специализированную операцию",
+          "Добавить NOPASSWD для всех команд"
+        ],
+        "correct": 1,
+        "evidence": "Редактор может запускать shell, открывать другие файлы или загружать плагины. Имя одного executable не ограничивает его полномочия."
+      },
+      {
+        "label": "Команда sudo завершилась с кодом 0",
+        "goal": "В sudo log есть успешный запуск команды, но служба после операции не изменила состояние и deployment check не прошёл.",
+        "choices": [
+          "Отчитаться, что изменение выполнено, потому что sudo вернул success",
+          "Разделить факт запуска и результат: проверить exit status целевой команды, systemd state, logs и ожидаемое поведение",
+          "Очистить sudo journal, чтобы убрать неоднозначность"
+        ],
+        "correct": 1,
+        "evidence": "Успешная авторизация/запуск не доказывает успешный outcome. Нужна проверка состояния целевого объекта и побочных эффектов."
+      }
+    ]
+  },
+"lsec-updates": {
+    "heading": "Linux patch verification",
+    "brief": "Сопоставляй advisory с дистрибутивным пакетом и реально работающим кодом.",
+    "steps": [
+      {
+        "label": "Сканер сообщает об уязвимости",
+        "goal": "Сканер сравнил upstream version библиотеки и сообщил CVE. Ubuntu security advisory указывает, что установленная distro revision содержит backported fix.",
+        "choices": [
+          "Сразу заменить пакет upstream tarball",
+          "Проверить точный Ubuntu release, source/binary package, revision и USN status; задокументировать обоснование результата сканера",
+          "Игнорировать все результаты сканеров для Ubuntu"
+        ],
+        "correct": 1,
+        "evidence": "Distro backport может исправить CVE без ожидаемого upstream version. Нужна проверка дистрибутивного advisory и package revision, а не слепое доверие или игнорирование сканера."
+      },
+      {
+        "label": "Пакет обновлён, но процесс не перезапущен",
+        "goal": "APT установил исправленную shared library. Долгоживущий сервис продолжает работать и держит старую библиотеку в памяти.",
+        "choices": [
+          "Считать remediation завершённой только по версии установленного пакета",
+          "Проверить процесс mapping/restart requirement, согласовать restart window и подтвердить, что сервис использует исправленный компонент",
+          "Удалить старую библиотеку вручную из файловой системы"
+        ],
+        "correct": 1,
+        "evidence": "Установка пакета не заменяет код, уже отображённый в памяти процесса. Требуется штатный restart/reboot согласно advisory и проверка runtime state."
+      }
+    ]
+  },
+"lsec-services": {
+    "heading": "Linux service hardening",
+    "brief": "Сопоставляй unit configuration, runtime process и фактическую сетевую экспозицию.",
+    "steps": [
+      {
+        "label": "Нет процесса, но порт слушает",
+        "goal": "`systemctl status demo.service` показывает inactive. `systemctl list-sockets` показывает активный `demo.socket`, связанный с demo.service.",
+        "choices": [
+          "Считать, что порт не используется",
+          "Проверить socket activation и соответствующий socket unit: соединение может активировать службу",
+          "Отключить все socket units"
+        ],
+        "correct": 1,
+        "evidence": "Socket activation позволяет systemd держать listener и запускать service при поступлении соединения. Состояние service unit отдельно не описывает всю экспозицию."
+      },
+      {
+        "label": "Служба active, но клиент не подключается",
+        "goal": "Unit имеет состояние active. `ss -lntp` показывает `127.0.0.1:9000`, а удалённый клиент подключается к адресу интерфейса хоста.",
+        "choices": [
+          "Проверить bind address и intended exposure; active не означает, что listener принимает удалённые подключения",
+          "Добавить пользователя в sudo",
+          "Переустановить пакет без анализа"
+        ],
+        "correct": 0,
+        "evidence": "Процесс запущен, но listener привязан к loopback. Удалённая доступность требует отдельного bind и сетевого пути; active — состояние unit, а не health test."
+      }
+    ]
+  },
+"lsec-logs": {
+    "heading": "Linux log triage and evidence",
+    "brief": "Учитывай boot boundaries, retention, time synchronization и ограничения источника.",
+    "steps": [
+      {
+        "label": "Нет события в текущем journal",
+        "goal": "Исследователь ищет событие за прошлую неделю. `journalctl --list-boots` показывает только текущую загрузку, а journal configured as volatile.",
+        "choices": [
+          "Сделать вывод, что событие не происходило",
+          "Зафиксировать retention limitation и проверить разрешённые альтернативные источники/централизованный collector",
+          "Очистить текущий journal и повторить поиск"
+        ],
+        "correct": 1,
+        "evidence": "Volatile journal может не пережить reboot. Отсутствие записи вне сохранённого временного диапазона не подтверждает отсутствие события."
+      },
+      {
+        "label": "События двух хостов расходятся по времени",
+        "goal": "SSH login на host A отображён в 10:04 UTC, sudo на host B — в 10:01 UTC. NTP status показывает clock offset на host B.",
+        "choices": [
+          "Считать sudo выполненным раньше login без дополнительной проверки",
+          "Нормализовать timezone и clock offset, проверить ingestion delay, boot ID и общие session/account identifiers",
+          "Удалить событие с неправильным временем"
+        ],
+        "correct": 1,
+        "evidence": "Clock skew и ingestion delay могут исказить порядок событий. Timeline должна учитывать timezone, offset, boot context и устойчивые идентификаторы."
+      }
+    ]
+  },
+"lsec-ssh": {
+    "heading": "SSH access security",
+    "brief": "Проверяй server identity и effective sshd policy до изменений удалённого доступа.",
+    "steps": [
+      {
+        "label": "Host key изменился после maintenance",
+        "goal": "SSH сообщает REMOTE HOST IDENTIFICATION HAS CHANGED. Команда maintenance утверждает, что сервер переустановили, но независимого подтверждения fingerprint пока нет.",
+        "choices": [
+          "Отключить StrictHostKeyChecking и подключиться",
+          "Остановиться и получить fingerprint по независимому доверенному каналу; только после подтверждения обновить known_hosts",
+          "Отправить серверу приватный ключ для повторной регистрации"
+        ],
+        "correct": 1,
+        "evidence": "Смена host key может быть легитимной, но предупреждение также совместимо с MITM или подключением к другому узлу. Требуется out-of-band verification."
+      },
+      {
+        "label": "sshd_config содержит PasswordAuthentication yes",
+        "goal": "Файл содержит глобальное `PasswordAuthentication yes`, но ниже есть Match User для конкретной учётной записи. Нужно понять эффективную настройку для этого пользователя и source IP.",
+        "choices": [
+          "Сделать вывод только по глобальной строке",
+          "Проверить Include/Match context и effective config через `sshd -T -C` с нужными параметрами; сначала проверить синтаксис",
+          "Немедленно перезапустить sshd на удалённом сервере"
+        ],
+        "correct": 1,
+        "evidence": "Match blocks и Include влияют на effective policy. sshd -T -C вычисляет конфигурацию для контекста; синтаксис и recovery session проверяют до применения."
+      }
+    ]
+  }
 };
 function renderBrowserCheck(l){
  const scenario=browserCheckScenarios[l?.id];if(!scenario)return "";
