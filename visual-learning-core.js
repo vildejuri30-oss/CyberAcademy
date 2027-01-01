@@ -1743,25 +1743,25 @@
     "VPN client",
     "VPN gateway",
     "→",
-    "Peer identity · certificate/MFA and posture policy"
+    "Peer identity · certificate/MFA and device posture policy"
   ],
   [
     "Client ↔ Gateway",
     "Key exchange",
     "→",
-    "IKEv2/IPsec or TLS-based tunnel negotiation"
+    "IKEv2/IPsec or TLS-based VPN · negotiate protected tunnel"
   ],
   [
     "Tunnel interface",
-    "Routes + DNS policy",
+    "Routes and DNS policy",
     "→",
-    "Full/split tunnel · route prefixes and resolver selection"
+    "Full/split tunnel · route prefixes, resolver selection and MTU/PMTUD"
   ],
   [
     "Inner packet",
     "Protected resource",
     "→",
-    "Encapsulation → decrypt → ACL · verify return path and MTU"
+    "Encapsulation → decrypt · ACL and return path validation"
   ]
 ],"nsec-threats":[["Threat source","Attack surface","→","Map capabilities to exposed interfaces"],["Attack surface","Weakness","→","Identify trust boundary or exploitable condition"],["Weakness","Business impact","→","Assess confidentiality, integrity and availability impact"],["Security control","Residual risk","→","Mitigate and verify remaining exposure"]],"lsec-mindset":[["System context","User and task","→","Identify environment, identity and intended action"],["User and task","Least privilege","→","Avoid unnecessary administrative rights"],["Command / change","Pre-check","→","Read syntax and side effects before execution"],["Observed result","Verification","→","Confirm outcome and record material changes"]],"lsec-users":[["Account","UID","→","Resolve numeric user identity"],["UID","Groups","→","Collect primary and supplementary group context"],["Credentials","Authentication","→","Verify identity using approved mechanism"],["Process identity","Authorization","→","Apply permissions and capabilities to actions"]],"lsec-sudo":[["User request","sudo policy","→","Check command, target identity and matching rule"],["sudo policy","Authentication","→","Require user authentication when policy demands"],["Authorized request","Elevated process","→","Execute with configured effective identity"],["Execution","Audit record","→","Log command and result for review"]],"lsec-updates":[["Vendor advisory","Package mapping","→","Identify fixed package version and affected builds"],["Package manager","Candidate version","→","Compare installed and available package versions"],["Change owner","Maintenance window","→","Review dependencies, backup and rollback plan"],["Updated system","Verification","→","Confirm version, service health and security state"]]};
  /* Package 36 — Kubernetes workload security sequence. */
