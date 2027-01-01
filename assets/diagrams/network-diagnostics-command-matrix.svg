@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<rect width="1000" height="620" rx="24" fill="#f7f9fc"/>
+<text x="48" y="58" font-family="Arial" font-size="30" font-weight="700" fill="#142c4c">Один вопрос — подходящая команда</text>
+<text x="48" y="90" font-family="Arial" font-size="17" fill="#52677f">Сравнение read-only инструментов Ubuntu и Windows PowerShell</text>
+<g font-family="Arial" font-size="17" fill="#17395e">
+<rect x="48" y="120" width="904" height="52" rx="8" fill="#dfe9f4"/><text x="70" y="153" font-weight="700">Что проверяем</text><text x="380" y="153" font-weight="700">Ubuntu / WSL</text><text x="700" y="153" font-weight="700">Windows</text>
+<g fill="#fff" stroke="#d4dfeb"><rect x="48" y="180" width="904" height="55" rx="7"/><rect x="48" y="243" width="904" height="55" rx="7"/><rect x="48" y="306" width="904" height="55" rx="7"/><rect x="48" y="369" width="904" height="55" rx="7"/><rect x="48" y="432" width="904" height="55" rx="7"/><rect x="48" y="495" width="904" height="55" rx="7"/></g>
+<g fill="#17395e"><text x="70" y="214">Интерфейс и IP</text><text x="380" y="214">ip addr · ip link</text><text x="700" y="214">ipconfig /all · Get-NetAdapter</text>
+<text x="70" y="277">Маршрут</text><text x="380" y="277">ip route</text><text x="700" y="277">route print · Get-NetRoute</text>
+<text x="70" y="340">DNS</text><text x="380" y="340">getent · resolvectl</text><text x="700" y="340">Resolve-DnsName</text>
+<text x="70" y="403">Соседи / ARP</text><text x="380" y="403">ip neigh</text><text x="700" y="403">Get-NetNeighbor · arp -a</text>
+<text x="70" y="466">TCP-порт</text><text x="380" y="466">nc -vz host 443</text><text x="700" y="466">Test-NetConnection host -Port 443</text>
+<text x="70" y="529">HTTP / TLS</text><text x="380" y="529">curl -v https://host</text><text x="700" y="529">curl.exe -v https://host</text></g>
+</g>
+<text x="48" y="586" font-family="Arial" font-size="15" fill="#52677f">Команды собирают evidence; сами по себе они не исправляют конфигурацию.</text>
+</svg>
