@@ -1466,6 +1466,7 @@ function diagnosticChoiceOrder(lessonId,step,count){
   const j=(seed>>>0)%(i+1);
   [order[i],order[j]]=[order[j],order[i]];
  }
+ if(order.length>1&&order.every((value,index)=>value===index)){[order[0],order[1]]=[order[1],order[0]];}
  return order;
 }
 function renderDiagnosticScenario(l){
