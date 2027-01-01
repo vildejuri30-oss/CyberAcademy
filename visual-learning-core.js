@@ -202,7 +202,7 @@
   "lnet-interface": [
   [
     "Link state",
-    "Inspect carrier, UP/LOWER_UP, MTU and interface counters."
+    "Network namespace · Interface inventory · Inspect carrier, UP/LOWER_UP, MTU and RX/TX errors and drops."
   ],
   [
     "IP configuration",
@@ -220,7 +220,7 @@
   "lnet-route": [
   [
     "Destination",
-    "Identify destination prefix and packet selectors."
+    "Identify destination prefix and packet selectors; inspect ip rule."
   ],
   [
     "Longest prefix match",
@@ -232,17 +232,17 @@
   ],
   [
     "Egress",
-    "Пакет отправляется через выбранный интерфейс; verify source address, fwmark and policy table."
+    "Пакет отправляется через выбранный интерфейс; verify fwmark, policy table and ip rule."
   ]
 ],
   "lnet-dns": [
   [
     "Resolver config",
-    "Inspect NSS order, hosts file, search domains, per-link DNS policy and local cache."
+    "NSS / resolver API · Inspect NSS order, hosts file, search domains and local cache."
   ],
   [
     "Query",
-    "Compare system resolver query, split DNS selection and direct resolver requests."
+    "Per-link DNS policy · Compare system resolver query, split DNS selection and direct resolver requests."
   ],
   [
     "Response",
@@ -256,7 +256,7 @@
   "lnet-connectivity": [
   [
     "Default gateway",
-    "Validate local link, IP prefix and neighbor state."
+    "Neighbor / gateway · Validate local link, IP prefix and neighbor state."
   ],
   [
     "Remote network",
@@ -268,7 +268,7 @@
   ],
   [
     "Service port",
-    "Test TCP/UDP endpoint and application response."
+    "TCP / UDP · Test transport separately from curl/TLS/HTTP application response."
   ]
 ],
   "nsec-firewall": [
@@ -704,13 +704,13 @@
   ],
   [
     "ss inspection",
-    "Inspect process, bind address, namespace and published port."
+    "Bind address · Inspect process, namespace and published port reachability."
   ]
 ],
   "lnet-path": [
   [
     "First-hop gateway",
-    "Resolve route and next hop; identify egress interface."
+    "Resolve route and next hop; identify egress interface; capture with tcpdump."
   ],
   [
     "Transit router",
@@ -718,7 +718,7 @@
   ],
   [
     "Destination network",
-    "Compare capture points, asymmetric return path and PMTU."
+    "Compare capture points, asymmetric return path, PMTU and packet drops."
   ],
   [
     "Application service",
@@ -740,13 +740,13 @@
   ],
   [
     "Response analysis",
-    "Inspect status, upstream timing and redact sensitive headers."
+    "Inspect status and upstream timing; redact sensitive headers."
   ]
 ],
   "lnet-troubleshoot": [
   [
     "valid IP and route",
-    "Define scope and a testable, falsifiable hypothesis."
+    "Testable hypothesis · Define scope and falsifying evidence."
   ],
   [
     "Test gateway",
@@ -758,7 +758,7 @@
   ],
   [
     "failing layer",
-    "Change one variable, verify, document rollback and confidence."
+    "Change one variable, verify, document rollback and Conclusion and confidence."
   ]
 ],
   "nsec-basics": [
