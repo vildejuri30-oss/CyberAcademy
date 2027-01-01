@@ -410,10 +410,10 @@ const curriculumAlignmentContracts = [
     theory: containsAll(theoryBody),
     outcomes: containsAll(outcomeBody),
     practice: containsAll(practiceBody),
-    questions: containsAll(questionBody),
-    outcomePreview: outcomeBody.slice(0, 420)
+    questions: containsAll(questionBody)
   };
 });
+if (curriculumAlignmentContracts.length !== 20) fail("Curriculum alignment contract coverage mismatch: " + curriculumAlignmentContracts.length + "/20");
 const misalignedCurriculumContracts = curriculumAlignmentContracts.filter(item => !item.theory || !item.outcomes || !item.practice || !item.questions);
 if (misalignedCurriculumContracts.length) fail("Theory/outcomes/practice/question alignment mismatch: " + JSON.stringify(misalignedCurriculumContracts));
 
