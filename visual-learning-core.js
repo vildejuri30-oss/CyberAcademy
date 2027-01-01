@@ -1364,19 +1364,19 @@
   "tcp-udp-ports": [
   [
     "Transport choice",
-    "TCP — упорядоченный byte stream; UDP — независимые datagrams. TCP и UDP имеют отдельные port spaces."
+    "Choose TCP for a reliable ordered byte stream or UDP for independent datagrams; TCP stream vs UDP datagram — разные модели передачи."
   ],
   [
     "TCP connection path",
-    "SYN → SYN-ACK → ACK создаёт TCP connection state; handshake не аутентифицирует пользователя и не шифрует payload."
+    "TCP uses SYN, SYN-ACK and ACK to establish connection state before application data; handshake не аутентифицирует пользователя."
   ],
   [
     "UDP datagram path",
-    "UDP не имеет transport handshake и delivery guarantee; отсутствие ответа не доказывает закрытый порт."
+    "Independent UDP path: no handshake or delivery guarantee. UDP не подтверждает доставку и не гарантирует порядок датаграмм."
   ],
   [
     "Socket delivery and teardown",
-    "ОС demultiplexes по protocol и port; различай LISTEN, ESTABLISHED, TIME-WAIT и UDP socket binding."
+    "ОС demultiplexes data to sockets by protocol and port; TCP uses FIN/ACK or RST for teardown."
   ]
 ],
   "http-tls": [
