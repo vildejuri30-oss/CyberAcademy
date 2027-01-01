@@ -128,6 +128,10 @@ const learningOutcomeIds = lessons.filter(lesson => Array.isArray(lesson.outcome
 const learningOutcomes = Object.fromEntries(lessons.map(lesson => [lesson.id, lesson]));
 const invalidLearningOutcomes = lessons.filter(lesson => !Array.isArray(lesson.outcomes) || lesson.outcomes.length !== 4 || typeof lesson.evidence !== "string" || lesson.evidence.length < 40).map(lesson => lesson.id);
 if (learningOutcomeIds.length !== 100 || invalidLearningOutcomes.length) fail("Embedded learning outcomes coverage/quality mismatch: count=" + learningOutcomeIds.length + ", invalid=" + invalidLearningOutcomes.join(","));
+const normalizedLessonEvidence=lessons.map(lesson=>normalizeLearningOutcome(lesson.evidence||""));
+const duplicateLessonEvidence=[...new Set(normalizedLessonEvidence.filter((value,index)=>normalizedLessonEvidence.indexOf(value)!==index))];
+if(normalizedLessonEvidence.length!==100||normalizedLessonEvidence.some(value=>!value)||duplicateLessonEvidence.length)fail("Lesson-specific evidence quality mismatch: total="+normalizedLessonEvidence.length+", empty="+normalizedLessonEvidence.filter(value=>!value).length+", duplicateAcrossLessons="+duplicateLessonEvidence.length);
+
 
 const allLearningOutcomeTexts=lessons.flatMap(lesson=>(lesson.outcomes||[]).map((outcome,index)=>({lessonId:lesson.id,index,text:outcome})));
 const normalizeLearningOutcome=value=>String(value||"").toLocaleLowerCase("ru").replace(/[^\p{L}\p{N}]+/gu," ").trim();
