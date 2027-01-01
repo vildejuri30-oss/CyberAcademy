@@ -397,6 +397,21 @@ const miniTerminalInteractionChecks = [
 const failedMiniTerminalInteractions = miniTerminalInteractionChecks.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedMiniTerminalInteractions.length) fail("Mini Terminal interaction checks failed: " + failedMiniTerminalInteractions.join(", "));
 
+const mobileAccessibilityChecks = [
+  ["active primary navigation tab exposes aria-current=page", /const active=b\.dataset\.tab===state\.tab;[\s\S]{0,180}setAttribute\("aria-current","page"\)/.test(app)],
+  ["main navigation has an accessible landmark name", /<nav class="tabbar" aria-label="Основная навигация">/.test(indexHtml)],
+  ["main content has a programmatic focus target", /<main id="view" tabindex="-1">/.test(indexHtml)],
+  ["quiz answers expose at least 50px touch targets", /\.quiz-option\{[^}]*min-height:50px/.test(styles)],
+  ["primary buttons expose at least 46px touch targets", /\.btn\{[^}]*min-height:46px/.test(styles)],
+  ["bottom navigation exposes at least 48px touch targets", /\.tab\{[^}]*min-height:48px/.test(styles)],
+  ["visible keyboard focus is defined for interactive controls", /:where\(button,a,input,textarea,select,\[tabindex\]\):focus-visible/.test(styles)],
+  ["reduced-motion preference is respected", /@media\(prefers-reduced-motion:reduce\)/.test(styles)],
+  ["forced-colors mode is supported for learning-map focus", /@media\(forced-colors:active\)/.test(styles)],
+  ["viewport supports device safe areas", /viewport-fit=cover/.test(indexHtml) && /env\(safe-area-inset-bottom\)/.test(styles)]
+];
+const failedMobileAccessibilityChecks = mobileAccessibilityChecks.filter(([, passed]) => !passed).map(([name]) => name);
+if (failedMobileAccessibilityChecks.length) fail("Mobile accessibility checks failed: " + failedMobileAccessibilityChecks.join(", "));
+
 const mobileTouchTargetChecks = [
   ["command search is at least 44px", /\.terminal-search\{[^}]*min-height:44px/.test(styles)],
   ["platform/category filters are at least 44px", /\.terminal-filter,\.terminal-category\{[^}]*min-height:44px/.test(styles)],
@@ -1504,6 +1519,7 @@ const report = {
   assessments: { total: totalQuestions, sourceCorrectPositions, sourceComposition, perLesson: { min: Math.min(...questionCounts), max: Math.max(...questionCounts), distribution: perLessonDistribution }, competencyMappings: Object.keys(competencies).length, expandedQuestions: expandedQuestions.length, genericTemplateQuestions: genericQuestionIds.length, lessonsWithOneRepeatedCorrectAnswerAcrossExpandedPool: repeatedCorrectAnswerLessons, nearDuplicateQuestionPairs: nearDuplicateQuestionPairs.length, nearDuplicateQuestionPairDetails: nearDuplicateQuestionPairs },
   expandedTheory: { total: theoryIds.size, deepTheoryFileKeys: new Set(deepIds).size, architectureTheoryKeys: new Set(architectureIds).size, structuralMarkers: theoryMarkers, staticSummariesInDeepTheory: staticDeepSummaryCount, withoutCodeExample: theoryWithoutCode },
   lessonRuntimeIntegration: { checks: lessonIntegrationChecks.length, failures: failedLessonIntegrationChecks },
+  mobileAccessibility: { checks: mobileAccessibilityChecks.length, failures: failedMobileAccessibilityChecks },
   mobileTouchTargets: { checks: mobileTouchTargetChecks.length, failures: failedMobileTouchTargets },
   miniTerminalInteractions: { checks: miniTerminalInteractionChecks.length, failures: failedMiniTerminalInteractions },
   visualLearning: {
