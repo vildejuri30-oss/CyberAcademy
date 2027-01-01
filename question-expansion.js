@@ -9933,6 +9933,27 @@ window.CA_QUESTION_EXPANSION = {
         "soc-attack-detection",
         "soc-detection"
       ]
+    },
+    {
+      "id": "soc-det-q9",
+      "q": "Sysmon фиксирует Event 1: Office создал PowerShell, затем Event 3 показывает исходящее соединение; EDR не передал command line за часть периода. Какой следующий шаг даёт наиболее надёжную основу для вывода?",
+      "a": [
+        "Считать соединение эксфильтрацией, поскольку Office запустил PowerShell",
+        "Закрыть alert как benign, если у Office есть цифровая подпись",
+        "Связать ProcessGuid и parent chain с DNS/сетевыми событиями, Security 4688/4624 и EDR, проверить change context и отметить пробел телеметрии",
+        "Приписать действие владельцу активной учётной записи без проверки Logon ID и endpoint session"
+      ],
+      "correct": 2,
+      "why": "Sysmon Event 1 и 3 подтверждают наблюдавшиеся создание процесса и сетевое соединение, но не их вредоносную цель. ProcessGuid, временная шкала, DNS, идентичность сессии, EDR и change records помогают проверить причинную связь и альтернативные объяснения. Недоступная command line должна быть явно отражена как ограничение.",
+      "type": "diagnosis",
+      "difficulty": 3,
+      "tags": [
+        "soc-attack-detection",
+        "sysmon",
+        "process-correlation",
+        "network-telemetry",
+        "incident-triage"
+      ]
     }
   ],
   "ir-lifecycle": [
