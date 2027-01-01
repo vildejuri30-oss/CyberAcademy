@@ -561,11 +561,27 @@ const lessonRenderContext = {
   renderStructuredPractice: null,
   networkPractice: { dhcp: [["Network audit case", "Network practice prompt", "NETWORK_PRACTICE_ANSWER", "NETWORK_PRACTICE_HINT"]] },
   miniTerminalChallenge: () => null,
-  state: { lesson: "dhcp", quizRun: [], quizIndex: 0, completed: [], revealedExercises: [], practiceDrafts: {}, practiceScores: {}, practiceFeedback: {}, practiceUnknown: [], masteryScores: {}, terminalLessonId: null, terminalSelectedLabel: "", terminalPlatform: "all", terminalCategory: "all", terminalQuery: "", terminalChallengeChoice: null, terminalChallengeChecked: false, terminalCommand: "", terminalOutput: "", terminalHistory: [] },
+  state: { lesson: "dhcp", quizRun: [], quizIndex: 0, completed: [], revealedExercises: [], practiceDrafts: {}, practiceScores: {}, practiceFeedback: {}, practiceUnknown: [], masteryScores: {}, terminalLessonId: null, terminalSelectedLabel: "", terminalPlatform: "all", terminalCategory: "all", terminalQuery: "", terminalChallengeChoice: null, terminalChallengeChecked: false, terminalCommand: "", terminalOutput: "", terminalPrediction: "", terminalHistory: [] },
   escapeHtml: value => String(value),
   view: { innerHTML: "" }
 };
 lessonRenderContext.renderMiniTerminal = vm.runInNewContext("(" + renderMiniTerminalSource + ")", lessonRenderContext, { timeout: 1000 });
+lessonRenderContext.state.terminalLessonId="dhcp";
+lessonRenderContext.state.terminalSelectedLabel="Проверить IP";
+lessonRenderContext.state.terminalCommand="ip addr show";
+lessonRenderContext.state.terminalPrediction="";
+const terminalForecastBefore=lessonRenderContext.renderMiniTerminal({id:"dhcp",lab:{commands:[]}});
+const terminalRunButtonBefore=terminalForecastBefore.match(/<button[^>]*data-terminal-run[^>]*>/)?.[0]||"";
+const terminalRunBlockedBeforePrediction=terminalRunButtonBefore.includes("disabled");
+lessonRenderContext.state.terminalPrediction="Ожидаю увидеть адрес интерфейса, префикс и состояние сетевого адаптера.";
+const terminalForecastReady=lessonRenderContext.renderMiniTerminal({id:"dhcp",lab:{commands:[]}});
+const terminalRunButtonAfter=terminalForecastReady.match(/<button[^>]*data-terminal-run[^>]*>/)?.[0]||"";
+const terminalRunEnabledAfterPrediction=!terminalRunButtonAfter.includes("disabled");
+lessonRenderContext.state.terminalOutput="inet 192.0.2.10/24";
+const terminalForecastResult=lessonRenderContext.renderMiniTerminal({id:"dhcp",lab:{commands:[]}});
+const terminalPredictionShownWithResult=terminalForecastResult.includes("Твой прогноз:")&&terminalForecastResult.includes(lessonRenderContext.state.terminalPrediction);
+const miniTerminalPredictionGate=terminalForecastBefore.includes('id="mini-terminal-prediction"')&&terminalRunBlockedBeforePrediction&&terminalRunEnabledAfterPrediction&&terminalPredictionShownWithResult&&app.includes('if(item&&state.terminalPrediction.trim().length<20)')&&app.includes('e.target.id==="mini-terminal-prediction"');
+if(!miniTerminalPredictionGate)fail("Mini Terminal prediction gate failed.");
 
 lessonRenderContext.renderLearningOutcomes = vm.runInNewContext("(" + renderLearningOutcomesSource + ")", lessonRenderContext, { timeout: 1000 });
 const learningOutcomeHtml = lessons.map(lesson => lessonRenderContext.renderLearningOutcomes(lesson)).join("");
@@ -1383,6 +1399,12 @@ if (!diagnosticRenderer.includes("${escapeHtml(item.evidence)}")) fail("Diagnost
 const scenarioIds = [...scenarioSource.matchAll(/^\s*"([^"]+)":\{title:/gm)].map(match => match[1]);
 const diagnosticChoiceOrderSource=extractFunction(app,"function diagnosticChoiceOrder(lessonId,step,count){");
 const diagnosticChoiceOrder=vm.runInNewContext("("+diagnosticChoiceOrderSource+")",{}, {timeout:1000});
+const diagnosticRenderContext={state:{diagnosticProgress:{}},diagnosticScenarioFor:scenarioFactory,diagnosticChoiceOrder,escapeHtml:value=>String(value)};
+const renderDiagnosticScenarioForAudit=vm.runInNewContext("("+diagnosticRenderer+")",diagnosticRenderContext,{timeout:1000});
+let diagnosticPredictionBlockedSteps=0,diagnosticPredictionEnabledSteps=0,diagnosticPredictionShownSteps=0;
+for(const id of scenarioIds){const scenario=scenarioFactory({id});for(let index=0;index<scenario.steps.length;index++){const step=scenario.steps[index];const saved={step:index,answers:[],predictions:[],completed:false};diagnosticRenderContext.state.diagnosticProgress[id]=saved;const before=renderDiagnosticScenarioForAudit({id});const totalButtons=(before.match(/data-diagnostic-answer="\\d+"/g)||[]).length;const disabledButtons=(before.match(/data-diagnostic-answer="\\d+" disabled/g)||[]).length;if(totalButtons===step.choices.length&&disabledButtons===step.choices.length)diagnosticPredictionBlockedSteps++;saved.predictions[index]="Ожидаю увидеть конкретные поля, значения и диагностические признаки.";const ready=renderDiagnosticScenarioForAudit({id});const readyTotal=(ready.match(/data-diagnostic-answer="\\d+"/g)||[]).length;const readyDisabled=(ready.match(/data-diagnostic-answer="\\d+" disabled/g)||[]).length;if(readyTotal===step.choices.length&&readyDisabled===0)diagnosticPredictionEnabledSteps++;saved.answers[index]=step.correct;const answered=renderDiagnosticScenarioForAudit({id});if(answered.includes("Твой прогноз:")&&answered.includes(step.evidence))diagnosticPredictionShownSteps++;}}
+const diagnosticPredictionGate=diagnosticPredictionBlockedSteps===142&&diagnosticPredictionEnabledSteps===142&&diagnosticPredictionShownSteps===142&&app.includes("saved.predictions[step]=e.target.value")&&app.includes("prediction.trim().length>=20");
+if(!diagnosticPredictionGate)fail("Diagnostic prediction gate mismatch: blocked="+diagnosticPredictionBlockedSteps+", enabled="+diagnosticPredictionEnabledSteps+", result="+diagnosticPredictionShownSteps);
 const diagnosticOrderChecks=scenarioIds.flatMap(id=>(scenarioFactory({id})?.steps||[]).map((step,index)=>({id,index,count:step.choices.length,order:diagnosticChoiceOrder(id,index,step.choices.length)})));
 const invalidDiagnosticOrders=diagnosticOrderChecks.filter(item=>item.order.length!==item.count||new Set(item.order).size!==item.count||item.order.some(value=>!Number.isInteger(value)||value<0||value>=item.count));
 const identityDiagnosticOrders=diagnosticOrderChecks.filter(item=>item.order.every((value,index)=>value===index));
@@ -1490,6 +1512,7 @@ const report = {
   structuredPractice: { lessonsWithCases: structuredPractice.size, lessonsWithoutCases: lessonsWithoutStructuredPractice.length, lessonsWithoutCasesIds: lessonsWithoutStructuredPractice.map(lesson => lesson.id), coverageByCourse: structuredPracticeCoverageByCourse, totalCases: totalStructuredPracticeCases, renderedCases: renderedStructuredPracticeCaseCount, uniquePrompts: normalizedPracticePrompts.length - duplicatePracticePrompts.length, duplicatePrompts: duplicatePracticePrompts.length, genericTemplateCases: genericPracticeCases.length, shortCases: shortPracticeCases.length, cloudSecurityFocusedContracts: cloudPracticeContracts.length, failedCloudSecurityContracts: failedCloudPracticeContracts, dfirFocusedContracts: dfirPracticeContracts.length, failedDfirContracts: failedDfirPracticeContracts, windowsFocusedContracts: windowsPracticeContracts.length, failedWindowsContracts: failedWindowsPracticeContracts, windowsSecurityFocusedContracts: windowsSecurityPracticeContracts.length, failedWindowsSecurityContracts: failedWindowsSecurityPracticeContracts, powershellLoggingContract, defenderDetectionContracts: defenderDetectionContracts.length, failedDefenderDetectionContracts, integratedEndpointContract, socScopeContract, dfirReportContract, answersHiddenBeforeReveal: structuredPracticeAnswersHidden, activeRecallRendered: activeRecallPracticeRendered, activeRecallGate: activeRecallPracticeGate, socIrCasesWithExpectedResultAndAcceptanceCriteria: seniorPracticeRecords.length, socIrCasesWithCompleteFields: seniorPracticeRecordsComplete, malformedCases: malformedPracticeCases.length },
   learningOutcomes: { source: "embedded lesson records", lessons: learningOutcomeIds.length, outcomes: allLearningOutcomeTexts.length, uniqueOutcomes: new Set(normalizedLearningOutcomeTexts).size, duplicateOutcomes: duplicateLearningOutcomes.length, malformedOutcomes: malformedLearningOutcomeTexts.length, lessonsWithRepeatedOutcomes: repeatedOutcomesWithinLesson.length, rendered: learningOutcomesRendered, invalidLessonIds: invalidLearningOutcomes },
   quizRandomization: quizRandomizationCoverage,
+  predictionGateCoverage: { diagnosticScenarios: scenarioIds.length, diagnosticSteps: diagnosticOrderChecks.length, blockedBeforePrediction: diagnosticPredictionBlockedSteps, enabledAfterPrediction: diagnosticPredictionEnabledSteps, resultsShownAfterAnswer: diagnosticPredictionShownSteps, miniTerminalGate: miniTerminalPredictionGate },
   insufficientDataCoverage,
   masteryAssessment: { source: "embedded lesson records", lessons: learningOutcomeIds.length, rubricCriteria: allMasteryLookFors.length, uniqueCriterionEvidence: new Set(allMasteryLookFors.map(item=>normalizeLearningOutcome(item.text))).size, malformedCriterionEvidence: malformedMasteryLookFors.length, lessonsWithRepeatedCriterionEvidence: repeatedMasteryLookFors.length, scoreChoices: 4, rendered: masteryRubricRendered, interactive: masteryRubricInteraction, scoreSummaryUpdates: masteryScoreUpdates, storedInLocalStorage: persistenceKeys.includes("ca_mastery_scores") },
   persistenceAndPwa: { localStorageKeys: persistenceKeys, remoteSyncMechanismsDetected: syncMechanisms, serviceWorkerCache: cacheName, loadedScriptAssets: loadedAssets, precacheScripts: loadedAssets.length, persistenceRuntimeChecks: persistenceRuntimeChecks.length, persistenceRuntimeFailures: failedPersistenceChecks, storedReadChecks: storedReadChecks.length, storedReadFailures: failedStoredReadChecks, assessmentHistoryMigrationChecks: migrationChecks.length, migrationFailures: failedMigrationChecks },
