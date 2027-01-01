@@ -3305,13 +3305,12 @@ function renderLessonVisual(l,deepTheory){
  while(items.length<3&&Array.isArray(l.outcomes)&&items.length<4)items.push({title:"Результат обучения",body:String(l.outcomes[items.length]||"")});
  if(!items.length)items.push({title:l.title,body:String(l.key||"Основные понятия и связи темы.")});
  const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"и").replace(/\s+/g," ").trim();
- const short=(value,max)=>{const v=clean(value);return v.length>max?v.slice(0,max-1).trim()+"…":v;};
+ const wrap=(value,max,limit)=>{const words=clean(value).split(" ");const lines=[];let line="";for(const word of words){const next=line?line+" "+word:word;if(next.length>max&&line){lines.push(line);line=word;}else line=next;}if(line)lines.push(line);if(lines.length>limit){lines.length=limit;const last=lines[limit-1];lines[limit-1]=last.length>=max?last.slice(0,max-1)+"…":last+"…";}return lines;};
+ const svgText=(x,y,value,max,limit,size,weight)=>{const lines=wrap(value,max,limit);return '<text x="'+x+'" y="'+y+'" fill="#17395e" font-size="'+size+'" font-weight="'+weight+'">'+lines.map((line,i)=>'<tspan x="'+x+'" dy="'+(i?14:0)+'">'+escapeHtml(line)+'</tspan>').join("")+'</text>';};
  const nodes=items.map((item,i)=>{
   const x=18+i*185;
-  const title=escapeHtml(short(item.title,23));
-  const body=escapeHtml(short(item.body,58));
   const fills=["#eaf3fc","#edf6f1","#fff4e6","#f1edfb"],strokes=["#477eae","#36866a","#b57a32","#8065b2"];
-  return '<g><rect x="'+x+'" y="86" width="166" height="118" rx="12" fill="'+fills[i%4]+'" stroke="'+strokes[i%4]+'" stroke-width="1.5"/><circle cx="'+(x+19)+'" cy="108" r="11" fill="'+strokes[i%4]+'"/><text x="'+(x+19)+'" y="112" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">'+(i+1)+'</text><text x="'+(x+12)+'" y="139" fill="#17395e" font-size="13" font-weight="700">'+title+'</text><text x="'+(x+12)+'" y="162" fill="#425b74" font-size="10.5">'+body+'</text></g>';
+  return '<g><rect x="'+x+'" y="86" width="166" height="118" rx="12" fill="'+fills[i%4]+'" stroke="'+strokes[i%4]+'" stroke-width="1.5"/><circle cx="'+(x+19)+'" cy="108" r="11" fill="'+strokes[i%4]+'"/><text x="'+(x+19)+'" y="112" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">'+(i+1)+'</text>'+svgText(x+12,137,item.title,18,2,12,700)+svgText(x+12,171,item.body,25,2,10.5,400)+'</g>';
  }).join("");
  const arrows=items.slice(1).map((_,i)=>{const x=184+i*185;return '<path d="M'+x+' 145 h17 m-6 -6 l6 6 -6 6" fill="none" stroke="#7189a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';}).join("");
  return '<div class="ca-visual lesson-concept-map" role="group" aria-label="Схема ключевых понятий урока"><div class="ca-visual-heading">Карта ключевых понятий урока</div><svg viewBox="0 0 760 232" role="img" aria-label="Ключевые понятия и их связь в рамках урока"><text x="20" y="34" fill="#52677f" font-size="13">От базового понятия к применению и результату</text>'+arrows+nodes+'<text x="20" y="225" fill="#52677f" font-size="11">Схема отражает структуру изучения; проверяй связи по объяснениям и примерам в уроке.</text></svg><div class="ca-visual-caption">Эта карта автоматически строится по разделам конкретного урока. Для тем, где нужна отдельная техническая модель, добавляются специализированные схемы.</div></div>';
