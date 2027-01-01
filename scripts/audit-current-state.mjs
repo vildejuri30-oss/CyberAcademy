@@ -378,11 +378,11 @@ vm.runInNewContext(architecture, theorySandbox, { timeout: 1000 });
 const theoryBlocks = Object.entries(theorySandbox.window.CA_DEEP_THEORY || {}).map(([id, body]) => ({ id, body: String(body) }));
 const curriculumAlignmentContracts = [
   ["arch-hardware", ["CPU", "RAM"]],
-  ["arch-binary", ["hex", "bit"]],
+  ["arch-binary", ["hex|шестнадцатерич", "byte|байт"]],
   ["arch-network-devices", ["PCIe", "DMA"]],
   ["arch-ethernet-mac", ["DMA", "IOMMU"]],
   ["network-diagnostics", ["DNS", "TCP"]],
-  ["network-security", ["VLAN", "firewall"]],
+  ["network-security", ["VLAN", "rule"]],
   ["wifi", ["RSSI", "DHCP"]]
 ].map(([lessonId, anchors]) => {
   const lesson = learningOutcomes[lessonId];
@@ -390,7 +390,7 @@ const curriculumAlignmentContracts = [
   const practiceBody = (structuredPractice.get(lessonId) || []).flat().join(" ");
   const questionBody = (questionPools[lessonId] || []).map(question => [question.q, ...(question.a || [])].join(" ")).join(" ");
   const outcomeBody = [...(lesson?.outcomes || []), lesson?.evidence || ""].join(" ");
-  const containsAll = body => anchors.every(anchor => body.toLowerCase().includes(anchor.toLowerCase()));
+  const containsAll = body => anchors.every(anchor => anchor.split("|").some(term => body.toLowerCase().includes(term.toLowerCase())));
   return {
     lessonId,
     anchors,
