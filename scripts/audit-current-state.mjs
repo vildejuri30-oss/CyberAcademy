@@ -382,7 +382,7 @@ const curriculumAlignmentContracts = [
   ["arch-network-devices", ["PCIe", "DMA"]],
   ["arch-ethernet-mac", ["DMA", "IOMMU"]],
   ["network-diagnostics", ["DNS", "TCP"]],
-  ["network-security", ["VLAN", "rule"]],
+  ["network-security", ["VLAN", "firewall"]],
   ["wifi", ["RSSI", "DHCP"]]
 ].map(([lessonId, anchors]) => {
   const lesson = learningOutcomes[lessonId];
