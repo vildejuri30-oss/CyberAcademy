@@ -53,7 +53,17 @@ for (const [name, ids] of Object.entries(registries)) {
   }
 }
 
-if (incompleteDiagramMarkup.length) {\n  failed = true;\n  console.error("  SVG without descriptive alt/caption: " + incompleteDiagramMarkup.join(", "));\n}\n\nif (missingRussianSvgDescriptions.length) {\n  failed = true;\n  console.error("  SVG without Russian description: " + missingRussianSvgDescriptions.join(", "));\n}\n\nif (missingDiagramFiles.length) {
+if (incompleteDiagramMarkup.length) {
+  failed = true;
+  console.error("  SVG without descriptive alt/caption: " + incompleteDiagramMarkup.join(", "));
+}
+
+if (missingRussianSvgDescriptions.length) {
+  failed = true;
+  console.error("  SVG without Russian description: " + missingRussianSvgDescriptions.join(", "));
+}
+
+if (missingDiagramFiles.length) {
   failed = true;
   console.error("  Missing SVG files: " + missingDiagramFiles.join(", "));
 }
