@@ -415,7 +415,7 @@ const curriculumAlignmentContracts = [
   };
 });
 if (curriculumAlignmentContracts.length !== 21) fail("Curriculum alignment contract coverage mismatch: " + curriculumAlignmentContracts.length + "/21");
-const requiredScenarioCounts = new Map([["web-http-architecture", 3], ["web-sessions-auth", 3], ["vuln-recon", 3], ["vuln-validation", 3], ["vuln-pentest-report", 3], ["web-api-security", 6]]);
+const requiredScenarioCounts = new Map([["web-http-architecture", 3], ["web-sessions-auth", 3], ["vuln-recon", 3], ["vuln-validation", 3], ["vuln-pentest-report", 3], ["web-api-security", 6], ["web-owasp-injection", 6]]);
 const scenarioCoverage = [...requiredScenarioCounts].map(([lessonId, minimum]) => {
   const lesson = lessons.find(item => item.id === lessonId);
   return { lessonId, minimum, actual: Array.isArray(lesson?.practice) ? lesson.practice.length : 0 };
@@ -823,9 +823,9 @@ const lessonIntegrationChecks = [
   ["lesson renders completion control", renderedLessonHtml.includes("data-action=\"complete\"")],
   ["mobile practice provides a five-step analyst response framework", allStructuredPracticeHtml.includes('class="practice-analysis-framework"') && ["Условие и факты","Техническая модель","Решение и проверка","Ограничения","Вывод и безопасное действие"].every(term => allStructuredPracticeHtml.includes(term)) && allStructuredPracticeHtml.includes("какие данные и ограничения заданы?") && allStructuredPracticeHtml.includes("что следует сделать безопасно?")],
   ["practice reveal control supports hide/show toggle after active recall", /if\(b\.dataset\.exercise\)\{const key=b\.dataset\.exercise/.test(app) && app.includes("draft.length<20") && app.includes("data-exercise-unknown")],
-  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 229],
+  ["all stored structured practice cases render", renderedStructuredPracticeCaseCount === totalStructuredPracticeCases && totalStructuredPracticeCases === 233],
   ["all stored practice answers stay hidden before reveal", structuredPracticeAnswersHidden],
-  ["all 229 structured practice prompts are unique", practiceCaseRecords.length === 229 && duplicatePracticePrompts.length === 0],
+  ["all 233 structured practice prompts are unique", practiceCaseRecords.length === 233 && duplicatePracticePrompts.length === 0],
   ["structured practice prompts contain no generic template wording", genericPracticeCases.length === 0],
   ["all structured practice cases have sufficient prompt, answer and hint detail", shortPracticeCases.length === 0],
   ["cryptography practice covers signatures, password hashing and authenticated encryption", allPracticeContent.includes("цепочку сертификатов до доверенного корня") && allPracticeContent.includes("Argon2id") && allPracticeContent.includes("authenticated encryption (AEAD)")],
