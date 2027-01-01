@@ -326,23 +326,23 @@
     ]
   ],
   "lsec-logs": [
-    [
-      "Event source",
-      "Процесс или служба формирует событие."
-    ],
-    [
-      "Journal",
-      "Система журналирования сохраняет запись."
-    ],
-    [
-      "Context",
-      "Проверить время, unit, PID, severity и message."
-    ],
-    [
-      "Triage",
-      "Сопоставить события и определить дальнейшую проверку."
-    ]
+  [
+    "Event source",
+    "Установи источник, host, process identity, timestamp, boot ID и timezone."
   ],
+  [
+    "Journal",
+    "Фильтруй journal по unit, UID, PID, boot и time range; проверь retention."
+  ],
+  [
+    "Context",
+    "Коррелируй auth, sudo, service, process и network telemetry; учитывай clock skew."
+  ],
+  [
+    "Triage",
+    "Сохрани original, acquisition context и hash; redact только рабочую копию."
+  ]
+],
   "sec-iam": [
     [
       "Identity",
@@ -852,77 +852,77 @@
     ]
   ],
   "lsec-mindset": [
-    [
-      "Identify context",
-      "Определить систему, пользователя и задачу."
-    ],
-    [
-      "Least privilege",
-      "Не использовать административные права без необходимости."
-    ],
-    [
-      "Read before change",
-      "Проверить команду и её побочные эффекты."
-    ],
-    [
-      "Verify outcome",
-      "Проверить результат и записать важные изменения."
-    ]
+  [
+    "Identify context",
+    "Определи asset, system role, trust boundary, users и impact; WSL host отдельно от Linux guest."
   ],
-  "lsec-users": [
-    [
-      "Account identity",
-      "UID идентифицирует пользователя в Linux."
-    ],
-    [
-      "Groups",
-      "GID и supplementary groups задают групповой контекст."
-    ],
-    [
-      "Credentials",
-      "Пароль и другие механизмы аутентификации подтверждают личность."
-    ],
-    [
-      "Authorization",
-      "Права и capabilities ограничивают действия процесса."
-    ]
+  [
+    "Least privilege",
+    "Сопоставь UID/GID, service identities, capabilities и минимальные administrative rights."
   ],
-  "lsec-sudo": [
-    [
-      "User command",
-      "Пользователь запрашивает выполнение команды."
-    ],
-    [
-      "Policy lookup",
-      "sudo проверяет применимые правила и ограничения."
-    ],
-    [
-      "Authentication",
-      "При необходимости подтверждается личность пользователя."
-    ],
-    [
-      "Audited execution",
-      "Команда выполняется с заданной effective identity и журналируется."
-    ]
+  [
+    "Read before change",
+    "Собери baseline, изучи dependencies и security policy; оцени risk, approval и rollback."
   ],
-  "lsec-updates": [
-    [
-      "Advisory",
-      "Поставщик публикует сведения об уязвимости и исправлении."
-    ],
-    [
-      "Package mapping",
-      "Сопоставить установленный пакет с исправленной версией."
-    ],
-    [
-      "Change window",
-      "Проверить зависимости, backup и окно обслуживания."
-    ],
-    [
-      "Verify",
-      "Установить обновление и проверить версию/состояние."
-    ]
+  [
+    "Verify outcome",
+    "Повтори исходный тест, проверь side effects, logs и зафиксируй evidence и confidence."
   ]
+],
+  "lsec-users": [
+  [
+    "Account identity",
+    "NSS lookup: passwd/group sources → UID, primary GID и account attributes."
+  ],
+  [
+    "Groups",
+    "Проверь supplementary groups и credentials действующего процесса; новые group memberships требуют обновления сессии."
+  ],
+  [
+    "Authentication",
+    "PAM modules оценивают authentication, account и session policy; проверь разрешённые logs."
+  ],
+  [
+    "Authorization",
+    "Process credentials, file permissions, capabilities и service identity ограничивают действия."
+  ]
+],
+  "lsec-sudo": [
+  [
+    "User command",
+    "Зафиксируй user, host, target identity, executable и аргументы."
+  ],
+  [
+    "Policy lookup",
+    "sudoers сопоставляет user/host/runas/command; wildcard и shell-capable programs могут расширить права."
+  ],
+  [
+    "Authentication",
+    "PAM и timestamp policy влияют на повторную аутентификацию; проверь environment filtering."
+  ],
+  [
+    "Audited execution",
+    "Сопоставь sudo event, exit status, process telemetry и подтверждённое изменение."
+  ]
+],
+  "lsec-updates": [
+  [
+    "Advisory",
+    "Сопоставь CVE/USN с Ubuntu release, source package и supported status."
+  ],
+  [
+    "Package mapping",
+    "Проверь APT candidate, Signed-By trust, origin, revision и backport changelog."
+  ],
+  [
+    "Change window",
+    "Оцени dependencies, backup, reboot/restart requirements, staging и rollback."
+  ],
+  [
+    "Verify",
+    "Проверь установленную версию, running process, service health и remediation evidence."
+  ]
+]
 });
 
  Object.assign(maps,{
@@ -1053,59 +1053,59 @@
     ]
   ],
   "lsec-permissions": [
-    [
-      "Identity",
-      "UID и GID определяют пользователя и групповой контекст процесса."
-    ],
-    [
-      "Mode bits",
-      "Владелец, группа и остальные получают отдельные read/write/execute права."
-    ],
-    [
-      "ACL evaluation",
-      "Дополнительные ACL могут уточнять доступ; учитываются порядок и mask."
-    ],
-    [
-      "Least privilege check",
-      "Проверить эффективные права и доступ к конкретному пути без лишних привилегий."
-    ]
+  [
+    "Identity",
+    "Процесс получает UID/GID и supplementary groups; проверь реальный process context."
   ],
+  [
+    "Mode bits",
+    "Owner/group/others и directory execute bit определяют базовый discretionary access."
+  ],
+  [
+    "ACL evaluation",
+    "Named ACL entries, mask и default ACL меняют effective access; проверь getfacl."
+  ],
+  [
+    "Least privilege check",
+    "Учитывай setuid/setgid/sticky, capabilities, SELinux/AppArmor и mount options."
+  ]
+],
   "lsec-services": [
-    [
-      "Service definition",
-      "Unit-файл описывает службу, зависимости и условия запуска."
-    ],
-    [
-      "Manager state",
-      "systemd отслеживает loaded, enabled и active — это разные состояния."
-    ],
-    [
-      "Runtime inspection",
-      "systemctl status и journalctl помогают проверить состояние и события."
-    ],
-    [
-      "Controlled change",
-      "Перед изменением изучить unit и влияние; после согласованного изменения проверить результат."
-    ]
+  [
+    "Service definition",
+    "Изучи unit, drop-ins, ExecStart, User/Group, dependencies и socket activation."
   ],
+  [
+    "Manager state",
+    "Loaded, enabled, active и failed — разные свойства; проверь unit и socket units."
+  ],
+  [
+    "Runtime inspection",
+    "Сопоставь PID, cgroup, executable, capabilities, bind address, sockets и journal."
+  ],
+  [
+    "Controlled change",
+    "Примени согласованный hardening, затем проверь health, dependencies и rollback."
+  ]
+],
   "lsec-ssh": [
-    [
-      "Client identity",
-      "Клиент определяет пользователя, адрес сервера и параметры подключения."
-    ],
-    [
-      "Host verification",
-      "Проверить host key, чтобы обнаружить неожиданную подмену сервера."
-    ],
-    [
-      "Authentication",
-      "Сервер проверяет ключ или другой разрешённый метод аутентификации."
-    ],
-    [
-      "Session and audit",
-      "После установления защищённого канала действия ограничиваются учётной записью и политиками сервера."
-    ]
+  [
+    "Client identity",
+    "Проверь user, key permissions, agent, source network и effective client config."
   ],
+  [
+    "Host verification",
+    "Сверь server host-key fingerprint по независимому доверенному каналу."
+  ],
+  [
+    "Authentication",
+    "Проверь effective sshd policy, Match blocks, PAM, key restrictions и allowed methods."
+  ],
+  [
+    "Session and audit",
+    "Коррелируй sshd logs, account, source IP, session, sudo и post-login process activity."
+  ]
+],
   "sec-risk": [
     [
       "Asset and impact",
@@ -1763,7 +1763,82 @@
     "→",
     "Передать кадр и обновить динамическое состояние MAC-таблицы"
   ]
-],"linux-navigation":[["Shell","Working directory","→","Resolve relative paths from current location"],["Filesystem","Directory entries","→","List names, types and metadata"],["Path expression","Target object","→","Resolve absolute or relative path through hierarchy"],["Read-only inspection","Verified target","→","Confirm exact object before any modification"]],"arch-network-devices":[["CPU and RAM","Motherboard","→","Socket, DIMM slots and board power connect core components"],["Chipset","I/O controllers","→","Platform controller hubs coordinate peripheral interfaces"],["PCIe bus","Expansion device","→","PCIe lanes carry transactions between platform and devices"],["Storage and USB","System buses","→","SATA, USB and other interfaces connect peripherals"]],"lsec-permissions":[["Process credentials","UID / GID","→","Establish user and supplementary group context"],["Credentials","Mode bits","→","Check owner, group and other permission classes"],["Mode bits","POSIX ACL","→","Apply additional entries and ACL mask"],["Kernel access check","Target path","→","Allow or deny effective operation under least privilege"]],"lsec-services":[["Unit file","systemd manager","→","Load service definition and dependencies"],["systemd manager","Service state","→","Track loaded, enabled and active separately"],["Service process","Journal","→","Record startup, runtime and failure events"],["Operator","Controlled change","→","Review impact and verify an approved change"]],"lsec-ssh":[["SSH client","Server endpoint","→","Select account, host and connection parameters"],["Server host key","Known-hosts check","→","Verify server identity and detect unexpected key change"],["Client credential","SSH authentication","→","Validate public key or approved authentication method"],["Encrypted channel","User session","→","Apply account restrictions and record session activity"]],"sec-risk":[["Asset","Business impact","→","Identify value and consequence of loss"],["Threat","Vulnerability","→","Describe a plausible threat exploiting a weakness"],["Likelihood","Risk estimate","→","Combine probability and consequence with assumptions"],["Risk owner","Treatment plan","→","Reduce, transfer, accept or avoid and schedule review"]],"sec-controls":[["Risk objective","Control requirement","→","Define event or harm the control must address"],["Control requirement","Control design","→","Choose preventive, detective or corrective measure"],["Control design","Implementation owner","→","Set scope, configuration and evidence requirements"],["Control operation","Effectiveness review","→","Test design and operating effectiveness"]],"sec-data":[["Data owner","Classification","→","Set sensitivity and handling requirements"],["Storage system","Data at rest","→","Protect stored data with access control and encryption"],["Client / service","Data in transit","→","Use authenticated protected protocols and certificate checks"],["Retention policy","Lifecycle / disposal","→","Control use, backup, retention and secure deletion"]],"sec-governance":[["Leadership","Security objectives","→","Set direction, risk appetite and accountability"],["Policy","Control owners","→","Translate objectives into owned requirements"],["Metrics and audit","Risk register","→","Measure control status and report residual risk"],["Review findings","Improvement plan","→","Update priorities after incidents and assurance reviews"]],"network-basics":[["Source host","LAN switch","→","Host sends a frame to the local segment"],["LAN switch","Default gateway","→","Forward toward the router when destination is remote"],["Router","Destination network","→","Select next hop and route the IP packet"],["Destination server","Client host","→","Service processes request and returns response"]],"osi":[["Application data","Transport","→","HTTP/DNS data receives TCP or UDP ports"],["Transport","Network","→","TCP/UDP segment is carried in an IP packet"],["Network","Data link","→","IP packet is wrapped in Ethernet or Wi-Fi frame"],["Data link","Physical medium","→","Frame bits travel over local medium"]],"ipv4":[
+],"linux-navigation":[["Shell","Working directory","→","Resolve relative paths from current location"],["Filesystem","Directory entries","→","List names, types and metadata"],["Path expression","Target object","→","Resolve absolute or relative path through hierarchy"],["Read-only inspection","Verified target","→","Confirm exact object before any modification"]],"arch-network-devices":[["CPU and RAM","Motherboard","→","Socket, DIMM slots and board power connect core components"],["Chipset","I/O controllers","→","Platform controller hubs coordinate peripheral interfaces"],["PCIe bus","Expansion device","→","PCIe lanes carry transactions between platform and devices"],["Storage and USB","System buses","→","SATA, USB and other interfaces connect peripherals"]],"lsec-permissions":[
+  [
+    "Process credentials",
+    "DAC mode bits",
+    "→",
+    "Owner, group, others and directory traversal"
+  ],
+  [
+    "DAC mode bits",
+    "POSIX ACL",
+    "→",
+    "Named entries, effective permissions and ACL mask"
+  ],
+  [
+    "POSIX ACL",
+    "MAC and capabilities",
+    "→",
+    "SELinux/AppArmor, file capabilities and mount options"
+  ],
+  [
+    "Access decision",
+    "Evidence",
+    "→",
+    "Test as target identity; inspect each path component"
+  ]
+],"lsec-services":[
+  [
+    "Unit and drop-ins",
+    "Manager state",
+    "→",
+    "Inspect service, socket, timer and dependencies"
+  ],
+  [
+    "Manager state",
+    "Runtime process",
+    "→",
+    "User/Group, PID, cgroup, capabilities and executable"
+  ],
+  [
+    "Runtime process",
+    "Network exposure",
+    "→",
+    "Bind address, socket activation, namespace and firewall"
+  ],
+  [
+    "Hardening change",
+    "Verification",
+    "→",
+    "Validate health, logs, dependencies and rollback"
+  ]
+],"lsec-ssh":[
+  [
+    "Client",
+    "Host key verification",
+    "→",
+    "Compare fingerprint with trusted independent channel"
+  ],
+  [
+    "Host key verification",
+    "User authentication",
+    "→",
+    "Public key, PAM, MFA and allowed methods"
+  ],
+  [
+    "sshd policy",
+    "Effective configuration",
+    "→",
+    "Include, Match blocks and sshd -T -C context"
+  ],
+  [
+    "Session",
+    "Audit and containment",
+    "→",
+    "Correlate source, account, session, sudo and key changes"
+  ]
+],"sec-risk":[["Asset","Business impact","→","Identify value and consequence of loss"],["Threat","Vulnerability","→","Describe a plausible threat exploiting a weakness"],["Likelihood","Risk estimate","→","Combine probability and consequence with assumptions"],["Risk owner","Treatment plan","→","Reduce, transfer, accept or avoid and schedule review"]],"sec-controls":[["Risk objective","Control requirement","→","Define event or harm the control must address"],["Control requirement","Control design","→","Choose preventive, detective or corrective measure"],["Control design","Implementation owner","→","Set scope, configuration and evidence requirements"],["Control operation","Effectiveness review","→","Test design and operating effectiveness"]],"sec-data":[["Data owner","Classification","→","Set sensitivity and handling requirements"],["Storage system","Data at rest","→","Protect stored data with access control and encryption"],["Client / service","Data in transit","→","Use authenticated protected protocols and certificate checks"],["Retention policy","Lifecycle / disposal","→","Control use, backup, retention and secure deletion"]],"sec-governance":[["Leadership","Security objectives","→","Set direction, risk appetite and accountability"],["Policy","Control owners","→","Translate objectives into owned requirements"],["Metrics and audit","Risk register","→","Measure control status and report residual risk"],["Review findings","Improvement plan","→","Update priorities after incidents and assurance reviews"]],"network-basics":[["Source host","LAN switch","→","Host sends a frame to the local segment"],["LAN switch","Default gateway","→","Forward toward the router when destination is remote"],["Router","Destination network","→","Select next hop and route the IP packet"],["Destination server","Client host","→","Service processes request and returns response"]],"osi":[["Application data","Transport","→","HTTP/DNS data receives TCP or UDP ports"],["Transport","Network","→","TCP/UDP segment is carried in an IP packet"],["Network","Data link","→","IP packet is wrapped in Ethernet or Wi-Fi frame"],["Data link","Physical medium","→","Frame bits travel over local medium"]],"ipv4":[
   [
     "Интерфейс",
     "IPv4 + префикс",
@@ -1838,7 +1913,32 @@
     "→",
     "Apply VLAN policy · DHCP and network services follow"
   ]
-],"network-security":[["Assets","Trust zones","→","Classify systems and network boundaries"],["Trust zones","Firewall policy","→","Define required source/destination flows"],["Firewall","Connection state","→","Evaluate rules and stateful context"],["Decision log","Monitoring","→","Review allowed/denied traffic and anomalies"]],"network-diagnostics":[["Physical / link","Interface state","→","Check carrier, adapter and Wi-Fi association"],["Interface","IP configuration","→","Verify address, prefix, gateway and DHCP"],["DNS and routes","Destination path","→","Test name resolution and routing separately"],["Service endpoint","Application result","→","Check port, TLS and application response"]],"linux-terminal":[["Command line","Shell parser","→","Tokenize command, arguments and operators"],["Shell parser","Expansion","→","Resolve variables, quotes and substitutions"],["Expanded command","Process launch","→","Run builtin or external executable"],["Process","Exit status","→","Return status code, stdout and stderr"]],"linux-filesystem":[["Path string","Path resolution","→","Resolve relative path from current directory or root"],["Directory","Inode / object","→","Map a name to filesystem object"],["Inode","Metadata","→","Read owner, permissions, type and timestamps"],["Access check","File content","→","Read or write according to effective permissions"]],"linux-processes":[["Program","Process creation","→","Create process with PID and execution context"],["Runnable process","Scheduler","→","Allocate CPU time across runnable tasks"],["Process","Kernel resources","→","Use memory mappings, files and sockets"],["Exit / signal","Process state","→","Terminate or transition process and release resources"]],"lsec-logs":[["Process / service","Event source","→","Emit journal record with unit and PID context"],["Event source","Journal","→","Store structured timestamped event"],["Journal","Context filter","→","Filter by time, unit, priority and message"],["Analyst","Triage","→","Correlate related events and decide next check"]],"web-api-security":[["Access token","Token validation","→","Verify signature, issuer, audience, expiry and purpose"],["Principal","Function authorization","→","Check permission for requested endpoint/action"],["Subject and object","Object authorization","→","Verify tenant, ownership and allowed fields"],["Decision","Audit and limits","→","Return minimal data, enforce quota and log redacted decision"]],"web-http-architecture":[["Browser","HTTP request","→","Send method, target, headers and optional body"],["DNS / transport","Protected connection","→","Resolve host, establish TCP and negotiate TLS"],["Reverse proxy","Application backend","→","Route request and enforce trusted edge policy"],["Backend","HTTP response","→","Return status, headers, body and request ID"]],"web-sessions-auth":[["Credentials","Authentication","→","Verify identity and required MFA"],["Authenticated user","Session rotation","→","Issue a fresh high-entropy session identifier"],["Session","Cookie policy","→","Set Secure, HttpOnly and context-appropriate SameSite"],["Protected request","Authorization check","→","Revoke invalid sessions and check permissions on each action"]],"web-owasp-injection":[["Untrusted input","Input source","→","Identify path, query, header, body or stored data"],["Input source","Interpreter sink","→","Determine SQL, HTML, shell, URL or filesystem context"],["Sink context","Safe handling","→","Parameterize, encode, constrain or avoid interpreter"],["Regression test","Evidence","→","Confirm unsafe interpretation no longer occurs"]],"lnet-sockets":[
+],"network-security":[["Assets","Trust zones","→","Classify systems and network boundaries"],["Trust zones","Firewall policy","→","Define required source/destination flows"],["Firewall","Connection state","→","Evaluate rules and stateful context"],["Decision log","Monitoring","→","Review allowed/denied traffic and anomalies"]],"network-diagnostics":[["Physical / link","Interface state","→","Check carrier, adapter and Wi-Fi association"],["Interface","IP configuration","→","Verify address, prefix, gateway and DHCP"],["DNS and routes","Destination path","→","Test name resolution and routing separately"],["Service endpoint","Application result","→","Check port, TLS and application response"]],"linux-terminal":[["Command line","Shell parser","→","Tokenize command, arguments and operators"],["Shell parser","Expansion","→","Resolve variables, quotes and substitutions"],["Expanded command","Process launch","→","Run builtin or external executable"],["Process","Exit status","→","Return status code, stdout and stderr"]],"linux-filesystem":[["Path string","Path resolution","→","Resolve relative path from current directory or root"],["Directory","Inode / object","→","Map a name to filesystem object"],["Inode","Metadata","→","Read owner, permissions, type and timestamps"],["Access check","File content","→","Read or write according to effective permissions"]],"linux-processes":[["Program","Process creation","→","Create process with PID and execution context"],["Runnable process","Scheduler","→","Allocate CPU time across runnable tasks"],["Process","Kernel resources","→","Use memory mappings, files and sockets"],["Exit / signal","Process state","→","Terminate or transition process and release resources"]],"lsec-logs":[
+  [
+    "Event producer",
+    "Journal fields",
+    "→",
+    "Unit, PID, UID, boot ID, priority and timestamp"
+  ],
+  [
+    "Journal fields",
+    "Timeline",
+    "→",
+    "Timezone, clock skew, retention and boot boundaries"
+  ],
+  [
+    "Timeline",
+    "Correlation",
+    "→",
+    "Auth, sudo, service, process and network telemetry"
+  ],
+  [
+    "Evidence copy",
+    "Integrity and custody",
+    "→",
+    "Preserve original, acquisition context and hash"
+  ]
+],"web-api-security":[["Access token","Token validation","→","Verify signature, issuer, audience, expiry and purpose"],["Principal","Function authorization","→","Check permission for requested endpoint/action"],["Subject and object","Object authorization","→","Verify tenant, ownership and allowed fields"],["Decision","Audit and limits","→","Return minimal data, enforce quota and log redacted decision"]],"web-http-architecture":[["Browser","HTTP request","→","Send method, target, headers and optional body"],["DNS / transport","Protected connection","→","Resolve host, establish TCP and negotiate TLS"],["Reverse proxy","Application backend","→","Route request and enforce trusted edge policy"],["Backend","HTTP response","→","Return status, headers, body and request ID"]],"web-sessions-auth":[["Credentials","Authentication","→","Verify identity and required MFA"],["Authenticated user","Session rotation","→","Issue a fresh high-entropy session identifier"],["Session","Cookie policy","→","Set Secure, HttpOnly and context-appropriate SameSite"],["Protected request","Authorization check","→","Revoke invalid sessions and check permissions on each action"]],"web-owasp-injection":[["Untrusted input","Input source","→","Identify path, query, header, body or stored data"],["Input source","Interpreter sink","→","Determine SQL, HTML, shell, URL or filesystem context"],["Sink context","Safe handling","→","Parameterize, encode, constrain or avoid interpreter"],["Regression test","Evidence","→","Confirm unsafe interpretation no longer occurs"]],"lnet-sockets":[
   [
     "Application process",
     "Socket API",
@@ -1963,7 +2063,107 @@
     "→",
     "Encapsulation → decrypt · MTU/PMTUD and return path validation"
   ]
-],"nsec-threats":[["Threat source","Attack surface","→","Map capabilities to exposed interfaces"],["Attack surface","Weakness","→","Identify trust boundary or exploitable condition"],["Weakness","Business impact","→","Assess confidentiality, integrity and availability impact"],["Security control","Residual risk","→","Mitigate and verify remaining exposure"]],"lsec-mindset":[["System context","User and task","→","Identify environment, identity and intended action"],["User and task","Least privilege","→","Avoid unnecessary administrative rights"],["Command / change","Pre-check","→","Read syntax and side effects before execution"],["Observed result","Verification","→","Confirm outcome and record material changes"]],"lsec-users":[["Account","UID","→","Resolve numeric user identity"],["UID","Groups","→","Collect primary and supplementary group context"],["Credentials","Authentication","→","Verify identity using approved mechanism"],["Process identity","Authorization","→","Apply permissions and capabilities to actions"]],"lsec-sudo":[["User request","sudo policy","→","Check command, target identity and matching rule"],["sudo policy","Authentication","→","Require user authentication when policy demands"],["Authorized request","Elevated process","→","Execute with configured effective identity"],["Execution","Audit record","→","Log command and result for review"]],"lsec-updates":[["Vendor advisory","Package mapping","→","Identify fixed package version and affected builds"],["Package manager","Candidate version","→","Compare installed and available package versions"],["Change owner","Maintenance window","→","Review dependencies, backup and rollback plan"],["Updated system","Verification","→","Confirm version, service health and security state"]]};
+],"nsec-threats":[["Threat source","Attack surface","→","Map capabilities to exposed interfaces"],["Attack surface","Weakness","→","Identify trust boundary or exploitable condition"],["Weakness","Business impact","→","Assess confidentiality, integrity and availability impact"],["Security control","Residual risk","→","Mitigate and verify remaining exposure"]],"lsec-mindset":[
+  [
+    "Asset and role",
+    "Threat model",
+    "→",
+    "Define system role, assets, trust boundaries and impact"
+  ],
+  [
+    "Threat model",
+    "Baseline",
+    "→",
+    "Inventory identities, services, packages, ports and logs"
+  ],
+  [
+    "Baseline",
+    "Controlled change",
+    "→",
+    "Approval, least privilege, rollback and evidence"
+  ],
+  [
+    "Controlled change",
+    "Verification",
+    "→",
+    "Repeat tests, assess side effects and record confidence"
+  ]
+],"lsec-users":[
+  [
+    "Identity source",
+    "NSS lookup",
+    "→",
+    "Local files, LDAP/SSSD and configured name services"
+  ],
+  [
+    "NSS lookup",
+    "UID/GID",
+    "→",
+    "Resolve account, primary and supplementary groups"
+  ],
+  [
+    "PAM",
+    "Authentication and account",
+    "→",
+    "Authentication, account restrictions and session modules"
+  ],
+  [
+    "Process credentials",
+    "Authorization",
+    "→",
+    "Runtime UID/GID, groups and service access"
+  ]
+],"lsec-sudo":[
+  [
+    "User request",
+    "sudo policy",
+    "→",
+    "Match user, host, runas, command and arguments"
+  ],
+  [
+    "sudo policy",
+    "PAM and environment",
+    "→",
+    "Authentication, timestamp, env_reset and secure_path"
+  ],
+  [
+    "Privilege transition",
+    "Command execution",
+    "→",
+    "Effective identity, constrained command and process tree"
+  ],
+  [
+    "Audit event",
+    "Verification",
+    "→",
+    "Correlate sudo logs, exit status and actual outcome"
+  ]
+],"lsec-updates":[
+  [
+    "Security advisory",
+    "Package origin",
+    "→",
+    "Map CVE/USN to distro release and source package"
+  ],
+  [
+    "Package origin",
+    "APT trust",
+    "→",
+    "Signed metadata, scoped keyring and repository origin"
+  ],
+  [
+    "Candidate package",
+    "Deployment plan",
+    "→",
+    "Backport, dependencies, staging and rollback"
+  ],
+  [
+    "Installed package",
+    "Runtime verification",
+    "→",
+    "Check loaded code, service health and required reboot"
+  ]
+]};
  /* Package 36 — Kubernetes workload security sequence. */
  maps["cloud-devsecops"] = [
   ["Workload identity and RBAC", "Проверь ServiceAccount, projected token audience/срок действия и эффективные Role/ClusterRole bindings; identity не означает наличие прав. недоверенный PR остаётся изолированным от production secrets и write permissions."],
