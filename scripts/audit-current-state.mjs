@@ -597,10 +597,10 @@ const renderLessonSource = extractFunction(app, "function renderLesson(){");
 const browserCheckSourceStart=app.indexOf("const browserCheckScenarios={");
 const browserCheckSourceEnd=app.indexOf("function renderBrowserCheck(l){",browserCheckSourceStart);
 const browserCheckSource=browserCheckSourceStart>=0&&browserCheckSourceEnd>browserCheckSourceStart?app.slice(browserCheckSourceStart,browserCheckSourceEnd):"";
-const browserCheckLessons=[...browserCheckSource.matchAll(/^\s*(intro|computer|os|osi|"network-basics"|"ethernet-mac"|"arp"|"ipv4"|"subnet-cidr"|"dhcp"|"nat-routing"|"tcp-udp-ports"|"dns"|"http-tls"|"wifi"|"nsec-firewall"|"nsec-vpn"|"nsec-segmentation"|"nsec-wireshark"|"lnet-interface"|"lnet-route"|"lnet-dns"|"lnet-connectivity"|"lnet-sockets"|"lnet-path"|"lnet-http"|"lnet-troubleshoot"):\s*\{/gm)].map(match=>match[1].replace(/"/g,""));
+const browserCheckLessons=[...browserCheckSource.matchAll(/^\s*(intro|computer|os|osi|"network-basics"|"ethernet-mac"|"arp"|"ipv4"|"subnet-cidr"|"dhcp"|"nat-routing"|"tcp-udp-ports"|"dns"|"http-tls"|"wifi"|"nsec-firewall"|"nsec-vpn"|"nsec-segmentation"|"nsec-wireshark"|"lnet-interface"|"lnet-route"|"lnet-dns"|"lnet-connectivity"|"lnet-sockets"|"lnet-path"|"lnet-http"|"lnet-troubleshoot"|"lsec-mindset"|"lsec-users"|"lsec-permissions"|"lsec-sudo"|"lsec-updates"|"lsec-services"|"lsec-logs"|"lsec-ssh"):\s*\{/gm)].map(match=>match[1].replace(/"/g,""));
 const browserCheckSteps=(browserCheckSource.match(/(?:\bsteps:\[|"steps"\s*:\s*\[)/g)||[]).length;
 const browserCheckQuestions=(browserCheckSource.match(/(?:\bcorrect:\d+|"correct"\s*:\s*\d+)/g)||[]).length;
-if(browserCheckLessons.length!==27||new Set(browserCheckLessons).size!==27||browserCheckSteps!==27||browserCheckQuestions!==73||!renderLessonSource.includes("renderBrowserCheck(l)")||!app.includes('["ca_browser_check_progress",JSON.stringify(state.browserCheckProgress)]')||browserCheckSource.includes("cmd:"))fail("Foundational browser-check integration mismatch: lessons="+browserCheckLessons.length+", scenarios="+browserCheckSteps+", checks="+browserCheckQuestions);
+if(browserCheckLessons.length!==35||new Set(browserCheckLessons).size!==35||browserCheckSteps!==35||browserCheckQuestions!==89||!renderLessonSource.includes("renderBrowserCheck(l)")||!app.includes('["ca_browser_check_progress",JSON.stringify(state.browserCheckProgress)]')||browserCheckSource.includes("cmd:"))fail("Foundational browser-check integration mismatch: lessons="+browserCheckLessons.length+", scenarios="+browserCheckSteps+", checks="+browserCheckQuestions);
 
 const renderStructuredPracticeSource = extractFunction(app, "function renderStructuredPractice(l){");
 const renderLearningOutcomesSource = extractFunction(app, "function renderLearningOutcomes(l){");
@@ -1263,6 +1263,14 @@ const visualMapQualityChecks = [
   ["Linux packet path diagram includes capture point and PMTU", ["tcpdump", "asymmetric return path", "PMTU", "packet drops"].every(term => visualCore.includes(term))],
   ["Linux HTTP diagram preserves hostname and proxy-origin separation", ["SNI", "SAN", "Host/:authority", "upstream timing"].every(term => visualCore.includes(term))],
   ["Linux troubleshooting diagram includes falsifiable hypothesis and rollback", ["Testable hypothesis", "falsifying evidence", "rollback", "Conclusion and confidence"].every(term => visualCore.includes(term))],
+  ["Linux security baseline diagram covers threat model and controlled change", ["trust boundary", "Threat model", "Baseline", "rollback", "confidence"].every(term => visualCore.includes(term))],
+  ["Linux identity diagram separates NSS, PAM and runtime credentials", ["NSS lookup", "supplementary groups", "PAM", "Process credentials"].every(term => visualCore.includes(term))],
+  ["Linux permissions diagram covers ACL mask and MAC controls", ["POSIX ACL", "ACL mask", "capabilities", "SELinux/AppArmor"].every(term => visualCore.includes(term))],
+  ["Linux sudo diagram covers policy matching and environment filtering", ["sudo policy", "wildcard", "env_reset", "Audit event"].every(term => visualCore.includes(term))],
+  ["Linux package security diagram covers repository trust and runtime patch verification", ["Signed metadata", "Signed-By", "backport", "Runtime verification"].every(term => visualCore.includes(term))],
+  ["Linux service hardening diagram covers socket activation and process exposure", ["socket activation", "cgroup", "bind address", "rollback"].every(term => visualCore.includes(term))],
+  ["Linux logging diagram covers boot context and evidence custody", ["boot ID", "clock skew", "Timeline", "acquisition context"].every(term => visualCore.includes(term))],
+  ["Linux SSH diagram covers host identity, effective policy and session audit", ["Host key verification", "Match blocks", "sshd -T -C", "Session"].every(term => visualCore.includes(term))],
   ["motherboard lesson diagram covers board components and buses", ["arch-network-devices", "CPU and RAM", "Chipset", "PCIe bus", "Storage and USB"].every(term => visualCore.includes(term))],
   ["DMA and interrupt lesson diagram covers DMA, IOMMU and deferred handling", ["arch-ethernet-mac", "DMA engine", "IOMMU", "MSI-X", "softirq"].every(term => visualCore.includes(term))],
   ["virtual memory lesson diagram covers MMU, page tables, TLB and page faults", ["arch-ip-subnet", "MMU", "Page tables", "TLB", "Page fault"].every(term => visualCore.includes(term))],
