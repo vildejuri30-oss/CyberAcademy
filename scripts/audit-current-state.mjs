@@ -597,6 +597,11 @@ const renderLessonSource = extractFunction(app, "function renderLesson(){");
 const browserCheckSourceStart=app.indexOf("const browserCheckScenarios={");
 const browserCheckSourceEnd=app.indexOf("function renderBrowserCheck(l){",browserCheckSourceStart);
 const browserCheckSource=browserCheckSourceStart>=0&&browserCheckSourceEnd>browserCheckSourceStart?app.slice(browserCheckSourceStart,browserCheckSourceEnd):"";
+const requiredVisualLessons = ["intro","computer","os","network-basics","osi"];
+const visualLessonReports = requiredVisualLessons.map(id => ({id, svgCount:(window.CA_DEEP_THEORY?.[id]?.match(/<svg\\b/g)||[]).length, hasCaption:!!window.CA_DEEP_THEORY?.[id]?.includes("ca-visual-caption")}));
+const failedVisualLessons = visualLessonReports.filter(item => item.svgCount < 1 || !item.hasCaption);
+if(failedVisualLessons.length)fail("Foundational visual diagram coverage failed: "+JSON.stringify(failedVisualLessons));
+
 const browserCheckLessons=[...browserCheckSource.matchAll(/^\s*(intro|computer|os|osi|"intro"|"computer"|"os"|"osi"|"network-basics"|"ethernet-mac"|"arp"|"ipv4"|"subnet-cidr"|"dhcp"|"nat-routing"|"tcp-udp-ports"|"dns"|"http-tls"|"wifi"|"nsec-firewall"|"nsec-vpn"|"nsec-segmentation"|"nsec-wireshark"|"lnet-interface"|"lnet-route"|"lnet-dns"|"lnet-connectivity"|"lnet-sockets"|"lnet-path"|"lnet-http"|"lnet-troubleshoot"|"lsec-mindset"|"lsec-users"|"lsec-permissions"|"lsec-sudo"|"lsec-updates"|"lsec-services"|"lsec-logs"|"lsec-ssh"|"soc-workflow"|"soc-telemetry-logs"|"soc-siem-search"|"soc-attack-detection"|"ir-lifecycle"|"ir-containment-recovery"|"ir-evidence"|"ir-reporting"):\s*\{/gm)].map(match=>match[1].replace(/"/g,""));
 const browserCheckSteps=(browserCheckSource.match(/(?:\bsteps:\[|"steps"\s*:\s*\[)/g)||[]).length;
 const browserCheckQuestions=(browserCheckSource.match(/(?:\bcorrect:\d+|"correct"\s*:\s*\d+)/g)||[]).length;
