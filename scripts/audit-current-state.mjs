@@ -343,12 +343,12 @@ const theorySandbox = { window: {} };
 vm.runInNewContext(deep, theorySandbox, { timeout: 1000 });
 vm.runInNewContext(architecture, theorySandbox, { timeout: 1000 });
 const theoryBlocks = Object.entries(theorySandbox.window.CA_DEEP_THEORY || {}).map(([id, body]) => ({ id, body: String(body) }));
-const cloudDevsecopsTheory=theoryBlocks.find(item=>item.id==="cloud-devsecops")?.body||"";
-const kubernetesModuleOpen=cloudDevsecopsTheory.indexOf('<details class="deep-optional-module">');
-const kubernetesModuleClose=cloudDevsecopsTheory.indexOf("</details>",kubernetesModuleOpen);
-const kubernetesModuleBody=kubernetesModuleOpen>=0&&kubernetesModuleClose>kubernetesModuleOpen?cloudDevsecopsTheory.slice(kubernetesModuleOpen,kubernetesModuleClose):"";
+const cloudDevsecopsTheoryBody=theoryBlocks.find(item=>item.id==="cloud-devsecops")?.body||"";
+const kubernetesModuleOpen=cloudDevsecopsTheoryBody.indexOf('<details class="deep-optional-module">');
+const kubernetesModuleClose=cloudDevsecopsTheoryBody.indexOf("</details>",kubernetesModuleOpen);
+const kubernetesModuleBody=kubernetesModuleOpen>=0&&kubernetesModuleClose>kubernetesModuleOpen?cloudDevsecopsTheoryBody.slice(kubernetesModuleOpen,kubernetesModuleClose):"";
 const kubernetesOptionalHeadings=["Kubernetes: защита workload и control plane","Kubernetes supply chain: доверие к container images","Kubernetes incident response: расследование и восстановление доверия","Kubernetes control plane и multi-tenancy: границы доверия","Kubernetes Runtime Security: защита ядра, container runtime и worker nodes","Kubernetes Workload Isolation: sandboxed runtimes и запуск недоверенного кода","Kubernetes Multi-Tenant Security: границы арендаторов и защита shared cluster"];
-const kubernetesOptionalModuleValid=kubernetesModuleOpen>=0&&kubernetesModuleClose>kubernetesModuleOpen&&kubernetesModuleBody.includes("<summary>Углубление: Kubernetes security")&&kubernetesOptionalHeadings.every(heading=>kubernetesModuleBody.includes(heading))&&kubernetesModuleBody.split("<h3").length-1===7&&cloudDevsecopsTheory.slice(0,kubernetesModuleOpen).includes("CI/CD pipeline");
+const kubernetesOptionalModuleValid=kubernetesModuleOpen>=0&&kubernetesModuleClose>kubernetesModuleOpen&&kubernetesModuleBody.includes("<summary>Углубление: Kubernetes security")&&kubernetesOptionalHeadings.every(heading=>kubernetesModuleBody.includes(heading))&&kubernetesModuleBody.split("<h3").length-1===7&&cloudDevsecopsTheoryBody.slice(0,kubernetesModuleOpen).includes("CI/CD pipeline");
 if(!kubernetesOptionalModuleValid)fail("Kubernetes advanced extension is not isolated in one optional module.");
 const theoryMarkers = { headings: theoryBlocks.reduce((sum, item) => sum + (item.body.match(/<h3(?:\s|>)/g) || []).length, 0), codeBlocks: theoryBlocks.reduce((sum, item) => sum + (item.body.match(/<(?:pre|code)(?:\s|>)/g) || []).length, 0), tables: theoryBlocks.reduce((sum, item) => sum + (item.body.match(/<table(?:\s|>)/g) || []).length, 0), diagrams: theoryBlocks.reduce((sum, item) => sum + (item.body.match(/deep-diagram/g) || []).length, 0), summaries: theoryBlocks.reduce((sum, item) => sum + (item.body.includes("deep-summary") ? 1 : 0), 0) };
 const staticDeepSummaryCount = (deep.match(/deep-summary/g) || []).length;
@@ -813,18 +813,18 @@ const cloudIamMapContracts = [
 const failedCloudIamMapContracts = cloudIamMapContracts.filter(([, term]) => !cloudIamMapHtml.includes(term)).map(([name]) => name);
 if (failedCloudIamMapContracts.length) fail("Cloud IAM map accuracy contracts failed: " + failedCloudIamMapContracts.join("; "));
 
-const cloudDevsecopsTheory = deep;
+const cloudDevsecopsTheoryBody = deep;
 const cloudDevsecopsAccuracyContracts = [
-  ["Untrusted pull requests do not receive production secrets or write permissions", ["Pull request из fork", "production secrets", "write permissions"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Privileged workflow triggers and untrusted checkout are identified as a risk", ["привилегированного trigger", "checkout недоверенного PR"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Self-hosted runner persistence is distinguished from workspace cleanup", ["Self-hosted runner", "ephemeral runners", "Не считай очистку workspace полной очисткой хоста"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Dependency integrity and namespace confusion are covered", ["lockfiles", "checksum/signature", "dependency confusion/typosquatting"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["SBOM is bound to an immutable artifact digest", ["SBOM должен быть связан", "immutable artifact digest"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Provenance verification includes trusted builder and source revision", ["Provenance описывает", "доверенному signer identity", "source revision"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Artifact digest is not treated as proof of trusted origin", ["Digest подтверждает совпадение байтов", "не подтверждает, кто и как собрал"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["The same verified artifact is promoted between environments", ["Не пересобирай artifact после проверки", "тот же digest"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["IaC state is treated as potentially sensitive", ["IaC state может содержать", "не добавляй state files в Git"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["IaC plan/apply and configuration drift are separately controlled", ["Разделяй plan и apply", "configuration drift"].every(term => cloudDevsecopsTheory.includes(term))]
+  ["Untrusted pull requests do not receive production secrets or write permissions", ["Pull request из fork", "production secrets", "write permissions"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Privileged workflow triggers and untrusted checkout are identified as a risk", ["привилегированного trigger", "checkout недоверенного PR"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Self-hosted runner persistence is distinguished from workspace cleanup", ["Self-hosted runner", "ephemeral runners", "Не считай очистку workspace полной очисткой хоста"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Dependency integrity and namespace confusion are covered", ["lockfiles", "checksum/signature", "dependency confusion/typosquatting"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["SBOM is bound to an immutable artifact digest", ["SBOM должен быть связан", "immutable artifact digest"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Provenance verification includes trusted builder and source revision", ["Provenance описывает", "доверенному signer identity", "source revision"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Artifact digest is not treated as proof of trusted origin", ["Digest подтверждает совпадение байтов", "не подтверждает, кто и как собрал"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["The same verified artifact is promoted between environments", ["Не пересобирай artifact после проверки", "тот же digest"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["IaC state is treated as potentially sensitive", ["IaC state может содержать", "не добавляй state files в Git"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["IaC plan/apply and configuration drift are separately controlled", ["Разделяй plan и apply", "configuration drift"].every(term => cloudDevsecopsTheoryBody.includes(term))]
 ];
 const failedCloudDevsecopsAccuracyContracts = cloudDevsecopsAccuracyContracts.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedCloudDevsecopsAccuracyContracts.length) fail("Cloud DevSecOps technical accuracy contracts failed: " + failedCloudDevsecopsAccuracyContracts.join("; "));
@@ -840,14 +840,14 @@ const failedCloudDevsecopsMapContracts = cloudDevsecopsMapContracts.filter(([, t
 if (failedCloudDevsecopsMapContracts.length) fail("Cloud DevSecOps map accuracy contracts failed: " + failedCloudDevsecopsMapContracts.join("; "));
 
 const kubernetesWorkloadTheoryContracts = [
-  ["Projected ServiceAccount tokens are short-lived and audience-bound", ["projected ServiceAccount token", "audience-bound", "TokenRequest"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["ServiceAccount identity is separated from RBAC authorization", ["ServiceAccount устанавливает identity", "RoleBinding", "ClusterRoleBinding"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Pod Security profiles and admission enforcement modes are covered", ["Privileged, Baseline и Restricted", "enforce, audit и warn", "allowPrivilegeEscalation=false"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["NetworkPolicy depends on CNI support and independent ingress/egress isolation", ["CNI/network plugin реализует NetworkPolicy", "Изоляция ingress и egress независима", "deny-all"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Kubernetes Secret base64 encoding is not treated as encryption", ["Base64 — кодирование, не шифрование", "encryption at rest", "External Secrets Operator"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Runtime hardening covers privileged and host namespace access", ["privileged containers", "hostPID/hostNetwork/hostIPC", "container runtime socket"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Audit policy levels and sensitive log content are addressed", ["Metadata, Request, RequestResponse или None", "может содержать чувствительные данные", "защищай sink"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Layered Kubernetes validation covers all control planes", ["projected token", "RBAC bindings", "CNI NetworkPolicy enforcement", "audit policy"].every(term => cloudDevsecopsTheory.includes(term))]
+  ["Projected ServiceAccount tokens are short-lived and audience-bound", ["projected ServiceAccount token", "audience-bound", "TokenRequest"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["ServiceAccount identity is separated from RBAC authorization", ["ServiceAccount устанавливает identity", "RoleBinding", "ClusterRoleBinding"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Pod Security profiles and admission enforcement modes are covered", ["Privileged, Baseline и Restricted", "enforce, audit и warn", "allowPrivilegeEscalation=false"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["NetworkPolicy depends on CNI support and independent ingress/egress isolation", ["CNI/network plugin реализует NetworkPolicy", "Изоляция ingress и egress независима", "deny-all"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Kubernetes Secret base64 encoding is not treated as encryption", ["Base64 — кодирование, не шифрование", "encryption at rest", "External Secrets Operator"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Runtime hardening covers privileged and host namespace access", ["privileged containers", "hostPID/hostNetwork/hostIPC", "container runtime socket"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Audit policy levels and sensitive log content are addressed", ["Metadata, Request, RequestResponse или None", "может содержать чувствительные данные", "защищай sink"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Layered Kubernetes validation covers all control planes", ["projected token", "RBAC bindings", "CNI NetworkPolicy enforcement", "audit policy"].every(term => cloudDevsecopsTheoryBody.includes(term))]
 ];
 const failedKubernetesWorkloadTheoryContracts = kubernetesWorkloadTheoryContracts.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedKubernetesWorkloadTheoryContracts.length) fail("Kubernetes workload theory contracts failed: " + failedKubernetesWorkloadTheoryContracts.join("; "));
@@ -861,16 +861,16 @@ const failedKubernetesWorkloadMapContracts = kubernetesWorkloadMapContracts.filt
 if (failedKubernetesWorkloadMapContracts.length) fail("Kubernetes workload map contracts failed: " + failedKubernetesWorkloadMapContracts.join("; "));
 
 const kubernetesSupplyChainContracts = [
-  ["Images are pinned by immutable digest and distinguished from mutable tags", ["image digest", "latest или stable", "Digest идентифицирует содержимое", "не доказывает"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Image signature verification constrains signer identity and issuer", ["Sigstore/Cosign", "signer identity", "OIDC issuer", "ожидаемый digest"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Provenance validation covers builder and source revision", ["Provenance attestation", "доверенную builder identity", "source revision", "параметрами сборки"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["SBOM is bound to the same immutable artifact digest", ["SBOM описывает компоненты", "запущенному digest", "attestation"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Admission policy verifies images before workload execution", ["Admission policy", "до принятия Pod", "fail-closed", "bypass"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Admission coverage includes multiple workload controller paths", ["Deployments, StatefulSets, DaemonSets, Jobs", "альтернативный workload controller"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Registry and build identities are separated", ["push/pull permissions раздельно", "production cluster не должен иметь права публикации", "production credentials"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Runtime detection is treated as evidence requiring triage", ["eBPF-based sensors", "Falco", "сигнал для triage", "dropped events"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Runtime telemetry is correlated with Kubernetes workload identity and digest", ["Pod UID", "image digest", "ServiceAccount", "Kubernetes audit logs"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Incident response preserves evidence and blocks compromised images", ["сохрани digest", "runtime evidence", "старый digest больше не развёртывается", "admission policy"].every(term => cloudDevsecopsTheory.includes(term))]
+  ["Images are pinned by immutable digest and distinguished from mutable tags", ["image digest", "latest или stable", "Digest идентифицирует содержимое", "не доказывает"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Image signature verification constrains signer identity and issuer", ["Sigstore/Cosign", "signer identity", "OIDC issuer", "ожидаемый digest"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Provenance validation covers builder and source revision", ["Provenance attestation", "доверенную builder identity", "source revision", "параметрами сборки"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["SBOM is bound to the same immutable artifact digest", ["SBOM описывает компоненты", "запущенному digest", "attestation"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Admission policy verifies images before workload execution", ["Admission policy", "до принятия Pod", "fail-closed", "bypass"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Admission coverage includes multiple workload controller paths", ["Deployments, StatefulSets, DaemonSets, Jobs", "альтернативный workload controller"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Registry and build identities are separated", ["push/pull permissions раздельно", "production cluster не должен иметь права публикации", "production credentials"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Runtime detection is treated as evidence requiring triage", ["eBPF-based sensors", "Falco", "сигнал для triage", "dropped events"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Runtime telemetry is correlated with Kubernetes workload identity and digest", ["Pod UID", "image digest", "ServiceAccount", "Kubernetes audit logs"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Incident response preserves evidence and blocks compromised images", ["сохрани digest", "runtime evidence", "старый digest больше не развёртывается", "admission policy"].every(term => cloudDevsecopsTheoryBody.includes(term))]
 ];
 const failedKubernetesSupplyChainContracts = kubernetesSupplyChainContracts.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedKubernetesSupplyChainContracts.length) fail("Kubernetes supply-chain contracts failed: " + failedKubernetesSupplyChainContracts.join("; "));
@@ -884,18 +884,18 @@ const failedKubernetesSupplyChainMapContracts = kubernetesSupplyChainMapContract
 if (failedKubernetesSupplyChainMapContracts.length) fail("Kubernetes supply-chain map contracts failed: " + failedKubernetesSupplyChainMapContracts.join("; "));
 
 const kubernetesIncidentResponseContracts = [
-  ["Incident triage records stable workload identifiers and UTC timeline", ["Pod UID", "image digest", "ServiceAccount", "UTC timestamps"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Evidence collection includes hashes and chain of custody", ["cryptographic hashes", "collector", "custodian", "transfer history"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Containment is validated against actual CNI enforcement", ["CNI/network controls", "CNI enforcement", "фактические network flows"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Projected token response does not overclaim immediate revocation", ["Projected bound tokens", "не считай это универсальной немедленной отменой", "downstream trust relationships"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Credential response covers cloud federation and external secret systems", ["cloud IAM federation", "vault roles", "registry credentials"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["RBAC persistence review includes high-risk Kubernetes permissions", ["bind/escalate/impersonate", "ClusterRoleBinding", "admission configuration"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Lateral movement analysis includes node and cloud identity paths", ["lateral movement", "hostPath", "container runtime socket", "cloud metadata access"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["NetworkPolicy limitations are explicitly addressed", ["не является универсальной защитой", "host networking", "control-plane abuse"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Eradication restores from trusted source rather than suspicious live state", ["trusted Git/IaC baseline", "подозрительного live state", "root cause"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Recovery validation tests both allowed and denied behavior", ["positive и negative validation", "unauthorized workloads", "legitimate workloads"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Post-recovery monitoring checks persistence and API abuse", ["повторное создание подозрительных bindings", "exec/attach/port-forward", "runtime telemetry"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Pod recreation and token expiry are not treated as complete eradication", ["Pod recreation не равен eradication", "token expiry не равен полной credential revocation"].every(term => cloudDevsecopsTheory.includes(term))]
+  ["Incident triage records stable workload identifiers and UTC timeline", ["Pod UID", "image digest", "ServiceAccount", "UTC timestamps"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Evidence collection includes hashes and chain of custody", ["cryptographic hashes", "collector", "custodian", "transfer history"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Containment is validated against actual CNI enforcement", ["CNI/network controls", "CNI enforcement", "фактические network flows"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Projected token response does not overclaim immediate revocation", ["Projected bound tokens", "не считай это универсальной немедленной отменой", "downstream trust relationships"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Credential response covers cloud federation and external secret systems", ["cloud IAM federation", "vault roles", "registry credentials"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["RBAC persistence review includes high-risk Kubernetes permissions", ["bind/escalate/impersonate", "ClusterRoleBinding", "admission configuration"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Lateral movement analysis includes node and cloud identity paths", ["lateral movement", "hostPath", "container runtime socket", "cloud metadata access"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["NetworkPolicy limitations are explicitly addressed", ["не является универсальной защитой", "host networking", "control-plane abuse"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Eradication restores from trusted source rather than suspicious live state", ["trusted Git/IaC baseline", "подозрительного live state", "root cause"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Recovery validation tests both allowed and denied behavior", ["positive и negative validation", "unauthorized workloads", "legitimate workloads"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Post-recovery monitoring checks persistence and API abuse", ["повторное создание подозрительных bindings", "exec/attach/port-forward", "runtime telemetry"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Pod recreation and token expiry are not treated as complete eradication", ["Pod recreation не равен eradication", "token expiry не равен полной credential revocation"].every(term => cloudDevsecopsTheoryBody.includes(term))]
 ];
 const failedKubernetesIncidentResponseContracts = kubernetesIncidentResponseContracts.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedKubernetesIncidentResponseContracts.length) fail("Kubernetes incident-response contracts failed: " + failedKubernetesIncidentResponseContracts.join("; "));
@@ -913,16 +913,16 @@ if (failedKubernetesIncidentMapContracts.length) fail("Kubernetes incident-respo
 
 
 const kubernetesControlPlaneContracts = [
-  ["API server exposure and trusted network paths are reviewed", ["API server", "public endpoint", "private endpoint", "rate limiting"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Authentication and authorization are distinct and authorizer configuration is version-aware", ["identity mapping", "authorization", "authorizer modes", "конфигурации конкретной версии"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Impersonation permissions are treated as privileged and audited", ["impersonation", "строго ограничены и аудированы"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["etcd access uses protected network and TLS controls", ["etcd", "TLS/mTLS", "control-plane components"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["etcd backup is protected and restoration is tested", ["Backup etcd", "изолированной среде", "происхождения и целостности"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Kubelet API authentication and authorization are hardened", ["Kubelet API", "anonymous authentication", "webhook authentication/authorization"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Namespace is not treated as a complete tenant security boundary", ["Namespace — scope", "не универсальная граница безопасности", "отдельные clusters"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Tenant isolation covers resource, storage and network controls", ["ResourceQuota", "LimitRange", "PersistentVolumes", "cross-namespace"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Shared cluster services and node pools are treated as privileged trust boundaries", ["Ingress controllers", "CSI drivers", "CNI agents", "node pools"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Taints and tolerations are not misrepresented as standalone security controls", ["не самостоятельные security controls", "node labels"].every(term => cloudDevsecopsTheory.includes(term))]
+  ["API server exposure and trusted network paths are reviewed", ["API server", "public endpoint", "private endpoint", "rate limiting"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Authentication and authorization are distinct and authorizer configuration is version-aware", ["identity mapping", "authorization", "authorizer modes", "конфигурации конкретной версии"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Impersonation permissions are treated as privileged and audited", ["impersonation", "строго ограничены и аудированы"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["etcd access uses protected network and TLS controls", ["etcd", "TLS/mTLS", "control-plane components"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["etcd backup is protected and restoration is tested", ["Backup etcd", "изолированной среде", "происхождения и целостности"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Kubelet API authentication and authorization are hardened", ["Kubelet API", "anonymous authentication", "webhook authentication/authorization"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Namespace is not treated as a complete tenant security boundary", ["Namespace — scope", "не универсальная граница безопасности", "отдельные clusters"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Tenant isolation covers resource, storage and network controls", ["ResourceQuota", "LimitRange", "PersistentVolumes", "cross-namespace"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Shared cluster services and node pools are treated as privileged trust boundaries", ["Ingress controllers", "CSI drivers", "CNI agents", "node pools"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Taints and tolerations are not misrepresented as standalone security controls", ["не самостоятельные security controls", "node labels"].every(term => cloudDevsecopsTheoryBody.includes(term))]
 ];
 const failedKubernetesControlPlaneContracts = kubernetesControlPlaneContracts.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedKubernetesControlPlaneContracts.length) fail("Kubernetes control-plane contracts failed: " + failedKubernetesControlPlaneContracts.join("; "));
@@ -938,18 +938,18 @@ if (failedKubernetesControlPlaneMapContracts.length) fail("Kubernetes control-pl
 
 
 const kubernetesRuntimeSecurityContracts = [
-  ["CRI, containerd and OCI runtime responsibilities are distinguished", ["Container Runtime Interface (CRI)", "containerd", "OCI runtime", "RuntimeClass"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Container runtime socket access is treated as privileged node access", ["containerd or CRI socket", "hostPath", "node workloads"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Container escape causes include kernel, runtime and configuration boundaries", ["Container escape", "host kernel", "container runtime/OCI runtime", "runtime socket"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Linux capability sets and CAP_SYS_ADMIN risk are covered", ["effective, permitted, inheritable, bounding и ambient sets", "CAP_SYS_ADMIN", "drop: ALL"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["seccomp RuntimeDefault and Localhost profiles are distinguished", ["seccompProfile", "RuntimeDefault", "Localhost profile", "seccomp user notification"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["AppArmor and SELinux policy models are not conflated", ["AppArmor", "SELinux", "type enforcement", "unconfined"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Kernel exposure through host namespaces, mounts and devices is addressed", ["hostPID", "hostNetwork", "hostIPC", "device passthrough", "mount propagation"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Kernel and runtime patching are treated as preventive controls", ["Kernel patching", "container runtime", "kubelet", "node image lifecycle"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["eBPF and Falco detection limitations and sensor coverage are covered", ["eBPF-based sensors", "Falco", "dropped events", "sensor downtime"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Runtime events are correlated with workload and node identity", ["Pod UID", "container ID", "image digest", "Kubernetes audit events"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Cordon and drain are distinguished during node incident response", ["cordon запрещает новое scheduling", "drain может прервать workload", "volatile evidence"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Compromised nodes are recovered from a trusted image rather than manual cleanup", ["reimage", "immutable node image", "trusted immutable image", "post-recovery validation"].every(term => cloudDevsecopsTheory.includes(term))]
+  ["CRI, containerd and OCI runtime responsibilities are distinguished", ["Container Runtime Interface (CRI)", "containerd", "OCI runtime", "RuntimeClass"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Container runtime socket access is treated as privileged node access", ["containerd or CRI socket", "hostPath", "node workloads"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Container escape causes include kernel, runtime and configuration boundaries", ["Container escape", "host kernel", "container runtime/OCI runtime", "runtime socket"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Linux capability sets and CAP_SYS_ADMIN risk are covered", ["effective, permitted, inheritable, bounding и ambient sets", "CAP_SYS_ADMIN", "drop: ALL"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["seccomp RuntimeDefault and Localhost profiles are distinguished", ["seccompProfile", "RuntimeDefault", "Localhost profile", "seccomp user notification"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["AppArmor and SELinux policy models are not conflated", ["AppArmor", "SELinux", "type enforcement", "unconfined"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Kernel exposure through host namespaces, mounts and devices is addressed", ["hostPID", "hostNetwork", "hostIPC", "device passthrough", "mount propagation"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Kernel and runtime patching are treated as preventive controls", ["Kernel patching", "container runtime", "kubelet", "node image lifecycle"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["eBPF and Falco detection limitations and sensor coverage are covered", ["eBPF-based sensors", "Falco", "dropped events", "sensor downtime"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Runtime events are correlated with workload and node identity", ["Pod UID", "container ID", "image digest", "Kubernetes audit events"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Cordon and drain are distinguished during node incident response", ["cordon запрещает новое scheduling", "drain может прервать workload", "volatile evidence"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Compromised nodes are recovered from a trusted image rather than manual cleanup", ["reimage", "immutable node image", "trusted immutable image", "post-recovery validation"].every(term => cloudDevsecopsTheoryBody.includes(term))]
 ];
 const failedKubernetesRuntimeSecurityContracts = kubernetesRuntimeSecurityContracts.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedKubernetesRuntimeSecurityContracts.length) fail("Kubernetes runtime security contracts failed: " + failedKubernetesRuntimeSecurityContracts.join("; "));
@@ -964,21 +964,21 @@ if (failedKubernetesRuntimeMapContracts.length) fail("Kubernetes runtime map con
 
 
 const kubernetesSandboxIsolationContracts = [
-  ["Standard OCI containers are distinguished from user-space kernel sandboxes", ["ordinary OCI container", "shared host kernel", "gVisor", "user-space kernel"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["gVisor Sentry mediates the workload syscall interface in user space", ["gVisor", "Sentry", "system calls", "user-space kernel"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["MicroVM isolation and guest-kernel boundary are described", ["Kata Containers", "guest kernel", "hypervisor/virtualization boundary", "virtual devices"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Firecracker is not misrepresented as a universal Kubernetes runtime handler", ["Firecracker", "не следует считать Firecracker автоматическим Kubernetes runtime handler"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["RuntimeClass handler availability and fail-closed behavior are validated", ["RuntimeClass", "runtimeClassName", "handler", "fail-closed"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["RuntimeClass scheduling constraints and overhead are covered", ["nodeSelector", "tolerations", "overhead", "capacity planning"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Untrusted code receives a separate execution profile", ["недоверенным", "execution worker", "production secrets", "host credentials"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Sandbox execution results remain untrusted data", ["Результаты выполнения считай недоверенными", "content type", "не исполняй их автоматически"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Sandboxing is not treated as a replacement for network policy", ["Sandbox runtime не заменяет NetworkPolicy", "CNI", "metadata endpoints"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Storage and cross-tenant data boundaries remain independently enforced", ["CSI driver", "cross-tenant", "PVC", "cleanup"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["ServiceAccount token and cloud identity exposure are constrained", ["automountServiceAccountToken", "projected token", "cloud instance credentials"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Shared-kernel and virtualization side-channel risks are not dismissed by resource limits", ["cache and timing side channels", "Resource limits уменьшают denial-of-service, но не доказывают отсутствие side channels"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Admission policy enforces sandbox selection across workload creation paths", ["RuntimeClass", "fail closed", "CronJobs", "ephemeral containers", "break-glass"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Sandbox runtime, guest kernel and VMM supply chain are verified", ["guest kernel image", "VMM/hypervisor packages", "immutable digests", "provenance"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Isolation validation includes compatibility and negative/positive tests", ["negative/positive isolation", "resource exhaustion tests", "остаточные риски"].every(term => cloudDevsecopsTheory.includes(term))]
+  ["Standard OCI containers are distinguished from user-space kernel sandboxes", ["ordinary OCI container", "shared host kernel", "gVisor", "user-space kernel"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["gVisor Sentry mediates the workload syscall interface in user space", ["gVisor", "Sentry", "system calls", "user-space kernel"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["MicroVM isolation and guest-kernel boundary are described", ["Kata Containers", "guest kernel", "hypervisor/virtualization boundary", "virtual devices"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Firecracker is not misrepresented as a universal Kubernetes runtime handler", ["Firecracker", "не следует считать Firecracker автоматическим Kubernetes runtime handler"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["RuntimeClass handler availability and fail-closed behavior are validated", ["RuntimeClass", "runtimeClassName", "handler", "fail-closed"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["RuntimeClass scheduling constraints and overhead are covered", ["nodeSelector", "tolerations", "overhead", "capacity planning"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Untrusted code receives a separate execution profile", ["недоверенным", "execution worker", "production secrets", "host credentials"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Sandbox execution results remain untrusted data", ["Результаты выполнения считай недоверенными", "content type", "не исполняй их автоматически"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Sandboxing is not treated as a replacement for network policy", ["Sandbox runtime не заменяет NetworkPolicy", "CNI", "metadata endpoints"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Storage and cross-tenant data boundaries remain independently enforced", ["CSI driver", "cross-tenant", "PVC", "cleanup"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["ServiceAccount token and cloud identity exposure are constrained", ["automountServiceAccountToken", "projected token", "cloud instance credentials"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Shared-kernel and virtualization side-channel risks are not dismissed by resource limits", ["cache and timing side channels", "Resource limits уменьшают denial-of-service, но не доказывают отсутствие side channels"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Admission policy enforces sandbox selection across workload creation paths", ["RuntimeClass", "fail closed", "CronJobs", "ephemeral containers", "break-glass"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Sandbox runtime, guest kernel and VMM supply chain are verified", ["guest kernel image", "VMM/hypervisor packages", "immutable digests", "provenance"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Isolation validation includes compatibility and negative/positive tests", ["negative/positive isolation", "resource exhaustion tests", "остаточные риски"].every(term => cloudDevsecopsTheoryBody.includes(term))]
 ];
 const failedKubernetesSandboxIsolationContracts = kubernetesSandboxIsolationContracts.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedKubernetesSandboxIsolationContracts.length) fail("Kubernetes sandbox isolation contracts failed: " + failedKubernetesSandboxIsolationContracts.join("; "));
@@ -998,18 +998,18 @@ if (failedKubernetesSandboxMapContracts.length) {
 }
 
 const kubernetesMultiTenantTheoryContracts = [
-  ["Namespaces are not treated as complete security boundaries", ["Namespace", "не является полноценной security boundary", "cluster-scoped", "Node-level compromise"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["ResourceQuota aggregate limits and admission behavior are covered", ["ResourceQuota", "aggregate consumption", "API server отклоняет", "не означает автоматическое завершение"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["LimitRange defaults and ResourceQuota are distinguished", ["LimitRange", "defaults", "ResourceQuota", "суммарное потребление"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["CPU throttling and memory OOM behavior are distinguished", ["CPU throttling", "memory limit", "OOM kill", "CPU request"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Noisy-neighbor resource dimensions extend beyond CPU and memory", ["disk and inode exhaustion", "PID exhaustion", "connection tracking pressure", "API request floods"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Shared ingress, DNS and service mesh authorization risks are covered", ["Общий ingress controller", "DNS query policy", "mTLS", "Authorization"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["NetworkPolicy CNI dependency and selector semantics are covered", ["CNI/plugin реализует", "namespaceSelector и podSelector", "AND", "hostNetwork"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["PVC/PV/CSI and backup lifecycle cross-tenant risks are addressed", ["PersistentVolumeClaim namespaced", "PersistentVolume и StorageClass cluster-scoped", "CSI", "reclaimPolicy", "encryption key separation"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Node pool placement controls are protected from tenant modification", ["taints/tolerations", "NodeRestriction", "Защищай node labels и taints", "DaemonSets"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Shared controllers and cluster-scoped RBAC are included in tenant threat model", ["CoreDNS", "ClusterRoleBindings", "admission webhooks", "tenant-controlled configuration"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Tenant isolation validation includes negative tests and resource exhaustion", ["negative/positive test results", "resource exhaustion tests", "effective RBAC", "storage audit"].every(term => cloudDevsecopsTheory.includes(term))],
-  ["Quota, scheduling, fairness and PDB semantics are not conflated", ["не резервирует физическую ёмкость node", "Priority/preemption", "PDB", "не предотвращает node failure"].every(term => cloudDevsecopsTheory.includes(term))]
+  ["Namespaces are not treated as complete security boundaries", ["Namespace", "не является полноценной security boundary", "cluster-scoped", "Node-level compromise"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["ResourceQuota aggregate limits and admission behavior are covered", ["ResourceQuota", "aggregate consumption", "API server отклоняет", "не означает автоматическое завершение"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["LimitRange defaults and ResourceQuota are distinguished", ["LimitRange", "defaults", "ResourceQuota", "суммарное потребление"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["CPU throttling and memory OOM behavior are distinguished", ["CPU throttling", "memory limit", "OOM kill", "CPU request"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Noisy-neighbor resource dimensions extend beyond CPU and memory", ["disk and inode exhaustion", "PID exhaustion", "connection tracking pressure", "API request floods"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Shared ingress, DNS and service mesh authorization risks are covered", ["Общий ingress controller", "DNS query policy", "mTLS", "Authorization"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["NetworkPolicy CNI dependency and selector semantics are covered", ["CNI/plugin реализует", "namespaceSelector и podSelector", "AND", "hostNetwork"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["PVC/PV/CSI and backup lifecycle cross-tenant risks are addressed", ["PersistentVolumeClaim namespaced", "PersistentVolume и StorageClass cluster-scoped", "CSI", "reclaimPolicy", "encryption key separation"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Node pool placement controls are protected from tenant modification", ["taints/tolerations", "NodeRestriction", "Защищай node labels и taints", "DaemonSets"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Shared controllers and cluster-scoped RBAC are included in tenant threat model", ["CoreDNS", "ClusterRoleBindings", "admission webhooks", "tenant-controlled configuration"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Tenant isolation validation includes negative tests and resource exhaustion", ["negative/positive test results", "resource exhaustion tests", "effective RBAC", "storage audit"].every(term => cloudDevsecopsTheoryBody.includes(term))],
+  ["Quota, scheduling, fairness and PDB semantics are not conflated", ["не резервирует физическую ёмкость node", "Priority/preemption", "PDB", "не предотвращает node failure"].every(term => cloudDevsecopsTheoryBody.includes(term))]
 ];
 const failedKubernetesMultiTenantTheoryContracts = kubernetesMultiTenantTheoryContracts.filter(([, passed]) => !passed).map(([name]) => name);
 if (failedKubernetesMultiTenantTheoryContracts.length) {
