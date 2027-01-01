@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
-<rect width="1000" height="620" rx="24" fill="#f7f9fc"/><text x="500" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#142c4c">WPA2 · 4-Way Handshake</text>
+<rect width="1000" height="620" rx="24" fill="#f7f9fc"/><text x="500" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#142c4c">WPA2 · четырёхэтапное рукопожатие</text>
 <rect x="95" y="105" width="260" height="76" rx="14" fill="#e4efff" stroke="#4777b8" stroke-width="2"/><text x="225" y="151" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#17365c">Клиент (Supplicant)</text>
 <rect x="645" y="105" width="260" height="76" rx="14" fill="#e7f4ed" stroke="#43866a" stroke-width="2"/><text x="775" y="151" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#174b36">Точка доступа</text>
 <path d="M225 182 V510 M775 182 V510" stroke="#8ba0b8" stroke-width="3" stroke-dasharray="8 8"/>
