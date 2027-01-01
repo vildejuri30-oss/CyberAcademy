@@ -2214,6 +2214,231 @@ const browserCheckScenarios={
       }
     ]
   }
+,
+"lnet-interface": {
+    "heading": "Linux interface и namespace диагностика",
+    "brief": "Установи, где существует интерфейс, какой у него link state и какие параметры влияют на передачу.",
+    "steps": [
+      {
+        "label": "Интерфейс UP, но нет carrier",
+        "goal": "`ip -br link` показывает `enp2s0 UP`, но `ip -s link` не показывает RX/TX traffic, а `LOWER_UP` отсутствует. Это физический Ethernet-хост.",
+        "choices": [
+          "Проверить кабель, switch port, negotiated link и driver/carrier events; UP — только административное состояние",
+          "Сразу назначить статический IP",
+          "Изменить DNS resolver"
+        ],
+        "correct": 0,
+        "evidence": "UP не означает наличие физического carrier. Сначала проверь L1/link и счётчики; адресация и DNS не объясняют отсутствие carrier."
+      },
+      {
+        "label": "Порт отсутствует в текущем namespace",
+        "goal": "`ss -lntp` на хосте не показывает сервис на 8080. Контейнер запущен, а приложение внутри него слушает 0.0.0.0:8080.",
+        "choices": [
+          "Считать процесс остановленным",
+          "Проверить network namespace контейнера, socket внутри него и port publishing/forwarding на хосте",
+          "Включить интерфейс loopback на хосте"
+        ],
+        "correct": 1,
+        "evidence": "Сокеты принадлежат network namespace. Host namespace может не показывать listener контейнера; отдельно проверь публикацию порта и forwarding."
+      }
+    ]
+  },
+"lnet-route": {
+    "heading": "Linux routing и policy rules",
+    "brief": "Прочитай фактическое решение ядра, а не только default route.",
+    "steps": [
+      {
+        "label": "Правильный маршрут в main, но трафик идёт через VPN",
+        "goal": "`ip route show table main` указывает WAN gateway. `ip rule` содержит правило `fwmark 0x20 lookup 100`, а table 100 содержит default route через tun0.",
+        "choices": [
+          "Проверить mark на socket/packet и маршрут в table 100; policy rule может направить помеченный трафик через VPN",
+          "Удалить default route из main",
+          "Считать, что `ip route` не работает"
+        ],
+        "correct": 0,
+        "evidence": "Policy routing может выбирать таблицу по fwmark. Main table не описывает все возможные lookup; сопоставь rule priority, mark и фактический packet path."
+      },
+      {
+        "label": "Маршрут выбран, но gateway не разрешается",
+        "goal": "`ip route get 203.0.113.8` показывает `via 192.0.2.1 dev eth0`. `ip neigh` показывает для 192.0.2.1 состояние FAILED.",
+        "choices": [
+          "Проверить L2/VLAN, gateway availability и ARP resolution; route selection сам по себе не передаёт кадр",
+          "Изменить DNS search domain",
+          "Открыть TCP/443 на сервере назначения"
+        ],
+        "correct": 0,
+        "evidence": "Маршрут выбирает next hop, но для Ethernet нужно разрешить его MAC через ARP. FAILED указывает на проблему neighbor resolution или локального сегмента, а не DNS."
+      }
+    ]
+  },
+"lnet-dns": {
+    "heading": "Linux resolver и split DNS",
+    "brief": "Сравни системный NSS path, systemd-resolved и прямой DNS query.",
+    "steps": [
+      {
+        "label": "dig успешен, getent возвращает другой IP",
+        "goal": "`dig @1.1.1.1 portal.example A` возвращает публичный адрес. `getent ahosts portal.example` возвращает внутренний IP; в `/etc/hosts` есть запись, а NSS использует `files` раньше `dns`.",
+        "choices": [
+          "Проверить NSS order и hosts override; прямой dig не воспроизводит системный resolver path",
+          "Считать публичный DNS скомпрометированным",
+          "Отключить systemd-resolved"
+        ],
+        "correct": 0,
+        "evidence": "getent использует NSS path; запись files может предшествовать DNS. Сравни /etc/hosts, nsswitch.conf, resolvectl и прямой запрос, не объявляя spoofing."
+      },
+      {
+        "label": "VPN DNS отвечает не через тот интерфейс",
+        "goal": "`resolvectl status` показывает корпоративный DNS на tun0 и routing domain `~corp.example`, но запрос corp.example уходит к домашнему resolver.",
+        "choices": [
+          "Проверить per-link routing domain, link DNS configuration и фактический resolver selection; сопоставить resolvectl query",
+          "Добавить публичный DNS в /etc/hosts",
+          "Считать, что VPN tunnel не установлен"
+        ],
+        "correct": 0,
+        "evidence": "systemd-resolved поддерживает per-link DNS и routing domains. Проверь выбранный link и конфигурацию, прежде чем менять глобальный resolver."
+      }
+    ]
+  },
+"lnet-connectivity": {
+    "heading": "Сетевая доступность: уровни доказательств",
+    "brief": "Не смешивай ICMP, TCP connect, DNS и состояние приложения.",
+    "steps": [
+      {
+        "label": "Ping не проходит, HTTPS работает",
+        "goal": "`ping -c 3 service.example` не получает ICMP Echo Reply, но `curl -I https://service.example` возвращает HTTP 200.",
+        "choices": [
+          "Считать хост выключенным",
+          "Зафиксировать, что ICMP Echo не отвечает, но HTTPS доступен; проверить ICMP policy отдельно, если это важно",
+          "Отключить firewall на клиенте"
+        ],
+        "correct": 1,
+        "evidence": "ICMP и HTTPS проверяют разные протоколы. HTTP 200 доказывает успешный запрос по этому пути, но не означает, что ICMP обязан быть разрешён."
+      },
+      {
+        "label": "IPv4 работает, IPv6 нет",
+        "goal": "`curl -4 https://app.example` успешен, `curl -6` завершается timeout. DNS возвращает A и AAAA.",
+        "choices": [
+          "Сравнить IPv6 route, source address, NDP, firewall и IPv6 listener; IPv4 успех не подтверждает IPv6 path",
+          "Удалить AAAA record без проверки",
+          "Считать TLS сертификат недействительным"
+        ],
+        "correct": 0,
+        "evidence": "Различие локализует проблему в IPv6 path или endpoint, но не указывает причину. Проверь маршрут, NDP, фильтрацию и listener отдельно."
+      }
+    ]
+  },
+"lnet-sockets": {
+    "heading": "Linux sockets и доступность службы",
+    "brief": "Определи listener, bind address, namespace и реальное состояние соединения.",
+    "steps": [
+      {
+        "label": "Служба слушает только loopback",
+        "goal": "`ss -lntp` показывает `127.0.0.1:8080`. Удалённый клиент не может подключиться к сервису, локальный curl успешен.",
+        "choices": [
+          "Проверить bind configuration и intended exposure; loopback listener доступен только локально",
+          "Разрешить порт 8080 на внешнем firewall",
+          "Изменить DNS A record"
+        ],
+        "correct": 0,
+        "evidence": "Listener привязан к IPv4 loopback, поэтому удалённые интерфейсы не принимают соединение. Firewall allow не меняет bind address."
+      },
+      {
+        "label": "Много CLOSE-WAIT",
+        "goal": "`ss -tan state close-wait` показывает сотни соединений одного процесса. Удалённая сторона отправила FIN, но локальные sockets остаются открыты.",
+        "choices": [
+          "Считать это нормальным TIME-WAIT",
+          "Исследовать обработку FIN и закрытие socket приложением, сопоставить PID, logs и connection age",
+          "Перезапустить сетевой интерфейс"
+        ],
+        "correct": 1,
+        "evidence": "CLOSE-WAIT означает, что peer закрыл свою сторону, а локальное приложение ещё не закрыло socket. Большое устойчивое число может указывать на lifecycle/resource leak."
+      }
+    ]
+  },
+"lnet-path": {
+    "heading": "Packet capture и traceroute",
+    "brief": "Правильно интерпретируй наблюдение с конкретной точки захвата.",
+    "steps": [
+      {
+        "label": "SYN виден на ingress, не виден на egress",
+        "goal": "На firewall ingress capture виден SYN к серверу. На egress capture соответствующего SYN нет; deny log совпадает по tuple и времени.",
+        "choices": [
+          "Проверить matched rule, zone, route/NAT stage и policy counters на firewall; не обвинять сервер",
+          "Считать, что сервер не слушает порт",
+          "Увеличить MTU клиента"
+        ],
+        "correct": 0,
+        "evidence": "Два capture point и совпадающий deny log локализуют отказ на firewall forwarding path. Подтверди rule ID и конфигурацию до изменения."
+      },
+      {
+        "label": "Traceroute показывает звёздочки на одном hop",
+        "goal": "Traceroute показывает ответы от hop 1, затем `* * *`, а конечный сервер отвечает на TCP/443 и приложение доступно.",
+        "choices": [
+          "Считать промежуточный router неисправным",
+          "Учитывать ICMP filtering/rate limiting; отсутствие traceroute response не доказывает потерю транзитного трафика",
+          "Считать, что DNS не работает"
+        ],
+        "correct": 1,
+        "evidence": "Traceroute зависит от ответов на probes. Промежуточный узел может фильтровать или ограничивать ICMP, продолжая пересылать пользовательский трафик."
+      }
+    ]
+  },
+"lnet-http": {
+    "heading": "HTTP диагностика с curl",
+    "brief": "Сохраняй hostname/SNI при проверке конкретного IP и не отключай TLS validation.",
+    "steps": [
+      {
+        "label": "Проверка IP без потери hostname",
+        "goal": "DNS для app.example возвращает два адреса. Нужно проверить второй IP, сохранив TLS SNI и hostname validation.",
+        "choices": [
+          "Использовать `curl --resolve app.example:443:203.0.113.20 https://app.example/` в разрешённой проверке",
+          "Открыть `https://203.0.113.20/` и игнорировать certificate error",
+          "Использовать `curl -k` как постоянное решение"
+        ],
+        "correct": 0,
+        "evidence": "--resolve подменяет адрес для заданного hostname, сохраняя URL hostname для SNI и проверки SAN. IP URL меняет проверяемое имя; -k отключает важную проверку."
+      },
+      {
+        "label": "HEAD работает, GET возвращает 503",
+        "goal": "`curl -I` (HEAD) возвращает 200, но реальный GET с теми же hostname и endpoint возвращает 503. В proxy log указан upstream timeout.",
+        "choices": [
+          "Проверить GET path, proxy/upstream health, request ID и backend logs; HEAD и GET могут обрабатываться по-разному",
+          "Считать, что DNS периодически ломается",
+          "Объявить TLS неисправным, потому что HTTP 503"
+        ],
+        "correct": 0,
+        "evidence": "HEAD и GET могут иметь разную обработку. TLS уже завершён, а proxy log указывает на upstream timeout; проверь backend и корреляцию запросов."
+      }
+    ]
+  },
+"lnet-troubleshoot": {
+    "heading": "Методика сетевого расследования",
+    "brief": "Построй опровержимую гипотезу, сохрани baseline и проверь результат без побочных изменений.",
+    "steps": [
+      {
+        "label": "Гипотеза о локальном firewall",
+        "goal": "Предположение: локальный firewall блокирует исходящий TCP/443. Нужен минимальный тест, который может подтвердить или опровергнуть гипотезу.",
+        "choices": [
+          "Зафиксировать route/socket state, проверить разрешённый тест, firewall counters/logs и capture на host egress; заранее определить ожидаемое наблюдение",
+          "Сразу отключить firewall целиком",
+          "Переустановить сетевой драйвер"
+        ],
+        "correct": 0,
+        "evidence": "Гипотеза должна предсказывать наблюдение. Сопоставь пакет на egress и firewall telemetry; широкое отключение защиты уничтожает контроль и создаёт риск."
+      },
+      {
+        "label": "Изменение не устранило симптом",
+        "goal": "После согласованного изменения route проблема сохраняется. Повторный тест не отличается от baseline, а побочные эффекты затронули другой сервис.",
+        "choices": [
+          "Оставить изменение и сообщить об успехе",
+          "Выполнить предусмотренный rollback, сохранить результаты и пересмотреть гипотезу с учётом побочного эффекта",
+          "Сделать ещё несколько несвязанных изменений"
+        ],
+        "correct": 1,
+        "evidence": "Критерии успеха не выполнены, поэтому изменение нельзя считать исправлением. Откати его согласно плану, зафиксируй факты и проверь альтернативную гипотезу."
+      }
+    ]
+  }
 };
 function renderBrowserCheck(l){
  const scenario=browserCheckScenarios[l?.id];if(!scenario)return "";
