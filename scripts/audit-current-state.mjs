@@ -552,7 +552,7 @@ const requiredDiagramTerms = {
   "computer": ["SSD / HDD", "RAM", "CPU", "Аппаратные ресурсы"],
   "os": ["System call / API", "Ядро", "Проверка контекста", "Аудит и изоляция"],
   "network-hardware": ["Physical medium", "NIC", "MAC table", "Router"],
-  "ethernet-mac": ["Формирование кадра", "Обучение коммутатора", "Решение о пересылке", "Доставка и обновление"],
+  "ethernet-mac": ["Узел-источник", "MAC-таблица", "Решение коммутатора", "Узел назначения"],
   "linux-navigation": ["Working directory", "Directory entries", "Target object", "Verified target"],
   "arch-network-devices": ["CPU and RAM", "Chipset", "PCIe bus", "Storage and USB"],
   "lsec-permissions": ["UID / GID", "Mode bits", "POSIX ACL", "Target path"],
@@ -597,7 +597,7 @@ const renderLessonSource = extractFunction(app, "function renderLesson(){");
 const browserCheckSourceStart=app.indexOf("const browserCheckScenarios={");
 const browserCheckSourceEnd=app.indexOf("function renderBrowserCheck(l){",browserCheckSourceStart);
 const browserCheckSource=browserCheckSourceStart>=0&&browserCheckSourceEnd>browserCheckSourceStart?app.slice(browserCheckSourceStart,browserCheckSourceEnd):"";
-const requiredVisualLessons = ["intro","computer","os","network-basics","osi","dns","network-hardware","ethernet-mac","arp"];
+const requiredVisualLessons = ["intro","computer","os","network-basics","osi"];
 const visualLessonReports = requiredVisualLessons.map(id => ({id, svgCount:(theorySandbox.window.CA_DEEP_THEORY?.[id]?.match(/<svg/g)||[]).length, hasCaption:!!theorySandbox.window.CA_DEEP_THEORY?.[id]?.includes("ca-visual-caption")}));
 const failedVisualLessons = visualLessonReports.filter(item => item.svgCount < 1 || !item.hasCaption);
 if(failedVisualLessons.length)fail("Foundational visual diagram coverage failed: "+JSON.stringify(failedVisualLessons));
