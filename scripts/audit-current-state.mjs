@@ -414,6 +414,13 @@ const curriculumAlignmentContracts = [
   };
 });
 if (curriculumAlignmentContracts.length !== 20) fail("Curriculum alignment contract coverage mismatch: " + curriculumAlignmentContracts.length + "/20");
+const requiredScenarioCounts = new Map([["web-http-architecture", 3], ["web-sessions-auth", 3], ["vuln-recon", 3], ["vuln-validation", 3], ["vuln-pentest-report", 3]]);
+const scenarioCoverage = [...requiredScenarioCounts].map(([lessonId, minimum]) => {
+  const lesson = lessons.find(item => item.id === lessonId);
+  return { lessonId, minimum, actual: Array.isArray(lesson?.practice) ? lesson.practice.length : 0 };
+});
+const insufficientScenarioCoverage = scenarioCoverage.filter(item => item.actual < item.minimum);
+if (insufficientScenarioCoverage.length) fail("Professional scenario coverage mismatch: " + JSON.stringify(insufficientScenarioCoverage));
 const misalignedCurriculumContracts = curriculumAlignmentContracts.filter(item => !item.theory || !item.outcomes || !item.practice || !item.questions);
 if (misalignedCurriculumContracts.length) fail("Theory/outcomes/practice/question alignment mismatch: " + JSON.stringify(misalignedCurriculumContracts));
 
