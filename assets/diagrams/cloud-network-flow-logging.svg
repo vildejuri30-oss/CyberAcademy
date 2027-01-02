@@ -56,5 +56,5 @@
 <text x="894" y="632" font-size="12" fill="#8a6c38">срок хранения · целостность · контроль доступа</text>
 </g>
 <g fill="none" stroke="#466783" stroke-width="2.2" marker-end="url(#a)"><path d="M233 544V530H1038V544"/><path d="M640 544V530"/><path d="M1038 662V680H640V662"/></g>
-<text x="58" y="700" font-family="Arial,sans-serif" font-size="12" fill="#526b82">Для расследования связывай сетевые записи с identity, resource ID, временем и изменениями control plane.</text>
+<text x="58" y="700" font-family="Arial,sans-serif" font-size="12" fill="#526b82">Для расследования связывай сетевые записи с identity, resource ID, временем и изменениями Control Plane.</text>
 </svg>
