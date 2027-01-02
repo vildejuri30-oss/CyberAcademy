@@ -668,3 +668,6 @@ window.CA_DEEP_THEORY["cloud-devsecops"] += decodeURIComponent("%3Cfigure%20clas
 
 /* Dedicated software supply-chain trust diagram for Cloud DevSecOps. */
 window.CA_DEEP_THEORY["cloud-devsecops"] = window.CA_DEEP_THEORY["cloud-devsecops"].replace("</section>", "<h3>Цепочка доверия программного артефакта</h3><figure class=\"deep-svg-figure\"><img class=\"deep-svg\" src=\"assets/diagrams/cloud-supply-chain-attestation.svg\" alt=\"Цепочка доверия: исходный код, сборка, digest, SBOM, provenance, подпись и проверка допуска\"/><figcaption>Контроль допуска должен проверить подпись, происхождение сборки, ревизию исходников и SBOM именно для того digest, который поступает в production.</figcaption></figure>" + "</section>");
+
+/* Dedicated egress control path diagram for Cloud Network Security. */
+window.CA_DEEP_THEORY["cloud-network-logging"] += "<h3>Контроль исходящих соединений</h3><figure class=\"deep-svg-figure\"><img class=\"deep-svg\" src=\"assets/diagrams/cloud-egress-control-path.svg\" alt=\"Контроль исходящего трафика от workload через DNS, egress policy и firewall к назначению\"/><figcaption>Сетевой контроль должен связывать workload identity, назначение, протокол, порт и объём передачи. NAT не заменяет egress policy.</figcaption></figure>";
