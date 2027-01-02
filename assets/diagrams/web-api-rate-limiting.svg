@@ -6,20 +6,20 @@
 <g font-family="Arial,sans-serif">
 <rect x="28" y="82" width="125" height="70" rx="10" fill="#eaf3fc" stroke="#477eae" stroke-width="2"/>
 <text x="90" y="111" text-anchor="middle" fill="#17395e" font-size="14" font-weight="700">Запрос API</text>
-<text x="90" y="133" text-anchor="middle" fill="#425b74" font-size="11">token / IP</text>
+<text x="90" y="133" text-anchor="middle" fill="#425b74" font-size="11">токен / IP</text>
 <path d="M153 117 H184 l-8 -7 m8 7 -8 7" stroke="#7189a3" stroke-width="2.5" fill="none"/>
 <rect x="192" y="82" width="150" height="70" rx="10" fill="#edf6f1" stroke="#36866a" stroke-width="2"/>
 <text x="267" y="110" text-anchor="middle" fill="#205b46" font-size="14" font-weight="700">Контекст</text>
-<text x="267" y="132" text-anchor="middle" fill="#425b74" font-size="11">principal · route · cost</text>
+<text x="267" y="132" text-anchor="middle" fill="#425b74" font-size="11">субъект · маршрут · стоимость</text>
 <path d="M342 117 H373 l-8 -7 m8 7 -8 7" stroke="#7189a3" stroke-width="2.5" fill="none"/>
 <rect x="381" y="82" width="160" height="70" rx="10" fill="#fff4e6" stroke="#b57a32" stroke-width="2"/>
 <text x="461" y="110" text-anchor="middle" fill="#75491a" font-size="14" font-weight="700">Проверка лимитов</text>
-<text x="461" y="132" text-anchor="middle" fill="#425b74" font-size="11">quota · burst · concurrency</text>
+<text x="461" y="132" text-anchor="middle" fill="#425b74" font-size="11">квота · всплеск · параллельность</text>
 <path d="M541 117 H572 l-8 -7 m8 7 -8 7" stroke="#7189a3" stroke-width="2.5" fill="none"/>
 <path d="M580 117 H602" stroke="#7189a3" stroke-width="2.5"/>
 <rect x="610" y="82" width="122" height="70" rx="10" fill="#f1edfb" stroke="#8065b2" stroke-width="2"/>
 <text x="671" y="110" text-anchor="middle" fill="#4d3a7b" font-size="14" font-weight="700">Решение</text>
-<text x="671" y="132" text-anchor="middle" fill="#425b74" font-size="11">allow / throttle</text>
+<text x="671" y="132" text-anchor="middle" fill="#425b74" font-size="11">разрешить / ограничить</text>
 <path d="M671 152 V190 H380 V216" stroke="#7189a3" stroke-width="2.5" fill="none"/>
 <path d="M372 207 L380 216 L388 207" stroke="#7189a3" stroke-width="2" fill="none"/>
 <rect x="225" y="222" width="310" height="48" rx="9" fill="#edf6f1" stroke="#36866a" stroke-width="2"/>
@@ -27,6 +27,6 @@
 <rect x="28" y="292" width="330" height="44" rx="9" fill="#fff0ef" stroke="#bd6259" stroke-width="2"/>
 <text x="193" y="319" text-anchor="middle" fill="#873d36" font-size="13" font-weight="700">Превышение: 429 + Retry-After</text>
 <rect x="402" y="292" width="330" height="44" rx="9" fill="#eaf3fc" stroke="#477eae" stroke-width="2"/>
-<text x="567" y="319" text-anchor="middle" fill="#17395e" font-size="13" font-weight="700">Мониторинг: false positives и abuse</text>
+<text x="567" y="319" text-anchor="middle" fill="#17395e" font-size="13" font-weight="700">Мониторинг: ложные срабатывания и злоупотребления</text>
 <path d="M461 152 V176 H193 V292" stroke="#bd6259" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
 </g></svg>
