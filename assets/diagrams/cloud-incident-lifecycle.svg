@@ -1,1 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560"><title>Жизненный цикл облачного инцидента</title><rect width="960" height="560" rx="18" fill="#f5f8fc"/><text x="40" y="48" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#173653">Cloud Incident Management: жизненный цикл</text><g font-family="Arial,sans-serif" text-anchor="middle"><rect x="45" y="120" width="160" height="95" rx="10" fill="#e8f1fa" stroke="#8baecc"/><text x="125" y="153" font-size="17" font-weight="700" fill="#173653">Подготовка</text><text x="125" y="182" font-size="13" fill="#526b82">roles · access · plan</text><path d="M205 167 H230" stroke="#315b83" stroke-width="2.5"/><rect x="240" y="120" width="160" height="95" rx="10" fill="#e8f1fa" stroke="#8baecc"/><text x="320" y="153" font-size="17" font-weight="700" fill="#173653">Обнаружение</text><text x="320" y="182" font-size="13" fill="#526b82">alert · triage · scope</text><path d="M400 167 H425" stroke="#315b83" stroke-width="2.5"/><rect x="435" y="120" width="160" height="95" rx="10" fill="#fff2dc" stroke="#d7ae65"/><text x="515" y="153" font-size="17" font-weight="700" fill="#704b12">Сдерживание</text><text x="515" y="182" font-size="13" fill="#704b12">contain · preserve</text><path d="M595 167 H620" stroke="#315b83" stroke-width="2.5"/><rect x="630" y="120" width="135" height="95" rx="10" fill="#fff2dc" stroke="#d7ae65"/><text x="697" y="153" font-size="17" font-weight="700" fill="#704b12">Устранение</text><text x="697" y="182" font-size="13" fill="#704b12">eradicate</text><path d="M765 167 H790" stroke="#315b83" stroke-width="2.5"/><rect x="800" y="120" width="120" height="95" rx="10" fill="#e4f4eb" stroke="#83b99a"/><text x="860" y="153" font-size="17" font-weight="700" fill="#1e5b3a">Восстановление</text><text x="860" y="182" font-size="13" fill="#1e5b3a">verify</text><rect x="110" y="285" width="740" height="105" rx="12" fill="#173653"/><text x="480" y="320" font-size="18" font-weight="700" fill="#fff">Post-incident review проходит после стабилизации</text><text x="480" y="350" font-size="14" fill="#dbe8f3">timeline · root cause · impact · lessons · action owners</text><text x="480" y="374" font-size="13" fill="#dbe8f3">решения и evidence документируются на каждом этапе</text></g><text x="480" y="465" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#526b82">Этапы могут повторяться; containment и сбор evidence координируются</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="t d">
+<title id="t">Жизненный цикл реагирования на облачный инцидент</title><desc id="d">Пять этапов реагирования, параллельное сохранение доказательств, принятие решений и разбор после инцидента.</desc>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#466783"/></marker></defs>
+<rect width="1280" height="760" rx="22" fill="#f3f6fa"/>
+<text x="48" y="58" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#173653">Реагирование на облачный инцидент</text>
+<text x="48" y="92" font-family="Arial,sans-serif" font-size="17" fill="#526b82">Управляемый цикл: от подготовки до восстановления и разбора</text>
+<g font-family="Arial,sans-serif">
+<rect x="42" y="150" width="220" height="176" rx="14" fill="#e8f1fa" stroke="#8baecc" stroke-width="2"/>
+<circle cx="76" cy="184" r="20" fill="#315b83"/><text x="76" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text>
+<text x="152" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#173653">Подготовка</text>
+<text x="152" y="260" text-anchor="middle" font-size="15" fill="#435d74">Роли и полномочия</text><text x="152" y="286" text-anchor="middle" font-size="15" fill="#435d74">Runbook и доступы</text>
+<rect x="292" y="150" width="220" height="176" rx="14" fill="#e8f1fa" stroke="#8baecc" stroke-width="2"/>
+<circle cx="326" cy="184" r="20" fill="#315b83"/><text x="326" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">2</text>
+<text x="402" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#173653">Обнаружение</text>
+<text x="402" y="260" text-anchor="middle" font-size="15" fill="#435d74">Alert и первичная оценка</text><text x="402" y="286" text-anchor="middle" font-size="15" fill="#435d74">Масштаб и приоритет</text>
+<rect x="542" y="150" width="220" height="176" rx="14" fill="#fff2dc" stroke="#d7ae65" stroke-width="2"/>
+<circle cx="576" cy="184" r="20" fill="#94651d"/><text x="576" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">3</text>
+<text x="652" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#704b12">Сдерживание</text>
+<text x="652" y="260" text-anchor="middle" font-size="15" fill="#6c572e">Ограничить воздействие</text><text x="652" y="286" text-anchor="middle" font-size="15" fill="#6c572e">Сохранить доказательства</text>
+<rect x="792" y="150" width="200" height="176" rx="14" fill="#fff2dc" stroke="#d7ae65" stroke-width="2"/>
+<circle cx="826" cy="184" r="20" fill="#94651d"/><text x="826" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">4</text>
+<text x="892" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#704b12">Устранение</text>
+<text x="892" y="260" text-anchor="middle" font-size="15" fill="#6c572e">Удалить причину</text><text x="892" y="286" text-anchor="middle" font-size="15" fill="#6c572e">Закрыть путь атаки</text>
+<rect x="1022" y="150" width="216" height="176" rx="14" fill="#e4f4eb" stroke="#83b99a" stroke-width="2"/>
+<circle cx="1056" cy="184" r="20" fill="#28744d"/><text x="1056" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">5</text>
+<text x="1130" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#1e5b3a">Восстановление</text>
+<text x="1130" y="260" text-anchor="middle" font-size="15" fill="#35694e">Проверить сервисы</text><text x="1130" y="286" text-anchor="middle" font-size="15" fill="#35694e">Усилить мониторинг</text>
+</g>
+<g fill="none" stroke="#466783" stroke-width="3" marker-end="url(#arr)"><path d="M262 238H282"/><path d="M512 238H532"/><path d="M762 238H782"/><path d="M992 238H1012"/></g>
+<rect x="62" y="382" width="1156" height="124" rx="15" fill="#173653"/>
+<text x="92" y="420" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#fff">Параллельная работа на всех этапах</text>
+<g font-family="Arial,sans-serif" font-size="15" fill="#dbe8f3">
+<text x="94" y="458">• Сохранение evidence и временной шкалы</text><text x="94" y="484">• Координация владельцев, бизнеса и безопасности</text>
+<text x="660" y="458">• Фиксация решений и согласований</text><text x="660" y="484">• Контроль влияния на доступность и данные</text>
+</g>
+<rect x="62" y="544" width="1156" height="142" rx="15" fill="#fff" stroke="#b8c9d8" stroke-width="1.5"/>
+<text x="92" y="582" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#173653">Разбор после стабилизации (Post-incident review)</text>
+<g font-family="Arial,sans-serif" font-size="15" fill="#435d74">
+<text x="94" y="620">Временная шкала · первопричина · масштаб воздействия</text>
+<text x="94" y="650">Уроки · ответственные за действия · сроки исправлений</text>
+<text x="94" y="674">Повторная проверка мер и обновление runbook</text>
+</g>
+<text x="640" y="724" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#526b82">Сдерживание и сбор доказательств координируются: нельзя терять evidence ради скорости восстановления.</text>
+</svg>
