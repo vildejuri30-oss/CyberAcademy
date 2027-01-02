@@ -23,7 +23,7 @@
 <text x="46" y="220" fill="#205b46" font-size="12" font-weight="700">Контроль: параметризованный запрос</text>
 <rect x="392" y="151" width="340" height="88" rx="10" fill="#fff" stroke="#bd6259" stroke-width="2"/>
 <text x="410" y="176" fill="#873d36" font-size="14" font-weight="700">XSS</text>
-<text x="410" y="197" fill="#425b74" font-size="12">Sink: HTML / DOM / script context</text>
+<text x="410" y="197" fill="#425b74" font-size="12">Точка интерпретации: HTML / DOM / контекст скрипта</text>
 <text x="410" y="220" fill="#205b46" font-size="12" font-weight="700">Контроль: контекстное кодирование / безопасный DOM</text>
 <rect x="28" y="258" width="340" height="88" rx="10" fill="#fff" stroke="#bd8a32" stroke-width="2"/>
 <text x="46" y="283" fill="#75491a" font-size="14" font-weight="700">CSRF</text>
