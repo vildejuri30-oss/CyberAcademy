@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="t d">
+<title id="t">Контроль исходящего трафика облачной нагрузки</title>
+<desc id="d">Схема показывает разрешённые назначения, DNS, egress policy, NAT или firewall, мониторинг и сигналы возможной утечки данных.</desc>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#466783"/></marker></defs>
+<rect width="1280" height="760" rx="22" fill="#f3f6fa"/>
+<text x="44" y="52" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#173653">Контроль исходящих соединений</text>
+<text x="44" y="82" font-family="Arial,sans-serif" font-size="16" fill="#526b82">Egress control: от workload до внешнего назначения и журналов наблюдения</text>
+<rect x="34" y="112" width="1212" height="366" rx="18" fill="#eaf1f8" stroke="#9fb8ce" stroke-width="2"/>
+<text x="58" y="150" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#244a6b">ПУТЬ ИСХОДЯЩЕГО ЗАПРОСА</text>
+<g font-family="Arial,sans-serif">
+<rect x="58" y="190" width="190" height="172" rx="13" fill="#fff" stroke="#8baecc"/>
+<text x="153" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#173653">Workload</text>
+<text x="153" y="258" text-anchor="middle" font-size="14" fill="#435d74">Pod / VM / Function</text>
+<text x="153" y="286" text-anchor="middle" font-size="13" fill="#60788d">Identity и приложение</text>
+<text x="153" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#244a6b">Кто инициирует?</text>
+<rect x="286" y="190" width="190" height="172" rx="13" fill="#fff" stroke="#8baecc"/>
+<text x="381" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#173653">DNS и цель</text>
+<text x="381" y="258" text-anchor="middle" font-size="14" fill="#435d74">FQDN → IP</text>
+<text x="381" y="286" text-anchor="middle" font-size="13" fill="#60788d">Категория назначения</text>
+<text x="381" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#244a6b">Куда направлен?</text>
+<rect x="514" y="190" width="190" height="172" rx="13" fill="#fff7e9" stroke="#d4ae69"/>
+<text x="609" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#704b12">Egress policy</text>
+<text x="609" y="258" text-anchor="middle" font-size="14" fill="#6c572e">Allowlist / deny rules</text>
+<text x="609" y="286" text-anchor="middle" font-size="13" fill="#8a6c38">Port / protocol / identity</text>
+<text x="609" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#704b12">Разрешено?</text>
+<rect x="742" y="190" width="190" height="172" rx="13" fill="#fff" stroke="#8baecc"/>
+<text x="837" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#173653">Точка выхода</text>
+<text x="837" y="258" text-anchor="middle" font-size="14" fill="#435d74">Firewall / NAT</text>
+<text x="837" y="286" text-anchor="middle" font-size="13" fill="#60788d">Proxy / gateway</text>
+<text x="837" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#244a6b">Где фиксировать?</text>
+<rect x="970" y="190" width="238" height="172" rx="13" fill="#edf6f1" stroke="#83b99a"/>
+<text x="1089" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#1e5b3a">Назначение</text>
+<text x="1089" y="258" text-anchor="middle" font-size="14" fill="#435d74">API / Storage / Internet</text>
+<text x="1089" y="286" text-anchor="middle" font-size="13" fill="#60788d">Доверенный сервис?</text>
+<text x="1089" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#1e5b3a">Какой объём данных?</text>
+</g>
+<g fill="none" stroke="#466783" stroke-width="2.5" marker-end="url(#arr)"><path d="M248 276H276"/><path d="M476 276H504"/><path d="M704 276H732"/><path d="M932 276H960"/></g>
+<rect x="58" y="390" width="1150" height="62" rx="10" fill="#173653"/>
+<text x="82" y="416" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff">ПРАВИЛО:</text>
+<text x="164" y="416" font-family="Arial,sans-serif" font-size="14" fill="#dbe8f3">Разрешай только необходимые назначения, протоколы и порты; учитывай identity и назначение workload.</text>
+<text x="82" y="439" font-family="Arial,sans-serif" font-size="12" fill="#dbe8f3">NAT скрывает исходный адрес, но сам по себе не является политикой безопасности или фильтром содержимого.</text>
+<rect x="34" y="504" width="1212" height="218" rx="18" fill="#fff" stroke="#c7d5e2"/>
+<text x="58" y="542" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#173653">СИГНАЛЫ ДЛЯ ОБНАРУЖЕНИЯ УТЕЧКИ</text>
+<g font-family="Arial,sans-serif">
+<rect x="58" y="570" width="350" height="118" rx="12" fill="#fff7e9" stroke="#d4ae69"/>
+<text x="80" y="602" font-size="16" font-weight="700" fill="#704b12">Необычное назначение</text>
+<text x="80" y="630" font-size="13" fill="#6c572e">Новый домен, IP или регион</text>
+<text x="80" y="656" font-size="12" fill="#8a6c38">Сверь с baseline и change record.</text>
+<rect x="465" y="570" width="350" height="118" rx="12" fill="#fff7e9" stroke="#d4ae69"/>
+<text x="487" y="602" font-size="16" font-weight="700" fill="#704b12">Нетипичный объём</text>
+<text x="487" y="630" font-size="13" fill="#6c572e">Резкий рост bytes / sessions</text>
+<text x="487" y="656" font-size="12" fill="#8a6c38">Сравни с нормальным профилем.</text>
+<rect x="872" y="570" width="336" height="118" rx="12" fill="#edf6f1" stroke="#83b99a"/>
+<text x="894" y="602" font-size="16" font-weight="700" fill="#1e5b3a">Связанные события</text>
+<text x="894" y="630" font-size="13" fill="#435d74">Identity · storage read · egress</text>
+<text x="894" y="656" font-size="12" fill="#60788d">Нужны независимые доказательства.</text>
+</g>
+<text x="58" y="704" font-family="Arial,sans-serif" font-size="12" fill="#526b82">Один необычный поток — сигнал для проверки, а не доказательство утечки данных.</text>
+</svg>
