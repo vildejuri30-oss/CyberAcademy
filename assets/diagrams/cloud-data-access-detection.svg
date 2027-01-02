@@ -19,7 +19,7 @@
 <text x="370" y="232" font-size="14" fill="#435d74">• MFA / состояние устройства</text><text x="370" y="256" font-size="14" fill="#435d74">• Issuer / audience</text><text x="370" y="280" font-size="14" fill="#435d74">• Токен / срок действия</text><text x="370" y="304" font-size="14" fill="#435d74">• Исходная сеть / агент</text>
 <rect x="642" y="174" width="220" height="145" rx="12" fill="#fff" stroke="#d4ae69" stroke-width="1.5"/>
 <text x="662" y="204" font-size="17" font-weight="700" fill="#704b12">Авторизация</text>
-<text x="662" y="232" font-size="14" fill="#6c572e">• Политика идентичности</text><text x="662" y="256" font-size="14" fill="#6c572e">• Политика ресурса / ACL</text><text x="662" y="280" font-size="14" fill="#6c572e">• Граница полномочий / явный запрет</text><text x="662" y="304" font-size="14" fill="#6c572e">• Контекст сессии</text>
+<text x="662" y="232" font-size="14" fill="#6c572e">• Политика идентичности</text><text x="662" y="256" font-size="14" fill="#6c572e">• Политика ресурса / ACL</text><text x="662" y="278" font-size="13" fill="#6c572e">• Permission boundary</text><text x="662" y="300" font-size="13" fill="#6c572e">• Явный запрет</text><text x="662" y="304" font-size="14" fill="#6c572e">• Контекст сессии</text>
 <rect x="934" y="174" width="208" height="145" rx="12" fill="#fff" stroke="#d4ae69" stroke-width="1.5"/>
 <text x="954" y="204" font-size="17" font-weight="700" fill="#704b12">Decision</text>
 <text x="954" y="236" font-size="14" fill="#6c572e">ALLOW / DENY</text><text x="954" y="263" font-size="14" fill="#6c572e">Эффективные разрешения</text><text x="954" y="290" font-size="14" fill="#6c572e">Контекст вычисления политик</text>
