@@ -10,19 +10,19 @@
 <g font-family="Arial,sans-serif">
 <rect x="58" y="190" width="190" height="160" rx="13" fill="#fff" stroke="#8baecc" stroke-width="1.5"/>
 <text x="153" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#173653">Источник</text>
-<text x="153" y="258" text-anchor="middle" font-size="14" fill="#435d74">Workload / NIC</text>
+<text x="153" y="258" text-anchor="middle" font-size="14" fill="#435d74">Workload / сетевой интерфейс</text>
 <text x="153" y="284" text-anchor="middle" font-size="13" fill="#60788d">IP и порт источника</text>
 <text x="153" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#244a6b">5-tuple</text>
 <rect x="286" y="190" width="190" height="160" rx="13" fill="#fff" stroke="#8baecc" stroke-width="1.5"/>
 <text x="381" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#173653">Маршрут</text>
-<text x="381" y="258" text-anchor="middle" font-size="14" fill="#435d74">Route table</text>
-<text x="381" y="284" text-anchor="middle" font-size="13" fill="#60788d">Longest prefix match</text>
-<text x="381" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#244a6b">Next hop</text>
+<text x="381" y="258" text-anchor="middle" font-size="14" fill="#435d74">таблица маршрутизации</text>
+<text x="381" y="284" text-anchor="middle" font-size="13" fill="#60788d">выбор самого длинного префикса</text>
+<text x="381" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#244a6b">следующий узел</text>
 <rect x="514" y="190" width="190" height="160" rx="13" fill="#fff" stroke="#d4ae69" stroke-width="1.5"/>
 <text x="609" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#704b12">Фильтрация</text>
 <text x="609" y="258" text-anchor="middle" font-size="14" fill="#6c572e">Security Group</text>
 <text x="609" y="284" text-anchor="middle" font-size="14" fill="#6c572e">Network ACL</text>
-<text x="609" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#704b12">Allow / Deny</text>
+<text x="609" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#704b12">разрешить / отклонить</text>
 <rect x="742" y="190" width="190" height="160" rx="13" fill="#fff" stroke="#8baecc" stroke-width="1.5"/>
 <text x="837" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#173653">Шлюз / связность</text>
 <text x="837" y="258" text-anchor="middle" font-size="14" fill="#435d74">NAT / VPN / Peering</text>
@@ -30,30 +30,30 @@
 <text x="837" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#244a6b">Точка выхода</text>
 <rect x="970" y="190" width="238" height="160" rx="13" fill="#edf6f1" stroke="#83b99a" stroke-width="1.5"/>
 <text x="1089" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#1e5b3a">Назначение</text>
-<text x="1089" y="258" text-anchor="middle" font-size="14" fill="#435d74">Private service / Internet</text>
-<text x="1089" y="284" text-anchor="middle" font-size="13" fill="#60788d">Peer network / endpoint</text>
+<text x="1089" y="258" text-anchor="middle" font-size="14" fill="#435d74">приватный сервис / интернет</text>
+<text x="1089" y="284" text-anchor="middle" font-size="13" fill="#60788d">связанная сеть / конечная точка</text>
 <text x="1089" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#1e5b3a">Ответный маршрут</text>
 </g>
 <g fill="none" stroke="#466783" stroke-width="2.5" marker-end="url(#a)"><path d="M248 270H276"/><path d="M476 270H504"/><path d="M704 270H732"/><path d="M932 270H960"/></g>
 <rect x="58" y="376" width="1150" height="52" rx="10" fill="#fff" stroke="#b8c9d8"/>
 <text x="80" y="398" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#244a6b">ВАЖНО:</text>
-<text x="160" y="398" font-family="Arial,sans-serif" font-size="13" fill="#435d74">Наличие маршрута не доказывает прохождение фильтрации, доступность listener или успешный ответ приложения.</text>
+<text x="160" y="398" font-family="Arial,sans-serif" font-size="13" fill="#435d74">Наличие маршрута не доказывает прохождение фильтрации, доступность службы, принимающей соединение или успешный ответ приложения.</text>
 <text x="80" y="418" font-family="Arial,sans-serif" font-size="12" fill="#60788d">Порядок и типы фильтров зависят от провайдера и архитектуры конкретной сети.</text>
 <rect x="34" y="478" width="1212" height="242" rx="18" fill="#fff" stroke="#c7d5e2" stroke-width="1.5"/>
 <text x="58" y="516" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#173653">КАК СОБИРАЮТСЯ ДОКАЗАТЕЛЬСТВА</text>
 <g font-family="Arial,sans-serif">
 <rect x="58" y="544" width="350" height="118" rx="12" fill="#eaf1f8" stroke="#8baecc"/>
-<text x="80" y="576" font-size="16" font-weight="700" fill="#173653">Network Flow Logs</text>
-<text x="80" y="604" font-size="13" fill="#435d74">5-tuple · направление · bytes · action</text>
+<text x="80" y="576" font-size="16" font-weight="700" fill="#173653">журналы сетевых потоков</text>
+<text x="80" y="604" font-size="13" fill="#435d74">5-tuple · направление · объём · действие</text>
 <text x="80" y="632" font-size="12" fill="#60788d">Могут не содержать payload.</text>
 <rect x="465" y="544" width="350" height="118" rx="12" fill="#edf6f1" stroke="#83b99a"/>
-<text x="487" y="576" font-size="16" font-weight="700" fill="#1e5b3a">Control Plane Audit</text>
-<text x="487" y="604" font-size="13" fill="#435d74">Actor · API action · resource · result</text>
+<text x="487" y="576" font-size="16" font-weight="700" fill="#1e5b3a">аудит управляющей плоскости</text>
+<text x="487" y="604" font-size="13" fill="#435d74">субъект · действие API · ресурс · результат</text>
 <text x="487" y="632" font-size="12" fill="#60788d">Показывает изменения конфигурации.</text>
 <rect x="872" y="544" width="336" height="118" rx="12" fill="#fff7e9" stroke="#d4ae69"/>
 <text x="894" y="576" font-size="16" font-weight="700" fill="#704b12">Централизованное хранилище</text>
 <text x="894" y="604" font-size="13" fill="#6c572e">Нормализация · корреляция · alert</text>
-<text x="894" y="632" font-size="12" fill="#8a6c38">Retention · integrity · access control</text>
+<text x="894" y="632" font-size="12" fill="#8a6c38">срок хранения · целостность · контроль доступа</text>
 </g>
 <g fill="none" stroke="#466783" stroke-width="2.2" marker-end="url(#a)"><path d="M233 544V530H1038V544"/><path d="M640 544V530"/><path d="M1038 662V680H640V662"/></g>
 <text x="58" y="700" font-family="Arial,sans-serif" font-size="12" fill="#526b82">Для расследования связывай сетевые записи с identity, resource ID, временем и изменениями control plane.</text>
