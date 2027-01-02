@@ -12,7 +12,7 @@
 <rect x="292" y="150" width="220" height="176" rx="14" fill="#e8f1fa" stroke="#8baecc" stroke-width="2"/>
 <circle cx="326" cy="184" r="20" fill="#315b83"/><text x="326" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">2</text>
 <text x="402" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#173653">Обнаружение</text>
-<text x="402" y="260" text-anchor="middle" font-size="15" fill="#435d74">Alert и первичная оценка</text><text x="402" y="286" text-anchor="middle" font-size="15" fill="#435d74">Масштаб и приоритет</text>
+<text x="402" y="260" text-anchor="middle" font-size="15" fill="#435d74">Сигнал и первичная оценка</text><text x="402" y="286" text-anchor="middle" font-size="15" fill="#435d74">Масштаб и приоритет</text>
 <rect x="542" y="150" width="220" height="176" rx="14" fill="#fff2dc" stroke="#d7ae65" stroke-width="2"/>
 <circle cx="576" cy="184" r="20" fill="#94651d"/><text x="576" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">3</text>
 <text x="652" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#704b12">Сдерживание</text>
@@ -30,7 +30,7 @@
 <rect x="62" y="382" width="1156" height="124" rx="15" fill="#173653"/>
 <text x="92" y="420" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#fff">Параллельная работа на всех этапах</text>
 <g font-family="Arial,sans-serif" font-size="15" fill="#dbe8f3">
-<text x="94" y="458">• Сохранение evidence и временной шкалы</text><text x="94" y="484">• Координация владельцев, бизнеса и безопасности</text>
+<text x="94" y="458">• Сохранение доказательств и временной шкалы</text><text x="94" y="484">• Координация владельцев, бизнеса и безопасности</text>
 <text x="660" y="458">• Фиксация решений и согласований</text><text x="660" y="484">• Контроль влияния на доступность и данные</text>
 </g>
 <rect x="62" y="544" width="1156" height="142" rx="15" fill="#fff" stroke="#b8c9d8" stroke-width="1.5"/>
