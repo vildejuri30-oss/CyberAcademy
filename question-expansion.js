@@ -10373,15 +10373,15 @@ window.CA_QUESTION_EXPANSION = {
     },
     {
       "id": "soc-det-q11",
-      "q": "Privileged account performed PowerShell remoting to a production server outside its usual window. The source was a known admin jump host, but no matching change ticket is found yet; 4624 Type 3 and 4672 exist, while endpoint command-line telemetry is incomplete. What is the strongest next step?",
+      "q": "Привилегированная учётная запись подключилась по PowerShell Remoting к рабочему серверу вне обычного временного окна. Источник — известный административный jump host, но соответствующая заявка на изменение пока не найдена. Зафиксированы события 4624 Type 3 и 4672, однако телеметрия командной строки на конечном узле неполная. Какой следующий шаг наиболее обоснован?",
       "a": [
-        "Declare credential theft because the activity was outside the usual window",
-        "Close as legitimate because the source is a known jump host",
-        "Attribute the action to the account owner because 4672 confirms their identity",
-        "Preserve the host-local logon/session and process evidence, verify jump-host user/device session, check change/deployment records and independent VPN/EDR telemetry, then assess scope and confidence"
+        "Объявить кражу учётных данных, поскольку действие выполнено вне обычного временного окна",
+        "Закрыть оповещение как легитимное, поскольку источник — известный jump host",
+        "Приписать действие владельцу учётной записи, поскольку событие 4672 подтверждает его личность",
+        "Сохранить локальные журналы входа, данные сеанса и сведения о процессах; проверить пользователя и устройство на jump host, записи об изменениях и развёртывании, а также независимую телеметрию VPN/EDR; затем оценить область инцидента и уверенность вывода"
       ],
       "correct": 3,
-      "why": "A known jump host and privileged logon are compatible with legitimate administration but do not prove operator identity or authorization. Missing command-line data is a coverage limitation. Correlate session identity, source device, approved change context, process lineage and independent telemetry before attributing misuse.",
+      "why": "Известный jump host и привилегированный вход совместимы с легитимным администрированием, но не доказывают личность оператора или наличие разрешения. Отсутствие данных командной строки — ограничение полноты наблюдений. Прежде чем устанавливать причастность, сопоставь идентификатор сеанса, исходное устройство, согласованные изменения, цепочку запуска процессов и независимую телеметрию.",
       "type": "diagnosis",
       "difficulty": 3,
       "tags": [
