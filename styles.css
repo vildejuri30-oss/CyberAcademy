@@ -506,3 +506,10 @@ h1{font-size:27px;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.04em;
 
 /* Responsive instructional SVGs in mobile theory */
 .deep-svg-figure{margin:18px 0;padding:10px;background:#f5f8fd;border:1px solid var(--border);border-radius:14px;overflow:hidden}.deep-svg{display:block;width:100%;height:auto;max-width:100%;border-radius:9px}.deep-svg-figure figcaption{margin-top:8px;font-size:11px;line-height:1.5;color:var(--muted);text-align:center}
+
+/* Prevent text collisions in the mastery rubric at all viewport widths. */
+.mastery-level-guide{align-items:stretch;grid-auto-rows:minmax(0,1fr)}
+.mastery-level-guide span{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;min-height:82px;height:auto;white-space:normal;line-height:1.5;overflow:visible}
+.mastery-level-guide b{display:block;position:static;flex:0 0 auto;max-width:100%;margin:0;padding:0;line-height:1.5;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.mastery-level-guide small{display:block;position:static;flex:1 1 auto;max-width:100%;margin:0;padding:0;line-height:1.5;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:520px){.mastery-level-guide span{min-height:0}}
