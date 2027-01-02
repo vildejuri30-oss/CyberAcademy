@@ -7,43 +7,43 @@
 </defs>
 <rect width="1200" height="820" rx="22" fill="#f3f6fa"/>
 <text x="42" y="52" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#173653">Обнаружение доступа к облачным данным</text>
-<text x="42" y="82" font-family="Arial,sans-serif" font-size="15" fill="#526b82">Identity → Authorization → Data Plane → Resource → Evidence</text>
+<text x="42" y="82" font-family="Arial,sans-serif" font-size="15" fill="#526b82">Идентичность → проверка прав → плоскость данных → ресурс → доказательства</text>
 <rect x="34" y="112" width="1132" height="260" rx="16" fill="#eaf1f8" stroke="#c5d5e4"/>
 <text x="56" y="145" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#244a6b">1. КТО И КАК ПОЛУЧИЛ ДОСТУП</text>
 <g font-family="Arial,sans-serif" filter="url(#shadow)">
 <rect x="58" y="174" width="220" height="145" rx="12" fill="#fff" stroke="#8baecc" stroke-width="1.5"/>
-<text x="78" y="204" font-size="17" font-weight="700" fill="#173653">Identity sources</text>
-<text x="78" y="232" font-size="14" fill="#435d74">• Human user / IdP</text><text x="78" y="256" font-size="14" fill="#435d74">• Workload identity</text><text x="78" y="280" font-size="14" fill="#435d74">• Service principal</text><text x="78" y="304" font-size="14" fill="#435d74">• Federated subject</text>
+<text x="78" y="204" font-size="17" font-weight="700" fill="#173653">Источники идентичности</text>
+<text x="78" y="232" font-size="14" fill="#435d74">• Пользователь / IdP</text><text x="78" y="256" font-size="14" fill="#435d74">• Идентичность workload</text><text x="78" y="280" font-size="14" fill="#435d74">• Сервисная учётная запись</text><text x="78" y="304" font-size="14" fill="#435d74">• Субъект федерации</text>
 <rect x="350" y="174" width="220" height="145" rx="12" fill="#fff" stroke="#8baecc" stroke-width="1.5"/>
-<text x="370" y="204" font-size="17" font-weight="700" fill="#173653">Authentication</text>
-<text x="370" y="232" font-size="14" fill="#435d74">• MFA / device posture</text><text x="370" y="256" font-size="14" fill="#435d74">• Issuer / audience</text><text x="370" y="280" font-size="14" fill="#435d74">• Token / expiration</text><text x="370" y="304" font-size="14" fill="#435d74">• Source network / agent</text>
+<text x="370" y="204" font-size="17" font-weight="700" fill="#173653">Аутентификация</text>
+<text x="370" y="232" font-size="14" fill="#435d74">• MFA / состояние устройства</text><text x="370" y="256" font-size="14" fill="#435d74">• Issuer / audience</text><text x="370" y="280" font-size="14" fill="#435d74">• Токен / срок действия</text><text x="370" y="304" font-size="14" fill="#435d74">• Исходная сеть / агент</text>
 <rect x="642" y="174" width="220" height="145" rx="12" fill="#fff" stroke="#d4ae69" stroke-width="1.5"/>
-<text x="662" y="204" font-size="17" font-weight="700" fill="#704b12">Authorization</text>
-<text x="662" y="232" font-size="14" fill="#6c572e">• Identity policy</text><text x="662" y="256" font-size="14" fill="#6c572e">• Resource policy / ACL</text><text x="662" y="280" font-size="14" fill="#6c572e">• Boundary / explicit deny</text><text x="662" y="304" font-size="14" fill="#6c572e">• Session context</text>
+<text x="662" y="204" font-size="17" font-weight="700" fill="#704b12">Авторизация</text>
+<text x="662" y="232" font-size="14" fill="#6c572e">• Политика идентичности</text><text x="662" y="256" font-size="14" fill="#6c572e">• Политика ресурса / ACL</text><text x="662" y="280" font-size="14" fill="#6c572e">• Граница полномочий / явный запрет</text><text x="662" y="304" font-size="14" fill="#6c572e">• Контекст сессии</text>
 <rect x="934" y="174" width="208" height="145" rx="12" fill="#fff" stroke="#d4ae69" stroke-width="1.5"/>
 <text x="954" y="204" font-size="17" font-weight="700" fill="#704b12">Decision</text>
-<text x="954" y="236" font-size="14" fill="#6c572e">ALLOW / DENY</text><text x="954" y="263" font-size="14" fill="#6c572e">Effective permissions</text><text x="954" y="290" font-size="14" fill="#6c572e">Policy evaluation context</text>
+<text x="954" y="236" font-size="14" fill="#6c572e">ALLOW / DENY</text><text x="954" y="263" font-size="14" fill="#6c572e">Эффективные разрешения</text><text x="954" y="290" font-size="14" fill="#6c572e">Контекст вычисления политик</text>
 </g>
 <g fill="none" stroke="#42627f" stroke-width="2.5" marker-end="url(#arr)"><path d="M278 246 H340"/><path d="M570 246 H632"/><path d="M862 246 H924"/></g>
 <rect x="34" y="397" width="1132" height="190" rx="16" fill="#edf6f1" stroke="#c2ddce"/>
 <text x="56" y="430" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#24583d">2. ЧТО ПРОИЗОШЛО С ДАННЫМИ — DATA PLANE</text>
 <g font-family="Arial,sans-serif" filter="url(#shadow)">
 <rect x="58" y="458" width="245" height="100" rx="12" fill="#fff" stroke="#83b99a" stroke-width="1.5"/>
-<text x="78" y="488" font-size="17" font-weight="700" fill="#1e5b3a">Data operations</text><text x="78" y="516" font-size="14" fill="#435d74">READ · LIST · WRITE</text><text x="78" y="540" font-size="14" fill="#435d74">QUERY · EXPORT · DELETE</text>
+<text x="78" y="488" font-size="17" font-weight="700" fill="#1e5b3a">Операции с данными</text><text x="78" y="516" font-size="14" fill="#435d74">READ · LIST · WRITE</text><text x="78" y="540" font-size="14" fill="#435d74">QUERY · EXPORT · DELETE</text>
 <rect x="375" y="458" width="245" height="100" rx="12" fill="#fff" stroke="#83b99a" stroke-width="1.5"/>
-<text x="395" y="488" font-size="17" font-weight="700" fill="#1e5b3a">Data resources</text><text x="395" y="516" font-size="14" fill="#435d74">Object storage · Database</text><text x="395" y="540" font-size="14" fill="#435d74">Warehouse · Snapshot · Backup</text>
+<text x="395" y="488" font-size="17" font-weight="700" fill="#1e5b3a">Ресурсы данных</text><text x="395" y="516" font-size="14" fill="#435d74">Объектное хранилище · база данных</text><text x="395" y="540" font-size="14" fill="#435d74">Хранилище аналитики · снимок · резервная копия</text>
 <rect x="692" y="458" width="450" height="100" rx="12" fill="#fff" stroke="#83b99a" stroke-width="1.5"/>
-<text x="712" y="488" font-size="17" font-weight="700" fill="#1e5b3a">Фактический результат</text><text x="712" y="516" font-size="14" fill="#435d74">Request outcome · objects / rows · bytes read</text><text x="712" y="540" font-size="14" fill="#435d74">Destination · sharing state · downstream copy</text>
+<text x="712" y="488" font-size="17" font-weight="700" fill="#1e5b3a">Фактический результат</text><text x="712" y="516" font-size="14" fill="#435d74">Результат запроса · объекты / строки · прочитанные байты</text><text x="712" y="540" font-size="14" fill="#435d74">Назначение · состояние общего доступа · последующая копия</text>
 </g>
 <g fill="none" stroke="#42627f" stroke-width="2.5" marker-end="url(#arr)"><path d="M1040 319 V438 H180 V448"/><path d="M303 508 H365"/><path d="M620 508 H682"/></g>
 <rect x="34" y="612" width="1132" height="165" rx="16" fill="#173653"/>
-<text x="58" y="647" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#fff">3. TELEMETRY И КОРРЕЛЯЦИЯ ДЛЯ DETECTION</text>
+<text x="58" y="647" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#fff">3. ТЕЛЕМЕТРИЯ И КОРРЕЛЯЦИЯ ДЛЯ ОБНАРУЖЕНИЯ</text>
 <g font-family="Arial,sans-serif" font-size="14" fill="#e2edf6">
-<text x="60" y="682">Identity logs</text><text x="60" y="709" fill="#9fc3df">principal · session · MFA</text>
-<text x="335" y="682">Control-plane audit</text><text x="335" y="709" fill="#9fc3df">policy · role · resource change</text>
-<text x="650" y="682">Data-plane audit</text><text x="650" y="709" fill="#9fc3df">object · query · outcome · bytes</text>
-<text x="930" y="682">Network / egress</text><text x="930" y="709" fill="#9fc3df">source · destination · transfer</text>
-<text x="60" y="750" font-size="13" fill="#f4d7a2">Ключи связи: principal ID · session ID · request ID · resource ID · event time · account / region</text>
+<text x="60" y="682">Журналы идентификации</text><text x="60" y="709" fill="#9fc3df">principal · session · MFA</text>
+<text x="335" y="682">Аудит управляющей плоскости</text><text x="335" y="709" fill="#9fc3df">изменение политики · роли · ресурса</text>
+<text x="650" y="682">Аудит плоскости данных</text><text x="650" y="709" fill="#9fc3df">объект · запрос · результат · байты</text>
+<text x="930" y="682">Сеть / исходящий трафик</text><text x="930" y="709" fill="#9fc3df">источник · назначение · передача</text>
+<text x="60" y="750" font-size="13" fill="#f4d7a2">Ключи связи: ID субъекта · ID сессии · ID запроса · ID ресурса · время события · аккаунт / регион</text>
 </g>
-<text x="600" y="805" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#526b82">Успешное чтение ≠ подтверждённая передача данных. Проверяй outcome и downstream evidence.</text>
+<text x="600" y="805" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#526b82">Успешное чтение ≠ подтверждённая передача данных. Проверяй результат операции и доказательства дальнейшей передачи.</text>
 </svg>
