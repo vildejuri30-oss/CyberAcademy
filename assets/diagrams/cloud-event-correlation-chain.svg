@@ -6,16 +6,16 @@
 <text x="48" y="92" font-family="Arial,sans-serif" font-size="17" fill="#526b82">Связать субъекта, действие, ресурс и последствия — не только совпадение по времени</text>
 <g font-family="Arial,sans-serif">
 <rect x="44" y="148" width="218" height="158" rx="14" fill="#e8f1fa" stroke="#8baecc" stroke-width="2"/>
-<text x="153" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#173653">Identity</text>
+<text x="153" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#173653">Идентичность</text>
 <text x="153" y="226" text-anchor="middle" font-size="15" fill="#435d74">Вход и MFA</text><text x="153" y="252" text-anchor="middle" font-size="15" fill="#435d74">Токен и роль</text><text x="153" y="278" text-anchor="middle" font-size="13" fill="#60788d">principal · session ID</text>
 <rect x="294" y="148" width="218" height="158" rx="14" fill="#e8f1fa" stroke="#8baecc" stroke-width="2"/>
-<text x="403" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#173653">Control Plane</text>
+<text x="403" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#173653">Управляющая плоскость</text>
 <text x="403" y="226" text-anchor="middle" font-size="15" fill="#435d74">API и изменение политики</text><text x="403" y="252" text-anchor="middle" font-size="15" fill="#435d74">Создание / удаление ресурса</text><text x="403" y="278" text-anchor="middle" font-size="13" fill="#60788d">request ID · resource ID</text>
 <rect x="544" y="148" width="218" height="158" rx="14" fill="#fff2dc" stroke="#d7ae65" stroke-width="2"/>
-<text x="653" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#704b12">Workload</text>
+<text x="653" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#704b12">Рабочая нагрузка</text>
 <text x="653" y="226" text-anchor="middle" font-size="15" fill="#6c572e">Процессы и контейнеры</text><text x="653" y="252" text-anchor="middle" font-size="15" fill="#6c572e">Изменения конфигурации</text><text x="653" y="278" text-anchor="middle" font-size="13" fill="#8a6c38">workload ID · image digest</text>
 <rect x="794" y="148" width="196" height="158" rx="14" fill="#fff2dc" stroke="#d7ae65" stroke-width="2"/>
-<text x="892" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#704b12">Network</text>
+<text x="892" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#704b12">Сеть</text>
 <text x="892" y="226" text-anchor="middle" font-size="15" fill="#6c572e">DNS и сетевые потоки</text><text x="892" y="252" text-anchor="middle" font-size="15" fill="#6c572e">Источник и назначение</text><text x="892" y="278" text-anchor="middle" font-size="13" fill="#8a6c38">5-tuple · bytes · time</text>
 <rect x="1022" y="148" width="214" height="158" rx="14" fill="#e4f4eb" stroke="#83b99a" stroke-width="2"/>
 <text x="1129" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#1e5b3a">Данные</text>
