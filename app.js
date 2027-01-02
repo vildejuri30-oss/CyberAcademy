@@ -257,7 +257,7 @@ const courses = [
     ],"lab":{"intro":"Составь короткий отчёт по синтетическому случаю. Не используй реальные имена, адреса или сведения организации.","commands":[["Шаблон итогового отчёта","printf '%s\\n' 'Summary: [what happened]' 'Impact: [confirmed impact]' 'Timeline: [UTC events]' 'Root cause: [evidence-based]' 'Actions: [owner and due date]' 'Residual risk: [remaining risk]'","Формирует структуру отчёта с отделением подтверждённых фактов от гипотез."],["Хеш отчёта-шаблона","printf '%s\\n' 'IR-REPORT-TEMPLATE' | sha256sum","Демонстрация фиксации целостности артефакта."]]},outcomes:["Строить UTC timeline с указанием источника и confidence для каждого существенного события.","Разделять confirmed facts, analytical assessment, hypotheses и unresolved questions.","Оформлять impact, response actions, residual risk, owners и measurable recommendations.","Готовить краткий отчёт об инциденте, связывать каждое ключевое утверждение с доказательствами, раскрывать альтернативные объяснения и назначать владельца и критерий проверки для каждой рекомендации."],evidence:"Ученик готовит краткий incident report, где каждое ключевое утверждение связано с evidence, альтернативные объяснения не скрыты, а рекомендации имеют владельца и критерий проверки.",mastery:[{"id":"timeline","title":"Хронология UTC","lookFor":"Временные метки нормализованы, источники и skew указаны."},{"id":"claims","title":"Утверждения с подтверждениями","lookFor":"Confirmed facts, hypotheses и unresolved questions разделены."},{"id":"impact","title":"Влияние и остаточный риск","lookFor":"Влияние на активы, пользователей, данные и остаточный риск обоснованы."},{"id":"actions","title":"Реестр действий","lookFor":"Рекомендации имеют владельца, приоритет и измеримый критерий проверки."}]}]},
 {
  "id": "web-api-security",
- "title": "Web & API Security",
+ "title": "Безопасность веб-приложений и API",
  "subtitle": "Архитектура веба, сессии, OWASP и защита API",
  "icon": "◇",
  "lessons": [
@@ -435,7 +435,7 @@ const courses = [
 },
 {
  "id": "vulnerability-pentest",
- "title": "Vulnerability Management & Pentest Methodology",
+ "title": "Управление уязвимостями и методология тестирования",
  "subtitle": "Управление уязвимостями, авторизованная разведка и методология тестирования",
  "icon": "⌕",
  "lessons": [
@@ -591,7 +591,7 @@ const courses = [
 },
 {
  "id": "digital-forensics",
- "title": "Digital Forensics Foundations",
+ "title": "Основы цифровой криминалистики",
  "subtitle": "Файловые системы, образы, память и анализ артефактов",
  "icon": "◉",
  "lessons": [
@@ -747,7 +747,7 @@ const courses = [
 },
 {
  "id": "cloud-devsecops",
- "title": "Cloud Security & DevSecOps",
+ "title": "Безопасность облака и DevSecOps",
  "subtitle": "Облачная модель ответственности, IAM, сети и безопасная поставка ПО",
  "icon": "☁",
  "lessons": [
